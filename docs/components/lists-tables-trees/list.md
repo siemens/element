@@ -146,6 +146,15 @@ Add `.align-indicator-center` to `.list-item` to center both across the entire i
 </li>
 ```
 
+Titles use semibold typography by default. Add `.si-body` to `.list-item-title` for a
+regular-weight title.
+
+```html
+<li class="list-item">
+  <span class="list-item-title si-body">Regular-weight title</span>
+</li>
+```
+
 <si-docs-component example="list-item/list-item" height="400"></si-docs-component>
 
 ### Action list items
