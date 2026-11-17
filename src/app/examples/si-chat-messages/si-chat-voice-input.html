@@ -1,0 +1,33 @@
+<si-chat-input
+  placeholder="Enter a command, question or topic…"
+  disclaimer="The content is AI generated. Always verify the information for accuracy."
+  [allowAttachments]="true"
+  [disabled]="listening()"
+  [(value)]="value"
+  (send)="sendMessage($event)"
+>
+  <si-voice-input
+    siChatInputEnd
+    continuous
+    [lang]="config().language"
+    [(value)]="value"
+    (listeningChange)="onListeningChange($event)"
+    (errorOccurred)="onVoiceInputError($event)"
+  />
+</si-chat-input>
+@if (error()) {
+  <p class="text-danger mt-4 mb-0" role="alert">{{ error() }}</p>
+}
+<div class="e2e-ignore card mt-6">
+  <div class="card-header">Control panel</div>
+  <div class="card-body">
+    <si-form-field label="Recognition language">
+      <select class="form-select" [formField]="configForm.language">
+        <option value="">Browser default</option>
+        <option value="en-US">English (United States)</option>
+        <option value="de-DE">German (Germany)</option>
+        <option value="fr-FR">French (France)</option>
+      </select>
+    </si-form-field>
+  </div>
+</div>
