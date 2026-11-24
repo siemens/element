@@ -1,0 +1,137 @@
+<div class="has-navbar-fixed-top si-layout-fixed-height h-100">
+  <si-application-header>
+    <si-header-brand>
+      <a siHeaderLogo routerLink="/"></a>
+      <h1 class="application-name">Graphics editor</h1>
+    </si-header-brand>
+  </si-application-header>
+
+  <si-navbar-vertical [items]="navbarItems">
+    <div
+      class="si-layout-fixed-height"
+      [class.flex-row]="dockToLayout() && orientation() === 'vertical'"
+    >
+      @if (dockToLayout() && (placement() === 'top' || placement() === 'start')) {
+        <ng-container *ngTemplateOutlet="toolbar" />
+      }
+      <div class="si-layout-main-padding si-layout-fixed-height overflow-auto">
+        <div class="si-layout-header">
+          <h2 class="si-layout-title si-layout-top-element">Docked toolbar</h2>
+          <p class="si-layout-subtitle">
+            @if (dockToLayout()) {
+              A compact toolbar docks to the application layout edge for persistent access.
+            } @else {
+              A compact toolbar docks to the workspace edge for persistent access.
+            }
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-6 mb-6">
+          <div class="d-flex align-items-center gap-4">
+            <span id="toolbar-placement-label" class="si-body-sbold">Placement</span>
+            <div class="btn-group" role="group" aria-labelledby="toolbar-placement-label">
+              @for (option of placements; track option) {
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="toolbar-placement"
+                  [id]="'toolbar-placement-' + option"
+                  [checked]="placement() === option"
+                  (change)="placement.set(option)"
+                />
+                <label class="btn" [for]="'toolbar-placement-' + option">{{
+                  option | titlecase
+                }}</label>
+              }
+            </div>
+          </div>
+
+          <si-form-field class="form-switch mb-0" label="Dock to application layout">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              role="switch"
+              [formField]="dockToLayoutField"
+            />
+          </si-form-field>
+
+          <si-form-field class="form-switch mb-0" label="Without background">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              role="switch"
+              [formField]="withoutBackgroundField"
+            />
+          </si-form-field>
+        </div>
+
+        @if (!dockToLayout()) {
+          <div
+            class="toolbar-workspace position-relative si-layout-fixed-height background-0 border overflow-auto mb-5"
+          >
+            <ng-container *ngTemplateOutlet="toolbar" />
+          </div>
+        }
+      </div>
+      @if (dockToLayout() && (placement() === 'bottom' || placement() === 'end')) {
+        <ng-container *ngTemplateOutlet="toolbar" />
+      }
+    </div>
+  </si-navbar-vertical>
+</div>
+
+<ng-template #toolbar>
+  <div
+    ngToolbar
+    class="toolbar toolbar-docked flex-shrink-0"
+    aria-label="Editor toolbar"
+    [class.background-0]="withoutBackground()"
+    [class.border-start]="dockToLayout() && placement() !== 'end' && !withoutBackground()"
+    [class.toolbar-top]="!dockToLayout() && placement() === 'top'"
+    [class.toolbar-bottom]="!dockToLayout() && placement() === 'bottom'"
+    [class.toolbar-start]="!dockToLayout() && placement() === 'start'"
+    [class.toolbar-end]="!dockToLayout() && placement() === 'end'"
+    [orientation]="orientation()"
+  >
+    <div class="toolbar-group" role="group" aria-label="Tools">
+      @for (tool of tools; track tool.id) {
+        <button
+          type="button"
+          class="btn btn-icon btn-tertiary-ghost"
+          ngToolbarWidget
+          [value]="tool.id"
+          [class.active]="activeTool() === tool.id"
+          [attr.aria-pressed]="activeTool() === tool.id"
+          [attr.aria-label]="tool.label"
+          [siTooltip]="tool.label"
+          (click)="selectTool(tool.id)"
+        >
+          <si-icon class="icon" [icon]="tool.icon" />
+        </button>
+      }
+    </div>
+    <div class="toolbar-group" role="group" aria-label="History">
+      <button
+        type="button"
+        class="btn btn-icon btn-tertiary-ghost"
+        ngToolbarWidget
+        value="undo"
+        aria-label="Undo"
+        siTooltip="Undo"
+        (click)="logEvent('Undo')"
+      >
+        <si-icon class="icon" [icon]="icons.elementUndo" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-icon btn-tertiary-ghost"
+        ngToolbarWidget
+        value="redo"
+        aria-label="Redo"
+        [disabled]="true"
+      >
+        <si-icon class="icon" [icon]="icons.elementRedo" />
+      </button>
+    </div>
+  </div>
+</ng-template>

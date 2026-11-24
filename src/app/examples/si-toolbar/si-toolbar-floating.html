@@ -1,0 +1,150 @@
+<div class="d-flex flex-wrap align-items-center gap-6">
+  <div class="d-flex align-items-center gap-4">
+    <span id="toolbar-placement-label" class="si-body-sbold">Placement</span>
+    <div class="btn-group" role="group" aria-labelledby="toolbar-placement-label">
+      @for (option of placements; track option) {
+        <input
+          type="radio"
+          class="btn-check"
+          name="toolbar-placement"
+          [id]="'toolbar-placement-' + option"
+          [checked]="placement() === option"
+          (change)="placement.set(option)"
+        />
+        <label class="btn" [for]="'toolbar-placement-' + option">{{ option | titlecase }}</label>
+      }
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-4">
+    <span id="toolbar-alignment-label" class="si-body-sbold">Alignment</span>
+    <div class="btn-group" role="group" aria-labelledby="toolbar-alignment-label">
+      @for (option of alignments; track option) {
+        <input
+          type="radio"
+          class="btn-check"
+          name="toolbar-alignment"
+          [id]="'toolbar-alignment-' + option"
+          [checked]="alignment() === option"
+          (change)="alignment.set(option)"
+        />
+        <label class="btn" [for]="'toolbar-alignment-' + option">{{ option | titlecase }}</label>
+      }
+    </div>
+  </div>
+
+  <si-form-field class="form-switch mb-0" label="Multiple toolbars">
+    <input
+      type="checkbox"
+      class="form-check-input"
+      role="switch"
+      [formField]="multipleToolbarsField"
+    />
+  </si-form-field>
+</div>
+
+<div
+  class="toolbar-workspace position-relative si-layout-fixed-height background-0 border rounded-2 overflow-auto"
+>
+  @if (multipleToolbars()) {
+    <div
+      class="position-absolute d-flex align-items-center gap-4 m-5 pe-none"
+      [style.justify-content]="
+        alignment() === 'start'
+          ? 'flex-start'
+          : alignment() === 'center'
+            ? 'safe center'
+            : 'safe flex-end'
+      "
+      [class.top-0]="placement() !== 'bottom'"
+      [class.bottom-0]="placement() !== 'top'"
+      [class.start-0]="placement() !== 'end'"
+      [class.end-0]="placement() !== 'start'"
+      [class.flex-column]="orientation() === 'vertical'"
+    >
+      <ng-container *ngTemplateOutlet="toolbar" />
+      <div
+        ngToolbar
+        class="toolbar pe-auto flex-shrink-0"
+        aria-label="Alignment toolbar"
+        [orientation]="orientation()"
+      >
+        <div class="toolbar-group" role="group" aria-label="Alignment">
+          @for (action of alignmentActions; track action.id) {
+            <button
+              type="button"
+              class="btn btn-icon btn-tertiary-ghost"
+              ngToolbarWidget
+              [value]="action.id"
+              [attr.aria-label]="action.label"
+              [siTooltip]="action.label"
+              (click)="logEvent(action.label)"
+            >
+              <si-icon class="icon" [icon]="action.icon" />
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <ng-container *ngTemplateOutlet="toolbar" />
+  }
+</div>
+
+<ng-template #toolbar>
+  <div
+    ngToolbar
+    class="toolbar flex-shrink-0"
+    aria-label="Editor toolbar"
+    [class.pe-auto]="multipleToolbars()"
+    [class.m-5]="!multipleToolbars()"
+    [class.toolbar-top]="!multipleToolbars() && placement() === 'top'"
+    [class.toolbar-bottom]="!multipleToolbars() && placement() === 'bottom'"
+    [class.toolbar-start]="!multipleToolbars() && placement() === 'start'"
+    [class.toolbar-end]="!multipleToolbars() && placement() === 'end'"
+    [class.toolbar-align-start]="!multipleToolbars() && alignment() === 'start'"
+    [class.toolbar-align-end]="!multipleToolbars() && alignment() === 'end'"
+    [orientation]="orientation()"
+  >
+    <div class="toolbar-group" role="group" aria-label="Tools">
+      @for (tool of tools; track tool.id) {
+        <button
+          type="button"
+          class="btn btn-icon btn-tertiary-ghost"
+          ngToolbarWidget
+          [value]="tool.id"
+          [class.active]="activeTool() === tool.id"
+          [attr.aria-pressed]="activeTool() === tool.id"
+          [attr.aria-label]="tool.label"
+          [siTooltip]="tool.label"
+          (click)="selectTool(tool.id)"
+        >
+          <si-icon class="icon" [icon]="tool.icon" />
+        </button>
+      }
+    </div>
+    <div class="toolbar-group" role="group" aria-label="History">
+      <button
+        type="button"
+        class="btn btn-icon btn-tertiary-ghost"
+        ngToolbarWidget
+        value="undo"
+        aria-label="Undo"
+        siTooltip="Undo"
+        (click)="logEvent('Undo')"
+      >
+        <si-icon class="icon" [icon]="icons.elementUndo" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-icon btn-tertiary-ghost"
+        ngToolbarWidget
+        value="redo"
+        aria-label="Redo"
+        [disabled]="true"
+      >
+        <si-icon class="icon" [icon]="icons.elementRedo" />
+      </button>
+    </div>
+  </div>
+</ng-template>

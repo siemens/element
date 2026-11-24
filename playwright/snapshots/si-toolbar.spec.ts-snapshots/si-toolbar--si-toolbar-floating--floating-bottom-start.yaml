@@ -1,0 +1,29 @@
+- text: Placement
+- group "Placement":
+  - radio "Start"
+  - text: Start
+  - radio "End"
+  - text: End
+  - radio "Top"
+  - text: Top
+  - radio "Bottom" [checked]
+  - text: Bottom
+- text: Alignment
+- group "Alignment":
+  - radio "Start" [checked]
+  - text: Start
+  - radio "Center"
+  - text: Center
+  - radio "End"
+  - text: End
+- switch "Multiple toolbars"
+- text: Multiple toolbars
+- toolbar "Editor toolbar":
+  - group "Tools":
+    - button "Pen"
+    - button "Move" [pressed]
+    - button "Line"
+    - button "Text"
+  - group "History":
+    - button "Undo"
+    - button "Redo" [disabled]
