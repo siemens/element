@@ -3,49 +3,109 @@
  * SPDX-License-Identifier: MIT
  */
 import type { Page } from '@playwright/test';
-import type { VoiceInputResultEvent } from '@siemens/element-ng/voice-input';
 
 import { expect, test } from '../../support/test-helpers';
 
-const installRecognitionMock = (page: Page): Promise<void> =>
-  page.addInitScript(() => {
+const sampleEvent = 'mock-voice-input-sample';
+
+function installVoiceMocks(page: Page): Promise<void> {
+  return page.addInitScript(eventName => {
+    let amplitude = 0;
+    window.addEventListener(
+      eventName,
+      () => {
+        amplitude = 0.3;
+      },
+      { once: true }
+    );
+
     class SimulatedRecognition {
       onstart: (() => void) | null = null;
       onend: (() => void) | null = null;
       onerror: ((event: { error: string }) => void) | null = null;
-      onresult: ((event: VoiceInputResultEvent) => void) | null = null;
+      onresult:
+        | ((event: {
+            results: { isFinal: boolean; [index: number]: { transcript: string } }[];
+          }) => void)
+        | null = null;
+
+      private emitResult = (): void => {
+        this.onresult?.({
+          results: [{ isFinal: false, 0: { transcript: 'Show energy consumption' } }]
+        });
+      };
 
       start(): void {
         queueMicrotask(() => {
           this.onstart?.();
-          this.onresult?.({
-            results: [
-              {
-                isFinal: false,
-                0: { transcript: 'Show the energy consumption for the last seven days.' }
-              }
-            ]
-          });
         });
+        window.addEventListener(eventName, this.emitResult, { once: true });
       }
 
       stop(): void {
+        this.abort();
         this.onend?.();
       }
 
-      abort(): void {}
+      abort(): void {
+        window.removeEventListener(eventName, this.emitResult);
+      }
+    }
+
+    class SimulatedAudioContext {
+      createAnalyser(): AnalyserNode {
+        return {
+          fftSize: 256,
+          getFloatTimeDomainData: (target: Float32Array) => {
+            target.fill(amplitude);
+          }
+        } as unknown as AnalyserNode;
+      }
+
+      createMediaStreamSource(): MediaStreamAudioSourceNode {
+        return { connect: () => undefined } as unknown as MediaStreamAudioSourceNode;
+      }
+
+      resume(): Promise<void> {
+        return Promise.resolve();
+      }
+
+      close(): Promise<void> {
+        return Promise.resolve();
+      }
     }
 
     Object.defineProperty(window, 'SpeechRecognition', { value: SimulatedRecognition });
-  });
+    Object.defineProperty(window, 'AudioContext', { value: SimulatedAudioContext });
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop: () => undefined }] })
+      }
+    });
+  }, sampleEvent);
+}
 
-test('listening', async ({ page, si }) => {
-  await installRecognitionMock(page);
+test('voice waveform recording', async ({ page, si }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await installVoiceMocks(page);
   await si.visitExample('si-chat-messages/si-chat-voice-input');
 
   const input = page.locator('si-chat-input');
+  const waveform = input.locator('si-voice-waveform');
+  await expect(page.getByRole('switch', { name: 'Measure microphone level' })).toBeChecked();
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
   await input.getByRole('button', { name: 'Start dictation', exact: true }).click();
   await page.mouse.move(0, 0);
-  await expect(input.getByRole('textbox')).toHaveValue(/^Show the energy consumption/);
-  await si.runVisualAndA11yTests('listening');
+  await page.evaluate(eventName => window.dispatchEvent(new Event(eventName)), sampleEvent);
+  await page.clock.runFor(1020);
+  await expect(waveform).toBeVisible();
+  await expect(waveform.locator('span').last()).toHaveCSS('block-size', '16px');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.runFor(32);
+  await page.clock.resume();
+
+  await si.runVisualAndA11yTests('recording', { fullPage: false });
 });

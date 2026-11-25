@@ -4,12 +4,22 @@
  */
 import { Component, inject, signal } from '@angular/core';
 import { ChatInputAttachment, SiChatInputComponent } from '@siemens/element-ng/chat-messages';
-import { SiVoiceInputComponent, VoiceInputError } from '@siemens/element-ng/voice-input';
+import {
+  SiVoiceInputComponent,
+  SiVoiceMicrophoneLevelDirective,
+  SiVoiceWaveformComponent,
+  VoiceInputError
+} from '@siemens/element-ng/voice-input';
 import { LOG_EVENT } from '@siemens/live-preview';
 
 @Component({
   selector: 'app-sample',
-  imports: [SiChatInputComponent, SiVoiceInputComponent],
+  imports: [
+    SiChatInputComponent,
+    SiVoiceInputComponent,
+    SiVoiceWaveformComponent,
+    SiVoiceMicrophoneLevelDirective
+  ],
   templateUrl: './si-chat-voice-input.html'
 })
 export class SampleComponent {
@@ -17,6 +27,7 @@ export class SampleComponent {
   readonly value = signal('');
   readonly language = signal('');
   readonly listening = signal(false);
+  readonly useMicrophoneLevel = signal(true);
   readonly error = signal<string | undefined>(undefined);
 
   onListeningChange(listening: boolean): void {

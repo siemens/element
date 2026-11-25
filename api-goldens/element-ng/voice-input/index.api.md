@@ -6,10 +6,14 @@
 
 import * as _angular_core from '@angular/core';
 import { InjectionToken } from '@angular/core';
+import { Signal } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
 // @public
 export const SI_VOICE_INPUT_RECOGNITION: InjectionToken<(() => VoiceInputRecognition) | undefined>;
+
+// @public
+export const SI_VOICE_LEVEL_SOURCE: InjectionToken<VoiceLevelSource>;
 
 // @public
 export class SiVoiceInputComponent {
@@ -52,6 +56,21 @@ export class SiVoiceInputDirective {
 }
 
 // @public
+export class SiVoiceMicrophoneLevelDirective implements VoiceLevelSource {
+    constructor();
+    readonly active: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly enabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly level: _angular_core.Signal<number | undefined>;
+}
+
+// @public
+export class SiVoiceWaveformComponent {
+    constructor();
+    readonly active: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly level: _angular_core.InputSignal<number | undefined>;
+}
+
+// @public
 export type VoiceInputError = 'no-speech' | 'aborted' | 'audio-capture' | 'network' | 'not-allowed' | 'service-not-allowed' | 'bad-grammar' | 'language-not-supported' | 'unsupported' | 'start-failed' | 'stop-failed' | 'abort-failed' | 'unknown';
 
 // @public
@@ -78,6 +97,11 @@ export interface VoiceInputResultEvent {
             readonly transcript: string;
         };
     }>;
+}
+
+// @public
+export interface VoiceLevelSource {
+    readonly level: Signal<number | undefined>;
 }
 
 // (No @packageDocumentation comment for this package)
