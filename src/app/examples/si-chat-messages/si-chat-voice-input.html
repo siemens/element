@@ -15,6 +15,7 @@
       siChatInputEnd
       continuous
       [lang]="language()"
+      [mode]="mode()"
       [(value)]="value"
       (listeningChange)="onListeningChange($event)"
       (errorOccurred)="onVoiceInputError($event)"
@@ -27,6 +28,19 @@
     <div class="card-body">
       <h3 class="h6 mb-4">Control panel</h3>
       <div>
+        <label class="form-label" for="voice-mode">Voice input mode</label>
+        <select
+          id="voice-mode"
+          class="form-select"
+          [disabled]="voiceInput.listening()"
+          [value]="mode()"
+          (change)="setMode($event)"
+        >
+          <option value="toggle">Toggle</option>
+          <option value="push-to-talk">Push-to-talk</option>
+        </select>
+      </div>
+      <div class="mt-4">
         <label class="form-label" for="voice-language">Recognition language</label>
         <select
           #languageSelect

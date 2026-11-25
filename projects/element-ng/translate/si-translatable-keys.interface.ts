@@ -293,7 +293,9 @@ export interface SiTranslatableKeys {
   'SI_TREE_VIEW.EXPAND_ALL'?: string;
   'SI_TYPEAHEAD.AUTOCOMPLETE_LIST_LABEL'?: string;
   'SI_USER_MESSAGE.SECONDARY_ACTIONS'?: string;
+  'SI_VOICE_INPUT.HOLD'?: string;
   'SI_VOICE_INPUT.LISTENING'?: string;
+  'SI_VOICE_INPUT.RELEASE'?: string;
   'SI_VOICE_INPUT.START'?: string;
   'SI_VOICE_INPUT.STOP'?: string;
   'SI_WEATHER_WIDGET.FORECAST_LABEL'?: string;

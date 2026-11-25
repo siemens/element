@@ -25,6 +25,7 @@ export class SiVoiceInputComponent {
     readonly listening: _angular_core.Signal<boolean>;
     readonly listeningChange: _angular_core.OutputEmitterRef<boolean>;
     readonly listeningLabel: _angular_core.InputSignal<TranslatableString>;
+    readonly mode: _angular_core.InputSignal<"toggle" | "push-to-talk">;
     start(): void;
     readonly startLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     stop(): void;
@@ -45,6 +46,7 @@ export class SiVoiceInputDirective {
     readonly lang: _angular_core.InputSignal<string>;
     readonly listening: _angular_core.Signal<boolean>;
     readonly listeningChange: _angular_core.OutputEmitterRef<boolean>;
+    readonly mode: _angular_core.InputSignal<"toggle" | "push-to-talk">;
     start(): void;
     readonly startLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     stop(): void;
