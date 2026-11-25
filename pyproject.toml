@@ -9,7 +9,7 @@ readme = "README.md"
 dependencies = [
     "mkdocs-code-siemens-code-docs-theme[zensical]>=9,<10",
     "siemens-angular-api-docs-zensical",
-    "zensical==0.1.2",
+    "zensical==0.1.3",
 ]
 
 [dependency-groups]
