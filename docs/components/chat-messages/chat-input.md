@@ -129,7 +129,7 @@ Place `si-voice-waveform` in `siChatInputEnd` beside `si-voice-input` to show au
 recording. Add `siVoiceMicrophoneLevel` to drive the waveform from live microphone volume via
 the Web Audio API (falling back to simulated activity if unavailable).
 
-<si-docs-component example="si-chat-messages/si-chat-voice-input" height="400"></si-docs-component>
+<si-docs-component example="si-chat-messages/si-chat-voice-input" height="440"></si-docs-component>
 
 [[ api('SiChatInputComponent') ]]
 
