@@ -6,3 +6,5 @@ export * from './si-voice-input.component';
 export * from './si-voice-input.directive';
 export * from './si-voice-input.model';
 export * from './si-voice-input.provider';
+export * from './si-voice-microphone-level.directive';
+export * from './si-voice-waveform.component';

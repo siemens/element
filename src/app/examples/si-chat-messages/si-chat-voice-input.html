@@ -6,6 +6,9 @@
   [(value)]="value"
   (send)="sendMessage($event)"
 >
+  @if (listening()) {
+    <si-voice-waveform siChatInputEnd [siVoiceMicrophoneLevel]="config().useMicrophoneLevel" />
+  }
   <si-voice-input
     siChatInputEnd
     continuous
@@ -28,6 +31,15 @@
         <option value="de-DE">German (Germany)</option>
         <option value="fr-FR">French (France)</option>
       </select>
+    </si-form-field>
+    <si-form-field class="form-switch mt-4" label="Measure microphone level">
+      <input
+        id="microphone-level"
+        type="checkbox"
+        class="form-check-input"
+        role="switch"
+        [formField]="configForm.useMicrophoneLevel"
+      />
     </si-form-field>
   </div>
 </div>

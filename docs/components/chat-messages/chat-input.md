@@ -74,6 +74,7 @@ Voice input lets users dictate messages using an optional button next to the sen
 
 - Click the button to start or stop dictation.
 - Recognized text is inserted into the input field for review before sending.
+- An optional waveform indicates active recording.
 
 ## Code ---
 
@@ -107,7 +108,11 @@ Clear the list (set to `[]`) on send and repopulate it after each AI response.
 ### Voice input
 
 ```ts
-import { SiVoiceInputComponent } from '@siemens/element-ng/voice-input';
+import {
+  SiVoiceInputComponent,
+  SiVoiceMicrophoneLevelDirective,
+  SiVoiceWaveformComponent
+} from '@siemens/element-ng/voice-input';
 ```
 
 Place `si-voice-input` in the `siChatInputEnd` slot.
@@ -118,7 +123,14 @@ API with the browser's default language (override with `lang`), or a custom prov
 `SiVoiceInputProvider`. Use `SiVoiceInputDirective` directly on a custom button when you need
 full control over the trigger markup.
 
-<si-docs-component example="si-chat-messages/si-chat-voice-input" height="360"></si-docs-component>
+Place `si-voice-waveform` in `siChatInputEnd` beside `si-voice-input` to show audio activity while
+recording. It animates while rendered, using simulated activity by default. Add
+`siVoiceMicrophoneLevel` to drive it from live microphone volume via the Web Audio API instead
+(it is opt-in because `SpeechRecognition` does not expose audio levels, so metering opens a
+separate `getUserMedia` stream that requires raw microphone permission and may conflict with
+speech recognition on some devices; it falls back to simulated activity if unavailable).
+
+<si-docs-component example="si-chat-messages/si-chat-voice-input" height="400"></si-docs-component>
 
 [[ api('SiChatInputComponent') ]]
 
@@ -127,5 +139,9 @@ full control over the trigger markup.
 [[ api('SiVoiceInputDirective') ]]
 
 [[ api('SiVoiceInputProvider') ]]
+
+[[ api('SiVoiceWaveformComponent') ]]
+
+[[ api('SiVoiceMicrophoneLevelDirective') ]]
 
 [[ api_types() ]]

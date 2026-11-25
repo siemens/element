@@ -51,6 +51,17 @@ export class SiVoiceInputProvider {
 }
 
 // @public
+export class SiVoiceMicrophoneLevelDirective {
+    constructor();
+    readonly enabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+}
+
+// @public
+export class SiVoiceWaveformComponent {
+    constructor();
+}
+
+// @public
 export type VoiceInputError = SpeechRecognitionErrorCode | 'unknown';
 
 // @public
