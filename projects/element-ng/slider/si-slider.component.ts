@@ -3,23 +3,22 @@
  * SPDX-License-Identifier: MIT
  */
 import {
+  afterRenderEffect,
   booleanAttribute,
-  ChangeDetectorRef,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
-  HostListener,
   inject,
   input,
+  linkedSignal,
   model,
-  NgZone,
   numberAttribute,
   signal,
   viewChild
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { elementMinus, elementPlus } from '@siemens/element-icons';
-import { correctKeyRTL, isRTL, listenGlobal } from '@siemens/element-ng/common';
 import { SI_FORM_ITEM_CONTROL, SiFormItemControl } from '@siemens/element-ng/form';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
@@ -44,13 +43,12 @@ import { Subscription, timer } from 'rxjs';
   host: {
     role: 'group',
     '[class.disabled]': 'disabled()',
-    '[attr.aria-labelledby]': 'labelledby()'
+    '[attr.aria-labelledby]': 'labelledby()',
+    '[style.--si-slider-pos.%]': 'indicatorPos()'
   }
 })
 export class SiSliderComponent implements ControlValueAccessor, SiFormItemControl {
   private static idCounter = 0;
-
-  private readonly handleRef = viewChild.required<ElementRef>('handle');
 
   private readonly disabledNgControl = signal(false);
 
@@ -140,14 +138,12 @@ export class SiSliderComponent implements ControlValueAccessor, SiFormItemContro
   // eslint-disable-next-line @angular-eslint/no-input-rename
   readonly disabledInput = input(false, { alias: 'disabled', transform: booleanAttribute });
 
-  protected readonly disabled = computed(
-    () => this.disabledInput() || this.disabledNgControl() || this.min() === this.max()
-  );
+  protected readonly disabled = computed(() => this.disabledInput() || this.disabledNgControl());
 
   protected readonly sliderValue = computed<number>(() => {
     const value = this.value();
     if (typeof value !== 'number') {
-      return this.roundToStepPrecision((this.min() + this.max()) / 2);
+      return (this.min() + this.max()) / 2;
     }
     return value;
   });
@@ -164,97 +160,60 @@ export class SiSliderComponent implements ControlValueAccessor, SiFormItemContro
    */
   readonly errormessageId = input(`${this.id()}-errormessage`);
 
-  protected readonly indicatorPos = computed(() => {
-    const range = this.max() - this.min();
-    if (range === 0) {
-      return 50;
+  private readonly rangeInput = viewChild.required<ElementRef<HTMLInputElement>>('rangeInput');
+
+  protected readonly indicatorPos = linkedSignal(() => {
+    const min = this.min();
+    const max = this.max();
+    const range = max - min;
+    if (range <= 0) {
+      return 0;
     }
-    const indicatorPos = ((this.sliderValue()! - this.min()) * 100) / range;
-    return Math.max(Math.min(indicatorPos, 100), 0);
+    const val = Math.min(Math.max(this.sliderValue(), min), max);
+    return Math.max(Math.min(((val - min) * 100) / range, 100), 0);
   });
 
   protected readonly icons = addIcons({ elementMinus, elementPlus });
-  protected isDragging = false;
 
   private autoUpdate$ = timer(400, 80); // 250
   private autoUpdateSubs?: Subscription;
-  private rtl = false;
-
-  private unlistenDragEvents: (() => void)[] = [];
 
   private onTouchedCallback: () => void = () => {};
   private onChangeCallback: (val: any) => void = () => {};
 
-  private zone = inject(NgZone);
-  private changeDetectorRef = inject(ChangeDetectorRef);
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.autoUpdateStop());
+    // Re-sync after Angular updates min/max/step on the DOM input so the browser re-sanitizes
+    // previously clamped values and indicatorPos matches the exact snapped native thumb position.
+    afterRenderEffect(() => {
+      const min = this.min();
+      const max = this.max();
+      this.step();
+      const inputEl = this.rangeInput().nativeElement;
+      inputEl.value = `${this.sliderValue()}`;
+
+      const range = max - min;
+      if (range <= 0) {
+        this.indicatorPos.set(0);
+        return;
+      }
+      const pos = ((inputEl.valueAsNumber - min) * 100) / range;
+      this.indicatorPos.set(Math.max(Math.min(pos, 100), 0));
+    });
+  }
 
   private incrementValue(): void {
-    this.value.set(this.normalizeValue(this.sliderValue()! + this.step()));
+    const inputEl = this.rangeInput().nativeElement;
+    inputEl.stepUp();
+    this.value.set(inputEl.valueAsNumber);
     this.valueChanged();
   }
 
   private decrementValue(): void {
-    this.value.set(this.normalizeValue(this.sliderValue()! - this.step()));
+    const inputEl = this.rangeInput().nativeElement;
+    inputEl.stepDown();
+    this.value.set(inputEl.valueAsNumber);
     this.valueChanged();
-  }
-
-  private roundToStepPrecision(value: number): number {
-    const factor = 1 / this.step();
-    if (factor > 1) {
-      return Math.round(value * factor) / factor;
-    }
-    return Math.round(value / this.step()) * this.step();
-  }
-
-  private normalizeValue(value: number): number {
-    return Math.min(Math.max(this.roundToStepPrecision(value), this.min()), this.max());
-  }
-
-  private handleTouchMove(event: TouchEvent): void {
-    if (event.cancelable) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.handleDragMove(event.touches[0]);
-  }
-
-  private handleMouseMove(event: MouseEvent): void {
-    event.preventDefault();
-    event.stopPropagation();
-    this.handleDragMove(event);
-  }
-
-  private handleDragMove(event: MouseEvent | Touch): void {
-    const pointerPosX = event.clientX;
-    const handleRect = this.handleRef().nativeElement.getBoundingClientRect();
-    const handleWrapperWidth = this.handleRef().nativeElement.parentElement.clientWidth;
-
-    const direction = this.rtl ? -1 : 1;
-    const pointerPosDelta =
-      Math.round(pointerPosX - (handleRect.x + handleRect.width / 2)) * direction;
-    const valueDelta = (pointerPosDelta / handleWrapperWidth) * (this.max() - this.min());
-
-    const newValue = this.normalizeValue(this.sliderValue()! + valueDelta);
-
-    if (
-      (pointerPosDelta > 0 && newValue > this.sliderValue()!) ||
-      (pointerPosDelta < 0 && newValue < this.sliderValue()!)
-    ) {
-      // the zone is required to work around a problem on native device where CD doesn't trigger
-      this.zone.run(() => {
-        this.changeDetectorRef.markForCheck();
-        this.value.set(newValue);
-        this.valueChanged();
-      });
-    }
-    window.getSelection()?.removeAllRanges();
-  }
-
-  private handleDragEnd(): void {
-    this.isDragging = false;
-
-    this.unlistenDragEvents.forEach(handler => handler());
-    this.unlistenDragEvents.length = 0;
   }
 
   private valueChanged(): void {
@@ -262,24 +221,20 @@ export class SiSliderComponent implements ControlValueAccessor, SiFormItemContro
     this.onChangeCallback(this.sliderValue());
   }
 
-  @HostListener('pointerdown', ['$event'])
-  @HostListener('mousedown', ['$event'])
-  @HostListener('touchstart', ['$event'])
-  protected handlePointerDown(event: Event): void {
-    event.stopPropagation();
+  protected handleInput(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    this.value.set(target.valueAsNumber);
+    this.valueChanged();
   }
 
-  protected autoUpdateKeydown(event: KeyboardEvent): void {
-    const rtlCorrectedKey = correctKeyRTL(event.key);
-
-    if (rtlCorrectedKey === 'ArrowLeft') {
-      this.autoUpdateStart(event, false);
-    } else if (rtlCorrectedKey === 'ArrowRight') {
-      this.autoUpdateStart(event, true);
-    }
+  protected handleBlur(): void {
+    this.onTouchedCallback();
   }
 
   protected autoUpdateStart(event: Event, isIncrement: boolean): void {
+    if (event instanceof MouseEvent && event.button !== 0) {
+      return;
+    }
     event.preventDefault();
 
     const trigger = isIncrement ? () => this.incrementValue() : () => this.decrementValue();
@@ -294,32 +249,6 @@ export class SiSliderComponent implements ControlValueAccessor, SiFormItemContro
       this.autoUpdateSubs.unsubscribe();
       this.autoUpdateSubs = undefined;
     }
-  }
-
-  protected handleMouseDown(event: MouseEvent): void {
-    this.unlistenDragEvents.push(
-      listenGlobal('mousemove', moveEvent => this.handleMouseMove(moveEvent))
-    );
-    this.unlistenDragEvents.push(listenGlobal('mouseup', () => this.handleDragEnd()));
-
-    this.isDragging = true;
-
-    this.rtl = isRTL();
-    this.handleMouseMove(event);
-  }
-
-  protected handleTouchStart(event: TouchEvent): void {
-    if (event.touches.length !== 1) {
-      return;
-    }
-
-    this.unlistenDragEvents.push(listenGlobal('touchmove', e => this.handleTouchMove(e), true));
-    this.unlistenDragEvents.push(listenGlobal('touchend', () => this.handleDragEnd()));
-
-    this.isDragging = true;
-
-    this.rtl = isRTL();
-    this.handleTouchMove(event);
   }
 
   /** @internal */
