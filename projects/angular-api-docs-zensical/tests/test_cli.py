@@ -93,10 +93,10 @@ def test_type_card_kinds_link_to_language_documentation(site, symbol, label, url
   )
 
 
-def test_type_card_constructors_omit_redundant_name_and_returns(site):
+def test_type_card_constructors_render_in_unified_table(site):
   guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
   match = re.search(
-    r'id="?t:WidgetChangeEvent_constructors"?.*?(?=<div\b[^>]*id="?t:WidgetChangeEvent_a"?)',
+    r'id="?t:WidgetChangeEvent_constructors"?.*?(?=<h4\b[^>]*id="?t:WidgetChangeEvent_a"?)',
     guide,
     re.S,
   )
@@ -104,13 +104,23 @@ def test_type_card_constructors_omit_redundant_name_and_returns(site):
   section = match.group(0)
 
   assert 't:WidgetChangeEvent.constructor' in section
-  assert 'class="api-type-callable"' in section or 'class=api-type-callable' in section
+  assert 'class="api-table"' in section or 'class=api-table' in section
   assert '(options:' in section
   assert '=&gt;' in section or '=>' in section
   assert 'Parameters' in section
-  assert 'api-type-member"><a' not in section.split('Parameters', 1)[0]
   assert 'constructor(' not in section
   assert 'Returns:' not in section
+
+
+def test_renders_compact_two_column_tables_and_standalone_declarations(site):
+  reference = (site / f'site/{WIDGET_PAGE}/index.html').read_text(encoding='utf-8')
+  alias_page = (site / 'site/api/fixture/library/types/WidgetLabel/index.html').read_text(encoding='utf-8')
+
+  assert 'api-symbol-card' in reference
+  assert re.findall(r'<th\b[^>]*scope="?col"?[^>]*>(.*?)</th>', reference)[:2] == ['Name', 'Details']
+  assert re.search(r'\(\) =&gt; <a\b[^>]*>void</a>', reference)
+  assert 'api-declaration' in alias_page
+  assert re.search(r'type WidgetLabel = <a\b[^>]*>string</a> &amp; WidgetBrand', alias_page)
 
 
 def test_regeneration_removes_stale_reference_pages_but_keeps_authored_docs(site, tmp_path):

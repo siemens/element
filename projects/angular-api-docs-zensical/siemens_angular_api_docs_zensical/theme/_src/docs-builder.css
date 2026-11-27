@@ -19,7 +19,8 @@
   > .tabbed-labels
   > label
   > a {
-  padding: 0.5rem 0.75rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
 }
 
 .js
@@ -38,7 +39,9 @@
   background-color: var(--md-nav-focus-border-color);
 }
 
-.md-typeset .tabbed-content .tab-anchor {
+/* Visually hidden elements that remain accessible to assistive technologies. */
+.md-typeset .tabbed-content .tab-anchor,
+.md-typeset .si-docs-api .api-table thead {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -66,69 +69,142 @@
   scroll-margin-block-start: 5rem;
 }
 
+/* Unified card presentation for all symbols (components, directives, services, interfaces, enums, types). */
+.md-typeset .si-docs-api .api-symbol-card {
+  --api-card-pad-x: 0.75rem;
+  margin-block: 1.25rem 0.75rem;
+  overflow: hidden;
+  background-color: var(--md-table-bg-color, var(--md-default-bg-color));
+  border: 0.05rem solid var(--md-typeset-table-color);
+  border-radius: 0.2rem;
+  box-shadow: var(--md-shadow-z2);
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .si-docs-api .api-symbol-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.5rem;
+  padding-inline: var(--api-card-pad-x);
+  border-block-end: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.md-typeset .si-docs-api .api-symbol-header h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.md-typeset .si-docs-api .api-symbol-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.md-typeset .si-docs-api .api-kind {
+  color: var(--md-typeset-a-color);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.md-typeset .si-docs-api .api-member-source {
+  font-size: 0.7rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-body {
+  min-inline-size: 0;
+  padding-block: 0.6rem 0.75rem;
+  padding-inline: var(--api-card-pad-x);
+  font-size: 0.8rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-body:has(> .api-table:last-child) {
+  padding-block-end: 0;
+}
+
+.md-typeset .si-docs-api .api-symbol-body > h4 {
+  margin-block: 1rem 0;
+  padding-block: 0.35rem;
+  color: var(--si-sys-color-text-primary, var(--md-default-fg-color));
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.md-typeset
+  .si-docs-api
+  :is(.api-symbol-body, .api-table td, .api-member-description, .api-signature-block)
+  > :first-child {
+  margin-block-start: 0;
+}
+
+.md-typeset
+  .si-docs-api
+  :is(.api-symbol-body, .api-table td, .api-member-description, .api-signature-block)
+  > :last-child {
+  margin-block-end: 0;
+}
+
 .md-typeset .si-docs-api .api-metadata {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.25rem 1rem;
   margin-block: 0.6rem;
-  font-size: 0.8rem;
 }
 
 .md-typeset .si-docs-api .api-metadata dt {
   font-weight: bold;
 }
 
-.md-typeset .si-docs-api .api-metadata dt,
-.md-typeset .si-docs-api .api-metadata dd {
+.md-typeset .si-docs-api .api-metadata :is(dt, dd) {
   margin: 0;
-}
-
-.md-typeset .si-docs-api .api-metadata code {
-  overflow-wrap: anywhere;
 }
 
 .md-typeset .si-docs-api pre {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-x: auto;
-  font-size: 0.64rem;
+  font-size: 0.68rem;
+}
+
+.md-typeset .si-docs-api pre code {
+  white-space: pre;
 }
 
 .md-typeset .si-docs-api .api-import {
   margin-block: 0.6rem 0.8rem;
 }
 
-.md-typeset .si-docs-api .api-member-source {
-  font-size: 0.64rem;
-}
-
-/* API tables reuse the theme's table skin and contain horizontal scrolling. */
+/* Compact 2-column member table (Name | Details). */
 .md-typeset .si-docs-api .api-table {
   min-inline-size: 0;
   max-inline-size: 100%;
-  margin-block: 1rem;
-  overflow-x: auto;
+  margin-block: 0 0.75rem;
 }
 
-.md-typeset .si-docs-api .api-table th:hover .headerlink,
-.md-typeset .si-docs-api .api-table th .headerlink:focus-visible {
-  opacity: 1;
-}
-
-.md-typeset .si-docs-api .api-table:focus-visible {
-  outline: 0.1rem solid var(--si-sys-color-text-accent, var(--md-typeset-a-color));
-  outline-offset: 0.1rem;
+.md-typeset .si-docs-api .api-symbol-card .api-table {
+  max-inline-size: none;
+  margin-inline: calc(-1 * var(--api-card-pad-x));
 }
 
 /* Zensical adds these theme wrappers around the table. */
 /* stylelint-disable selector-class-pattern */
 .md-typeset .si-docs-api .api-table .md-typeset__scrollwrap {
   margin: 0;
+  padding: 0;
   overflow: visible;
 }
 
 .md-typeset .si-docs-api .api-table .md-typeset__table {
   display: block;
+  margin: 0;
   padding: 0;
 }
 /* stylelint-enable selector-class-pattern */
@@ -136,58 +212,82 @@
 .md-typeset .si-docs-api .api-table table:not([class]) {
   display: table;
   inline-size: 100%;
-  min-inline-size: 32rem;
+  table-layout: fixed;
   margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
-.md-typeset .si-docs-api th,
-.md-typeset .si-docs-api td {
+.md-typeset .si-docs-api .api-table tbody :is(th, td) {
+  padding-block: 0.55rem;
+  border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  border-block-end: 0;
   text-align: start;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
-.md-typeset .si-docs-api th[scope='row'] {
+.md-typeset .si-docs-api .api-table col:first-child {
+  inline-size: 30%;
+}
+
+.md-typeset .si-docs-api .api-table col:last-child {
+  inline-size: 70%;
+}
+
+.md-typeset .si-docs-api .api-table th[scope='row'] {
+  padding-inline: var(--api-card-pad-x, 0) 0.5rem;
   font-weight: normal;
-  border-block-start: 0.1rem solid var(--md-table-border-color, var(--md-typeset-table-color));
-  border-block-end: 0;
 }
 
-.md-typeset .si-docs-api td code {
+.md-typeset .si-docs-api .api-table td {
+  padding-inline: 0.5rem var(--api-card-pad-x, 0);
+}
+
+.md-typeset .si-docs-api .api-table th:hover .headerlink,
+.md-typeset .si-docs-api .api-table th .headerlink:focus-visible {
+  opacity: 1;
+}
+
+.md-typeset .si-docs-api .api-member-name-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.md-typeset .si-docs-api .api-member-name {
+  padding: 0;
+  background-color: transparent;
+  font-size: 0.64rem;
+  font-weight: 600;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-.md-typeset .si-docs-api pre code {
-  white-space: pre;
-}
-
-/* Code blocks scroll inside their cell instead of widening the column. */
-.md-typeset .si-docs-api td pre {
-  inline-size: 0;
-  min-inline-size: 100%;
-}
-
-.md-typeset .si-docs-api td > :first-child {
-  margin-block-start: 0;
-}
-
-.md-typeset .si-docs-api td > :last-child {
-  margin-block-end: 0;
+.md-typeset .si-docs-api .api-optional {
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-weight: 400;
 }
 
 .md-typeset .si-docs-api .api-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
+  margin-block-start: 0.25rem;
 }
 
 .md-typeset .si-docs-api .api-badge {
   display: inline-block;
-  padding: 0.05rem 0.3rem;
+  padding-block: 0.05rem;
+  padding-inline: 0.35rem;
   border-radius: 0.125rem;
   background-color: var(--si-sys-color-background-2, var(--md-code-bg-color));
   color: var(--si-sys-color-text-primary, var(--md-default-fg-color));
-  font-size: 0.6rem;
-  font-weight: normal;
+  font-size: 0.62rem;
+  font-weight: 500;
   line-height: 1.5;
   text-transform: capitalize;
 }
@@ -202,156 +302,139 @@
   color: var(--si-sys-color-text-on-danger);
 }
 
-.md-typeset .si-docs-api .api-symbol-header {
+.md-typeset .si-docs-api .api-member-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  gap: 0.3rem 0.75rem;
+  margin-block-end: 0.35rem;
+}
+
+.md-typeset .si-docs-api .api-member-meta:last-child {
+  margin-block-end: 0;
+}
+
+.md-typeset .si-docs-api .api-member-type code {
+  font-size: 0.74rem;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.md-typeset .si-docs-api .api-symbol-header h3 {
-  margin: 0;
-}
-
-.md-typeset .si-docs-api[data-api-no-heading='false'] .api-symbol-header {
-  margin-block-start: 2rem;
-}
-
-.md-typeset .si-docs-api .api-symbol-header > strong {
-  font-size: 0.8rem;
-}
-
-.md-typeset .si-docs-api .api-type-card {
-  margin-block: 1.15rem 0.625rem;
-  background-color: var(--md-table-bg-color, var(--md-default-bg-color));
-  border: 0.05rem solid var(--md-typeset-table-color);
-  border-radius: 0.125rem;
-  box-shadow: var(--md-shadow-z3);
-  overflow-wrap: anywhere;
-}
-
-.md-typeset .si-docs-api .api-type-header {
-  display: flex;
+.md-typeset .si-docs-api .api-member-default {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0 0.375rem;
-  padding: 0.375rem 0.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  gap: 0.25rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.72rem;
 }
 
-.md-typeset .si-docs-api .api-type-header h3 {
-  margin: 0;
-  padding-block-end: 0.1875rem;
-  font-size: inherit;
-  font-weight: bold;
+.md-typeset .si-docs-api .api-default-label {
+  font-weight: 600;
 }
 
-.md-typeset .si-docs-api .api-type-declaration {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  padding-block: 0.1875rem;
-  font-size: 0.8rem;
+.md-typeset .si-docs-api .api-member-origin {
+  margin-block-start: 0.3rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.72rem;
 }
 
-.md-typeset .si-docs-api .api-kind {
-  flex: 0 0 auto;
-  font-size: 0.64rem;
-  white-space: nowrap;
-  text-transform: capitalize;
+.md-typeset .si-docs-api td code {
+  white-space: normal;
 }
 
-.md-typeset .si-docs-api .api-type-header .api-kind {
-  padding-block: 0.1875rem;
-  color: var(--md-typeset-a-color);
-  font-size: 0.8rem;
+.md-typeset .si-docs-api td pre code {
+  white-space: pre;
 }
 
-.md-typeset .si-docs-api .api-type-body,
-.md-typeset .si-docs-api .api-symbol-body {
-  min-inline-size: 0;
+/* Code blocks scroll inside their cell instead of widening the column. */
+.md-typeset .si-docs-api td pre {
+  inline-size: 0;
+  min-inline-size: 100%;
 }
 
-.md-typeset .si-docs-api .api-type-body {
-  padding: 0 0.5rem 0.375rem;
-  font-size: 0.8rem;
+/* Callable signatures, parameters, and return summaries. */
+.md-typeset .si-docs-api .api-signature-block {
+  margin-block: 0.35rem 0;
 }
 
-.md-typeset .si-docs-api .api-type-body :is(p, pre) {
-  margin-block: 0.25rem;
+.md-typeset .si-docs-api .api-member-signature + .api-member-signature {
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
 }
 
-.md-typeset .si-docs-api .api-type-group {
-  padding: 0.375rem 0.5rem;
-  border-block-start: 0.1rem solid var(--md-table-border-color);
-  background-color: var(--md-typeset-table-color--light);
+.md-typeset .si-docs-api .api-params {
+  margin-block: 0.4rem 0;
+  font-size: 0.76rem;
 }
 
-.md-typeset .si-docs-api :is(.api-type-body, .api-type-callable section) > .api-type-group {
-  margin-inline: -0.5rem;
+.md-typeset .si-docs-api .api-params > strong {
+  display: block;
+  margin-block-end: 0.2rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.md-typeset
-  .si-docs-api
-  :is(.api-type-body, .api-type-callable > section:last-child)
-  > .api-type-group:last-child {
-  margin-block-end: -0.375rem;
-  border-end-start-radius: 0.125rem;
-  border-end-end-radius: 0.125rem;
-}
-
-.md-typeset .si-docs-api .api-type-list,
-.md-typeset .si-docs-api .api-type-list > li {
+.md-typeset .si-docs-api .api-params ul,
+.md-typeset .si-docs-api .api-params li {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.md-typeset .si-docs-api .api-type-list > li {
-  padding: 0.1875rem 0.125rem;
-  line-height: 1.125rem;
+.md-typeset .si-docs-api .api-params li:not(:last-child) {
+  margin-block-end: 0.25rem;
 }
 
-.md-typeset .si-docs-api .api-type-notes {
-  font-size: 0.9em;
-  font-style: italic;
+.md-typeset .si-docs-api .api-params .api-member-meta {
+  gap: 0.15rem 0.35rem;
+  margin-block-end: 0.15rem;
 }
 
-.md-typeset .si-docs-api .api-type-list :is(.api-type-member, .api-type-notes > p) {
-  margin-block: 0;
+.md-typeset .si-docs-api .api-params .api-member-name {
+  font-size: inherit;
 }
 
-.md-typeset .si-docs-api .api-type-origin {
-  font-size: 0.9em;
+.md-typeset .si-docs-api .api-returns {
+  margin-block: 0.4rem 0;
+  font-size: 0.78rem;
 }
 
-.md-typeset .si-docs-api .api-type-list > .api-type-callable {
-  margin-block: 0.375rem;
-  padding: 0.375rem 0.5rem;
-  border: 0.05rem solid var(--md-typeset-table-color);
-  border-radius: 0.125rem;
-  background-color: var(--md-table-bg-color, var(--md-default-bg-color));
-  box-shadow: var(--md-shadow-z1);
-}
+/* Responsive stacking: table rows stack vertically flush to the card edges below 640px. */
+@media (max-width: 639.98px) {
+  .md-typeset .si-docs-api .api-table table:not([class]) {
+    display: block;
+  }
 
-.md-typeset .si-docs-api .api-type-callable .api-type-group {
-  margin-block-start: 0.375rem;
-}
+  .md-typeset .si-docs-api .api-table colgroup {
+    display: none;
+  }
 
-.md-typeset
-  .si-docs-api
-  .api-type-card
-  :is(.api-type-member, .api-type-signature, .api-type-declaration)
-  code {
-  white-space: normal;
-}
+  .md-typeset .si-docs-api .api-table tbody {
+    display: flex;
+    flex-direction: column;
+  }
 
-.md-typeset .si-docs-api .api-type-body > :last-child,
-.md-typeset .si-docs-api .api-symbol-body > :last-child {
-  margin-block-end: 0;
+  .md-typeset .si-docs-api .api-table tbody tr {
+    display: block;
+    padding-block: 0.6rem;
+    border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  }
+
+  .md-typeset .si-docs-api .api-table tbody :is(th, td) {
+    display: block;
+    inline-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--api-card-pad-x, 0);
+    border: 0;
+  }
+
+  .md-typeset .si-docs-api .api-table th[scope='row'] {
+    margin-block-end: 0.35rem;
+  }
 }
 
 .icon-large {
