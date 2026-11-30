@@ -2,6 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
+import { CdkScrollableModule } from '@angular/cdk/scrolling';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterContentInit,
@@ -37,6 +38,7 @@ import {
  */
 @Component({
   selector: 'si-chat-container',
+  imports: [CdkScrollableModule],
   templateUrl: './si-chat-container.component.html',
   styleUrl: './si-chat-container.component.scss',
   host: {
