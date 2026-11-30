@@ -3,6 +3,7 @@
     <button
       type="button"
       class="btn btn-tertiary-ghost"
+      [siTooltip]="action.icon ? action.label : ''"
       [class.btn-icon]="!!action.icon"
       [disabled]="action.disabled"
       [attr.aria-label]="action.label | translate"
@@ -20,9 +21,9 @@
     <button
       type="button"
       class="btn btn-tertiary-ghost btn-icon"
+      [siTooltip]="secondaryActionsLabel()"
       [cdkMenuTriggerFor]="secondaryActionsMenu"
       [attr.aria-label]="secondaryActionsLabel() | translate"
-      [attr.title]="secondaryActionsLabel() | translate"
     >
       <si-icon [icon]="icons.elementOptionsVertical" />
     </button>
