@@ -21,6 +21,8 @@
 .section-toggle {
   padding: 0;
   border: 0;
+  border-radius: variables.$si-sys-sizing-border-radius-sm;
+  padding-inline-end: variables.$si-sys-sizing-spacing-x-20;
   background: transparent;
   color: inherit;
   font: inherit;
