@@ -13,7 +13,7 @@ import re
 from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 from .adapter import ApiRenderError, safe_url, symbol_view
-from .renderer import ApiRenderer, group_anchors, node_anchor, reference_path, view_anchor, view_nodes
+from .renderer import ApiRenderer, node_anchor, reference_path, view_anchor, view_nodes
 
 
 class _ApiRegions(HTMLParser):
@@ -134,7 +134,7 @@ def preprocess_api(html: str, data: dict, output: str, site_url: str, *, rendere
       target = adapter.targets.get(node['id'])
       if target is None:
         raise ApiRenderError(f'Prepared API node {node["id"]!r} has no target registry entry')
-      base = view_anchor(symbol, mode, node_anchor(node, view, adapter.targets[symbol_id]['anchor'], target['anchor']))
+      base = view_anchor(symbol, mode, node_anchor(node, adapter.targets[symbol_id]['anchor'], target['anchor']))
       pattern = re.compile(re.escape(base) + r'(?:--(?:[2-9]|[1-9][0-9]+))?\Z')
       anchor = next((value for value in region['ids'][position:] if pattern.fullmatch(value)), None)
       if anchor is None:
@@ -144,10 +144,6 @@ def preprocess_api(html: str, data: dict, output: str, site_url: str, *, rendere
       occurrence['local'].setdefault(node['id'], anchor)
       page_targets.setdefault(node['id'], anchor)
     occurrence['symbol_anchor'] = nodes[0]['anchor'] if member_id is None else None
-    anchor_base = occurrence['symbol_anchor'] or nodes[0]['anchor']
-    for group, base_anchor in group_anchors(view, anchor_base):
-      pattern = re.compile(re.escape(base_anchor) + r'(?:--(?:[2-9]|[1-9][0-9]+))?\Z')
-      group['anchor'] = next(value for value in region['ids'] if pattern.fullmatch(value))
     occurrences.append(occurrence)
 
   def absolute_url(value, source):

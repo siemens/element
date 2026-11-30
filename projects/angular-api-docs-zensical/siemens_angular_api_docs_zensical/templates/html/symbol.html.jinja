@@ -79,9 +79,9 @@
       {% endif %}
       {# The main description comes from the symbol's TypeScript doc comment. #}
       {{ layout.blocks(view.documentation, local) }}
-      {% if view.signatures or view.groups %}
+      {% if view.signatures or view.rows %}
         {{ layout.signatures(view.signatures, local) }}
-        {% for group in view.groups %}{{ layout.group(group, local, mode) }}{% endfor %}
+        {% if view.rows %}{{ layout.member_table(view.rows, heading ~ ' members', local) }}{% endif %}
       {% elif view.declaration %}
         {% set prefix = 'const ' ~ symbol.name ~ ': ' if symbol.kind == 'constant' else '' %}
         <pre

@@ -96,29 +96,48 @@ def test_type_card_kinds_link_to_language_documentation(site, symbol, label, url
 def test_type_card_constructors_render_in_unified_table(site):
   guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
   match = re.search(
-    r'id="?t:WidgetChangeEvent_constructors"?.*?(?=<h4\b[^>]*id="?t:WidgetChangeEvent_a"?)',
+    r'<tr\b[^>]*id="?t:WidgetChangeEvent\.constructor"?.*?</tr>',
     guide,
     re.S,
   )
   assert match is not None
-  section = match.group(0)
+  row = match.group(0)
 
-  assert 't:WidgetChangeEvent.constructor' in section
-  assert 'class="api-table"' in section or 'class=api-table' in section
-  assert '(options:' in section
-  assert '=&gt;' in section or '=>' in section
-  assert 'Parameters' in section
-  assert 'constructor(' not in section
-  assert 'Returns:' not in section
+  assert re.search(r'data-badge="?constructor"?[^>]*>constructor<', row)
+  assert '(options:' in row
+  assert '=&gt;' in row or '=>' in row
+  assert 'Parameters' in row
+  assert 'constructor(' not in row
+  assert 'Returns:' not in row
 
 
-def test_renders_compact_two_column_tables_and_standalone_declarations(site):
+def test_renders_single_member_table_with_typed_badges_and_standalone_declarations(site):
   reference = (site / f'site/{WIDGET_PAGE}/index.html').read_text(encoding='utf-8')
   alias_page = (site / 'site/api/fixture/library/types/WidgetLabel/index.html').read_text(encoding='utf-8')
+  map_page = (site / 'site/api/fixture/library/types/WidgetMap/index.html').read_text(encoding='utf-8')
+  event_page = (site / 'site/api/fixture/library/types/WidgetChangeEvent/index.html').read_text(encoding='utf-8')
 
-  assert 'api-symbol-card' in reference
-  assert re.findall(r'<th\b[^>]*scope="?col"?[^>]*>(.*?)</th>', reference)[:2] == ['Name', 'Details']
-  assert re.search(r'\(\) =&gt; <a\b[^>]*>void</a>', reference)
+  widget_section = re.search(
+    r'<section\b[^>]*data-api-symbol="[^"]*WidgetComponent"[^>]*>.*?</section>',
+    reference,
+    re.S,
+  )
+  assert widget_section is not None
+  widget_card = widget_section.group(0)
+
+  assert 'api-symbol-card' in widget_card
+  assert len(re.findall(r'class="?(?:[^"\s>]*\s)?api-table(?:\s|")', widget_card)) == 1
+  assert not re.search(r'</table>\s*</div>\s*<div\b[^>]*class="?highlight"?', widget_card)
+  assert not re.search(r'<h4\b', reference)
+  assert re.findall(r'<th\b[^>]*scope="?col"?[^>]*>(.*?)</th>', widget_card)[:2] == ['Name', 'Details']
+  assert re.search(r'data-badge="?input"?[^>]*>input<', widget_card)
+  assert re.search(r'data-badge="?required"?[^>]*>required<', widget_card)
+  assert re.search(r'data-badge="?output"?[^>]*>output<', widget_card)
+  assert re.search(r'data-badge="?method"?[^>]*>method<', widget_card)
+  assert re.search(r'\(\) =&gt; <a\b[^>]*>void</a>', widget_card)
+  assert re.search(r'data-badge="?index-signature"?[^>]*>index signature<', map_page)
+  assert re.search(r'data-badge="?constructor"?[^>]*>constructor<', event_page)
+  assert re.search(r'data-badge="?property"?[^>]*>property<', event_page)
   assert 'api-declaration' in alias_page
   assert re.search(r'type WidgetLabel = <a\b[^>]*>string</a> &amp; WidgetBrand', alias_page)
 

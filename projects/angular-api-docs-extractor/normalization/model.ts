@@ -40,17 +40,10 @@ export interface PresentationSignature {
   returns: PresentationFragment[];
 }
 
-export interface PresentationGroup {
-  kind: string;
-  title: string;
-  showDefaults: boolean;
-  rows: PresentationRow[];
-}
-
 export interface PresentationView {
   documentation: PresentationBlock[];
   declaration: PresentationFragment[];
-  groups: PresentationGroup[];
+  rows: PresentationRow[];
   signatures: PresentationSignature[];
   relatedTypeIds: string[];
 }

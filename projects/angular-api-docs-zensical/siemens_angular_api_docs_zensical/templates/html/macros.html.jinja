@@ -67,9 +67,9 @@
       {% endif %}
     </div>
   {% endfor %}
-{%- endmacro %}
+{% endmacro %}
 
-{# All member groups render as a unified compact 2-column table (Name | Details). #}
+{# All members render as a single unified compact 2-column table (Name | Details). #}
 {% macro member_table(items, title, local) -%}
   <div class="api-table" role="group" aria-label="{{ title }}">
     <table aria-label="{{ title }}">
@@ -112,7 +112,11 @@
               {% if visible_badges %}
                 <div class="api-badges">
                   {% for badge in visible_badges %}
-                    <span class="api-badge" data-badge="{{ badge }}">{{ badge }}</span>
+                    <span
+                      class="api-badge"
+                      data-badge="{{ badge | replace(' ', '-') | replace('_', '-') }}"
+                      >{{ badge | replace('_', ' ') }}</span
+                    >
                   {% endfor %}
                 </div>
               {% endif %}
@@ -174,22 +178,4 @@
       </tbody>
     </table>
   </div>
-{%- endmacro %}
-
-{# Both browser templates call this once per group, such as Inputs, Properties, or Methods.
-   API cards emit Markdown headings for the page TOC; type cards emit raw HTML headings. #}
-{% macro group(group, local, mode) -%}
-  {% if mode == 'type' %}
-    <h4 id="{{ group.anchor }}">
-      {{ group.title }}<a
-        class="headerlink"
-        href="#{{ group.anchor | urlencode }}"
-        title="Permanent link to {{ group.title }}"
-        >¶</a
-      >
-    </h4>
-  {% else %}
-    {{ md.heading(4, group.title, group.anchor) }}
-  {% endif %}
-  {% if group.rows %}{{ member_table(group.rows, group.title, local) }}{% if mode != 'type' %}{{ '\n\n' }}{% endif %}{% endif %}
-{%- endmacro %}
+{% endmacro %}

@@ -50,14 +50,14 @@ afterAll(async () => {
 
 it('documents a required signal input by its public alias and hides internal members', () => {
   const widget = documentation.symbols.find(symbol => symbol.name === 'WidgetComponent')!;
-  const inputs = widget.api.groups.find(group => group.kind === 'inputs')!;
 
-  expect(inputs.rows).toContainEqual(
-    expect.objectContaining({ name: 'heading', badges: expect.arrayContaining(['required']) })
+  expect(widget.api.rows).toContainEqual(
+    expect.objectContaining({
+      name: 'heading',
+      badges: expect.arrayContaining(['input', 'required'])
+    })
   );
-  expect(widget.api.groups.flatMap(group => group.rows.map(row => row.name))).not.toContain(
-    'internalState'
-  );
+  expect(widget.api.rows.map(row => row.name)).not.toContain('internalState');
 });
 
 it('documents a secondary entry point and adds its page to the reference catalog', () => {
@@ -77,9 +77,7 @@ it('documents a secondary entry point and adds its page to the reference catalog
 
 it('displays public names while linking aliased types to their own declarations', () => {
   const widget = documentation.symbols.find(symbol => symbol.name === 'WidgetComponent')!;
-  const input = widget.api.groups
-    .find(group => group.kind === 'inputs')!
-    .rows.find(row => row.name === 'menuItems')!;
+  const input = widget.api.rows.find(row => row.name === 'menuItems')!;
 
   expect(input.type.filter(part => part.kind === 'link')).toEqual([
     expect.objectContaining({ text: 'MenuItem', targetId: '@fixture/library#MenuItem' }),
@@ -96,7 +94,7 @@ it('displays public names while linking aliased types to their own declarations'
   );
 
   const menu = documentation.symbols.find(symbol => symbol.id === '@fixture/library#MenuItem')!;
-  const action = menu.type.groups.flatMap(group => group.rows).find(row => row.name === 'action')!;
+  const action = menu.type.rows.find(row => row.name === 'action')!;
   expect(action.type.map(part => part.text).join('')).toBe(
     'string | ((param: string) => void | undefined)'
   );
@@ -125,29 +123,33 @@ it('omits inherited index signatures while keeping directly declared ones', () =
   const extended = documentation.symbols.find(symbol => symbol.name === 'ExtendedWidgetMap')!;
   const alias = documentation.symbols.find(symbol => symbol.name === 'WidgetMapAlias')!;
 
-  expect(label.api.groups).toEqual([]);
-  expect(label.type.groups).toEqual([]);
-  expect(labels.api.groups).toEqual([]);
-  expect(labels.type.groups).toEqual([]);
-  expect(extended.api.groups.map(group => group.kind)).not.toContain('index_signatures');
-  expect(extended.type.groups.map(group => group.kind)).not.toContain('index_signatures');
-  expect(alias.api.groups.map(group => group.kind)).not.toContain('index_signatures');
-  expect(alias.type.groups.map(group => group.kind)).not.toContain('index_signatures');
-  expect(map.api.groups).toContainEqual(
+  expect(label.api.rows).toEqual([]);
+  expect(label.type.rows).toEqual([]);
+  expect(labels.api.rows).toEqual([]);
+  expect(labels.type.rows).toEqual([]);
+  expect(extended.api.rows.flatMap(row => row.badges)).not.toContain('index signature');
+  expect(extended.type.rows.flatMap(row => row.badges)).not.toContain('index signature');
+  expect(alias.api.rows.flatMap(row => row.badges)).not.toContain('index signature');
+  expect(alias.type.rows.flatMap(row => row.badges)).not.toContain('index signature');
+  expect(map.api.rows).toContainEqual(
     expect.objectContaining({
-      kind: 'index_signatures',
-      rows: [expect.objectContaining({ name: '[key: string]' })]
+      name: '[key: string]',
+      badges: expect.arrayContaining(['index signature'])
     })
   );
 });
 
 it('prefers host-directive binding docs and defaults over re-exposed class properties', () => {
   const widget = documentation.symbols.find(symbol => symbol.name === 'WidgetComponent')!;
-  const inputs = widget.api.groups.find(group => group.kind === 'inputs')!;
-  const outputs = widget.api.groups.find(group => group.kind === 'outputs')!;
-  const readonlyInput = inputs.rows.find(row => row.name === 'readonly');
-  const colorInput = inputs.rows.find(row => row.name === 'color');
-  const openChangeOutput = outputs.rows.find(row => row.name === 'openChange');
+  const readonlyInput = widget.api.rows.find(
+    row => row.name === 'readonly' && row.badges.includes('input')
+  );
+  const colorInput = widget.api.rows.find(
+    row => row.name === 'color' && row.badges.includes('input')
+  );
+  const openChangeOutput = widget.api.rows.find(
+    row => row.name === 'openChange' && row.badges.includes('output')
+  );
   const textOf = (row: typeof readonlyInput) =>
     row?.documentation
       .flatMap(block => ('parts' in block ? block.parts.map(p => p.text) : []))

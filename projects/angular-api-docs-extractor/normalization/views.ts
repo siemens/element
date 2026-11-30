@@ -8,7 +8,6 @@ import { compareText } from '../collation.ts';
 import type { ApiEntry, ApiMember, ApiParameter } from '../extraction/model.ts';
 import type {
   PresentationFragment,
-  PresentationGroup,
   PresentationRow,
   PresentationSignature,
   PresentationView
@@ -215,6 +214,25 @@ export const prepareExplicitPublicApi = (
     : prepareView(context, entry, 'api', filtered);
 };
 
+const ROW_KIND_ORDER = [
+  'input',
+  'output',
+  'constructor',
+  'property',
+  'accessor',
+  'method',
+  'index signature',
+  'member'
+];
+
+const memberKindBadge = (entry: ApiEntry, member: ApiMember): string => {
+  if (entry.kind === 'enum') return 'member';
+  if (['getter', 'setter'].includes(member.kind)) return 'accessor';
+  if (member.kind === 'index_signature') return 'index signature';
+  if (['constructor', 'property', 'method'].includes(member.kind)) return member.kind;
+  return 'member';
+};
+
 export const prepareView = (
   context: PresentationContext,
   entry: ApiEntry,
@@ -224,108 +242,69 @@ export const prepareView = (
   const scope: Scope = { entry, generics: entry.generics, relatedTypeIds: new Set() };
   const angular = angularApi(entry) && viewKind === 'api';
   const service = (entry.angularKind ?? entry.kind) === 'injectable' && viewKind === 'api';
-  const memberKind = (member: ApiMember): string =>
-    ['getter', 'setter'].includes(member.kind) ? 'accessor' : member.kind;
-  const groupMembers: { kind: string; title: string; members: ApiMember[] }[] =
-    angular || service
-      ? [
-          {
-            kind: 'inputs',
-            title: 'Input Properties',
-            members: members.filter(isInput)
-          },
-          {
-            kind: 'outputs',
-            title: 'Output Properties',
-            members: members.filter(isOutput)
-          },
-          {
-            kind: 'members',
-            title: 'Attributes and Methods',
-            members: members.filter(member => !isInput(member) && !isOutput(member))
-          }
-        ]
-      : ['constructor', 'property', 'accessor', 'method', 'index_signature', 'other'].map(kind => ({
-          kind: kind === 'other' ? 'members' : kind + 's',
-          title: (
-            {
-              constructor: 'Constructor',
-              property: 'Properties',
-              accessor: 'Accessors',
-              method: 'Methods',
-              index_signature: 'Index Signatures',
-              other: 'Members'
-            } as Record<string, string>
-          )[kind],
-          members: members.filter(member =>
-            kind === 'other'
-              ? !['constructor', 'property', 'accessor', 'method', 'index_signature'].includes(
-                  memberKind(member)
-                )
-              : memberKind(member) === kind
-          )
-        }));
-  const groups: PresentationGroup[] = groupMembers
-    .filter(group => group.members.length)
-    .map(group => ({
-      kind: group.kind,
-      title: group.title,
-      showDefaults:
-        group.kind !== 'outputs' && group.members.some(member => defaultValue(member) !== null),
-      rows: group.members
-        .map(member => {
-          const memberScope = { ...scope, member };
-          const output = group.kind === 'outputs';
-          const name =
-            group.kind === 'inputs'
-              ? (member.inputAlias ?? member.name)
-              : output
-                ? (member.outputAlias ?? member.name)
-                : member.name;
-          const documentation = commentBlocks(context, member, memberScope);
-          for (const [label, origin] of [
-            ['Inherited from', member.inheritedFrom],
-            ['Implements', member.implementedFrom]
-          ] as const)
-            if (origin)
-              documentation.push({
-                kind: 'paragraph',
-                parts: [
-                  fragment('text', label + ' '),
-                  referenceFragment(
-                    context,
-                    origin.type ?? origin.name,
-                    origin.id ?? origin.name,
-                    memberScope,
-                    'origin'
-                  )
-                ]
-              });
-          const type = typeFragments(
-            context,
-            angular && ['inputs', 'outputs'].includes(group.kind)
-              ? bindingType(member, output)
-              : member.type,
-            memberScope,
-            member.optional
-          );
-          return {
-            id: memberId(entry, member),
-            name,
-            badges: badges(member).filter(
-              badge => badge !== 'readonly' || !['inputs', 'outputs'].includes(group.kind)
-            ),
-            type,
-            ...(output ? { default: null } : rowDefault(context, member, memberScope, type)),
-            documentation,
-            signatures: ['inputs', 'outputs'].includes(group.kind)
-              ? []
-              : prepareSignatures(context, memberId(entry, member), name, member, memberScope),
-            sourceUrl: sourceUrl(context.config.links.sourceBase, member.source)
-          };
-        })
-        .sort((left, right) => compareText(left.name, right.name))
-    }));
+  const rowEntries = members.flatMap((member): { kind: string; member: ApiMember }[] => {
+    if (angular || service) {
+      const bindings: { kind: string; member: ApiMember }[] = [];
+      if (isInput(member)) bindings.push({ kind: 'input', member });
+      if (isOutput(member)) bindings.push({ kind: 'output', member });
+      if (bindings.length) return bindings;
+    }
+    return [{ kind: memberKindBadge(entry, member), member }];
+  });
+  const rows: PresentationRow[] = rowEntries
+    .map(({ kind, member }) => {
+      const memberScope = { ...scope, member };
+      const isBinding = kind === 'input' || kind === 'output';
+      const output = kind === 'output';
+      const name =
+        kind === 'input'
+          ? (member.inputAlias ?? member.name)
+          : output
+            ? (member.outputAlias ?? member.name)
+            : member.name;
+      const documentation = commentBlocks(context, member, memberScope);
+      for (const [label, origin] of [
+        ['Inherited from', member.inheritedFrom],
+        ['Implements', member.implementedFrom]
+      ] as const)
+        if (origin)
+          documentation.push({
+            kind: 'paragraph',
+            parts: [
+              fragment('text', label + ' '),
+              referenceFragment(
+                context,
+                origin.type ?? origin.name,
+                origin.id ?? origin.name,
+                memberScope,
+                'origin'
+              )
+            ]
+          });
+      const type = typeFragments(
+        context,
+        angular && isBinding ? bindingType(member, output) : member.type,
+        memberScope,
+        member.optional
+      );
+      return {
+        id: memberId(entry, member),
+        name,
+        badges: [kind, ...badges(member).filter(badge => badge !== 'readonly' || !isBinding)],
+        type,
+        ...(output ? { default: null } : rowDefault(context, member, memberScope, type)),
+        documentation,
+        signatures: isBinding
+          ? []
+          : prepareSignatures(context, memberId(entry, member), name, member, memberScope),
+        sourceUrl: sourceUrl(context.config.links.sourceBase, member.source)
+      };
+    })
+    .sort((left, right) => {
+      const orderDiff =
+        ROW_KIND_ORDER.indexOf(left.badges[0]) - ROW_KIND_ORDER.indexOf(right.badges[0]);
+      return orderDiff || compareText(left.name, right.name);
+    });
   const variants =
     entry.declarationVariants?.flatMap((variant, index): PresentationRow[] => {
       if (!visible(variant)) return [];
@@ -343,13 +322,7 @@ export const prepareView = (
         }
       ];
     }) ?? [];
-  if (variants.length)
-    groups.push({
-      kind: 'declarations',
-      title: 'Declarations',
-      showDefaults: variants.some(variant => variant.default !== null),
-      rows: variants
-    });
+  rows.push(...variants);
   const documentationBlocks = commentBlocks(context, entry, scope);
   const constantDefault = entry.kind === 'constant' ? defaultValue(entry) : null;
   const declaration = entry.type
@@ -381,7 +354,7 @@ export const prepareView = (
   return {
     documentation: documentationBlocks,
     declaration,
-    groups,
+    rows,
     signatures,
     relatedTypeIds: [...scope.relatedTypeIds]
   };
