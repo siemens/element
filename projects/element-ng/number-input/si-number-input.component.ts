@@ -263,12 +263,11 @@ export class SiNumberInputComponent
   }
 
   private updateStepButtons(): void {
-    const stepValue = this.step();
-    const step = typeof stepValue === 'number' ? stepValue : 1;
+    // stepUp() and stepDown() already stop at max and min, so only disable once a limit is reached.
     const max = this.max();
-    this.canInc = max == null || this.internalValue == null || this.internalValue + step <= max;
+    this.canInc = max == null || this.internalValue == null || this.internalValue < max;
     const min = this.min();
-    this.canDec = min == null || this.internalValue == null || this.internalValue - step >= min;
+    this.canDec = min == null || this.internalValue == null || this.internalValue > min;
     if (!this.canInc || !this.canDec) {
       this.autoUpdateStop();
     }
