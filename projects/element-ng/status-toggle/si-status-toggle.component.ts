@@ -119,7 +119,7 @@ export class SiStatusToggleComponent implements ControlValueAccessor, OnInit, On
   }
 
   protected handleTouchStart(event: TouchEvent): void {
-    if (event.touches.length !== 1 || this.disabled()) {
+    if (event.touches.length !== 1 || this.isDisabled()) {
       return;
     }
     if (this.handleDragStart(event)) {
