@@ -235,5 +235,23 @@ describe('SiStatusToggleComponent', () => {
       const container = element.querySelector<HTMLElement>('.status-toggle-container')!;
       expect(container).toHaveClass('disabled');
     });
+
+    it('should not block touch scrolling when the control is disabled', () => {
+      component.formControl.disable();
+      fixture.detectChanges();
+
+      const touches = { touches: [{ clientX: 0 }], changedTouches: [{ clientX: 0 }] };
+      const item = element.querySelector<HTMLElement>('.status-toggle-item')!;
+      item.dispatchEvent(
+        Object.assign(new Event('touchstart', { bubbles: true, cancelable: true }), touches)
+      );
+      const touchMove = Object.assign(
+        new Event('touchmove', { bubbles: true, cancelable: true }),
+        touches
+      );
+      document.dispatchEvent(touchMove);
+
+      expect(touchMove.defaultPrevented).toBe(false);
+    });
   });
 });
