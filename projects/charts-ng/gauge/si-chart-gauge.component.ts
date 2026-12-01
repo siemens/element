@@ -401,6 +401,19 @@ export class SiChartGaugeComponent extends SiChartBaseComponent implements OnCha
 
   protected override applyDataZoom(): void {}
 
+  /** {@inheritDoc} */
+  override themeSwitch(): void {
+    super.themeSwitch();
+    if (this.chart) {
+      // The series options still hold the colors of the previous theme, so rebuild them.
+      // Keep the current value, as it may have been set with setValue().
+      const value = (this.actualOptions.series as GaugeChartSeries[])[2].data[0].value;
+      this.applyOptions();
+      (this.actualOptions.series as GaugeChartSeries[])[2].data[0].value = value;
+      this.updateColors();
+    }
+  }
+
   protected override afterChartResize(): void {
     this.applyOptions();
     this.refreshSeries();
