@@ -16,6 +16,7 @@ import { SiChartGaugeComponent } from './si-chart-gauge.component';
     [value]="value"
     [title]="title"
     [subTitle]="subTitle"
+    [theme]="theme"
   />`
 })
 class TestHostComponent {
@@ -25,6 +26,7 @@ class TestHostComponent {
   value!: number;
   title?: string;
   subTitle?: string;
+  theme?: unknown;
 }
 
 describe('SiChartGaugeComponent', () => {
@@ -76,5 +78,34 @@ describe('SiChartGaugeComponent', () => {
     const { component } = createChartWithTestData();
     component.chartGaugeComponent().setValue(5);
     expect(getOption(component.chartGaugeComponent()).series[2].data[0].value).toEqual(5);
+  });
+
+  it('should apply the new theme colors on theme switch', () => {
+    let themeColors = { grey: '#111111', unit: '#222222', palette: ['#333333'] };
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.componentInstance.theme = {
+      style: () => ({
+        simpl: {
+          colorPalettes: { default: themeColors.palette },
+          gauge: { grey: themeColors.grey, unit: themeColors.unit }
+        }
+      })
+    };
+    fixture.detectChanges();
+    const gauge = fixture.componentInstance.chartGaugeComponent();
+    gauge.setValue(42);
+
+    themeColors = { grey: '#444444', unit: '#555555', palette: ['#666666'] };
+    window.dispatchEvent(new Event('theme-switch'));
+
+    const series = getOption(gauge).series;
+    expect(series[2].data[0].value).toBe(42);
+    expect(series[1].axisLine.lineStyle.color).toEqual([[1, '#444444']]);
+    expect(series[1].axisLabel.color).toBe('#555555');
+    expect(series[2].axisLine.lineStyle.color).toEqual([
+      [0.2, '#666666'],
+      [0.8, '#666666'],
+      [1, '#666666']
+    ]);
   });
 });

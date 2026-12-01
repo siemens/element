@@ -50,6 +50,8 @@ export class SiChartGaugeComponent extends SiChartBaseComponent implements OnCha
     readonly segments: _angular_core.InputSignal<number[]>;
     setValue(value: number): void;
     readonly splitSteps: _angular_core.InputSignal<number | undefined>;
+    // (undocumented)
+    themeSwitch(): void;
     readonly unit: _angular_core.InputSignal<string>;
     readonly unitsOnSplit: _angular_core.InputSignal<boolean>;
     readonly value: _angular_core.InputSignal<number>;
