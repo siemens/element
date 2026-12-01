@@ -253,6 +253,20 @@ export class SiThresholdComponent implements OnChanges {
   private validate(): void {
     const prevValid = this.valid;
     this._valid = true;
+    const stepSize = this.stepSize();
+    // JS math is not exact for decimals, e.g. 20.2 - 20.1 = 0.09999999999999787 instead of 0.1.
+    // The rounding error grows with the magnitude of the values, so scale the tolerance with it.
+    // Cap it below the step size, so equal or decreasing values are never accepted.
+    const hasMinGap = (lower: number, upper: number): boolean => {
+      if (stepSize <= 0) {
+        return upper >= lower;
+      }
+      const tolerance = Math.min(
+        Number.EPSILON * Math.max(Math.abs(lower), Math.abs(upper), stepSize),
+        stepSize / 2
+      );
+      return upper - lower >= stepSize - tolerance;
+    };
     for (let i = 1; i < this.thresholdSteps().length; i++) {
       const step = this.thresholdSteps()[i];
 
@@ -265,8 +279,8 @@ export class SiThresholdComponent implements OnChanges {
           step.value != null &&
           step.value >= this.minValue() &&
           step.value <= this.maxValue() &&
-          (prev.value == null || step.value - this.stepSize() >= prev.value) &&
-          (next?.value == null || step.value + this.stepSize() <= next.value);
+          (prev.value == null || hasMinGap(prev.value, step.value)) &&
+          (next?.value == null || hasMinGap(step.value, next.value));
         this._valid &&= step.valid;
       } else {
         step.valid = true;
