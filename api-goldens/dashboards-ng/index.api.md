@@ -308,7 +308,7 @@ export type WebComponent = CommonFactoryFields & {
 export interface Widget {
     badge?: TranslatableString;
     componentFactory: WidgetComponentFactory;
-    defaults?: Pick<WidgetConfig, 'width' | 'height' | 'minWidth' | 'minHeight' | 'heading' | 'headingIcon' | 'expandable' | 'immutable' | 'image' | 'accentLine'>;
+    defaults?: Pick<WidgetConfig, 'width' | 'height' | 'minWidth' | 'minHeight' | 'heading' | 'subHeading' | 'headingIcon' | 'expandable' | 'immutable' | 'image' | 'accentLine'>;
     description?: TranslatableString;
     iconClass?: string;
     id: string;
@@ -343,6 +343,7 @@ export interface WidgetConfig {
     minWidth?: number;
     payload?: any;
     setupPending?: boolean;
+    subHeading?: TranslatableString;
     version?: string;
     widgetId: string;
     width?: number;

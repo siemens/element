@@ -68,6 +68,26 @@ describe('SiWidgetHostComponent', () => {
         expect(component).toBeTruthy();
       });
 
+      it('should show the configured subHeading only when provided', async () => {
+        const host = page.elementLocator(fixture.nativeElement);
+        fixture.componentRef.setInput('widgetConfig', {
+          ...TEST_WIDGET_CONFIG_0,
+          heading: 'Weather',
+          subHeading: 'Munich'
+        });
+        await fixture.whenStable();
+
+        await expect.element(host.getByText('Munich', { exact: true })).toBeVisible();
+
+        fixture.componentRef.setInput('widgetConfig', {
+          ...TEST_WIDGET_CONFIG_0,
+          heading: 'Weather'
+        });
+        await fixture.whenStable();
+
+        await expect.element(host.getByText('Munich', { exact: true })).not.toBeInTheDocument();
+      });
+
       it('should show the configured heading icon only when provided', async () => {
         fixture.componentRef.setInput('widgetConfig', {
           ...TEST_WIDGET_CONFIG_0,

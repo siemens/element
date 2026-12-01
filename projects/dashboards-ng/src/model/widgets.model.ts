@@ -56,6 +56,7 @@ export interface Widget {
     | 'minWidth'
     | 'minHeight'
     | 'heading'
+    | 'subHeading'
     | 'headingIcon'
     | 'expandable'
     | 'immutable'
@@ -204,6 +205,10 @@ export interface WidgetConfig {
    * grid item header text.
    */
   heading?: TranslatableString;
+  /**
+   * Grid item secondary header text displayed below the heading.
+   */
+  subHeading?: TranslatableString;
   /** Icon name or a single-entry map of camelCase icon name to SVG data URI. */
   headingIcon?: string | Record<string, string>;
   /** Defines whether the widget instance component can be expanded and enlarged over the dashboard. */

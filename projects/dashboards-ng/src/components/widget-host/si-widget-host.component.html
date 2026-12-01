@@ -21,6 +21,7 @@
     <div class="draggable-overlay"></div>
   }
 
+  @let cardInputValues = cardInputs();
   <si-dashboard-card
     #card
     class="h-100 dragging-card"
@@ -34,18 +35,19 @@
     [attr.aria-description]="
       editable() && !card.isExpanded() ? (a11yWidgetDescription | translate) : null
     "
-    [expandText]="labelExpand"
-    [restoreText]="labelRestore"
-    [heading]="widgetConfig().heading"
-    [primaryActions]="primaryActions()"
-    [secondaryActions]="secondaryActions()"
-    [actionBarViewType]="actionBarViewType()"
-    [enableExpandInteraction]="widgetConfig().expandable"
-    [imgAlt]="widgetConfig().image?.alt"
-    [imgDir]="widgetConfig().image?.dir"
-    [imgObjectFit]="widgetConfig().image?.objectFit"
-    [imgObjectPosition]="widgetConfig().image?.objectPosition"
-    [imgSrc]="!setupPending() ? widgetConfig().image?.src : ''"
+    [expandText]="cardInputValues.expandText"
+    [restoreText]="cardInputValues.restoreText"
+    [heading]="cardInputValues.heading"
+    [subHeading]="cardInputValues.subHeading"
+    [primaryActions]="cardInputValues.primaryActions"
+    [secondaryActions]="cardInputValues.secondaryActions"
+    [actionBarViewType]="cardInputValues.actionBarViewType"
+    [enableExpandInteraction]="cardInputValues.enableExpandInteraction"
+    [imgAlt]="cardInputValues.imgAlt"
+    [imgDir]="cardInputValues.imgDir"
+    [imgObjectFit]="cardInputValues.imgObjectFit"
+    [imgObjectPosition]="cardInputValues.imgObjectPosition"
+    [imgSrc]="cardInputValues.imgSrc"
     (keydown.enter)="onToggleActive($event)"
     (keydown.space)="onToggleActive($event)"
     (keydown.escape)="onDeactivate($event)"
