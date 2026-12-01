@@ -125,6 +125,7 @@ export const WIDGETS: WidgetConfig[] = [
   {
     id: '7',
     heading: 'Timeline Widget',
+    subHeading: 'Recent events',
     widgetId: '@siemens/dashboards-demo/timeline',
     minWidth: 3,
     width: 4,
