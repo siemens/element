@@ -662,6 +662,8 @@ export class SiChartGaugeComponent extends SiChartComponent implements OnChanges
     // (undocumented)
     readonly splitSteps: _angular_core.InputSignal<number | undefined>;
     // (undocumented)
+    themeSwitch(): void;
+    // (undocumented)
     readonly unit: _angular_core.InputSignal<string>;
     // (undocumented)
     readonly unitsOnSplit: _angular_core.InputSignal<boolean>;
