@@ -53,8 +53,16 @@ messages.json
 __pycache__
 .cache
 
-# Environment variables
+# Environment variables & secrets
 /src/environments/environment.local*
+.env
+.env.*
+!.env.example
+.npmrc.local
+*.pem
+*.key
+*.p12
+*.pfx
 
 # System Files
 .DS_Store
