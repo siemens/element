@@ -232,6 +232,97 @@ describe('SiThresholdComponent', () => {
     expect(readonlyOptions).toEqual(['Poor', 'Average', 'Good', 'Average', 'Poor']);
   });
 
+  it('should treat steps exactly one decimal step size apart as valid', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(100);
+    component.stepSize.set(0.1);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 20.1, optionValue: 'average' },
+      { value: 20.2, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(true);
+    expect(component.thresholdSteps().every(step => step.valid !== false)).toBe(true);
+  });
+
+  it('should treat steps closer than the step size as invalid', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(100);
+    component.stepSize.set(0.1);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 20.1, optionValue: 'average' },
+      { value: 20.15, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(false);
+  });
+
+  it('should treat steps exactly one step size apart as valid for large values', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(200_000_000);
+    component.stepSize.set(0.1);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 100_000_000, optionValue: 'average' },
+      { value: 100_000_000.1, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(true);
+  });
+
+  it('should treat equal steps as invalid for very small step sizes', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(2_000_000);
+    component.stepSize.set(1e-10);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 1_000_000, optionValue: 'average' },
+      { value: 1_000_000, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(false);
+  });
+
+  it('should treat decreasing steps as invalid with a step size of 0', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(100);
+    component.stepSize.set(0);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 10, optionValue: 'average' },
+      { value: 10 - 1e-15, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(false);
+  });
+
+  it('should treat decreasing steps as invalid with a negative step size', async () => {
+    component.validation.set(true);
+    component.minValue.set(0);
+    component.maxValue.set(100);
+    component.stepSize.set(-1);
+    component.thresholdSteps.set([
+      { value: undefined, optionValue: 'poor' },
+      { value: 10, optionValue: 'average' },
+      { value: 9.6, optionValue: 'good' }
+    ]);
+    await fixture.whenStable();
+
+    expect(component.valid()).toBe(false);
+  });
+
   describe('useAliasForStepValues', () => {
     beforeEach(async () => {
       component.useAliasForStepValues.set(true);
