@@ -7,7 +7,12 @@
 import { Injector } from '@angular/core';
 
 // @public
-export const defineLivePreviewElements: (injector: Injector) => void;
+export const defineLivePreviewElements: (injector: Injector, options?: LivePreviewElementsOptions) => void;
+
+// @public
+export interface LivePreviewElementsOptions {
+    applicationUrl?: string;
+}
 
 // (No @packageDocumentation comment for this package)
 

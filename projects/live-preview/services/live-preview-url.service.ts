@@ -2,18 +2,31 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { DOCUMENT, inject, Injectable } from '@angular/core';
+import { DOCUMENT, inject, Injectable, InjectionToken } from '@angular/core';
 
 import { SI_LIVE_PREVIEW_CONFIG } from '../interfaces/live-preview-config';
 import { LivePreviewStateService } from './live-preview-state.service';
+
+/**
+ * Live-preview application URL used to resolve iframe routes and example sources.
+ * @internal
+ */
+export const SI_LIVE_PREVIEW_APPLICATION_URL = new InjectionToken<string>(
+  'SI_LIVE_PREVIEW_APPLICATION_URL',
+  {
+    factory: () => inject(DOCUMENT).location.href
+  }
+);
 
 @Injectable({ providedIn: 'root' })
 export class LivePreviewUrlService {
   private readonly config = inject(SI_LIVE_PREVIEW_CONFIG);
   private readonly state = inject(LivePreviewStateService);
   private readonly document = inject(DOCUMENT);
-  // Keep resolution at runtime to avoid Vite rewriting '.' as a filesystem asset.
-  private readonly applicationUrl = new URL('.', new URL(import.meta.url));
+  private readonly applicationUrl = new URL(
+    inject(SI_LIVE_PREVIEW_APPLICATION_URL),
+    this.document.baseURI
+  );
 
   readonly origin = this.applicationUrl.origin;
   readonly iframeUrl = this.routeUrl(
