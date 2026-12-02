@@ -85,31 +85,31 @@ test.describe('dashboard', () => {
 
   test(example + 'empty', async ({ page, si }) => {
     await si.visitExample(example, undefined);
-    await openWidgetCatalog(page);
-    await expect(page.getByRole('option', { name: /Hello World/ })).toBeVisible();
-    const search = page.getByRole('textbox', { name: 'Search…' });
+    const catalog = await openWidgetCatalog(page);
+    await expect(catalog.getByRole('option', { name: /Hello World/ })).toBeVisible();
+    const search = catalog.getByRole('textbox', { name: 'Search…' });
     await expect(search).toBeVisible();
     await search.fill('empty');
-    await expect(page.getByText('No widgets found')).toBeVisible();
-    await expect(page.getByText('Refine search')).toBeVisible();
+    await expect(catalog.getByText('No widgets found')).toBeVisible();
+    await expect(catalog.getByText('Refine search')).toBeVisible();
     await si.runVisualAndA11yTests('empty');
   });
 
   test(example + ' catalog instance limits', async ({ page, si }) => {
     await si.visitExample(example, undefined);
-    await openWidgetCatalog(page);
-    await page.getByRole('textbox', { name: 'Search…' }).fill('Chart');
-    await expect(page.getByRole('option')).toHaveCount(5);
+    const catalog = await openWidgetCatalog(page);
+    await catalog.getByRole('textbox', { name: 'Search…' }).fill('Chart');
+    await expect(catalog.getByRole('option')).toHaveCount(5);
 
-    const lineChart = page.getByRole('option', { name: /^Line Chart/ });
-    const barChart = page.getByRole('option', { name: /^Bar Chart/ });
-    const licensedChart = page.getByRole('option', { name: /^Circle Chart/ });
-    const addedChart = page.getByRole('option', { name: /^Gauge Chart/ });
-    const webComponentChart = page.getByRole('option', {
+    const lineChart = catalog.getByRole('option', { name: /^Line Chart/ });
+    const barChart = catalog.getByRole('option', { name: /^Bar Chart/ });
+    const licensedChart = catalog.getByRole('option', { name: /^Circle Chart/ });
+    const addedChart = catalog.getByRole('option', { name: /^Gauge Chart/ });
+    const webComponentChart = catalog.getByRole('option', {
       name: 'Chart (web-component)',
       exact: true
     });
-    const addButton = page.getByRole('button', { name: 'Add', exact: true });
+    const addButton = catalog.getByRole('button', { name: 'Add', exact: true });
 
     await expect(lineChart).toBeEnabled();
     await expect(licensedChart).toBeDisabled();
@@ -174,25 +174,29 @@ test.describe('dashboard', () => {
       .click();
     await expect(page.getByText('Full Speed', { exact: true })).not.toBeVisible();
 
+    const catalog = page.locator('si-widget-catalog');
     await page.getByRole('button', { name: 'Add widget', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Search…' }).fill('Gauge Chart');
-    await expect(page.getByRole('option')).toHaveCount(1);
-    const gaugeChart = page.getByRole('option', { name: /^Gauge Chart/ });
+    await expect(catalog).toBeVisible();
+    await catalog.getByRole('textbox', { name: 'Search…' }).fill('Gauge Chart');
+    await expect(catalog.getByRole('option')).toHaveCount(1);
+    const gaugeChart = catalog.getByRole('option', { name: /^Gauge Chart/ });
     await expect(gaugeChart).toBeEnabled();
     await expect(gaugeChart.locator('si-badge')).toHaveCount(0);
     await gaugeChart.click();
     await expect(gaugeChart.locator('input')).toBeChecked();
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await catalog.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(catalog).not.toBeAttached();
     await expect(page.getByText('Reasons to remember the name', { exact: true })).toBeVisible();
 
     await page.getByRole('button', { name: 'Add widget', exact: true }).click();
-    await page.getByRole('textbox', { name: 'Search…' }).fill('Gauge Chart');
-    await expect(page.getByRole('option')).toHaveCount(1);
+    await expect(catalog).toBeVisible();
+    await catalog.getByRole('textbox', { name: 'Search…' }).fill('Gauge Chart');
+    await expect(catalog.getByRole('option')).toHaveCount(1);
     await expect(gaugeChart).toBeDisabled();
     await expect(gaugeChart.locator('si-badge')).toHaveText('Added');
     await expect(gaugeChart.locator('input')).not.toBeChecked();
     await expect(gaugeChart).toHaveAttribute('aria-selected', 'false');
-    await expect(page.getByRole('button', { name: 'Add', exact: true })).toBeDisabled();
+    await expect(catalog.getByRole('button', { name: 'Add', exact: true })).toBeDisabled();
   });
 
   test(example + 'helloWorld', async ({ page, si }) => {
@@ -369,12 +373,15 @@ test.describe('dashboard', () => {
     await si.visitExample(example, undefined);
     await expect(page.getByRole('heading', { name: 'Sample Dashboard' })).toBeVisible();
 
-    // Record original bounding boxes of all widgets keyed by gs-id
+    // Record original bounding boxes of all widgets keyed by gs-id once layout has settled
     const widgets = page.locator('si-widget-host');
+    await expect(widgets).toHaveCount(8);
+    await si.waitForAllAnimationsToComplete();
     const count = await widgets.count();
     const originalBoxes: Record<string, { x: number; y: number }> = {};
     for (let i = 0; i < count; i++) {
       const widget = widgets.nth(i);
+      await waitForStableBoundingBox(widget);
       const itemId = await widget.getAttribute('gs-id');
       expect(itemId).toBeTruthy();
       const box = await widget.boundingBox();
@@ -537,12 +544,15 @@ test.describe('dashboard', () => {
     await si.runVisualAndA11yTests('weather-added');
   });
 
-  const openWidgetCatalog = async (page: Page): Promise<void> => {
+  const openWidgetCatalog = async (page: Page): Promise<Locator> => {
     await expect(page.getByLabel('Edit')).toBeVisible();
     const editBtn = page.getByLabel('Edit');
     await editBtn.click();
-    await expect(page.getByText('Add widget')).toBeVisible();
-    const addWidgetBtn = page.getByText('Add widget');
+    const addWidgetBtn = page.getByRole('button', { name: 'Add widget', exact: true });
+    await expect(addWidgetBtn).toBeVisible();
     await addWidgetBtn.click();
+    const catalog = page.locator('si-widget-catalog');
+    await expect(catalog).toBeVisible();
+    return catalog;
   };
 });
