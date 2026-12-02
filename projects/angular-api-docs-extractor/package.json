@@ -29,9 +29,9 @@
     "schemas"
   ],
   "dependencies": {
-    "@mdn/browser-compat-data": "8.1.9",
+    "@mdn/browser-compat-data": "8.1.11",
     "@microsoft/tsdoc": "0.17.1",
-    "mdast-util-gfm-autolink-literal": "2.0.1",
+    "mdast-util-gfm-autolink-literal": "2.1.2",
     "micromark-extension-gfm-autolink-literal": "2.1.0",
     "remark-parse": "11.0.0",
     "unified": "11.0.5"
