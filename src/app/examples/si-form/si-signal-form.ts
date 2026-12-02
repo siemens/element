@@ -150,7 +150,7 @@ export class SampleComponent {
       });
       required(path.travelDate, { message: 'Travel date is required.' });
       validate(path.travelDate, ({ value }) => {
-        const { start, end } = value();
+        const { start, end } = value() ?? {};
         return !start || !end
           ? { kind: 'required', message: 'Travel date is required.' }
           : undefined;
