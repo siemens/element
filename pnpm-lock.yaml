@@ -299,8 +299,8 @@ importers:
         specifier: 4.0.39
         version: 4.0.39(ol@10.11.0)
       ol-mapbox-style:
-        specifier: 13.9.0
-        version: 13.9.0(ol@10.11.0)
+        specifier: 13.10.0
+        version: 13.10.0(ol@10.11.0)
       remark-directive:
         specifier: ^4.0.0
         version: 4.0.0(supports-color@8.1.1)
@@ -2506,10 +2506,6 @@ packages:
 
   '@maplibre/maplibre-gl-style-spec@26.11.0':
     resolution: {integrity: sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==, tarball: https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz}
-    hasBin: true
-
-  '@maplibre/maplibre-gl-style-spec@26.6.0':
-    resolution: {integrity: sha512-4ECXBhVGAXgPvUOQNyKotfCDTs+s9DgxIb7vPTw5tz34VhobO3VS4qSI4KKtMJ+rCjxlfx/yZltleznb93XukQ==, tarball: https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.6.0.tgz}
     hasBin: true
 
   '@maplibre/mlt@1.3.0':
@@ -7121,8 +7117,8 @@ packages:
     peerDependencies:
       ol: '>= 5.3.0'
 
-  ol-mapbox-style@13.9.0:
-    resolution: {integrity: sha512-hrutLPG/XjKdB2BFg/BvthIaidPNsYLMC3v2UGjNKikGieyVJlFsCRkt7rTP5ES13Qc/yosAEg4IUjuOfbejFQ==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.9.0.tgz}
+  ol-mapbox-style@13.10.0:
+    resolution: {integrity: sha512-+6o1CcWQoP09bJRNCzWS9s5wsJf15m0lSI7hykPUGoiDfvP3kvnSNX9Ztd66DoTiBwSGXzbFCbvko5SP5mJlOw==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.10.0.tgz}
     peerDependencies:
       ol: '*'
 
@@ -11041,15 +11037,6 @@ snapshots:
       kdbush: 4.1.0
 
   '@maplibre/maplibre-gl-style-spec@26.11.0':
-    dependencies:
-      '@mapbox/jsonlint-lines-primitives': 2.0.3
-      '@mapbox/unitbezier': 1.0.0
-      json-stringify-pretty-compact: 4.0.0
-      minimist: 1.2.8
-      quickselect: 3.0.0
-      tinyqueue: 3.0.0
-
-  '@maplibre/maplibre-gl-style-spec@26.6.0':
     dependencies:
       '@mapbox/jsonlint-lines-primitives': 2.0.3
       '@mapbox/unitbezier': 1.0.0
@@ -16101,9 +16088,9 @@ snapshots:
     dependencies:
       ol: 10.11.0
 
-  ol-mapbox-style@13.9.0(ol@10.11.0):
+  ol-mapbox-style@13.10.0(ol@10.11.0):
     dependencies:
-      '@maplibre/maplibre-gl-style-spec': 26.6.0
+      '@maplibre/maplibre-gl-style-spec': 26.11.0
       mapbox-to-css-font: 3.3.0
       ol: 10.11.0
 
