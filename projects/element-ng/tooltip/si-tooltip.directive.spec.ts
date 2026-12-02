@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { Overlay } from '@angular/cdk/overlay';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import {
   Component,
   ElementRef,
@@ -414,6 +415,55 @@ describe('SiTooltipDirective', () => {
       await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
 
       document.dispatchEvent(new Event('scroll', { bubbles: true }));
+      await vi.advanceTimersByTimeAsync(0);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('inside cdkScrollable', () => {
+    @Component({
+      imports: [CdkScrollable, SiTooltipModule],
+      template: `
+        <div
+          cdkScrollable
+          class="scroll-container"
+          style="height: 100px; overflow: auto; position: relative;"
+        >
+          <div style="height: 400px; padding-top: 20px;">
+            <button type="button" siTooltip="test">Test</button>
+          </div>
+        </div>
+      `
+    })
+    class ScrollableHostComponent {}
+
+    it('should keep tooltip visible while trigger stays in view and close when scrolled out of view', async () => {
+      const fixture = TestBed.createComponent(ScrollableHostComponent);
+      await fixture.whenStable();
+
+      const container = fixture.nativeElement.querySelector('.scroll-container') as HTMLDivElement;
+      const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+      vi.spyOn(button, 'matches').mockImplementation(selector => selector === ':focus-visible');
+
+      button.dispatchEvent(new FocusEvent('focus'));
+      await vi.advanceTimersByTimeAsync(0);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
+
+      // Scroll slightly while button is still inside the scrollable container
+      container.scrollTop = 10;
+      container.dispatchEvent(new Event('scroll'));
+      await vi.advanceTimersByTimeAsync(0);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
+
+      // Scroll button completely out of the scrollable container
+      container.scrollTop = 200;
+      container.dispatchEvent(new Event('scroll'));
       await vi.advanceTimersByTimeAsync(0);
       await fixture.whenStable();
 
