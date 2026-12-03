@@ -36,6 +36,9 @@ export class SiStackblitzButtonDirective {
   /** The example base URL. */
   readonly baseUrl = input.required<string>();
 
+  /** The base URL for resolving relative template asset URLs. */
+  readonly assetBaseUrl = input<string>();
+
   /** The example name. */
   readonly example = input<string | null>();
 
@@ -53,7 +56,8 @@ export class SiStackblitzButtonDirective {
       framework: this.framework(),
       example: this.example()!,
       templates: this.config!.templates,
-      baseUrl: this.baseUrl()
+      baseUrl: this.baseUrl(),
+      assetBaseUrl: this.assetBaseUrl()
     });
   }
 }

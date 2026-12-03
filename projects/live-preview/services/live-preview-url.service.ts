@@ -16,6 +16,7 @@ export class LivePreviewUrlService {
   private readonly applicationUrl = new URL('.', new URL(import.meta.url));
 
   readonly origin = this.applicationUrl.origin;
+  readonly applicationBaseUrl = this.applicationUrl.href;
   readonly iframeUrl = this.routeUrl(
     'iframe',
     new URLSearchParams({ parentOrigin: this.document.location.origin })

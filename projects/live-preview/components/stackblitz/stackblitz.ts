@@ -15,6 +15,8 @@ export interface OpenStackblitzOptions {
   example: string;
   /** Base URL for fetching example files. */
   baseUrl: string;
+  /** Base URL for resolving relative template asset URLs. */
+  assetBaseUrl?: string;
 }
 
 export const isProject = (item: AssetProject | Project): item is Project => {
@@ -100,6 +102,15 @@ const getStyleUrls = (ts: string): string[] => {
   return styleUrls;
 };
 
+const resolveAssetUrl = (assetUrl: string, file: string, assetBaseUrl?: string): string => {
+  const normalizedAssetUrl = assetUrl.endsWith('/') ? assetUrl : `${assetUrl}/`;
+  const normalizedFile = file.replace(/^\/+/, '');
+  if (assetBaseUrl) {
+    return new URL(normalizedFile, new URL(normalizedAssetUrl, assetBaseUrl)).href;
+  }
+  return `${normalizedAssetUrl}${normalizedFile}`;
+};
+
 const addRelativeImports = async (
   files: Record<string, string>,
   baseUrl: string,
@@ -109,12 +120,14 @@ const addRelativeImports = async (
   const ts = files[path];
   for (const item of getRelativeImports(ts)) {
     const response = await fetch(`${baseUrl}${item}.ts`);
-    files[absolute(baseFolder, `${item}.ts`)] = await response.text();
+    if (response.ok) {
+      files[absolute(baseFolder, `${item}.ts`)] = await response.text();
+    }
   }
 };
 
 export const openStackblitz = async (options: OpenStackblitzOptions): Promise<void> => {
-  const { framework, templates, example, baseUrl } = options;
+  const { framework, templates, example, baseUrl, assetBaseUrl } = options;
   const template = templates.find(item => item.name === framework);
   if (!template) {
     return;
@@ -127,7 +140,11 @@ export const openStackblitz = async (options: OpenStackblitzOptions): Promise<vo
       if (template.extraFiles && file in template.extraFiles) {
         continue;
       }
-      const response = await fetch(`${template.assetUrl}/${file}`);
+      const url = resolveAssetUrl(template.assetUrl, file, assetBaseUrl);
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch StackBlitz template file "${url}" (${response.status})`);
+      }
       files[file] = await response.text();
     }
     if (template.extraFiles) {
@@ -142,11 +159,18 @@ export const openStackblitz = async (options: OpenStackblitzOptions): Promise<vo
   updateExampleImport(files, example);
 
   // Add example HTML file
-  const html = await (await fetch(`${baseUrl}${example}.html`)).text();
-  files[`${baseFolder}${example}.html`] = html;
+  const htmlResponse = await fetch(`${baseUrl}${example}.html`);
+  if (htmlResponse.ok) {
+    files[`${baseFolder}${example}.html`] = await htmlResponse.text();
+  }
 
   // Add example TS file
-  const ts = await (await fetch(`${baseUrl}${example}.ts`)).text();
+  const tsUrl = `${baseUrl}${example}.ts`;
+  const tsResponse = await fetch(tsUrl);
+  if (!tsResponse.ok) {
+    throw new Error(`Failed to fetch StackBlitz example file "${tsUrl}" (${tsResponse.status})`);
+  }
+  const ts = await tsResponse.text();
   const tsPath = `${baseFolder}${example}.ts`;
   files[tsPath] = ts;
 
