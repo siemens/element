@@ -287,8 +287,8 @@
 .md-typeset .si-docs-api .api-badge {
   display: inline-block;
   padding-block: 0.05rem;
-  padding-inline: 0.35rem;
-  border-radius: 0.125rem;
+  padding-inline: 6px;
+  border-radius: 2px;
   background-color: var(--si-sys-color-background-2, var(--md-code-bg-color));
   color: var(--si-sys-color-text-primary, var(--md-default-fg-color));
   font-size: 0.62rem;
@@ -335,8 +335,8 @@
 }
 
 .md-typeset .si-docs-api .api-badge[data-badge='deprecated'] {
-  background-color: var(--si-sys-color-background-danger);
-  color: var(--si-sys-color-text-on-danger);
+  background-color: var(--si-sys-color-background-danger-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-danger, var(--md-default-fg-color));
 }
 
 .md-typeset .si-docs-api .api-member-meta {
