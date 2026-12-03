@@ -474,6 +474,7 @@ export class MapService {
 
   private getClusterChart(features: Feature[], grouping: Grouping): ImageStyle {
     const { data, colors } = this.getClusterChartData(features, grouping);
+    const strokeColor = colors.length > 1 ? this.theme.strokeColor : 'rgba(0,0,0,0)';
 
     const chart = new Chart({
       type: DEFAULT_CLUSTER_TYPE,
@@ -484,11 +485,23 @@ export class MapService {
       rotateWithView: true,
       snapToPixel: true,
       stroke: new Stroke({
-        color: colors.length > 1 ? this.theme.strokeColor : 'rgba(0,0,0,0)',
+        color: strokeColor,
         width: colors.length > 1 ? DEFAULT_STROKE_WEIGHT : 0
       }),
       overflow: true
     } as any); // types are wrong here and don't match the actual API
+
+    // Workaround: ol-ext Chart does not include stroke in createRenderOptions(), so
+    // OpenLayers' RegularShape iconImageCache reuses stale canvases across theme changes.
+    // Remove once fixed upstream:
+    // https://github.com/Viglino/ol-ext/issues/1198
+    // https://github.com/Viglino/ol-ext/pull/1199
+    const createRenderOptions = chart.createRenderOptions.bind(chart);
+    chart.createRenderOptions = () => ({
+      ...createRenderOptions(),
+      strokeStyle: strokeColor
+    });
+    chart.render();
 
     return chart;
   }
