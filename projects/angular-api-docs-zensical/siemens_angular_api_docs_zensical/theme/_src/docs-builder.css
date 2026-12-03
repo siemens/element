@@ -72,12 +72,12 @@
 /* Unified card presentation for all symbols (components, directives, services, interfaces, enums, types). */
 .md-typeset .si-docs-api .api-symbol-card {
   --api-card-pad-x: 0.75rem;
+  --api-border-color: var(--si-sys-color-border-4, var(--md-table-border-color));
   margin-block: 1.25rem 0.75rem;
   overflow: hidden;
-  background-color: var(--md-table-bg-color, var(--md-default-bg-color));
-  border: 0.05rem solid var(--md-typeset-table-color);
-  border-radius: 0.2rem;
-  box-shadow: var(--md-shadow-z2);
+  background-color: transparent;
+  border: 1px solid var(--api-border-color);
+  border-radius: 4px;
   overflow-wrap: anywhere;
 }
 
@@ -89,7 +89,7 @@
   gap: 0.25rem 0.75rem;
   padding-block: 0.5rem;
   padding-inline: var(--api-card-pad-x);
-  border-block-end: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  border-block-end: 1px solid var(--api-border-color);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -217,7 +217,7 @@
 
 .md-typeset .si-docs-api .api-table tbody :is(th, td) {
   padding-block: 0.55rem;
-  border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  border-block-start: 1px solid var(--api-border-color);
   border-block-end: 0;
   text-align: start;
   vertical-align: top;
@@ -357,6 +357,12 @@
   overflow-wrap: anywhere;
 }
 
+/* Disable the theme's row hover highlight. */
+.md-typeset .si-docs-api .api-table table:not([class]) tbody tr:hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
 .md-typeset .si-docs-api .api-member-default {
   display: inline-flex;
   flex-wrap: wrap;
@@ -398,7 +404,7 @@
 .md-typeset .si-docs-api .api-member-signature + .api-member-signature {
   margin-block-start: 0.5rem;
   padding-block-start: 0.5rem;
-  border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+  border-block-start: 1px solid var(--api-border-color);
 }
 
 .md-typeset .si-docs-api .api-params {
@@ -458,7 +464,7 @@
   .md-typeset .si-docs-api .api-table tbody tr {
     display: block;
     padding-block: 0.6rem;
-    border-block-start: 0.05rem solid var(--md-table-border-color, var(--md-typeset-table-color));
+    border-block-start: 1px solid var(--api-border-color);
   }
 
   .md-typeset .si-docs-api .api-symbol-body > .api-table:first-child tbody tr:first-child {
