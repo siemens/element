@@ -1,14 +1,12 @@
 # Toolbar
 
-The **toolbar** groups frequently used actions in one compact container.
-It is designed for editor and canvas-based applications, such as graphics editors,
-engineering tools, builders and configuration environments.
+The **toolbar** groups frequently used actions in a compact container,
+typically in editor and canvas-based applications such as graphics editors, engineering tools and builders.
 
 ## Usage ---
 
-A toolbar provides quick access to the tools and commands users need while working on content,
-for example selecting, drawing, aligning, zooming or undoing changes.
-Related actions are organized in groups that are visually separated by dividers.
+It provides quick access to tools and commands used while working on content, such as selecting, drawing, aligning or zooming.
+Related actions are grouped and separated by dividers.
 
 ### When to use
 
@@ -17,11 +15,9 @@ Related actions are organized in groups that are visually separated by dividers.
 
 ### Best practices
 
-- Group related actions, for example tools, history or alignment, and order the groups by importance.
+- Group related actions and order the groups by importance.
 - Use icon-only buttons with a tooltip and an accessible label for each action.
-- Show the active tool of a group of mutually exclusive tools as selected.
 - Keep the number of actions small. Move rarely used actions to a [menu](menu.md).
-- Use a [button group](button-group.md) for a few related actions or selections within regular content.
 - Use the [content action bar](content-actions.md) for actions that relate to a specific content item,
   such as a card or a list.
 
@@ -31,25 +27,24 @@ Related actions are organized in groups that are visually separated by dividers.
 
 The toolbar is available in two variants:
 
-- **Floating**: an elevated container which floats above the content, for example centered at the bottom of a canvas.
-  Multiple floating toolbars can be placed next to each other along an edge to separate unrelated sets of actions.
-- **Docked**: a flat container which is attached to an edge of the content area and spans its full length.
-  It can be displayed with a contrasting background or blend into the surrounding background.
+- **Floating:** An elevated container positioned over the content.
+  Multiple floating toolbars can be placed next to each other to separate unrelated actions.
+- **Docked:** A flat container attached to an edge of the content area, spanning its full length.
+  It can have a contrasting background or blend into the surrounding background.
 
-### Orientation
+### Orientation and position
 
-Toolbars can be arranged **horizontally** (default) or **vertically**.
-Use a horizontal toolbar at the top or bottom and a vertical toolbar at the left or right side of the content.
+Toolbars can be arranged **horizontally** or **vertically**, independently of their position within the content area.
+
+- **Horizontal:** Typically positioned along the top or bottom, but can also float in the center of the content area.
+- **Vertical:** Typically positioned along the left or right side, including centered or floating positions.
+
+The position should reflect the working context and keep frequently used actions easily accessible without obstructing the content.
 
 ### Content
 
-Each section of a toolbar can contain the following elements:
-
-- Icon buttons, usually [tertiary buttons](buttons.md)
-- Text buttons, for example secondary or danger buttons
-- [Dropdown buttons](dropdowns.md) and [split buttons](button-group.md#split-button)
-- [Select](../forms-inputs/select.md)
-- [Selection buttons](button-group.md#selection-button)
+Each section of a toolbar can contain any type of controls, such as [label and icon buttons](buttons.md), [select](../forms-inputs/select.md)
+or [selection buttons](button-group.md#selection-button).
 
 Items behave in one of two ways:
 
@@ -59,9 +54,6 @@ Items behave in one of two ways:
 
 ### Responsive behavior
 
-A toolbar can have any number of sections, but at least one.
-It never grows beyond its container, in both orientations.
-The toolbar does not collapse its content automatically, so the content placed inside it is the responsibility of the application.
 When the available space is limited, collapse sections one at a time, starting from the last,
 into an **overflow menu** at the end of the toolbar and separate each section with a divider.
 
