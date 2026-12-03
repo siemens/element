@@ -351,10 +351,20 @@
   margin-block-end: 0;
 }
 
+.md-typeset .si-docs-api :is(.api-member-type, .api-member-default) code {
+  padding-block: 2px;
+  background-color: var(--si-sys-color-background-2, var(--md-code-bg-color));
+}
+
 .md-typeset .si-docs-api .api-member-type code {
-  font-size: 0.74rem;
+  color: var(--si-sys-color-text-secondary, var(--md-default-fg-color--light));
+  font-size: 0.6rem;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.md-typeset .si-docs-api .api-table a:hover {
+  color: var(--si-sys-color-text-accent-hover, var(--md-typeset-a-color));
 }
 
 /* Disable the theme's row hover highlight. */
@@ -369,7 +379,11 @@
   align-items: baseline;
   gap: 0.25rem;
   color: var(--md-default-fg-color--light, var(--md-default-fg-color));
-  font-size: 0.72rem;
+  font-size: 0.64rem;
+}
+
+.md-typeset .si-docs-api .api-member-default code {
+  font-size: 0.6rem;
 }
 
 .md-typeset .si-docs-api .api-default-label {
@@ -379,7 +393,7 @@
 .md-typeset .si-docs-api .api-member-origin {
   margin-block-start: 0.3rem;
   color: var(--md-default-fg-color--light, var(--md-default-fg-color));
-  font-size: 0.72rem;
+  font-size: 0.64rem;
 }
 
 .md-typeset .si-docs-api td code {
