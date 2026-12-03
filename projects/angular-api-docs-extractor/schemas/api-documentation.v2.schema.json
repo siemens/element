@@ -82,24 +82,13 @@
     "view": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["documentation", "declaration", "groups", "signatures", "relatedTypeIds"],
+      "required": ["documentation", "declaration", "rows", "signatures", "relatedTypeIds"],
       "properties": {
         "documentation": { "$ref": "#/$defs/blocks" },
         "declaration": { "$ref": "#/$defs/fragments" },
-        "groups": { "type": "array", "items": { "$ref": "#/$defs/group" } },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } },
         "signatures": { "$ref": "#/$defs/signatures" },
         "relatedTypeIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
-      }
-    },
-    "group": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["kind", "title", "showDefaults", "rows"],
-      "properties": {
-        "kind": { "type": "string" },
-        "title": { "type": "string" },
-        "showDefaults": { "type": "boolean" },
-        "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
       }
     },
     "row": {

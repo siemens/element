@@ -6,9 +6,9 @@
 
 {% endmacro %}
 
-{% macro code_fence(code, language=none) %}{% set ns = namespace(fence='```') %}{% for _ in range(10) %}{% if ns.fence in code %}{% set ns.fence = ns.fence ~ '`' %}{% endif %}{% endfor %}{% set lang = language if language and '\n' not in language and '`' not in language else '' %}
+{% macro code_fence(code, language=none, linenums=none) %}{% set ns = namespace(fence='```') %}{% for _ in range(10) %}{% if ns.fence in code %}{% set ns.fence = ns.fence ~ '`' %}{% endif %}{% endfor %}{% set lang = language if language and '\n' not in language and '`' not in language else '' %}{% set attrs = ' linenums="0"' if linenums is sameas false else '' %}
 
-{{ ns.fence }}{{ lang }}
+{{ ns.fence }}{{ lang }}{{ attrs | safe }}
 {{ code | safe }}
 {{ ns.fence }}
 

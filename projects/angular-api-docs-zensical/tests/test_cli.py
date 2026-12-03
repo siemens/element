@@ -93,24 +93,22 @@ def test_type_card_kinds_link_to_language_documentation(site, symbol, label, url
   )
 
 
-def test_type_card_constructors_omit_redundant_name_and_returns(site):
+def test_type_card_constructors_render_in_unified_table(site):
   guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
   match = re.search(
-    r'id="?t:WidgetChangeEvent_constructors"?.*?(?=<div\b[^>]*id="?t:WidgetChangeEvent_a"?)',
+    r'<tr\b[^>]*id="?t:WidgetChangeEvent\.constructor"?.*?</tr>',
     guide,
     re.S,
   )
   assert match is not None
-  section = match.group(0)
+  row = match.group(0)
 
-  assert 't:WidgetChangeEvent.constructor' in section
-  assert 'class="api-type-callable"' in section or 'class=api-type-callable' in section
-  assert '(options:' in section
-  assert '=&gt;' in section or '=>' in section
-  assert 'Parameters' in section
-  assert 'api-type-member"><a' not in section.split('Parameters', 1)[0]
-  assert 'constructor(' not in section
-  assert 'Returns:' not in section
+  assert re.search(r'data-badge="?constructor"?[^>]*>constructor<', row)
+  assert '(options:' in row
+  assert '=&gt;' in row or '=>' in row
+  assert 'Parameters' in row
+  assert 'constructor(' not in row
+  assert 'Returns:' not in row
 
 
 def test_regeneration_removes_stale_reference_pages_but_keeps_authored_docs(site, tmp_path):

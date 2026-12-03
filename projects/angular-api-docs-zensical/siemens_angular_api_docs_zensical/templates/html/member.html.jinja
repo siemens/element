@@ -9,5 +9,5 @@
   data-api-source="{{ source }}"
   data-api-member="{{ member_id }}"
 >
-  {% for group in view.groups %}{{ layout.group(group, local, mode) }}{% endfor %}
+  {% if view.rows %}{{ layout.member_table(view.rows, symbol.name ~ ' members', local) }}{% endif %}
 </section>

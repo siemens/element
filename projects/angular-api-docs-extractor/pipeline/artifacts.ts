@@ -205,8 +205,7 @@ function validatePreparedArtifacts(
     blocks(prepared.documentation);
     fragments(prepared.declaration);
     signatures(prepared.signatures, owner);
-    for (const group of prepared.groups)
-      for (const preparedRow of group.rows) row(preparedRow, owner);
+    for (const preparedRow of prepared.rows) row(preparedRow, owner);
     const seen = new Set([owner]);
     for (const id of prepared.relatedTypeIds) {
       if (!symbolIds.has(id) || seen.has(id)) throw new Error('Invalid prepared related type ID.');
@@ -227,8 +226,7 @@ function validatePreparedArtifacts(
     validateView(member.view, member.symbolId);
     const prepared = member.view;
     if (
-      prepared.groups.length !== 1 ||
-      prepared.groups[0].rows.length !== 1 ||
+      prepared.rows.length !== 1 ||
       prepared.documentation.length ||
       prepared.declaration.length ||
       prepared.signatures.length
