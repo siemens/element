@@ -74,6 +74,7 @@ export class SiLivePreviewComponent implements OnInit, AfterViewInit {
   protected readonly consoleElem = viewChild.required<ElementRef>('consoleContainer');
 
   protected readonly baseUrl = this.urls.examplesBaseUrl;
+  protected readonly assetBaseUrl = this.urls.applicationBaseUrl;
 
   protected readonly isFullscreen = signal(false);
   protected readonly isMobile = this.internalConfig.isMobile;
