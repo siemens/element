@@ -4,7 +4,7 @@ import { defineConfig } from 'eslint/config';
 export default defineConfig(
   {
     extends: [...tsConfig],
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.cts', '**/*.mts'],
     ignores: [
       '**/environments/environment.prod.ts',
       '**/environments/environment.esm.ts',
@@ -12,7 +12,10 @@ export default defineConfig(
     ],
     languageOptions: {
       parserOptions: {
-        project: ['projects/dashboards-demo/tsconfig.app.json']
+        project: [
+          'projects/dashboards-demo/tsconfig.app.json',
+          'projects/dashboards-demo/tsconfig.scripts.json'
+        ]
       }
     },
     rules: {

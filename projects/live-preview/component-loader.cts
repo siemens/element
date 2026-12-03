@@ -1,17 +1,35 @@
-const glob = require('glob');
-const path = require('path');
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+const glob = require('glob') as typeof import('glob');
+const path = require('node:path') as typeof import('node:path');
 
-const { collectSupportingFiles } = require('./supporting-files-resolver.cjs');
+const resolverExt = __filename.endsWith('.cts') ? 'mts' : 'mjs';
+const { collectSupportingFiles } = require(
+  `./supporting-files-resolver.${resolverExt}`
+) as typeof import('./supporting-files-resolver.mts');
+
+interface LoaderOptions {
+  root?: string;
+  examples?: string;
+  webcomponents?: boolean;
+}
+
+interface WebpackLoaderContext {
+  getOptions(): LoaderOptions;
+  addDependency(file: string): void;
+}
 
 // note: this can't be an arrow function!
-exports.default = function () {
+exports.default = function (this: WebpackLoaderContext): string {
   const args = this.getOptions();
 
   let root = args.root;
   const examples = args.examples;
   const webcomponents = args.webcomponents;
   if (!root || !examples) {
-    throw 'config error: need to pass "root" (path) and "examples" (glob)';
+    throw new Error('config error: need to pass "root" (path) and "examples" (glob)');
   }
 
   if (!root.endsWith('/')) {
@@ -33,9 +51,9 @@ exports.default = function () {
 
   const tsRegex = new RegExp(`${root}(.+)\\.(ts|vue|tsx|jsx|html)`);
   const reactVueRegex = new RegExp(`${root}(.+)-(react|vue|js)\\.(vue|tsx|jsx|html)`);
-  const list = [];
-  const tsFiles = [];
-  const webcomponentsList = [];
+  const list: string[] = [];
+  const tsFiles: string[] = [];
+  const webcomponentsList: string[] = [];
   let code = 'export default { load: function (path) {';
   for (const file of files) {
     const match = tsRegex.exec(file);
