@@ -75,7 +75,7 @@
         </dl>
       {% endif %}
       {% if symbol.importStatement and (mode != 'type' or source.startswith('api/')) %}
-        <pre class="api-import"><code>{{ symbol.importStatement }}</code></pre>
+        {{ md.code_fence(symbol.importStatement, 'ts') }}
       {% endif %}
       {# The main description comes from the symbol's TypeScript doc comment. #}
       {{ layout.blocks(view.documentation, local) }}

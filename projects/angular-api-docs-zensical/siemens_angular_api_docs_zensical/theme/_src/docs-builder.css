@@ -173,7 +173,7 @@
   white-space: pre;
 }
 
-.md-typeset .si-docs-api .api-import {
+.md-typeset .si-docs-api .api-symbol-body > .highlight:first-of-type {
   margin-block: 0.6rem 0.8rem;
 }
 
