@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmitOnError": true,
+    "declaration": false,
+    "sourceMap": false,
+    "importHelpers": false,
+    "rootDir": ".",
+    "outDir": "../../dist/@siemens/live-preview",
+    "types": ["node"]
+  },
+  "files": ["component-loader.cts", "esbuild-component-loader.mts", "supporting-files-resolver.mts"]
+}

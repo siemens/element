@@ -4,13 +4,13 @@ import { defineConfig } from 'eslint/config';
 export default defineConfig(
   {
     extends: [...tsConfig],
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.cts', '**/*.mts'],
 
     languageOptions: {
       parserOptions: {
         project: [
           'projects/live-preview/tsconfig.lib.json',
-          'projects/live-preview/tsconfig.spec.json'
+          'projects/live-preview/tsconfig.scripts.json'
         ]
       }
     },

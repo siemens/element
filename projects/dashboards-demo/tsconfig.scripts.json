@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "files": [
+    "webpack.config.cts",
+    "webpack.prod.config.cts",
+    "mfe/webpack.config.cts",
+    "webcomponents/concat.mts"
+  ]
+}

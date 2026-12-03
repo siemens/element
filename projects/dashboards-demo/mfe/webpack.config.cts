@@ -1,7 +1,9 @@
-const {
-  shareAll,
-  withModuleFederationPlugin
-} = require('@angular-architects/module-federation/webpack');
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+const { shareAll, withModuleFederationPlugin } =
+  require('@angular-architects/module-federation/webpack') as typeof import('@angular-architects/module-federation/webpack');
 
 module.exports = withModuleFederationPlugin({
   name: 'mfe',
