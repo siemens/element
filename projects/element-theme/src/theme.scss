@@ -40,6 +40,7 @@ $_themes: () !default;
 @use 'styles/components/skeleton';
 @use 'styles/components/switch';
 @use 'styles/components/system-banner';
+@use 'styles/components/toolbar';
 @use 'styles/components/widgets';
 @use 'styles/components/drag_drop';
 @use 'styles/components/markdown';
