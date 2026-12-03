@@ -18,4 +18,11 @@ const application = document.querySelector('app-root')
   ? bootstrapApplication(AppComponent, APP_CONFIG)
   : createApplication(APP_CONFIG);
 
-application.then(app => defineLivePreviewElements(app.injector)).catch(err => console.error(err));
+application
+  .then(app =>
+    defineLivePreviewElements(app.injector, {
+      // Keep resolution at runtime to avoid Vite rewriting '.' as a filesystem asset.
+      applicationUrl: new URL('.', new URL(import.meta.url)).href
+    })
+  )
+  .catch(err => console.error(err));
