@@ -70,8 +70,7 @@ def view_nodes(view):
       yield from signatures(row['signatures'])
 
   yield from signatures(view['signatures'])
-  for group in view['groups']:
-    yield from rows(group['rows'])
+  yield from rows(view['rows'])
 
 
 def callable_type(signature, name):
@@ -87,12 +86,12 @@ def callable_type(signature, name):
   return parts
 
 
-def node_anchor(node, view, symbol_anchor, target_anchor):
+def node_anchor(node, symbol_anchor, target_anchor):
   """Bindings use their published names, including distinct model outputs."""
-  for group in view['groups']:
-    if group['kind'] in ('inputs', 'outputs') and any(row is node for row in group['rows']):
-      name = quote(node['name'].replace('$', '~'), safe="-_.!~*'()")
-      return f'{symbol_anchor}.{name}'
+  badges = node.get('badges', ())
+  if 'input' in badges or 'output' in badges:
+    name = quote(node['name'].replace('$', '~'), safe="-_.!~*'()")
+    return f'{symbol_anchor}.{name}'
   return target_anchor
 
 
@@ -102,18 +101,6 @@ def view_anchor(symbol, mode, anchor):
   if (mode == 'type' or symbol['kind'] not in api_kinds) and not anchor.startswith('t:'):
     return 't:' + anchor
   return anchor
-
-
-def group_anchors(view, symbol_anchor):
-  """Use published group fragments for the actual section destinations."""
-  attributes = False
-  for group in view['groups']:
-    kind = group['kind']
-    suffix = {'inputs': 'i', 'outputs': 'o'}.get(kind, kind)
-    if kind not in ('inputs', 'outputs', 'constructors') and not attributes:
-      suffix = 'a'
-      attributes = True
-    yield group, f'{symbol_anchor}_{suffix}'
 
 
 def _strip_template_indent(text):
@@ -183,7 +170,7 @@ class ApiPageRenderer:
     target = self.adapter.targets.get(node_id)
     if target is None:
       raise ApiRenderError(f'Prepared API node {node_id!r} has no target registry entry; regenerate the artifact')
-    base = node_anchor(node, occurrence['view'], self.adapter.targets[occurrence['symbol']['id']]['anchor'],
+    base = node_anchor(node, self.adapter.targets[occurrence['symbol']['id']]['anchor'],
                        target['anchor']) if node is not None else target['anchor']
     anchor = self._unique_anchor(view_anchor(occurrence['symbol'], occurrence['mode'], base))
     occurrence['local'].setdefault(node_id, anchor)
@@ -209,9 +196,6 @@ class ApiPageRenderer:
       occurrence['symbol_anchor'] = self._allocate(symbol['id'], occurrence)
     for node in view_nodes(occurrence['view']):
       node['anchor'] = self._allocate(node['id'], occurrence, node)
-    base = occurrence.get('symbol_anchor') or next(view_nodes(occurrence['view']))['anchor']
-    for group, anchor in group_anchors(occurrence['view'], base):
-      group['anchor'] = self._unique_anchor(anchor)
 
     # Keep incoming published type fragments on the corresponding API content
     # without duplicating that content.
@@ -265,13 +249,13 @@ class ApiPageRenderer:
     # Follow the API section order: inputs, outputs, other direct references,
     # then transitive dependencies in the prepared order.
     direct_order = {}
-    for priority, kind in enumerate(('inputs', 'outputs', None)):
+    for priority, kind in enumerate(('input', 'output', None)):
       for selection in self.explicit:
         view = selection.view
         if kind is None:
           nodes = [view, *view_nodes(view)]
         else:
-          nodes = [row for group in view['groups'] if group['kind'] == kind for row in group['rows']]
+          nodes = [row for row in view['rows'] if kind in row['badges']]
         for node in nodes:
           for field in ('declaration', 'type', 'label', 'returns'):
             for fragment in node.get(field, []):

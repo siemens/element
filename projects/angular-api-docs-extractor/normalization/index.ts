@@ -78,13 +78,13 @@ export function prepareApiPresentation(
       referenceMembers(context, entry).map(member => [memberId(entry, member), member.name])
     );
     const rows = (mode: 'api' | 'type') =>
-      symbol[mode].groups.flatMap((group, groupIndex) =>
-        group.rows.map((row, rowIndex) => ({ group, row, mode, groupIndex, rowIndex }))
-      );
+      symbol[mode].rows.map((row, rowIndex) => ({ row, mode, rowIndex }));
     const apiRows = rows('api');
     const typeRows = rows('type');
     // prepareView orders bindings as inputs, then outputs; TYPE rows are the final fallback.
-    const bindingRows = apiRows.filter(({ group }) => ['inputs', 'outputs'].includes(group.kind));
+    const bindingRows = apiRows.filter(
+      ({ row }) => row.badges.includes('input') || row.badges.includes('output')
+    );
     const rowsById = Map.groupBy([...bindingRows, ...typeRows], ({ row }) => row.id);
     const aliases = (name: string): string[] => [
       ...new Set([
@@ -112,15 +112,15 @@ export function prepareApiPresentation(
           selections.find(item => item.mode === 'api' && aliases(item.row.name).includes(key)) ??
           selections[0];
         if (!selected) throw new Error(`API member ${key} has no prepared source row.`);
-        const { mode, groupIndex, rowIndex, group, row } = selected;
-        const selectionId = `${symbol.id}/selection/${mode}/${groupIndex}/${rowIndex}`;
+        const { mode, rowIndex, row } = selected;
+        const selectionId = `${symbol.id}/selection/${mode}/${rowIndex}`;
         result.members[selectionId] ??= {
           symbolId: symbol.id,
           view: {
             documentation: [],
             declaration: [],
             signatures: [],
-            groups: [{ ...group, rows: [row] }],
+            rows: [row],
             relatedTypeIds: symbol[mode].relatedTypeIds
           }
         };

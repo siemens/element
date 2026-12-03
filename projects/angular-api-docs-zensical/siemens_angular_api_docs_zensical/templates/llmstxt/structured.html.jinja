@@ -80,34 +80,7 @@
   {{ content.blocks(view.documentation, local) }}
   {% if view.declaration %}<pre><code>{{ content.fragments(view.declaration, local, false) }}</code></pre>{% endif %}
   {{ signatures(view.signatures) }}
-  {% for group in view.groups %}
-    {# Methods and other members get separate sections so details survive Markdown export. #}
-    {% if group.kind in ['members', 'methods', 'constructors'] %}
-      <h4 {% if group.anchor is defined %}id="{{ group.anchor }}"{% endif %}>{{ group.title }}</h4>
-      {% for row in group.rows %}
-        <section id="{{ row.anchor }}">
-          {{ content.type_target(row.anchor) }}
-          <h5>{{ row.name }}</h5>
-          {% if row.sourceUrl %}
-            <p><a href="{{ safe_url(row.sourceUrl) }}">Source for {{ row.name }}</a></p>
-          {% endif %}
-          {% if row.badges %}
-            <p><strong>Modifiers: </strong>{{ row.badges | join(', ') }}</p>
-          {% endif %}
-          {% if not row.signatures %}
-            <p>
-              <strong>Type: </strong><code>{{ content.fragments(row.type, local, false) }}</code>
-            </p>
-          {% endif %}
-          {% if row.default is not none %}
-            <p><strong>Default: </strong>{{ content.default_value(row, local) }}</p>
-          {% endif %}
-          {{ content.blocks(row.documentation, local) }}
-          {{ signatures(row.signatures, row.documentation) }}
-        </section>
-      {% endfor %}
-    {% else %}
-      {{ rows(group.rows, group.showDefaults, group.title, group.anchor | default(none)) }}
-    {% endif %}
-  {% endfor %}
+  {% if view.rows %}
+    {{ rows(view.rows, view.rows | selectattr('default', 'ne', none) | list | length > 0, 'Members') }}
+  {% endif %}
 </section>
