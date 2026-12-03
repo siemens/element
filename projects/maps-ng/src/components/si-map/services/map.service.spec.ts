@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 import { TestBed } from '@angular/core/testing';
+import Feature from 'ol/Feature';
+import Point from 'ol/geom/Point';
 
 import { MapService } from './map.service';
 
@@ -107,5 +109,39 @@ describe('Service: Map', () => {
     const vectorLayer = mapService.vectorLayer(feature, true);
     expect(vectorLayer).toBeDefined();
     expect(vectorLayer.get('source')).toBeDefined();
+  });
+
+  it('should not reuse cached cluster chart image when theme stroke color changes with static group colors', () => {
+    const rootStyle = document.documentElement.style;
+    const previousStrokeColor = rootStyle.getPropertyValue('--si-sys-color-background-1');
+    const groupColors = { 1: 'red', 2: 'green' };
+    const features = mapService.createFeatures([
+      { lat: 50.4375, lon: 10.3358, name: 'point-1', description: 'desc-1', group: 1 },
+      { lat: 50.4376, lon: 10.3359, name: 'point-2', description: 'desc-2', group: 2 }
+    ]);
+    const clusterFeature = new Feature({
+      geometry: new Point([0, 0]),
+      features
+    });
+
+    try {
+      rootStyle.setProperty('--si-sys-color-background-1', '#ffffff');
+      mapService.setTheme(groupColors);
+      const lightImage = mapService.getClusterStyle(clusterFeature)[1].getImage()?.getImage(1);
+
+      rootStyle.setProperty('--si-sys-color-background-1', '#121212');
+      mapService.setTheme(groupColors);
+      const darkImage = mapService.getClusterStyle(clusterFeature)[1].getImage()?.getImage(1);
+
+      expect(lightImage).toBeDefined();
+      expect(darkImage).toBeDefined();
+      expect(darkImage).not.toBe(lightImage);
+    } finally {
+      if (previousStrokeColor) {
+        rootStyle.setProperty('--si-sys-color-background-1', previousStrokeColor);
+      } else {
+        rootStyle.removeProperty('--si-sys-color-background-1');
+      }
+    }
   });
 });
