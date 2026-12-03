@@ -1,7 +1,10 @@
-var fs = require('fs');
-var path = require('path');
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import fs from 'node:fs';
 
-build = async () => {
+const build = (): void => {
   const files = ['./dist/dashboards-demo-webcomponents/main.js'];
   const dir = './dist/dashboards-demo/webcomponents/';
   const dirEsm = './dist/dashboards-demo-esm/webcomponents/';
@@ -29,4 +32,5 @@ build = async () => {
   );
   fs.writeFileSync('dist/dashboards-demo-webcomponents/webcomponent-widgets.js', combinedContent);
 };
+
 build();

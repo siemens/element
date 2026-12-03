@@ -2,24 +2,38 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-'use strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import type ts from 'typescript';
 
-const fs = require('fs');
-const path = require('path');
-const ts = require(require.resolve('typescript', { paths: [__dirname, process.cwd()] }));
+const require = createRequire(import.meta.url);
+const typescript = require(
+  require.resolve('typescript', { paths: [import.meta.dirname, process.cwd()] })
+) as typeof ts;
 
-const toPosix = p => p.replaceAll('\\', '/');
+export interface CollectSupportingFilesOptions {
+  root: string;
+  entryFiles: string[];
+}
 
-const parseSourceFile = filePath =>
-  ts.createSourceFile(filePath, fs.readFileSync(filePath, 'utf8'), ts.ScriptTarget.Latest, false);
+const toPosix = (p: string): string => p.replaceAll('\\', '/');
 
-const getLocalImportSpecifiers = sourceFile => {
-  const specifiers = [];
+const parseSourceFile = (filePath: string): ts.SourceFile =>
+  typescript.createSourceFile(
+    filePath,
+    fs.readFileSync(filePath, 'utf8'),
+    typescript.ScriptTarget.Latest,
+    false
+  );
+
+const getLocalImportSpecifiers = (sourceFile: ts.SourceFile): string[] => {
+  const specifiers: string[] = [];
   for (const stmt of sourceFile.statements) {
     if (
-      (ts.isImportDeclaration(stmt) || ts.isExportDeclaration(stmt)) &&
+      (typescript.isImportDeclaration(stmt) || typescript.isExportDeclaration(stmt)) &&
       stmt.moduleSpecifier &&
-      ts.isStringLiteral(stmt.moduleSpecifier) &&
+      typescript.isStringLiteral(stmt.moduleSpecifier) &&
       stmt.moduleSpecifier.text.startsWith('./')
     ) {
       specifiers.push(stmt.moduleSpecifier.text);
@@ -28,31 +42,31 @@ const getLocalImportSpecifiers = sourceFile => {
   return specifiers;
 };
 
-const getTemplateUrls = sourceFile => {
-  const urls = [];
+const getTemplateUrls = (sourceFile: ts.SourceFile): string[] => {
+  const urls: string[] = [];
   for (const stmt of sourceFile.statements) {
-    if (!ts.isClassDeclaration(stmt) || !ts.canHaveDecorators(stmt)) {
+    if (!typescript.isClassDeclaration(stmt) || !typescript.canHaveDecorators(stmt)) {
       continue;
     }
-    for (const decorator of ts.getDecorators(stmt) ?? []) {
+    for (const decorator of typescript.getDecorators(stmt) ?? []) {
       const expr = decorator.expression;
       if (
-        !ts.isCallExpression(expr) ||
-        !ts.isIdentifier(expr.expression) ||
+        !typescript.isCallExpression(expr) ||
+        !typescript.isIdentifier(expr.expression) ||
         expr.expression.text !== 'Component'
       ) {
         continue;
       }
       const metadata = expr.arguments[0];
-      if (!metadata || !ts.isObjectLiteralExpression(metadata)) {
+      if (!metadata || !typescript.isObjectLiteralExpression(metadata)) {
         continue;
       }
       for (const prop of metadata.properties) {
         if (
-          ts.isPropertyAssignment(prop) &&
-          (ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name)) &&
+          typescript.isPropertyAssignment(prop) &&
+          (typescript.isIdentifier(prop.name) || typescript.isStringLiteral(prop.name)) &&
           prop.name.text === 'templateUrl' &&
-          ts.isStringLiteralLike(prop.initializer)
+          typescript.isStringLiteralLike(prop.initializer)
         ) {
           urls.push(prop.initializer.text);
         }
@@ -62,9 +76,12 @@ const getTemplateUrls = sourceFile => {
   return urls;
 };
 
-const collectSupportingFiles = ({ root, entryFiles }) => {
+export const collectSupportingFiles = ({
+  root,
+  entryFiles
+}: CollectSupportingFilesOptions): Record<string, string[]> => {
   const rootAbs = toPosix(path.resolve(root)).replace(/\/$/, '');
-  const supportingFiles = {};
+  const supportingFiles: Record<string, string[]> = {};
 
   for (const file of entryFiles.map(f => toPosix(path.resolve(f))).sort()) {
     if (!file.endsWith('.ts') || !file.startsWith(`${rootAbs}/`)) {
@@ -72,7 +89,7 @@ const collectSupportingFiles = ({ root, entryFiles }) => {
     }
 
     const dir = path.posix.dirname(file);
-    const found = new Set();
+    const found = new Set<string>();
 
     for (const spec of getLocalImportSpecifiers(parseSourceFile(file))) {
       const dep = toPosix(path.resolve(dir, spec.endsWith('.ts') ? spec : `${spec}.ts`));
@@ -97,5 +114,3 @@ const collectSupportingFiles = ({ root, entryFiles }) => {
 
   return supportingFiles;
 };
-
-exports.collectSupportingFiles = collectSupportingFiles;
