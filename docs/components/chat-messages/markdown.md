@@ -58,6 +58,19 @@ export class MarkdownExampleComponent {
 }
 ```
 
+<!-- markdownlint-disable MD046-->
+
+??? info "Required Packages"
+
+    - [unified](https://www.npmjs.com/package/unified)
+    - [remark-parse](https://www.npmjs.com/package/remark-parse)
+    - [remark-gfm](https://www.npmjs.com/package/remark-gfm)
+    - [remark-directive](https://www.npmjs.com/package/remark-directive)
+
+    These packages are required by the default Markdown processor. Their versions are defined in the peer-dependencies of [element-ng](https://github.com/siemens/element/blob/main/projects/element-ng/package.json) and listed in the [package.json of the demo app](https://github.com/siemens/element/blob/main/package.json).
+
+<!-- markdownlint-enable MD046-->
+
 ### Code highlighting
 
 Configure syntax highlighting for fenced code blocks with `siMarkdownHighlightJs()` and
