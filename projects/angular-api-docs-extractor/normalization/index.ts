@@ -5,7 +5,7 @@
 import type { ResolvedApiDocsConfig } from '../configuration.ts';
 import type { ApiDocumentation } from '../extraction/model.ts';
 import type { ApiPresentation, PresentationView } from './model.ts';
-import { memberId, referenceMembers } from './context.ts';
+import { memberId, referenceMembers, tagName } from './context.ts';
 import { createPresentationContext } from './resolver.ts';
 import { sourceUrl } from './routing.ts';
 import { prepareExplicitPublicApi, prepareView } from './views.ts';
@@ -28,6 +28,9 @@ export function prepareApiPresentation(
         ? null
         : `import${entry.typeOnlyExport || ['interface', 'type_alias'].includes(entry.kind) ? ' type' : ''} { ${entry.name} } from '${entry.importPath.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}';`,
     kind: entry.kind,
+    ...(entry.jsdocTags?.some(tag => tagName(tag.name) === 'deprecated')
+      ? { deprecated: true as const }
+      : {}),
     referencePath: referencePaths[entry.id] ?? null,
     sourceUrl: sourceUrl(config.links.sourceBase, entry.source),
     metadata: [
