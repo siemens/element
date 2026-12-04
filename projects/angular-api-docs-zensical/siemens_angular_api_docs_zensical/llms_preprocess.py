@@ -13,8 +13,9 @@ def preprocess(html, output):
   settings = load_settings(get_config())
   if not settings.enabled:
     return html
-  renderer = load_renderer(settings.artifact_path)
   html = preprocess_examples(html, settings.examples_dir)
-  html = preprocess_content(html, output, settings.site_url)
-  # Insert API links last so content normalization does not make them absolute.
-  return preprocess_api(html, renderer.adapter.data, output, settings.site_url, renderer=renderer)
+  html = preprocess_content(html)
+  if 'data-api-symbol' not in html:
+    return html
+  renderer = load_renderer(settings.artifact_path)
+  return preprocess_api(html, renderer.adapter.data, output, renderer=renderer)
