@@ -626,16 +626,18 @@ export class SiTimepickerComponent implements ControlValueAccessor, Validator, S
     switch (key) {
       case 'hours': {
         const newTime = this.changeTime(date, { hours: change });
-        let hour = newTime!.getHours();
+        let hour = newTime.getHours();
+        let meridianChanged = false;
         if (this.use12HourClock()) {
-          hour = hour % 12;
-          if (hour === 0 && !this.isPM()) {
-            hour = 12;
-          } else if (hour === 0 && this.isPM()) {
-            this.toggleMeridian();
-          }
+          const meridian = hour >= 12 ? 'pm' : 'am';
+          meridianChanged = this.meridian() !== meridian;
+          this.meridian.set(meridian);
+          hour = hour % 12 || 12;
         }
         this.updateField('hours', hour.toString());
+        if (meridianChanged) {
+          this.meridianChange.emit(this.meridian());
+        }
         break;
       }
       case 'minutes': {
