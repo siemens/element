@@ -27,42 +27,44 @@
       },
       "oneOf": [
         {
-          "required": ["name", "importPath", "category"],
+          "required": ["sections"],
           "properties": {
-            "kind": { "const": "symbol" },
-            "name": { "type": "string" },
-            "importPath": { "type": "string" },
-            "category": { "enum": ["components", "directives", "injectables", "pipes", "types"] }
+            "kind": { "const": "entrypoint" },
+            "sections": { "$ref": "#/$defs/sections" }
           }
         },
         {
-          "required": ["groups"],
+          "required": ["entries", "readme", "sections"],
           "properties": {
-            "kind": { "const": "category" },
-            "groups": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["letter", "entries"],
-                "properties": {
-                  "letter": { "type": "string" },
-                  "entries": { "$ref": "#/$defs/entries" }
-                }
-              }
-            }
+            "kind": { "const": "package" },
+            "entries": { "$ref": "#/$defs/entries" },
+            "readme": { "type": "string" },
+            "sections": { "$ref": "#/$defs/sections" }
           }
         },
         {
           "required": ["entries", "readme"],
           "properties": {
-            "kind": { "enum": ["package", "root"] },
+            "kind": { "const": "root" },
             "entries": { "$ref": "#/$defs/entries" },
             "readme": { "type": "string" }
           }
         }
       ],
       "unevaluatedProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "title", "symbols"],
+        "properties": {
+          "category": { "enum": ["components", "directives", "injectables", "pipes", "types"] },
+          "title": { "type": "string" },
+          "symbols": { "type": "array", "items": { "type": "string" } }
+        }
+      }
     },
     "entries": {
       "type": "array",

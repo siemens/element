@@ -61,14 +61,14 @@ It runs once and exits. It does not watch files or start a build.
 
 `projects/element-docs-extractor/normalization/` converts the compiler output into the presentation model consumed by Python (`normalization/model.ts`).
 
-| Module              | Responsibility                                                                                  |
-| ------------------- | ----------------------------------------------------------------------------------------------- |
-| `comments.ts`       | Parses doc comments with TSDoc and turns `{@link}` tags into Markdown links.                    |
-| `fragments.ts`      | Turns prose and type signatures into text and link fragments.                                   |
-| `resolver.ts`       | Resolves type references and links to symbols, members, or external URLs.                       |
-| `routing.ts`        | Builds canonical targets and anchors, and external URLs for standard library and npm packages.  |
-| `views.ts`          | Groups members (inputs, outputs, properties, methods) and selects what each view shows.         |
-| `reference-plan.ts` | Plans the reference pages and navigation by package and category, and resolves name collisions. |
+| Module              | Responsibility                                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `comments.ts`       | Parses doc comments with TSDoc and turns `{@link}` tags into Markdown links.                                          |
+| `fragments.ts`      | Turns prose and type signatures into text and link fragments.                                                         |
+| `resolver.ts`       | Resolves type references and links to symbols, members, or external URLs.                                             |
+| `routing.ts`        | Builds canonical targets and anchors, and external URLs for standard library and npm packages.                        |
+| `views.ts`          | Groups members (inputs, outputs, properties, methods) and selects what each view shows.                               |
+| `reference-plan.ts` | Plans the reference pages and navigation by package and entry point, grouping each entry point's symbols by category. |
 
 Default values come from a `@defaultValue` tag or, if there is none, from the source initializer.
 For types listed in `defaultValues.unwrapWrapperFunctionTypes` in `api-docs.config.ts` (`TranslatableString` for Element), the `t(() => …)` wrapper is stripped so only `` $localize`…` `` is shown.
@@ -133,7 +133,7 @@ Unknown, ambiguous, or malformed API requests fail the build.
 Zensical has no public navigation hook.
 The YAML tag `extra.element_docs_install: !!python/name:siemens_element_docs_zensical.zensical_navigation.install` installs the hook before Zensical normalizes the navigation.
 The same hook registers the builder's bundled stylesheet in both modes. Zensical publishes it at `_src/docs-builder.css` without a copy in `docs/`.
-When `extra.element_docs.api.enabled` is true, the hook inserts the prepared package, category, and symbol tree under the configured `nav_parent` and `nav_title` (**Components → API** for Element).
+When `extra.element_docs.api.enabled` is true, the hook inserts the prepared package and entry-point tree under the configured `nav_parent` and `nav_title` (**Components → API** for Element).
 It also adds the API artifact to the watched files.
 This is the only place that depends on Zensical internals and is covered by a test.
 

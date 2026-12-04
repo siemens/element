@@ -27,6 +27,12 @@ def _require_bool(param: str, value: object) -> bool:
   return value
 
 
+def _require_heading_level(param: str, value: object) -> int:
+  if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 6:
+    raise ApiRenderError(f'{param} must be an integer between 1 and 6')
+  return value
+
+
 def _page_has_types_section(docs_dir: Path, page_path: str) -> bool:
   if not page_path:
     return False
@@ -98,9 +104,9 @@ def define_env(env) -> None:
     )
 
   @env.macro
-  def api_types() -> str:
+  def api_types(*, heading_level: int = 3) -> str:
     """Render related types referenced by API embeds on the current page."""
     renderer = get_page_renderer()
     if renderer is None:
       return ''
-    return renderer.render_types()
+    return renderer.render_types(heading_level=_require_heading_level('heading_level', heading_level))

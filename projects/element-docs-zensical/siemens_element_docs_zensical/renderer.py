@@ -244,10 +244,13 @@ class ApiPageRenderer:
       if canonical is None:
         # Valid unpublished symbols are readable text in authored-only builds.
         return None
+      mode = target_symbol['referenceMode'] or 'api'
+      target_anchor = view_anchor(target_symbol, mode, target['anchor'])
+      if canonical == self.current_file_path:
+        return '#' + quote(target_anchor, safe='-_.~:')
       # Native rewrites HTML hrefs: use source-relative Markdown identities.
       directory = posixpath.dirname(self.current_file_path) or '.'
-      mode = 'type' if '/types/' in canonical else 'api'
-      return quote(posixpath.relpath(canonical, directory), safe='/-_.~') + '#' + quote(view_anchor(target_symbol, mode, target['anchor']), safe='-_.~:')
+      return quote(posixpath.relpath(canonical, directory), safe='/-_.~') + '#' + quote(target_anchor, safe='-_.~:')
 
     template = self.renderer.member_template if occurrence['member'] else self.renderer.template
     return _strip_template_indent(template.render(**occurrence, href=href))
@@ -261,7 +264,7 @@ class ApiPageRenderer:
       selection, heading=heading, no_heading=no_heading, pending_type_ids=pending,
     ) + '\n\n'
 
-  def render_types(self) -> str:
+  def render_types(self, *, heading_level: int = 3) -> str:
     related = self.adapter.related_types(self.explicit)
     if not related:
       return ''
@@ -292,9 +295,9 @@ class ApiPageRenderer:
     self.used.add(anchor)
 
     pending = frozenset(symbol['id'] for symbol in related)
-    sections = [f'### Types Documentation {{#{anchor}}}']
+    sections = [f'{"#" * heading_level} Types Documentation {{#{anchor}}}']
     for symbol in related:
       sections.append(self._render_occurrence(
-        ApiSelection(symbol, 'type', symbol['type']), heading_level=4, pending_type_ids=pending,
+        ApiSelection(symbol, 'type', symbol['type']), heading_level=min(heading_level + 1, 6), pending_type_ids=pending,
       ))
     return '\n\n' + '\n\n'.join(sections) + '\n\n'
