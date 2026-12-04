@@ -73,6 +73,27 @@ def view_nodes(view):
   yield from rows(view['rows'])
 
 
+HERITAGE_KINDS = frozenset((
+  'component', 'directive', 'injectable', 'pipe', 'ng_module',
+  'class', 'undecorated_class', 'interface',
+))
+
+
+def heritage_fragments(declaration, kind):
+  """Extract top-level extends/implements fragments from a symbol declaration."""
+  if kind not in HERITAGE_KINDS or not declaration:
+    return []
+  depth = 0
+  for index, part in enumerate(declaration):
+    text = part['text']
+    if depth == 0 and part['kind'] == 'code' and text in (' extends ', ' implements '):
+      first = dict(part, text=text.lstrip())
+      return [first, *declaration[index + 1:]]
+    cleaned = text.replace('=>', '')
+    depth += cleaned.count('<') - cleaned.count('>')
+  return []
+
+
 def callable_type(signature, name):
   """Display a member signature as a callable type, retaining linked fragments."""
   parts = [dict(part) for part in signature['label']]
@@ -136,6 +157,7 @@ class ApiRenderer:
     )
     self.environment.globals['safe_url'] = safe_url
     self.environment.globals['callable_type'] = callable_type
+    self.environment.globals['heritage_fragments'] = heritage_fragments
     self.environment.globals['kind_documentation'] = KIND_DOCUMENTATION
     self.template = self.environment.get_template('html/symbol.html.jinja')
     self.member_template = self.environment.get_template('html/member.html.jinja')

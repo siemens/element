@@ -23,7 +23,7 @@ import {
   type Scope
 } from './context.ts';
 import { commentBlocks, genericFragments, referenceFragment, typeFragments } from './fragments.ts';
-import { resolveSymbol } from './resolver.ts';
+import { angularLifecycleInterfaces, resolveSymbol } from './resolver.ts';
 import { sourceUrl } from './routing.ts';
 
 const explicitDefault = (item: ApiEntry | ApiMember | ApiParameter): string | undefined =>
@@ -342,12 +342,24 @@ export const prepareView = (
         ...genericFragments(context, entry.generics ?? [], scope)
       ];
   for (const kind of ['extends', 'implements'] as const) {
-    const types = entry[kind] ?? [];
+    const types = (entry[kind] ?? []).flatMap(type => {
+      const rendered = typeFragments(context, type, scope);
+      if (
+        kind === 'implements' &&
+        rendered.length === 1 &&
+        rendered[0].kind === 'link' &&
+        rendered[0].href === `https://angular.dev/api/core/${rendered[0].text}` &&
+        angularLifecycleInterfaces.has(rendered[0].text)
+      ) {
+        return [];
+      }
+      return [rendered];
+    });
     if (!types.length) continue;
     declaration.push(fragment('code', ' ' + kind + ' '));
-    types.forEach((type, index) => {
+    types.forEach((rendered, index) => {
       if (index) declaration.push(fragment('code', ', '));
-      declaration.push(...typeFragments(context, type, scope));
+      declaration.push(...rendered);
     });
   }
   const signatures = prepareSignatures(context, entry.id, entry.name, entry, scope);

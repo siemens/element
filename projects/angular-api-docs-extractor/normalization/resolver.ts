@@ -76,6 +76,10 @@ const angularInterfaceMethods: Record<string, readonly string[]> = {
     'Validator.registerOnValidatorChange'
   ]
 };
+
+export const angularLifecycleInterfaces = new Set(
+  angularInterfaceMethods['@angular/core'].map(entry => entry.split('.')[0])
+);
 const angularMemberVisible = (entry: ApiEntry, member: ApiMember): boolean => {
   if (
     member.kind === 'constructor' &&

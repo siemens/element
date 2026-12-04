@@ -100,6 +100,18 @@
   margin-inline-start: auto;
 }
 
+.md-typeset .si-docs-api .api-symbol-heritage {
+  flex-basis: 100%;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.7rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-heritage code {
+  padding: 0;
+  background-color: transparent;
+  font-size: inherit;
+}
+
 .md-typeset .si-docs-api .api-kind {
   font-size: 0.75rem;
   white-space: nowrap;

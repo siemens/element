@@ -111,6 +111,33 @@ def test_type_card_constructors_render_in_unified_table(site):
   assert 'Returns:' not in row
 
 
+def test_symbol_card_header_renders_extends_and_implements_clauses(site):
+  guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
+  match = re.search(
+    r'<div\b[^>]*class="?api-symbol-header"?[^>]*>.*?id="?t:ExtendedWidgetMap"?.*?<div\b[^>]*class="?api-symbol-heritage"?[^>]*>(.*?)</div>',
+    guide,
+    re.S,
+  )
+  assert match is not None
+  heritage = match.group(1)
+
+  assert 'extends ' in heritage
+  assert re.search(r'<a\b[^>]*href="?#t:WidgetMap"?[^>]*>WidgetMap</a>', heritage)
+
+
+def test_type_cards_on_guide_pages_render_import_statements(site):
+  guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
+  match = re.search(
+    r'data-api-symbol="?@fixture/library#MenuItem"?[^>]*data-api-mode="?type"?.*?</section>',
+    guide,
+    re.S,
+  )
+  assert match is not None
+  card_text = re.sub(r'<[^>]+>', '', match.group(0))
+
+  assert "import type { MenuItem } from '@fixture/library';" in card_text
+
+
 def test_regeneration_removes_stale_reference_pages_but_keeps_authored_docs(site, tmp_path):
   shutil.copytree(site, tmp_path, ignore=shutil.ignore_patterns('site'), dirs_exist_ok=True)
   stale = tmp_path / 'docs/api/old-widget.md'

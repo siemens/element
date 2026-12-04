@@ -59,6 +59,12 @@
           >
         {% endif %}
       </div>
+      {% set heritage = heritage_fragments(view.declaration, symbol.kind) %}
+      {% if heritage %}
+        <div class="api-symbol-heritage">
+          <code>{{ content.fragments(heritage, local, false) }}</code>
+        </div>
+      {% endif %}
     </div>
     <div class="api-symbol-body" {% if mode == 'api' %}markdown="1"{% endif %}>
       {% if symbol.metadata %}
@@ -69,7 +75,7 @@
           {% endfor %}
         </dl>
       {% endif %}
-      {% if symbol.importStatement and (mode != 'type' or source.startswith('api/')) %}
+      {% if symbol.importStatement %}
         {{ md.code_fence(symbol.importStatement, 'ts', linenums=false) }}
       {% endif %}
       {# The main description comes from the symbol's TypeScript doc comment. #}
