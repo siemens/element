@@ -2,7 +2,8 @@
   @for (action of actions(); track $index) {
     <button
       type="button"
-      class="btn btn-tertiary-ghost"
+      class="btn btn-tertiary-ghost focus-inside"
+      [siTooltip]="action.icon ? action.label : ''"
       [class.btn-icon]="!!action.icon"
       [disabled]="action.disabled"
       [attr.aria-label]="action.label | translate"
@@ -19,10 +20,10 @@
   @if (secondaryActions().length > 0) {
     <button
       type="button"
-      class="btn btn-tertiary-ghost btn-icon"
+      class="btn btn-tertiary-ghost btn-icon focus-inside"
+      [siTooltip]="secondaryActionsLabel()"
       [cdkMenuTriggerFor]="secondaryActionsMenu"
       [attr.aria-label]="secondaryActionsLabel() | translate"
-      [attr.title]="secondaryActionsLabel() | translate"
     >
       <si-icon [icon]="icons.elementOptionsVertical" />
     </button>

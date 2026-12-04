@@ -20,13 +20,28 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - name: Validate Element skill
-        run: uv tool run --from 'git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref' skills-ref validate skills/element
-      - name: Validate github skill
-        run: uv tool run --from 'git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref' skills-ref validate .agents/skills/git-github/SKILL.md
-      - name: Validate review skill
-        run: uv tool run --from 'git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref' skills-ref validate .agents/skills/review/SKILL.md
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - name: Validate skills
+        run: |
+          shopt -s nullglob
+          skills=(skills/*/)
+          for skill in .agents/skills/*/; do
+            name=$(basename "$skill")
+            if [[ -f skills-lock.json ]] && jq -e --arg name "$name" '(.skills // {}) | has($name)' skills-lock.json >/dev/null; then
+              echo "Skipping external skill: ${skill%/}"
+              continue
+            fi
+            skills+=("$skill")
+          done
+          if (( ${#skills[@]} == 0 )); then
+            echo "No skills found to validate" >&2
+            exit 1
+          fi
+          failed=0
+          for skill in "${skills[@]}"; do
+            uv tool run --from 'git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref' skills-ref validate "$skill" || failed=1
+          done
+          exit "$failed"
 
   build:
     runs-on: ubuntu-26.04
@@ -72,7 +87,7 @@ jobs:
   test:
     runs-on: ubuntu-26.04
     # We use playwright browser to run tests
-    container: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    container: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
     env:
       # See: https://github.com/microsoft/playwright/issues/27620
       HOME: /root
@@ -159,7 +174,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-26.04
-    container: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    container: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
     needs:
       - build
     strategy:
@@ -205,7 +220,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: lts/krypton
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8

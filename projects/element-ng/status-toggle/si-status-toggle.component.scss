@@ -7,8 +7,8 @@
   border: 1px solid variables.$si-sys-color-border-4;
   border-radius: variables.$si-sys-sizing-border-radius-sm;
   background: variables.$si-sys-color-background-1;
-  padding: calc(map.get(variables.$spacers-block, 2) - 1px)
-    calc(map.get(variables.$spacers-inline, 2) - 1px);
+  padding-block: calc(map.get(variables.$spacers-block, 2) - 1px);
+  padding-inline: calc(map.get(variables.$spacers-inline, 2) - 1px);
 }
 
 .status-toggle-container {
@@ -51,6 +51,10 @@
   &.disabled {
     cursor: default;
     color: variables.$si-sys-color-text-disabled !important; // stylelint-disable-line declaration-no-important
+  }
+
+  &:has(input:focus-visible) {
+    @include variables.make-outline-focus-inside();
   }
 
   span {

@@ -103,6 +103,21 @@ describe('SiPaginationComponent', () => {
     expect(getCurrentItem()).toHaveTextContent('3');
   });
 
+  it('should keep navigation within range when currentPage exceeds totalPages', () => {
+    fixture.componentRef.setInput('totalPages', 3);
+    fixture.componentRef.setInput('currentPage', 10);
+    fixture.detectChanges();
+
+    const buttons = getNavButtons();
+    expect(buttons.item(1)).toBeDisabled();
+
+    buttons.item(0).click();
+    fixture.detectChanges();
+
+    expect(component.currentPage()).toBe(3);
+    expect(getCurrentItem()).toHaveTextContent('3');
+  });
+
   it('should disable navigation when totalPages and currentPage are zero', async () => {
     fixture.componentRef.setInput('totalPages', 0);
     fixture.componentRef.setInput('currentPage', 0);

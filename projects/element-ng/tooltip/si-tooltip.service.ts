@@ -9,6 +9,7 @@ import {
   ScrollStrategy
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
+import { ScrollDispatcher } from '@angular/cdk/scrolling';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   afterNextRender,
@@ -54,6 +55,7 @@ class BrowserTooltipRef {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly scrollDispatcher = inject(ScrollDispatcher);
   private readonly destroy$ = new Subject<void>();
   private isFocused = false;
   private isHovered = false;
@@ -206,6 +208,10 @@ class BrowserTooltipRef {
       return;
     }
 
+    this.positionStrategy?.withScrollableContainers(
+      this.scrollDispatcher.getAncestorScrollContainers(this.config.element)
+    );
+
     const injector = Injector.create({
       parent: this.config.injector,
       providers: [{ provide: OverlayRef, useValue: overlayRef }]
@@ -242,9 +248,15 @@ class BrowserTooltipRef {
     );
 
     this.positionSubscription?.unsubscribe();
-    this.positionSubscription = this.positionStrategy?.positionChanges.subscribe(change =>
-      tooltipRef.instance.updateTooltipPosition(change, this.config.element)
-    );
+    this.positionSubscription = this.positionStrategy?.positionChanges.subscribe(change => {
+      if (change.scrollableViewProperties.isOriginOutsideView) {
+        this.isFocused = false;
+        this.isHovered = false;
+        this.hide();
+        return;
+      }
+      tooltipRef.instance.updateTooltipPosition(change, this.config.element);
+    });
   }
 
   private getPlacement(): keyof typeof positions {

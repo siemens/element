@@ -513,6 +513,8 @@ export class SiChartGaugeComponent extends SiChartBaseComponent implements OnCha
     readonly segments: i0.InputSignal<number[]>;
     setValue(value: number): void;
     readonly splitSteps: i0.InputSignal<number | undefined>;
+    // (undocumented)
+    themeSwitch(): void;
     readonly unit: i0.InputSignal<string>;
     readonly unitsOnSplit: i0.InputSignal<boolean>;
     readonly value: i0.InputSignal<number>;

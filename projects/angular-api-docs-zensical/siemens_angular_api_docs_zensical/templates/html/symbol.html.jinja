@@ -1,0 +1,94 @@
+{# ApiRenderer uses this for browser cards: api() shows the API of a component,
+   directive, or other symbol; api_type() and api_types() show referenced types.
+   All symbol kinds share the same card and header presentation. #}
+{% import 'shared/content.html.jinja' as content with context %}
+{% import 'html/macros.html.jinja' as layout with context %}
+{% import 'html/markdown.md.jinja' as md %}
+{# API declarations are not standalone copyable examples. Avoid the theme
+   inserting duplicate unlabeled navigation landmarks for every signature. #}
+{# Search needs IDs on headings to start separate sections. Keep the target on
+   the wrapper only when the embed deliberately omits its heading. #}
+<section
+  class="si-docs-api no-copy"
+  {% if mode == 'api' %}markdown="1"{% endif %}
+  {% if no_heading %}id="{{ symbol_anchor }}"{% endif %}
+  data-api-symbol="{{ symbol.id }}"
+  data-api-mode="{{ mode }}"
+  data-api-source="{{ source }}"
+  data-api-heading="{{ heading }}"
+  data-api-no-heading="{{ 'true' if no_heading else 'false' }}"
+  {% if mode == 'api' and hide_implicitly_public %}data-api-hide-implicitly-public="true"{% endif %}
+>
+  {{ content.type_target(symbol_anchor, mode == 'api') }}
+  {% set kind_label = symbol.kind.replace('undecorated_', '').replace('_', ' ') %}
+  <div class="api-symbol-card" {% if mode == 'api' %}markdown="1"{% endif %}>
+    {% set section_title = heading ~ ' API Documentation' if heading == symbol.name else heading %}
+    <div class="api-symbol-header" {% if mode == 'api' %}markdown="1"{% endif %}>
+      {% if mode == 'api' and not no_heading %}
+        {{ md.heading(3, section_title, symbol_anchor) }}
+      {% elif not no_heading %}
+        <h3 id="{{ symbol_anchor }}">
+          {{ heading }}<a
+            class="headerlink"
+            href="#{{ symbol_anchor | urlencode }}"
+            title="Permanent link to {{ heading }}"
+            >¶</a
+          >
+        </h3>
+      {% else %}
+        <div class="api-symbol-title">{{ heading }}</div>
+      {% endif %}
+      <div class="api-symbol-actions">
+        {% if symbol.kind in kind_documentation %}
+          <a
+            class="api-kind"
+            href="{{ kind_documentation[symbol.kind] }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ kind_label }}</a
+          >
+        {% else %}
+          <span class="api-kind">{{ kind_label }}</span>
+        {% endif %}
+        {% if symbol.sourceUrl %}
+          <a
+            class="api-member-source"
+            href="{{ safe_url(symbol.sourceUrl) }}"
+            aria-label="Source for {{ symbol.name }}"
+            >Source</a
+          >
+        {% endif %}
+      </div>
+      {% set heritage = heritage_fragments(view.declaration, symbol.kind) %}
+      {% if heritage %}
+        <div class="api-symbol-heritage">
+          <code>{{ content.fragments(heritage, local, false) }}</code>
+        </div>
+      {% endif %}
+    </div>
+    <div class="api-symbol-body" {% if mode == 'api' %}markdown="1"{% endif %}>
+      {% if symbol.metadata %}
+        <dl class="api-metadata">
+          {% for item in symbol.metadata %}
+            <dt>{{ item.label }}</dt>
+            <dd><code>{{ item.value }}</code></dd>
+          {% endfor %}
+        </dl>
+      {% endif %}
+      {% if symbol.importStatement %}
+        {{ md.code_fence(symbol.importStatement, 'ts', linenums=false) }}
+      {% endif %}
+      {# The main description comes from the symbol's TypeScript doc comment. #}
+      {{ layout.blocks(view.documentation, local) }}
+      {% if view.signatures or view.rows %}
+        {{ layout.signatures(view.signatures, local) }}
+        {% if view.rows %}{{ layout.member_table(view.rows, heading ~ ' members', local) }}{% endif %}
+      {% elif view.declaration %}
+        {% set prefix = 'const ' ~ symbol.name ~ ': ' if symbol.kind == 'constant' else '' %}
+        <pre
+          class="api-declaration"
+        ><code>{{ prefix }}{{ content.fragments(view.declaration, local, false) }}</code></pre>
+      {% endif %}
+    </div>
+  </div>
+</section>

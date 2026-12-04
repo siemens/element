@@ -1,9 +1,9 @@
 site_name: Siemens Element Documentation
 
 site_author: 'Siemens'
-site_url: 'https://element.siemens.io/'
+site_url: &site_url 'https://element.siemens.io/'
 site_dir: 'dist/design'
-use_directory_urls: !ENV [USE_DIRECTORY_URLS, true]
+use_directory_urls: true
 
 repo_name: 'siemens/element'
 repo_url: 'https://github.com/siemens/element'
@@ -12,6 +12,7 @@ edit_uri: 'blob/main/docs/'
 copyright: '&copy; Siemens 2016-2026'
 
 strict: true
+exclude_docs: !ENV [ ELEMENT_DOCS_EXCLUDE, '/api/' ]
 
 nav:
   - Home:
@@ -212,13 +213,14 @@ nav:
     - Motion and animation:               'architecture/motion-animation.md'
     - Resize observer:                    'architecture/resize-observer.md'
     - Theming:                            'architecture/theming.md'
-    - Translation abstraction:            'architecture/translation.md'
     - UI state:                           'architecture/ui-state.md'
     - Zoneless:                           'architecture/zoneless.md'
   - Contributing:
     - Guidelines:                         'CONTRIBUTING.md'
     - Code of conduct:                    'CODE_OF_CONDUCT.md'
     - Developer guide:                    'DEVELOPER.md'
+    - Documentation build:                'contributing/documentation.md'
+    - Translation abstraction:            'contributing/translation.md'
 
 theme:
   name: code-siemens-code-docs-theme
@@ -260,7 +262,15 @@ extra_javascript:
     async: true
     defer: true
 extra:
-  element_docs_builder_zensical: !!python/name:mkdocs_element_docs_builder.compat_zensical.compat
+  element_docs_install: !!python/name:siemens_angular_api_docs_zensical.zensical_navigation.install
+  element_docs:
+    api:
+      enabled: &element_docs_api_enabled !ENV [ ELEMENT_DOCS_API, false ]
+      artifact_dir: dist/element-docs
+      pages_dir: api
+      nav_parent: Components
+    export:
+      examples_dir: src/app/examples
   links:
     - name: 'GitHub'
       value: 'https://github.com/siemens/element'
@@ -290,12 +300,31 @@ markdown_extensions:
   - pymdownx.superfences
   - admonition
   - md_in_html
-  - element-docs
+  - element-docs:
+      site_url: *site_url
   - toc:
       permalink: true
 
 plugins:
+  - llmstxt:
+      enabled: *element_docs_api_enabled
+      # Index paths are relative; site_url remains canonical for HTML/content links.
+      base_url: ''
+      autoclean: true
+      markdown_description: >-
+        Siemens Element design system documentation, examples and complete API reference.
+        Example blocks contain the original Angular component and template source.
+      # Checked-in callback; reads the loaded site config and renders on demand.
+      preprocess: tools/docs/llms_preprocess.py
+      sections:
+        Home: ['README.md', 'get-started/*.md', 'update-guides/*.md', 'CHANGELOG.md']
+        Fundamentals: ['fundamentals/*.md']
+        Components: ['components/*.md']
+        API reference: ['api/*.md']
+        Icons: ['icons.md']
+        Patterns: ['patterns/*.md']
+        Architecture: ['architecture/*.md']
+        Contributing: ['CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'DEVELOPER.md', 'contributing/*.md']
   - material/search
-  - element-docs-builder
   - minify:
       minify_html: true

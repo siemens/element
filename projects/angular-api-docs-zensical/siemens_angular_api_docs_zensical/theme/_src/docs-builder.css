@@ -1,0 +1,489 @@
+.component-preview {
+  border: 1px solid var(--md-table-border-color);
+}
+
+/* Match the published section tabs without restyling nested code sample tabs. */
+.md-typeset
+  .tabbed-set:has(> .tabbed-content > .tabbed-block > .tab-anchor)
+  > .tabbed-labels
+  > label {
+  border-block-end-width: 3px;
+  color: var(--md-default-fg-color);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.md-typeset
+  .tabbed-set:has(> .tabbed-content > .tabbed-block > .tab-anchor)
+  > .tabbed-labels
+  > label
+  > a {
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+}
+
+.js
+  .md-typeset
+  .tabbed-set:has(> .tabbed-content > .tabbed-block > .tab-anchor)
+  > .tabbed-labels::before {
+  block-size: 3px;
+  background-color: var(--md-nav-underline-color);
+}
+
+.js
+  .md-typeset
+  .tabbed-set:has(> .tabbed-content > .tabbed-block > .tab-anchor)
+  > input.focus-visible
+  ~ .tabbed-labels::before {
+  background-color: var(--md-nav-focus-border-color);
+}
+
+/* Visually hidden elements that remain accessible to assistive technologies. */
+.md-typeset .tabbed-content .tab-anchor,
+.md-typeset .si-docs-api .api-table thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.md-typeset .tab-anchor .headerlink {
+  display: none;
+}
+
+/* Keep the API in the documentation theme, outside the element-* icon namespace. */
+.md-typeset .si-docs-api :target,
+.md-typeset .si-docs-api:target {
+  scroll-margin-block-start: 5rem;
+}
+
+/* Unified card presentation for all symbols (components, directives, services, interfaces, enums, types). */
+.md-typeset .si-docs-api .api-symbol-card {
+  --api-card-pad-x: 0.75rem;
+  --api-border-color: var(--si-sys-color-border-4, var(--md-table-border-color));
+  margin-block: 1.25rem 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--api-border-color);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .si-docs-api .api-symbol-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.5rem;
+  padding-inline: var(--api-card-pad-x);
+  border-block-end: 1px solid var(--api-border-color);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.md-typeset .si-docs-api .api-symbol-header :is(h3, .api-symbol-title) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: bold;
+}
+
+.md-typeset .si-docs-api .api-symbol-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-inline-start: auto;
+}
+
+.md-typeset .si-docs-api .api-symbol-heritage {
+  flex-basis: 100%;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.7rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-heritage code {
+  padding: 0;
+  background-color: transparent;
+  font-size: inherit;
+}
+
+.md-typeset .si-docs-api .api-kind {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.md-typeset .si-docs-api .api-member-source {
+  font-size: 0.7rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-body {
+  padding-block: 0.6rem 0.75rem;
+  padding-inline: var(--api-card-pad-x);
+}
+
+.md-typeset .si-docs-api .api-symbol-body:has(> .api-table:first-child) {
+  padding-block-start: 0;
+}
+
+.md-typeset .si-docs-api .api-symbol-body:has(> .api-table:last-child) {
+  padding-block-end: 0;
+}
+
+.md-typeset
+  .si-docs-api
+  :is(.api-symbol-body, .api-member-description, .api-signature-block)
+  > :first-child {
+  margin-block-start: 0;
+}
+
+.md-typeset
+  .si-docs-api
+  :is(.api-symbol-body, .api-member-description, .api-signature-block)
+  > :last-child {
+  margin-block-end: 0;
+}
+
+.md-typeset .si-docs-api .api-metadata {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin-block: 0.6rem;
+}
+
+.md-typeset .si-docs-api .api-metadata dt {
+  font-weight: bold;
+}
+
+.md-typeset .si-docs-api .api-metadata :is(dt, dd) {
+  margin: 0;
+}
+
+.md-typeset .si-docs-api pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  font-size: 0.68rem;
+}
+
+.md-typeset .si-docs-api .api-symbol-body > .highlight:first-of-type {
+  margin-block: 0.6rem 0.8rem;
+}
+
+/* Compact 2-column member table (Name | Details). */
+.md-typeset .si-docs-api .api-table {
+  margin-block: 0.75rem;
+  margin-inline: calc(-1 * var(--api-card-pad-x));
+}
+
+/* Zensical adds these theme wrappers around the table. */
+/* stylelint-disable selector-class-pattern */
+.md-typeset .si-docs-api .api-table .md-typeset__scrollwrap {
+  margin: 0;
+  overflow: visible;
+}
+
+.md-typeset .si-docs-api .api-table .md-typeset__table {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+/* stylelint-enable selector-class-pattern */
+
+.md-typeset .si-docs-api .api-table table:not([class]) {
+  display: table;
+  table-layout: fixed;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.md-typeset .si-docs-api .api-table tbody :is(th, td) {
+  padding-block: 0.55rem;
+  border-block-start: 1px solid var(--api-border-color);
+  border-block-end: 0;
+}
+
+.md-typeset
+  .si-docs-api
+  .api-symbol-body
+  > .api-table:first-child
+  tbody
+  tr:first-child
+  :is(th, td) {
+  border-block-start: 0;
+}
+
+.md-typeset .si-docs-api .api-table col:first-child {
+  inline-size: 30%;
+}
+
+.md-typeset .si-docs-api .api-table th[scope='row'] {
+  padding-inline: var(--api-card-pad-x) 0.5rem;
+  font-weight: normal;
+}
+
+.md-typeset .si-docs-api .api-table td {
+  padding-inline: 0.5rem var(--api-card-pad-x);
+}
+
+.md-typeset .si-docs-api .api-member-source-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--md-default-fg-color--lighter);
+  opacity: 0;
+  transition:
+    color 0.25s,
+    opacity 125ms;
+}
+
+.md-typeset .si-docs-api .api-member-source-link svg {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+}
+
+@media print {
+  .md-typeset .si-docs-api .api-member-source-link {
+    display: none;
+  }
+}
+
+.md-typeset .si-docs-api .api-table th:hover .headerlink,
+.md-typeset .si-docs-api .api-table th .headerlink:focus-visible,
+.md-typeset .si-docs-api .api-table th:hover .api-member-source-link,
+.md-typeset .si-docs-api .api-table th .api-member-source-link:focus-visible,
+.md-typeset .si-docs-api .api-table tr:target th .api-member-source-link {
+  opacity: 1;
+}
+
+.md-typeset .si-docs-api .api-member-source-link:hover,
+.md-typeset .si-docs-api .api-member-source-link:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .si-docs-api .api-member-name-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.md-typeset .si-docs-api .api-member-name-row .headerlink {
+  margin-inline-start: 0;
+}
+
+.md-typeset .si-docs-api .api-member-name {
+  padding: 0;
+  background-color: transparent;
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.md-typeset .si-docs-api .api-optional {
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-weight: 400;
+}
+
+.md-typeset .si-docs-api .api-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-block-start: 0.25rem;
+}
+
+.md-typeset .si-docs-api .api-badge {
+  padding-block: 0.05rem;
+  padding-inline: 6px;
+  border-radius: 2px;
+  background-color: var(--si-sys-color-background-2, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-primary, var(--md-default-fg-color));
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: capitalize;
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='input'],
+.md-typeset .si-docs-api .api-badge[data-badge='member'] {
+  background-color: var(--si-sys-color-background-information-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-information, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='output'] {
+  background-color: var(--si-sys-color-background-success-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-success, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='property'] {
+  background-color: var(--si-sys-color-background-warning-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-warning, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='method'] {
+  background-color: var(--si-sys-color-background-critical-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-critical, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='accessor'],
+.md-typeset .si-docs-api .api-badge[data-badge='index-signature'] {
+  background-color: var(--si-sys-color-background-caution-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-caution, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='constructor'] {
+  background-color: var(--si-sys-color-background-neutral, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-on-neutral, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='required'] {
+  background-color: var(--si-sys-color-background-accent, var(--md-typeset-a-color));
+  color: var(--si-sys-color-text-on-accent, var(--md-default-bg-color));
+}
+
+.md-typeset .si-docs-api .api-badge[data-badge='deprecated'] {
+  background-color: var(--si-sys-color-background-danger-subtle, var(--md-code-bg-color));
+  color: var(--si-sys-color-text-danger, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-member-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+  margin-block-end: 0.35rem;
+}
+
+.md-typeset .si-docs-api .api-member-meta:last-child {
+  margin-block-end: 0;
+}
+
+.md-typeset .si-docs-api :is(.api-member-type, .api-member-default) code {
+  font-size: 0.6rem;
+}
+
+/* Disable the theme's row hover highlight. */
+.md-typeset .si-docs-api .api-table table:not([class]) tbody tr:hover {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.md-typeset .si-docs-api .api-member-default {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+}
+
+.md-typeset .si-docs-api .api-default-label {
+  font-weight: 600;
+}
+
+.md-typeset .si-docs-api .api-member-origin {
+  margin-block-start: 0.3rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+}
+
+/* Code blocks scroll inside their cell instead of widening the column. */
+.md-typeset .si-docs-api td pre {
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
+/* Callable signatures, parameters, and return summaries. */
+.md-typeset .si-docs-api .api-signature-block {
+  margin-block: 0.35rem 0;
+}
+
+.md-typeset .si-docs-api .api-member-signature + .api-member-signature {
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--api-border-color);
+}
+
+.md-typeset .si-docs-api .api-params {
+  margin-block: 0.4rem 0;
+  font-size: 0.76rem;
+}
+
+.md-typeset .si-docs-api .api-params > strong {
+  display: block;
+  margin-block-end: 0.2rem;
+  color: var(--md-default-fg-color--light, var(--md-default-fg-color));
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.md-typeset .si-docs-api .api-params ul,
+.md-typeset .si-docs-api .api-params li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .si-docs-api .api-params li:not(:last-child) {
+  margin-block-end: 0.25rem;
+}
+
+.md-typeset .si-docs-api .api-params .api-member-meta {
+  gap: 0.15rem 0.35rem;
+  margin-block-end: 0.15rem;
+}
+
+.md-typeset .si-docs-api .api-params .api-member-name {
+  font-size: inherit;
+}
+
+.md-typeset .si-docs-api .api-returns {
+  margin-block: 0.4rem 0;
+  font-size: 0.78rem;
+}
+
+/* Responsive stacking: table rows stack vertically flush to the card edges below 640px. */
+@media (max-width: 639.98px) {
+  .md-typeset .si-docs-api .api-table table:not([class]) {
+    display: block;
+  }
+
+  .md-typeset .si-docs-api .api-table colgroup {
+    display: none;
+  }
+
+  .md-typeset .si-docs-api .api-table tbody {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .md-typeset .si-docs-api .api-table tbody tr {
+    display: block;
+    padding-block: 0.6rem;
+    border-block-start: 1px solid var(--api-border-color);
+  }
+
+  .md-typeset .si-docs-api .api-symbol-body > .api-table:first-child tbody tr:first-child {
+    border-block-start: 0;
+  }
+
+  .md-typeset .si-docs-api .api-table tbody :is(th, td) {
+    display: block;
+    inline-size: 100%;
+    padding-block: 0;
+    padding-inline: var(--api-card-pad-x);
+    border: 0;
+  }
+
+  .md-typeset .si-docs-api .api-table th[scope='row'] {
+    margin-block-end: 0.35rem;
+  }
+}
+
+.icon-large {
+  font-size: 1.5rem;
+  color: var(--md-default-fg-color);
+}

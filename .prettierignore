@@ -13,11 +13,16 @@ api-goldens
 mkdocs.yml
 docs/**/dynamic-forms.md
 
-# Formatting not possible because of extra MkDocs syntax
-docs/_custom_theme/partials/toc.html
+# Markdown Jinja templates (prettier-plugin-jinja-template targets HTML only)
+**/*.md.jinja
 
 # Ignore test files in schematics
 **/schematics/**/files/**
+
+# Generated test snapshots and fixtures of the API docs tooling
+projects/angular-api-docs-extractor/**/__snapshots__
+projects/angular-api-docs-zensical/tests/goldens
+projects/angular-api-docs-zensical/tests/inputs
 
 # Intentionally ignored files
 .agents/skills/gh-stack

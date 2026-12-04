@@ -15,6 +15,7 @@ import {
   inject,
   Injector,
   input,
+  InputSignalWithTransform,
   isSignal,
   OnChanges,
   output,
@@ -52,6 +53,29 @@ import {
   WidgetInstance
 } from '../../model/widgets.model';
 import { setupWidgetInstance } from '../../widget-loader';
+
+type InputValueType<T> =
+  T extends InputSignalWithTransform<infer _T, infer TransformT> ? TransformT : never;
+
+type DashboardCardInputKeys = {
+  [
+    K in keyof SiDashboardCardComponent
+  ]: SiDashboardCardComponent[K] extends InputSignalWithTransform<infer _T, infer _TransformT>
+    ? K
+    : never;
+}[keyof SiDashboardCardComponent];
+
+/**
+ * Exhaustive input contract for {@link SiDashboardCardComponent} (including
+ * inherited inputs and models from `SiCardComponent` and `SiCardBaseDirective`).
+ *
+ * Every input must either be wired in `cardInputs` or explicitly set to `null`
+ * (with a comment explaining why it is omitted). Adding a new input/model to
+ * `SiDashboardCardComponent` or leaving a removed key here fails compilation.
+ */
+type DashboardCardBoundInputs = {
+  [K in DashboardCardInputKeys]: InputValueType<SiDashboardCardComponent[K]> | null;
+};
 
 @Component({
   selector: 'si-widget-host',
@@ -230,6 +254,32 @@ export class SiWidgetHostComponent implements AfterViewInit, OnChanges {
   protected readonly headingIconName = computed(() => {
     const icon = this.widgetConfig().headingIcon;
     return typeof icon === 'string' ? icon : icon && Object.keys(icon)[0];
+  });
+  protected readonly cardInputs = computed(() => {
+    const config = this.widgetConfig();
+    const image = config.image;
+    return {
+      heading: config.heading,
+      subHeading: config.subHeading,
+      imgSrc: !this.setupPending() ? image?.src : '',
+      imgAlt: image?.alt,
+      imgDir: image?.dir,
+      imgObjectFit: image?.objectFit,
+      imgObjectPosition: image?.objectPosition,
+      primaryActions: this.primaryActions(),
+      secondaryActions: this.secondaryActions(),
+      actionBarViewType: this.actionBarViewType(),
+      restoreText: this.labelRestore,
+      expandText: this.labelExpand,
+      enableExpandInteraction: config.expandable,
+      // Intentionally not wired:
+      // Widgets create their own action callbacks in WidgetInstance / WidgetConfigEvent.
+      actionParam: null,
+      // Action bar title/tooltip is handled internally by SiDashboardCardComponent for expand/restore.
+      actionBarTitle: null,
+      // Flexible dashboard owns toolbar/menubar visibility rather than per-widget configuration.
+      showMenubar: null
+    } satisfies DashboardCardBoundInputs;
   });
 
   private moveInProgress = false;

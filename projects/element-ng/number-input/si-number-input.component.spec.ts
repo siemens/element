@@ -181,6 +181,35 @@ describe('SiNumberInputComponent', () => {
       expect(decButton()).toBeDisabled();
     });
 
+    it('should allow to increment to a decimal upper limit', async () => {
+      // 0.2 + 0.1 = 0.30000000000000004, which is above max
+      step.set(0.1);
+      max.set(0.3);
+      value.set(0.2);
+      await fixture.whenStable();
+
+      expect(incButton()).toBeEnabled();
+      fakeClick('.inc');
+      expect(valueChangeSpy).toHaveBeenCalledWith(0.3);
+    });
+
+    it('should allow to step to the limits when the value is less than one step away', async () => {
+      max.set(10);
+      value.set(9.5);
+      await fixture.whenStable();
+
+      expect(incButton()).toBeEnabled();
+      fakeClick('.inc');
+      expect(valueChangeSpy).toHaveBeenLastCalledWith(10);
+
+      value.set(0.5);
+      await fixture.whenStable();
+
+      expect(decButton()).toBeEnabled();
+      fakeClick('.dec');
+      expect(valueChangeSpy).toHaveBeenLastCalledWith(0);
+    });
+
     it('should support lower custom limit', async () => {
       min.set(-200);
       value.set(-150);

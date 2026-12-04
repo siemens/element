@@ -11,6 +11,7 @@ import {
   SiMenuActionService,
   SiMenuFactoryComponent
 } from '@siemens/element-ng/menu';
+import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
 import { SiChatMessageActionDirective } from './si-chat-message-action.directive';
@@ -29,6 +30,7 @@ import { SiChatMessageActionDirective } from './si-chat-message-action.directive
     SiChatMessageActionDirective,
     SiIconComponent,
     SiMenuFactoryComponent,
+    SiTooltipDirective,
     SiTranslatePipe
   ],
   templateUrl: './si-chat-message-actions.component.html',

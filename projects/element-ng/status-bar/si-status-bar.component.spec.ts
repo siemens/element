@@ -60,6 +60,24 @@ describe('SiStatusBarComponent', () => {
     expect(spy).toHaveBeenCalledWith(items()[0]);
   });
 
+  it('should expose clickable items as buttons and invoke action on Space', async () => {
+    const spy = vi.fn();
+    items.set([
+      { title: 'Clickable', status: 'success', value: 200, action: spy },
+      { title: 'Static', status: 'danger', value: 404 }
+    ]);
+    await fixture.whenStable();
+
+    const [clickable, staticItem] = element.querySelectorAll<HTMLElement>('.status-item');
+    expect(clickable).toHaveAttribute('role', 'button');
+    expect(staticItem).not.toHaveAttribute('role');
+
+    const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+    clickable.dispatchEvent(space);
+    expect(space.defaultPrevented).toBe(true);
+    expect(spy).toHaveBeenCalledWith(items()[0]);
+  });
+
   it('shows an optional mute button', async () => {
     expect(element.querySelector('.mute-button')).not.toBeInTheDocument();
 
@@ -194,6 +212,24 @@ describe('SiStatusBarComponent', () => {
       await fixture.whenStable();
 
       expect(element.querySelector('.expanded')).not.toBeInTheDocument();
+    });
+
+    it('does not throw when leaving responsive mode before pending item update', () => {
+      const activeItems: StatusBarItem[] = [
+        { title: 'one', status: 'danger', value: 1 },
+        { title: 'two', status: 'warning', value: 2 },
+        { title: 'three', status: 'success', value: 3 }
+      ];
+      element.style.width = '100px';
+      items.set(activeItems);
+      fixture.detectChanges();
+
+      element.style.width = '2000px';
+      items.set([...activeItems]);
+      fixture.detectChanges();
+
+      expect(() => vi.advanceTimersByTime(200)).not.toThrow();
+      expect(element.querySelector('.responsive')).not.toBeInTheDocument();
     });
   });
 });

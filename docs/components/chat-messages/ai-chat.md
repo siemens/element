@@ -99,11 +99,19 @@ layout does not provide one.
 
 ### Welcome screen
 
-The built-in [AI welcome screen](ai-welcome-screen.md) appears when `messages` is explicitly an
-empty array (`[]`) and `loading` is `false`. Leaving `messages` undefined does not show it.
+By default, the built-in [AI welcome screen](ai-welcome-screen.md) appears when there are no
+messages and `loading` is `false`.
 
 The example starts with a conversation. Use **Clear messages** in the chat input to see the
 welcome screen.
+
+Set `[hideWelcomeScreen]="true"` to disable the welcome screen.
+
+```html
+<si-ai-chat [messages]="messages()" [hideWelcomeScreen]="true">
+  <si-chat-input (send)="onMessageSent($event)" />
+</si-ai-chat>
+```
 
 ### Activity messages and traces
 
@@ -138,6 +146,6 @@ message ends that automatic expansion; an AI response alone does not.
 Setting `[autoExpand]="false"` changes the default, not the overrides. For example, if the latest
 activity has visible output, `autoExpandOutputs: true` can still expand it automatically.
 
-<si-docs-api component="SiAiChatComponent"></si-docs-api>
+[[ api('SiAiChatComponent') ]]
 
-<si-docs-types></si-docs-types>
+[[ api_types() ]]

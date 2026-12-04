@@ -1,0 +1,14 @@
+{# Linked from a category index. generate-pages writes the Markdown shell;
+   the API macros expand to placeholder tags filled when Zensical builds the site. -#}
+---
+search:
+  boost: 0.25
+---
+
+# {{ page.title }}
+
+{% if page.category == 'types' %}## TypeScript declaration
+
+[[ api_type({{ page.name|tojson }}, package={{ page.importPath|tojson }}) ]]{% else %}[[ api({{ page.name|tojson }}, package={{ page.importPath|tojson }}, no_heading=True) ]]{% endif %}
+
+[[ api_types() ]]

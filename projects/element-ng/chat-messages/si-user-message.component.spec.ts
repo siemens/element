@@ -6,6 +6,7 @@ import { Component, DebugElement, inputBinding, signal, WritableSignal } from '@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MenuItemAction } from '@siemens/element-ng/menu';
+import { page, userEvent } from 'vitest/browser';
 
 import { Attachment } from './si-attachment-list.component';
 import { SiUserMessageComponent as TestComponent } from './si-user-message.component';
@@ -85,6 +86,23 @@ describe('SiUserMessageComponent', () => {
     const actionButtons = fixture.nativeElement.querySelectorAll('[siChatMessageAction] button');
     expect(actionButtons).toHaveLength(1);
     expect(actionButtons[0]).toHaveAttribute('aria-label', 'Edit');
+  });
+
+  it('should reveal a focused action button when showing its tooltip', async () => {
+    fixture.nativeElement.style.pointerEvents = 'none';
+    actions.set([{ type: 'action', label: 'Edit', icon: 'element-edit', action: () => {} }]);
+    await fixture.whenStable();
+
+    const actionGroup = fixture.nativeElement.querySelector('.user-message-actions') as HTMLElement;
+
+    expect(getComputedStyle(actionGroup).opacity).toBe('0');
+
+    await userEvent.tab();
+    await fixture.whenStable();
+
+    await expect.element(page.getByRole('button', { name: 'Edit' })).toHaveFocus();
+    expect(getComputedStyle(actionGroup).opacity).toBe('1');
+    await expect.element(page.getByRole('tooltip', { name: 'Edit' })).toBeInTheDocument();
   });
 
   it('should not render action buttons when no actions and no secondary actions', async () => {

@@ -73,11 +73,11 @@ export class SiPaginationComponent {
   });
 
   protected readonly prevDisabled = computed(
-    () => this.calculatedTotalPages() <= 0 || this.currentPage() === 1
+    () => this.calculatedTotalPages() <= 0 || this.currentPage() <= 1
   );
 
   protected readonly nextDisabled = computed(
-    () => this.calculatedTotalPages() <= 0 || this.currentPage() === this.calculatedTotalPages()
+    () => this.calculatedTotalPages() <= 0 || this.currentPage() >= this.calculatedTotalPages()
   );
 
   protected readonly pageButtons = computed(() => {
@@ -120,7 +120,8 @@ export class SiPaginationComponent {
   protected readonly icons = addIcons({ elementLeft3, elementRight3 });
 
   protected direction(event: Event, delta: number): void {
-    this.setPage(event, this.currentPage() + delta);
+    const page = Math.min(Math.max(this.currentPage() + delta, 1), this.calculatedTotalPages());
+    this.setPage(event, page);
   }
 
   protected setPage(event: Event, page: number): void {

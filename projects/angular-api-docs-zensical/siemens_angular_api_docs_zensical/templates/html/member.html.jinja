@@ -1,0 +1,13 @@
+{# ApiRenderer uses this instead of html/symbol.html.jinja when the embed selects a
+   single member (for example, WidgetComponent.heading), not the whole symbol. #}
+{% import 'html/macros.html.jinja' as layout with context %}
+<section
+  class="si-docs-api no-copy"
+  {% if mode == 'api' %}markdown="1"{% endif %}
+  data-api-symbol="{{ symbol.id }}"
+  data-api-mode="{{ mode }}"
+  data-api-source="{{ source }}"
+  data-api-member="{{ member_id }}"
+>
+  {% if view.rows %}{{ layout.member_table(view.rows, symbol.name ~ ' members', local) }}{% endif %}
+</section>

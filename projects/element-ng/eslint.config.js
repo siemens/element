@@ -14,12 +14,11 @@ export default defineConfig(
       defaultValue: defaultValuePlugin
     },
     files: ['**/*.ts'],
-    ignores: ['**/test-helpers/*.ts'],
 
     languageOptions: {
       parserOptions: {
         project: [
-          'projects/element-ng/tsconfig.docs.json',
+          'projects/element-ng/tsconfig.lib.json',
           'projects/element-ng/tsconfig.spec.json',
           'projects/element-ng/tsconfig.schematics.json',
           'projects/element-ng/tsconfig.schematics.spec.json'
