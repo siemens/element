@@ -1,8 +1,10 @@
-{# Linked from the API reference root. Lists the API categories for one package
-   and includes its README when available. -#}
+{# Linked from the API reference root. Lists the secondary entry points for one
+   package, includes its README when available, and renders primary entry point
+   symbols when exported directly from the package root. -#}
 ---
 search:
   boost: 0.25
 ---
 
-{% include 'overview.md.jinja' -%}
+{% include 'overview.md.jinja' -%}{% if page.sections %}
+{% include 'sections.md.jinja' -%}{% endif %}

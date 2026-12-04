@@ -224,10 +224,13 @@ class ApiPageRenderer:
       if canonical is None:
         # Valid unpublished symbols are readable text in authored-only builds.
         return None
+      mode = target_symbol['referenceMode'] or 'api'
+      target_anchor = view_anchor(target_symbol, mode, target['anchor'])
+      if canonical == self.current_file_path:
+        return '#' + quote(target_anchor, safe='-_.~:')
       # Native rewrites HTML hrefs: use source-relative Markdown identities.
       directory = posixpath.dirname(self.current_file_path) or '.'
-      mode = 'type' if '/types/' in canonical else 'api'
-      return quote(posixpath.relpath(canonical, directory), safe='/-_.~') + '#' + quote(view_anchor(target_symbol, mode, target['anchor']), safe='-_.~:')
+      return quote(posixpath.relpath(canonical, directory), safe='/-_.~') + '#' + quote(target_anchor, safe='-_.~:')
 
     template = self.renderer.member_template if occurrence['member'] else self.renderer.template
     return _strip_template_indent(template.render(**occurrence, href=href))

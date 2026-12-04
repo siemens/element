@@ -181,7 +181,7 @@ def preprocess_api(html: str, data: dict, output: str, site_url: str, *, rendere
       # Zensical rewrites trailing-slash links to index.md after preprocessing.
       path = posixpath.relpath(_directory_url(canonical) + 'index.html',
                                posixpath.dirname(output.lstrip('/')) or '.')
-      mode = 'type' if '/types/' in canonical else 'api'
+      mode = symbol['referenceMode'] or 'api'
       anchor = view_anchor(symbol, mode, target['anchor'])
     return quote(path, safe='/-_.~') + '#' + quote(anchor, safe='-_.~:')
 

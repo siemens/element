@@ -1,0 +1,12 @@
+{# Included by entrypoint.md.jinja and package.md.jinja to render grouped API
+   sections for an entry point plus any cross-entry-point related types. -#}
+{% for section in page.sections %}
+{% set macro = 'api_type' if section.category == 'types' else 'api' %}
+
+## {{ section.title }}
+{% for name in section.symbols %}
+
+[[ {{ macro }}({{ name|tojson }}, package={{ page.title|tojson }}) ]]
+{% endfor %}{% endfor %}{% if page.sections %}
+
+[[ api_types() ]]{% endif %}

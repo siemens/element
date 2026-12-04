@@ -19,7 +19,7 @@ const extract = (config: string) =>
 
 let workDir: string;
 let documentation: ApiPresentation;
-let catalog: { referencePages: Pick<ReferencePlan, 'pages'> };
+let catalog: { referencePages: Pick<ReferencePlan, 'pages' | 'navigation'> };
 
 const readOutput = (file: string) => readFile(path.join(workDir, 'output', file), 'utf8');
 
@@ -61,18 +61,40 @@ it('documents a required signal input by its public alias and hides internal mem
 });
 
 it('documents a secondary entry point and adds its page to the reference catalog', () => {
-  const referencePath = 'reference/fixture/library/components/WidgetComponent.md';
+  const referencePath = 'reference/fixture/library/widgets.md';
 
   expect(documentation.symbols).toContainEqual(
     expect.objectContaining({
       name: 'WidgetComponent',
       importPath: '@fixture/library/widgets',
-      referencePath
+      referencePath,
+      referenceMode: 'api'
     })
   );
   expect(catalog.referencePages.pages).toContainEqual(
-    expect.objectContaining({ kind: 'symbol', path: referencePath, name: 'WidgetComponent' })
+    expect.objectContaining({
+      kind: 'entrypoint',
+      path: referencePath,
+      title: '@fixture/library/widgets',
+      sections: expect.arrayContaining([
+        expect.objectContaining({
+          category: 'components',
+          title: 'Components',
+          symbols: expect.arrayContaining(['WidgetComponent'])
+        })
+      ])
+    })
   );
+  expect(catalog.referencePages.navigation).toEqual([
+    { Overview: 'reference/index.md' },
+    {
+      '@fixture/library': [
+        { Overview: 'reference/fixture/library/index.md' },
+        { menu: 'reference/fixture/library/menu.md' },
+        { widgets: 'reference/fixture/library/widgets.md' }
+      ]
+    }
+  ]);
 });
 
 it('displays public names while linking aliased types to their own declarations', () => {
@@ -105,14 +127,25 @@ it.each([
   { name: 'WidgetSettingsService', providedInRoot: false },
   { name: 'WidgetStateService', providedInRoot: true }
 ])('documents provider scope for $name', ({ name, providedInRoot }) => {
-  const referencePath = `reference/fixture/library/injectables/${name}.md`;
+  const referencePath = 'reference/fixture/library/widgets.md';
 
   expect(documentation.symbols.find(symbol => symbol.name === name)).toMatchObject({
     referencePath,
+    referenceMode: 'api',
     metadata: providedInRoot ? [{ label: 'Provided in', value: 'root' }] : []
   });
   expect(catalog.referencePages.pages).toContainEqual(
-    expect.objectContaining({ kind: 'symbol', category: 'injectables', path: referencePath, name })
+    expect.objectContaining({
+      kind: 'entrypoint',
+      path: referencePath,
+      sections: expect.arrayContaining([
+        expect.objectContaining({
+          category: 'injectables',
+          title: 'Services',
+          symbols: expect.arrayContaining([name])
+        })
+      ])
+    })
   );
 });
 

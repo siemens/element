@@ -17,24 +17,32 @@ export interface ReferenceEntry {
   href: string;
 }
 
+export interface EntryPointSection {
+  category: Category;
+  title: string;
+  /** Raw symbol names for this entry point; the renderer must escape them. */
+  symbols: string[];
+}
+
+export type ReferenceMode = 'api' | 'type';
+
 type ReferencePage =
   | {
-      kind: 'symbol';
+      kind: 'entrypoint';
       path: string;
       title: string;
-      /** Raw attribute values; the renderer must HTML-escape them. */
-      name: string;
-      importPath: string;
-      category: Category;
+      sections: EntryPointSection[];
     }
   | {
-      kind: 'category';
+      kind: 'package';
       path: string;
       title: string;
-      groups: { letter: string; entries: ReferenceEntry[] }[];
+      entries: ReferenceEntry[];
+      readme: string;
+      sections: EntryPointSection[];
     }
   | {
-      kind: 'package' | 'root';
+      kind: 'root';
       path: string;
       title: string;
       entries: ReferenceEntry[];
@@ -43,15 +51,13 @@ type ReferencePage =
 
 export interface ReferencePlan {
   referencePaths: Record<string, string>;
+  referenceModes: Record<string, ReferenceMode>;
   pages: ReferencePage[];
   navigation: ReferenceNavigation[];
 }
 interface ReferenceNavigation {
   [label: string]: string | ReferenceNavigation[];
 }
-type DraftPage =
-  | Exclude<ReferencePage, { kind: 'category' }>
-  | { kind: 'category'; path: string; title: string; entries: ReferenceEntry[] };
 const relativeHref = (page: string, target: string): string =>
   './' + path.posix.relative(path.posix.dirname(page), target);
 const packageNameOf = (name: string): string =>
@@ -59,7 +65,8 @@ const packageNameOf = (name: string): string =>
     .split('/')
     .slice(0, name.startsWith('@') ? 2 : 1)
     .join('/');
-const title = (category: Category): string => category[0].toUpperCase() + category.slice(1);
+const sectionTitle = (category: Category): string =>
+  category === 'injectables' ? 'Services' : category[0].toUpperCase() + category.slice(1);
 const isExportAlias = (entry: ApiEntry): boolean => entry.exportAlias === true;
 const isTypeOnlyClass = (entry: ApiEntry): boolean =>
   entry.typeOnlyExport === true &&
@@ -175,23 +182,45 @@ export function prepareReferencePlan(
       return [manifest.name, directory] as const;
     })
   );
-  const pages: DraftPage[] = [];
+  const pages: ReferencePage[] = [];
   const referencePaths: Record<string, string> = {};
-  const pageIndexes = new Map<string, number>();
-  const addPage = (page: DraftPage): void => {
-    const index = pageIndexes.get(page.path);
-    if (index !== undefined) pages[index] = page;
-    else {
-      pageIndexes.set(page.path, pages.length);
-      pages.push(page);
-    }
-  };
+  const referenceModes: Record<string, ReferenceMode> = {};
   const packageNames = [
     ...new Set([
       ...documentation.entryPoints.map(entry => packageNameOf(entry.packageName)),
       ...documentation.entries.filter(entry => !entry.related).map(entry => entry.packageName)
     ])
   ];
+  const buildSections = (
+    entries: ApiEntry[],
+    parentIds: Map<ApiEntry, string>,
+    filePath: string
+  ): EntryPointSection[] => {
+    const assigned = new Set<string>();
+    const sections: EntryPointSection[] = [];
+    for (const category of categories) {
+      const matched = entries
+        .filter(entry => categoryOf(entry) === category)
+        .sort(
+          (a, b) =>
+            (category === 'types' ? typeOrder(a) - typeOrder(b) : 0) || compareText(a.name, b.name)
+        );
+      const symbols: string[] = [];
+      const mode: ReferenceMode = category === 'types' ? 'type' : 'api';
+      for (const entry of matched) {
+        const parentId = parentIds.get(entry)!;
+        if (assigned.has(parentId)) continue;
+        assigned.add(parentId);
+        referencePaths[parentId] = filePath;
+        referenceModes[parentId] = mode;
+        symbols.push(entry.name);
+      }
+      if (symbols.length) {
+        sections.push({ category, title: sectionTitle(category), symbols });
+      }
+    }
+    return sections;
+  };
   const packageLinks: ReferenceEntry[] = [];
   for (const packageName of packageNames) {
     const packageDir = packageName.replace(/^@/, '') + '/';
@@ -205,89 +234,39 @@ export function prepareReferencePlan(
       });
       if (variants.length) unique.set(entry.id, variants);
     }
-    // Deduplicate barrel reexports first, then replace merged type/value parents
-    // with their declaration facets. Every facet contributes a descriptor, but
-    // overview entries retain only the first kind-sorted occurrence.
     const packageEntries = [...unique.values()].flat();
     const parentIds = new Map(
       [...unique].flatMap(([id, variants]) => variants.map(variant => [variant, id] as const))
     );
-    const categoryLinks: ReferenceEntry[] = [];
-    for (const category of categories) {
-      const entries = packageEntries
-        .filter(entry => categoryOf(entry) === category)
-        .sort(
-          (a, b) =>
-            (category === 'types' ? typeOrder(a) - typeOrder(b) : 0) || compareText(a.name, b.name)
-        );
-      if (!entries.length) continue;
-      const labels = new Set<string>();
-      const names = new Map(
-        [...Map.groupBy(entries, entry => entry.name)].map(([name, variants]) => [
-          name,
-          {
-            duplicate: new Set(variants.map(entry => parentIds.get(entry))).size > 1,
-            // The primary barrel keeps the stable public URL. Without one,
-            // choose an entry point independently of extraction order.
-            canonicalImportPath: variants
-              .map(entry => entry.importPath)
-              .sort(
-                (a, b) => Number(b === packageName) - Number(a === packageName) || compareText(a, b)
-              )[0]
-          }
-        ])
-      );
-      const listedEntries: ReferenceEntry[] = [];
-      for (const entry of entries) {
-        const { duplicate, canonicalImportPath } = names.get(entry.name)!;
-        const suffix = duplicate
-          ? entry.importPath.slice(packageName.length).replace(/^\//, '') || 'primary'
-          : '';
-        const qualifier =
-          duplicate && entry.importPath !== canonicalImportPath ? `_entrypoints/${suffix}/` : '';
-        const filePath = `${base}${category}/${qualifier}${entry.name}.md`;
-        // Preserve the legacy deterministic last-category choice for merged symbols.
-        referencePaths[parentIds.get(entry)!] = filePath;
-        const typeName =
-          category === 'types'
-            ? 'Type'
-            : category === 'injectables'
-              ? 'Service'
-              : title(category).slice(0, -1);
-        addPage({
-          kind: 'symbol',
-          path: filePath,
-          title: `${entry.name}${entry.name.includes(typeName) ? '' : ' ' + typeName} documentation`,
-          name: entry.name,
-          importPath: entry.importPath,
-          category
-        });
-        const label = duplicate ? `${entry.name} (${suffix})` : entry.name;
-        if (!labels.has(label)) {
-          labels.add(label);
-          listedEntries.push({
-            name: entry.name,
-            path: filePath,
-            label,
-            href: relativeHref(`${base}${category}/index.md`, filePath)
-          });
-        }
-      }
-      const overviewPath = `${base}${category}/index.md`;
-      addPage({
-        kind: 'category',
-        path: overviewPath,
-        title: `${title(category)} in ${packageName}`,
-        entries: listedEntries
+    const byEntryPoint = Map.groupBy(packageEntries, entry => entry.importPath);
+    const overviewPath = `${base}index.md`;
+    const primarySections = buildSections(
+      byEntryPoint.get(packageName) ?? [],
+      parentIds,
+      overviewPath
+    );
+    const secondaryImportPaths = [...byEntryPoint.keys()]
+      .filter(importPath => importPath !== packageName)
+      .sort(compareText);
+    const entryPointLinks: ReferenceEntry[] = [];
+    for (const importPath of secondaryImportPaths) {
+      const suffix = importPath.slice(packageName.length).replace(/^\//, '');
+      const filePath = `${base}${suffix}.md`;
+      const sections = buildSections(byEntryPoint.get(importPath) ?? [], parentIds, filePath);
+      if (!sections.length) continue;
+      pages.push({
+        kind: 'entrypoint',
+        path: filePath,
+        title: importPath,
+        sections
       });
-      categoryLinks.push({
-        name: title(category),
-        path: overviewPath,
-        label: title(category),
-        href: relativeHref(`${base}index.md`, overviewPath)
+      entryPointLinks.push({
+        name: importPath,
+        path: filePath,
+        label: suffix,
+        href: relativeHref(overviewPath, filePath)
       });
     }
-    const overviewPath = `${base}index.md`;
     const directory = packageDirectories.get(packageName);
     if (!directory) throw new Error(`Documentation package is not configured: ${packageName}`);
     const readme = prepareReadme(
@@ -296,12 +275,13 @@ export function prepareReferencePlan(
       root,
       sourceBase
     );
-    addPage({
+    pages.push({
       kind: 'package',
       path: overviewPath,
       title: packageName,
-      entries: categoryLinks,
-      readme
+      entries: entryPointLinks,
+      readme,
+      sections: primarySections
     });
     packageLinks.push({
       name: packageName,
@@ -317,7 +297,7 @@ export function prepareReferencePlan(
       root,
       sourceBase
     );
-    addPage({
+    pages.push({
       kind: 'root',
       path: `${relativeDir}/index.md`,
       title: 'Documented packages',
@@ -326,31 +306,20 @@ export function prepareReferencePlan(
     });
   }
   const byPath = new Map(pages.map(page => [page.path, page]));
-  const navigationOf = (page: DraftPage): ReferenceNavigation[] => {
-    if (page.kind === 'symbol') throw new Error('Symbol cannot own reference navigation.');
+  const navigationOf = (page: ReferencePage): ReferenceNavigation[] => {
+    if (page.kind === 'entrypoint') throw new Error('Entry point cannot own reference navigation.');
     return [
       { Overview: page.path },
       ...page.entries.map(entry => ({
-        [entry.label]: page.kind === 'category' ? entry.path : navigationOf(byPath.get(entry.path)!)
+        [entry.label]: page.kind === 'package' ? entry.path : navigationOf(byPath.get(entry.path)!)
       }))
     ];
   };
   const navigation = navigationOf(byPath.get(`${relativeDir}/index.md`)!);
   return {
-    pages: pages.map(page => {
-      if (page.kind !== 'category') return page;
-      const letters = [...new Set(page.entries.map(entry => entry.name[0].toUpperCase()))].sort();
-      return {
-        kind: page.kind,
-        path: page.path,
-        title: page.title,
-        groups: letters.map(letter => ({
-          letter: letters.length > 1 ? letter : '',
-          entries: page.entries.filter(entry => entry.name[0].toUpperCase() === letter)
-        }))
-      };
-    }),
+    pages,
     referencePaths,
+    referenceModes,
     navigation
   };
 }
