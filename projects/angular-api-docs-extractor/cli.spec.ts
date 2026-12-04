@@ -165,6 +165,12 @@ it('prefers host-directive binding docs and defaults over re-exposed class prope
   );
 });
 
+it('normalizes undecorated class declarations to class', () => {
+  const event = documentation.symbols.find(symbol => symbol.name === 'WidgetChangeEvent')!;
+
+  expect(event.type.declaration.map(part => part.text).join('')).toBe('class WidgetChangeEvent');
+});
+
 it('reports a missing package without replacing either previously generated file', async () => {
   const files = ['api-documentation.json', 'api-reference-pages.json'];
   const before = await Promise.all(files.map(readOutput));
