@@ -5,6 +5,7 @@ import {
   inject,
   Injectable,
   input,
+  OnInit,
   output,
   Service
 } from '@angular/core';
@@ -99,8 +100,10 @@ export class WidgetHostDirective {
     }
   ]
 })
-export class WidgetComponent {
+export class WidgetComponent implements OnInit {
   private readonly host = inject(WidgetHostDirective);
+
+  ngOnInit(): void {}
 
   /**
    * Heading displayed above the widget.

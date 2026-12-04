@@ -58,6 +58,8 @@ it('documents a required signal input by its public alias and hides internal mem
     })
   );
   expect(widget.api.rows.map(row => row.name)).not.toContain('internalState');
+  expect(widget.api.rows.map(row => row.name)).not.toContain('ngOnInit');
+  expect(widget.api.declaration.map(part => part.text).join('')).not.toContain('OnInit');
 });
 
 it('documents a secondary entry point and adds its page to the reference catalog', () => {
