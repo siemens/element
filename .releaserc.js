@@ -60,6 +60,8 @@ export default {
       '@semantic-release/exec',
       {
         verifyConditionsCmd: 'pnpm publish --recursive --no-git-checks --dry-run',
+        prepareCmd:
+          'uv version --package siemens-angular-api-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
         publishCmd:
           'pnpm publish --recursive --no-git-checks ${nextRelease.channel ? "--tag " + nextRelease.channel : ""}'
       }
@@ -70,7 +72,13 @@ export default {
           [
             '@semantic-release/git',
             {
-              assets: ['CHANGELOG.md', 'package.json', 'projects/*/package.json'],
+              assets: [
+                'CHANGELOG.md',
+                'package.json',
+                'projects/*/package.json',
+                'projects/angular-api-docs-zensical/pyproject.toml',
+                'uv.lock'
+              ],
               message: 'chore(release): ${nextRelease.version}'
             }
           ]
