@@ -338,7 +338,7 @@ export const prepareView = (
         ...(constantDefault !== null ? [fragment('code', ' = ' + constantDefault)] : [])
       ]
     : [
-        fragment('code', entry.kind + ' ' + entry.name),
+        fragment('code', entry.kind.replace(/^undecorated_/, '') + ' ' + entry.name),
         ...genericFragments(context, entry.generics ?? [], scope)
       ];
   for (const kind of ['extends', 'implements'] as const) {
