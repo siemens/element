@@ -1,0 +1,66 @@
+<div class="d-flex align-items-center gap-4">
+  <label for="workspace-width" class="form-label mb-0 text-nowrap">Workspace width</label>
+  <input
+    id="workspace-width"
+    type="range"
+    class="form-range"
+    min="30"
+    max="100"
+    [value]="workspaceWidth()"
+    (input)="workspaceWidth.set(+$any($event.target).value)"
+  />
+</div>
+
+<div class="flex-grow-1 background-0 border rounded-2 p-5" [style.inline-size.%]="workspaceWidth()">
+  <div class="d-flex justify-content-center" (siResizeObserver)="onResize($event)">
+    <si-toolbar aria-label="Editor toolbar">
+      @for (group of layout().visibleGroups; track group.label) {
+        <si-toolbar-group #sectionGroup [attr.aria-label]="group.label">
+          @for (action of group.actions; track action.id) {
+            <button
+              type="button"
+              class="btn btn-icon btn-tertiary-ghost"
+              ngToolbarWidget
+              [value]="action.id"
+              [attr.aria-label]="action.label"
+              [siTooltip]="action.label"
+              (click)="runAction(action)"
+            >
+              <si-icon class="icon" [icon]="action.icon" />
+            </button>
+          }
+        </si-toolbar-group>
+      }
+      @if (layout().overflowGroups.length) {
+        <si-toolbar-group #overflowGroup aria-label="More actions">
+          <button
+            type="button"
+            class="btn btn-icon btn-tertiary-ghost"
+            ngToolbarWidget
+            value="overflow"
+            aria-label="More actions"
+            siTooltip="More actions"
+            [cdkMenuTriggerFor]="overflowMenu"
+          >
+            <si-icon class="icon" [icon]="icons.elementOptions" />
+          </button>
+        </si-toolbar-group>
+      }
+    </si-toolbar>
+  </div>
+</div>
+
+<ng-template #overflowMenu>
+  <si-menu>
+    @for (group of layout().overflowGroups; track group.label; let first = $first) {
+      @if (!first) {
+        <si-menu-divider />
+      }
+      @for (action of group.actions; track action.id) {
+        <si-menu-item [icon]="action.icon" (triggered)="runAction(action)">
+          {{ action.label }}
+        </si-menu-item>
+      }
+    }
+  </si-menu>
+</ng-template>
