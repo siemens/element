@@ -6,8 +6,6 @@
   {% if mode == 'api' %}markdown="1"{% endif %}
   data-api-symbol="{{ symbol.id }}"
   data-api-mode="{{ mode }}"
-  data-api-source="{{ source }}"
-  data-api-member="{{ member_id }}"
 >
   {% if view.rows %}{{ layout.member_table(view.rows, symbol.name ~ ' members', local) }}{% endif %}
 </section>

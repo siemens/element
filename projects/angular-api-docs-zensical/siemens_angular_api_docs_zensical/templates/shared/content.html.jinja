@@ -1,13 +1,12 @@
-{# Shared inline and content macros used by both browser HTML templates
-   (html/) and llmstxt Markdown export templates (llmstxt/). #}
+{# Shared inline and content macros for HTML API templates. #}
 {# Keep links such as #t:SomeComponent working when the page already shows that
    component in an API card. Add a second link target, not a second card. #}
 {% macro type_target(anchor, block=false) -%}
   {% if anchor in type_targets %}
     {% if block %}
-      <div id="{{ type_targets[anchor] }}" data-api-type-target-for="{{ anchor }}"></div>
+      <div id="{{ type_targets[anchor] }}"></div>
     {% else %}
-      <span id="{{ type_targets[anchor] }}" data-api-type-target-for="{{ anchor }}"></span>
+      <span id="{{ type_targets[anchor] }}"></span>
     {% endif %}
   {% endif %}
 {%- endmacro %}
@@ -52,25 +51,12 @@
   {%- endfor -%}
 {%- endmacro %}
 
-{# Used in member rows and the Markdown export. A default like DEFAULT_TITLE
-   stays in code style even when it links to the constant's docs. #}
+{# Used in member rows. A default like DEFAULT_TITLE stays in code style even
+   when it links to the constant's docs. #}
 {% macro default_value(row, local) -%}
   {% if row.default is not none %}
     <code
       >{% if row.defaultLink is defined %}{{ fragments([row.defaultLink], local, false) }}{% else %}{{ row.default }}{% endif %}</code
     >
   {% endif %}
-{%- endmacro %}
-
-{# Used for doc comments in llmstxt Markdown export, where code blocks stay plain pre/code. #}
-{% macro blocks(items, local) -%}
-  {%- for block in items -%}
-    {%- if block.kind == 'code' -%}
-      {%- set code = block.parts | map(attribute='text') | join -%}
-      {%- set language = block.language | default(none) -%}
-      <pre><code {% if language %}class="language-{{ language }}"{% endif %}>{{ code }}</code></pre>
-    {%- else -%}
-      <p>{{ fragments(block.parts, local) }}</p>
-    {%- endif -%}
-  {%- endfor -%}
 {%- endmacro %}
