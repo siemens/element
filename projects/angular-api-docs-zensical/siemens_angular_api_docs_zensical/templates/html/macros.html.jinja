@@ -1,5 +1,4 @@
-{# Browser-only layout macros for html/symbol.html.jinja and html/member.html.jinja.
-   llmstxt export uses llmstxt/structured.html.jinja instead. #}
+{# Layout macros for html/symbol.html.jinja and html/member.html.jinja. #}
 {% import 'shared/content.html.jinja' as content with context %}
 {% import 'html/markdown.md.jinja' as md %}
 
@@ -29,11 +28,11 @@
               >{%- if 'rest' in param.badges -%}...{%- endif -%}{{- param.name -}}{%- if 'optional' in param.badges -%}
                 <span class="api-optional" aria-label="optional">?</span>
               {%- endif -%}</code
-            >{% if param.type %}
+            >{%- if param.type -%}
               <span class="api-member-type"
                 >: <code>{{ content.fragments(param.type, local, false) }}</code></span
               >
-            {% endif %}{% if param.default is not none %}
+            {%- endif -%}{% if param.default is not none %}
               <span class="api-member-default">
                 <span class="api-default-label">Default:</span>
                 {{ content.default_value(param, local) }}
@@ -56,7 +55,7 @@
       {{ content.type_target(signature.anchor) }}
       <pre
         class="api-signature"
-      ><code>{{ content.fragments(signature.label, local, false) }}</code></pre>
+      ><code class="language-ts">{{ content.fragments(signature.label, local, false) }}</code></pre>
       {{ blocks(signature.documentation, local) }}
       {% if signature.parameters %}{{ parameter_list(signature.parameters, local) }}{% endif %}
       {% if signature.returns %}
@@ -69,131 +68,117 @@
   {% endfor %}
 {% endmacro %}
 
-{# All members render as a single unified compact 2-column table (Name | Details). #}
+{# All members render as a single unified compact 2-column list (Name | Details). #}
 {% macro member_table(items, title, local) -%}
-  <div class="api-table" role="group" aria-label="{{ title }}">
-    <table aria-label="{{ title }}">
-      <colgroup>
-        <col />
-        <col />
-      </colgroup>
-      <thead>
-        <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Details</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in items %}
-          {% set notes = namespace(description=[], origins=[]) %}
-          {% for block in row.documentation %}
-            {% if block.kind == 'paragraph' and block.parts and block.parts[0].text in ('Inherited from ', 'Implements ') %}
-              {% set notes.origins = notes.origins + [block] %}
-            {% else %}
-              {% set notes.description = notes.description + [block] %}
+  <div class="api-table">
+    <ul class="api-member-list" role="list" aria-label="{{ title }}">
+      {% for row in items %}
+        {% set notes = namespace(description=[], origins=[]) %}
+        {% for block in row.documentation %}
+          {% if block.kind == 'paragraph' and block.parts and block.parts[0].text in ('Inherited from ', 'Implements ') %}
+            {% set notes.origins = notes.origins + [block] %}
+          {% else %}
+            {% set notes.description = notes.description + [block] %}
+          {% endif %}
+        {% endfor %}
+        {% set visible_badges = row.badges | reject('equalto', 'optional') | list %}
+        <li id="{{ row.anchor }}" class="api-member-row">
+          <div class="api-member-header">
+            {{ content.type_target(row.anchor) }}
+            <span class="api-member-name-row">
+              <code class="api-member-name"
+                >{{- row.name -}}{%- if 'optional' in row.badges -%}
+                  <span class="api-optional" aria-label="optional">?</span>
+                {%- endif -%}</code
+              ><a
+                class="headerlink"
+                href="#{{ row.anchor | urlencode }}"
+                title="Permanent link to {{ row.name }}"
+                >¶</a
+              >
+              {%- if row.sourceUrl -%}
+                <a
+                  class="api-member-source-link"
+                  href="{{ safe_url(row.sourceUrl) }}"
+                  title="Source for {{ row.name }}"
+                  aria-label="Source for {{ row.name }}"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M346 358c-3.07 0-6.14-1.17-8.49-3.51-4.69-4.69-4.69-12.28 0-16.97l81.51-81.51-81.51-81.51c-4.69-4.69-4.69-12.28 0-16.97 4.69-4.69 12.28-4.69 16.97 0l90 90c4.69 4.69 4.69 12.28 0 16.97l-90 90a11.96 11.96 0 0 1-8.49 3.51ZM166 358c-3.07 0-6.14-1.17-8.49-3.51l-90-90c-4.69-4.69-4.69-12.28 0-16.97l90-90c4.69-4.69 12.28-4.69 16.97 0 4.69 4.69 4.69 12.28 0 16.97L92.97 256l81.51 81.51c4.69 4.69 4.69 12.28 0 16.97a11.96 11.96 0 0 1-8.49 3.51ZM219.27 379.5c-1.24 0-2.51-.19-3.76-.61-6.29-2.07-9.72-8.86-7.64-15.15l73.46-223c2.07-6.29 8.86-9.72 15.15-7.64 6.29 2.07 9.72 8.86 7.64 15.15l-73.46 223c-1.66 5.05-6.36 8.25-11.4 8.25Z"
+                    /></svg
+                ></a>
+              {%- endif -%}
+            </span>
+            {% if visible_badges %}
+              <span class="api-badges">
+                {% for badge in visible_badges %}
+                  <span
+                    class="api-badge"
+                    data-badge="{{ badge | replace(' ', '-') | replace('_', '-') }}"
+                    >{{ badge | replace('_', ' ') }}</span
+                  >
+                {% endfor %}
+              </span>
             {% endif %}
-          {% endfor %}
-          {% set visible_badges = row.badges | reject('equalto', 'optional') | list %}
-          <tr id="{{ row.anchor }}">
-            <th scope="row">
-              {{ content.type_target(row.anchor) }}
-              <div class="api-member-name-row">
-                <code class="api-member-name"
-                  >{{- row.name -}}{%- if 'optional' in row.badges -%}
-                    <span class="api-optional" aria-label="optional">?</span>
-                  {%- endif -%}</code
-                ><a
-                  class="headerlink"
-                  href="#{{ row.anchor | urlencode }}"
-                  title="Permanent link to {{ row.name }}"
-                  >¶</a
-                >
-                {%- if row.sourceUrl -%}
-                  <a
-                    class="api-member-source-link"
-                    href="{{ safe_url(row.sourceUrl) }}"
-                    title="Source for {{ row.name }}"
-                    aria-label="Source for {{ row.name }}"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 512 512"
-                      aria-hidden="true"
-                      focusable="false"
+          </div>
+          <div class="api-member-details">
+            {% if row.signatures %}
+              {% if row.signatures | length > 1 and notes.description %}
+                <div class="api-member-description">{{ blocks(notes.description, local) }}</div>
+              {% endif %}
+              {% for signature in row.signatures %}
+                <div id="{{ signature.anchor }}" class="api-member-signature">
+                  {{ content.type_target(signature.anchor) }}
+                  <div class="api-member-meta">
+                    <span class="api-member-type"
+                      ><code
+                        >{{ content.fragments(callable_type(signature, row.name), local, false) }}</code
+                      ></span
                     >
-                      <path
-                        fill="currentColor"
-                        d="M346 358c-3.07 0-6.14-1.17-8.49-3.51-4.69-4.69-4.69-12.28 0-16.97l81.51-81.51-81.51-81.51c-4.69-4.69-4.69-12.28 0-16.97 4.69-4.69 12.28-4.69 16.97 0l90 90c4.69 4.69 4.69 12.28 0 16.97l-90 90a11.96 11.96 0 0 1-8.49 3.51ZM166 358c-3.07 0-6.14-1.17-8.49-3.51l-90-90c-4.69-4.69-4.69-12.28 0-16.97l90-90c4.69-4.69 12.28-4.69 16.97 0 4.69 4.69 4.69 12.28 0 16.97L92.97 256l81.51 81.51c4.69 4.69 4.69 12.28 0 16.97a11.96 11.96 0 0 1-8.49 3.51ZM219.27 379.5c-1.24 0-2.51-.19-3.76-.61-6.29-2.07-9.72-8.86-7.64-15.15l73.46-223c2.07-6.29 8.86-9.72 15.15-7.64 6.29 2.07 9.72 8.86 7.64 15.15l-73.46 223c-1.66 5.05-6.36 8.25-11.4 8.25Z"
-                      /></svg
-                  ></a>
-                {%- endif -%}
-              </div>
-              {% if visible_badges %}
-                <div class="api-badges">
-                  {% for badge in visible_badges %}
-                    <span
-                      class="api-badge"
-                      data-badge="{{ badge | replace(' ', '-') | replace('_', '-') }}"
-                      >{{ badge | replace('_', ' ') }}</span
-                    >
+                  </div>
+                  {% if row.signatures | length == 1 and notes.description %}
+                    <div class="api-member-description">{{ blocks(notes.description, local) }}</div>
+                  {% endif %}
+                  {% for block in signature.documentation %}
+                    {% if block not in row.documentation %}
+                      <div class="api-member-description">{{ blocks([block], local) }}</div>
+                    {% endif %}
                   {% endfor %}
+                  {% if signature.parameters %}{{ parameter_list(signature.parameters, local) }}{% endif %}
+                </div>
+              {% endfor %}
+            {% else %}
+              {% if row.type or row.default is not none %}
+                <div class="api-member-meta">
+                  {% if row.type %}
+                    <span class="api-member-type"
+                      ><code>{{ content.fragments(row.type, local, false) }}</code></span
+                    >
+                  {% endif %}
+                  {% if row.default is not none %}
+                    <span class="api-member-default">
+                      <span class="api-default-label">Default:</span>
+                      {{ content.default_value(row, local) }}
+                    </span>
+                  {% endif %}
                 </div>
               {% endif %}
-            </th>
-            <td>
-              {% if row.signatures %}
-                {% if row.signatures | length > 1 and notes.description %}
-                  <div class="api-member-description">{{ blocks(notes.description, local) }}</div>
-                {% endif %}
-                {% for signature in row.signatures %}
-                  <div id="{{ signature.anchor }}" class="api-member-signature">
-                    {{ content.type_target(signature.anchor) }}
-                    <div class="api-member-meta">
-                      <span class="api-member-type"
-                        ><code
-                          >{{ content.fragments(callable_type(signature, row.name), local, false) }}</code
-                        ></span
-                      >
-                    </div>
-                    {% if row.signatures | length == 1 and notes.description %}
-                      <div class="api-member-description">
-                        {{ blocks(notes.description, local) }}
-                      </div>
-                    {% endif %}
-                    {% for block in signature.documentation %}
-                      {% if block not in row.documentation %}
-                        <div class="api-member-description">{{ blocks([block], local) }}</div>
-                      {% endif %}
-                    {% endfor %}
-                    {% if signature.parameters %}{{ parameter_list(signature.parameters, local) }}{% endif %}
-                  </div>
-                {% endfor %}
-              {% else %}
-                {% if row.type or row.default is not none %}
-                  <div class="api-member-meta">
-                    {% if row.type %}
-                      <span class="api-member-type"
-                        ><code>{{ content.fragments(row.type, local, false) }}</code></span
-                      >
-                    {% endif %}
-                    {% if row.default is not none %}
-                      <span class="api-member-default">
-                        <span class="api-default-label">Default:</span>
-                        {{ content.default_value(row, local) }}
-                      </span>
-                    {% endif %}
-                  </div>
-                {% endif %}
-                {% if notes.description %}
-                  <div class="api-member-description">{{ blocks(notes.description, local) }}</div>
-                {% endif %}
+              {% if notes.description %}
+                <div class="api-member-description">{{ blocks(notes.description, local) }}</div>
               {% endif %}
-              {% for origin in notes.origins %}
-                <div class="api-member-origin">{{ content.fragments(origin.parts, local) }}</div>
-              {% endfor %}
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+            {% endif %}
+            {% for origin in notes.origins %}
+              <div class="api-member-origin">{{ content.fragments(origin.parts, local) }}</div>
+            {% endfor %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
   </div>
 {% endmacro %}
