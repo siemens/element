@@ -64,19 +64,19 @@ echarts.use([
 
 interface FormatTooltipParameter {
   axisValueLabel?: string;
-  componentSubType: string;
-  name: string;
-  seriesName: string;
-  value: string | string[];
-  percent: number;
-  encode: {
+  componentSubType?: string;
+  name?: string;
+  seriesName?: string;
+  value?: string | number | (string | number)[];
+  percent?: number;
+  encode?: {
     value?: number[];
-    y: number[];
+    y?: number[];
   };
-  data: {
-    name: string;
+  data?: {
+    name?: string;
   };
-  axisValue: string;
+  axisValue?: string | number;
 }
 
 @Component({
@@ -134,24 +134,24 @@ export class SiChartCartesianComponent extends SiChartBaseComponent implements O
       const isPie = series.componentSubType === 'pie';
       const useName = series.name != series.axisValue;
       const name = isPie
-        ? series.data.name
+        ? (series.data?.name ?? '')
         : useName
           ? // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-            series.name || series.seriesName
-          : series.seriesName;
-      const valueIndex = (series.encode.value ?? series.encode.y)[0];
+            series.name || series.seriesName || ''
+          : (series.seriesName ?? '');
+      const valueIndex = (series.encode?.value ?? series.encode?.y)?.[0] ?? 0;
       const value = isCandle
         ? ''
         : isPie
-          ? `${series.percent}%`
+          ? `${series.percent ?? 0}%`
           : Array.isArray(series.value)
             ? series.value[valueIndex]
-            : series.value;
+            : (series.value ?? '');
 
       html += '<div style="display: flex; align-items: center;">';
       html += this.getSeriesMarkerSvg(name);
       html += `<span style="margin-inline: 4px 8px">${echarts.format.encodeHTML(name)}</span>`;
-      html += `<span style="margin-inline-start: auto">${echarts.format.encodeHTML(value)}</span>`;
+      html += `<span style="margin-inline-start: auto">${echarts.format.encodeHTML(String(value))}</span>`;
       html += '</div>';
     }
     return html;
