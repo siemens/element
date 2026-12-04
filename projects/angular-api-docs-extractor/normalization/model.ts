@@ -27,6 +27,7 @@ export interface PresentationRow {
   type: PresentationFragment[];
   default: string | null;
   defaultLink?: PresentationFragment;
+  inheritedFrom?: PresentationFragment;
   documentation: PresentationBlock[];
   signatures: PresentationSignature[];
   sourceUrl: string | null;
@@ -56,6 +57,7 @@ interface PresentationSymbol {
   /** Null for source-local and documentation-only declarations with no public export. */
   importStatement: string | null;
   kind: string;
+  deprecated?: true;
   referencePath: string | null;
   sourceUrl: string | null;
   metadata: { label: string; value: string }[];

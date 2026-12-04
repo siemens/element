@@ -76,7 +76,8 @@
 <section {% if symbol_anchor %}id="{{ symbol_anchor }}"{% endif %}>
   {% if not member %}
     {% if not no_heading %}
-      {{ heading_el(heading_level, heading) }}
+      {% set title = heading ~ ' (deprecated)' if symbol.deprecated | default(false) else heading %}
+      {{ heading_el(heading_level, title) }}
     {% endif %}
     <p><strong>Kind: </strong>{{ symbol.kind.replace('undecorated_', '').replace('_', ' ') }}</p>
     {% for item in symbol.metadata %}
@@ -89,7 +90,15 @@
   {{ content.blocks(view.documentation, local) }}
   {% if view.declaration %}<pre><code class="language-typescript">{{ content.fragments(view.declaration, local, false) }}</code></pre>{% endif %}
   {{ signatures(view.signatures, [], heading_level + 1) }}
-  {% if view.rows %}
-    {{ rows(view.rows, view.rows | selectattr('default', 'ne', none) | list | length > 0, 'Members', heading_level=heading_level + 1) }}
+  {% if own_rows %}
+    {{ rows(own_rows, own_rows | selectattr('default', 'ne', none) | list | length > 0, 'Members', heading_level=heading_level + 1) }}
   {% endif %}
+  {% for group in inherited_groups %}
+    <p>
+      <strong>Inherited from {{ content.fragments([group.origin], local) }}: </strong>
+      {%- for name in group.names -%}
+        <code>{{ name }}</code>{% if not loop.last %}{{ ', ' }}{% endif %}
+      {%- endfor -%}
+    </p>
+  {% endfor %}
 </section>

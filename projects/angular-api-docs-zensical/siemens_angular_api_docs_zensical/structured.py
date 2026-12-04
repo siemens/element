@@ -84,6 +84,23 @@ def _directory_url(path):
   return path[:-8] if path.endswith('/index.md') else path[:-3] + '/'
 
 
+def _inherited_origin(row):
+  """Return the origin link fragment for an inherited member row, if any."""
+  if 'inherited' not in row.get('badges', ()):
+    return None
+  origin = row.get('inheritedFrom')
+  if origin is not None:
+    return origin if origin.get('targetId') else None
+  for block in reversed(row.get('documentation', ())):
+    if block.get('kind') != 'paragraph':
+      continue
+    parts = block.get('parts', ())
+    if (len(parts) == 2 and parts[0].get('kind') == 'text' and
+        parts[0].get('text') == 'Inherited from ' and parts[1].get('targetId')):
+      return parts[1]
+  return None
+
+
 def _matches_anchor(value: str, anchor_base: str) -> bool:
   if value == anchor_base:
     return True
@@ -165,6 +182,20 @@ def preprocess_api(html: str, data: dict, output: str, site_url: str | None = No
       page_targets.setdefault(node['id'], anchor)
     occurrence['symbol_anchor'] = node_anchors[id(nodes[0])] if member_id is None else None
     occurrences.append(occurrence)
+
+  for occurrence in occurrences:
+    own_rows = []
+    inherited_by_target = {}
+    for row in occurrence['view']['rows']:
+      origin = _inherited_origin(row)
+      origin_id = origin['targetId'] if origin is not None else None
+      if origin_id and origin_id in page_targets and origin_id != occurrence['symbol']['id']:
+        group = inherited_by_target.setdefault(origin_id, {'origin': origin, 'names': []})
+        group['names'].append(row['name'])
+      else:
+        own_rows.append(row)
+    occurrence['own_rows'] = own_rows
+    occurrence['inherited_groups'] = list(inherited_by_target.values())
 
   def relative_dir(target_dir):
     rel = posixpath.relpath(target_dir.rstrip('/') or '.', output_dir)
