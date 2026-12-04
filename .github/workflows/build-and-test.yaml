@@ -184,6 +184,9 @@ jobs:
         shardTotal: [3]
     env:
       PW_WORKERS: 3
+      PLAYWRIGHT_isvrt: 'true'
+      PLAYWRIGHT_isa11y: 'false'
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: report-vrt-${{ matrix.shardIndex }}.zip
     steps:
       # Check out without LFS first so the local action is available.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -210,13 +213,53 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
         with:
-          name: blob-report-${{ matrix.shardIndex }}
+          name: blob-report-vrt-${{ matrix.shardIndex }}
+          path: blob-report
+          retention-days: 1
+
+  a11y:
+    runs-on: ubuntu-26.04
+    container: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+    needs:
+      - build
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3]
+        shardTotal: [3]
+    env:
+      PW_WORKERS: 3
+      PLAYWRIGHT_isa11y: 'true'
+      PLAYWRIGHT_isvrt: 'false'
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: report-a11y-${{ matrix.shardIndex }}.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Node.js and pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@lithium
+          cache: true
+          install: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist
+          path: dist
+      - name: Set up registry authentication
+        run: pnpm config set "//code.siemens.com/:_authToken" "${SIEMENS_NPM_TOKEN}"
+        env:
+          SIEMENS_NPM_TOKEN: ${{ secrets.SIEMENS_NPM_TOKEN }}
+      - run: pnpm install
+      - run: pnpm exec playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-a11y-${{ matrix.shardIndex }}
           path: blob-report
           retention-days: 1
 
   e2e-merge-reports:
     if: ${{ !cancelled() }}
-    needs: [e2e]
+    needs: [e2e, a11y]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
