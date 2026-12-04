@@ -263,24 +263,25 @@ export const prepareView = (
             ? (member.outputAlias ?? member.name)
             : member.name;
       const documentation = commentBlocks(context, member, memberScope);
+      let inheritedFrom: PresentationFragment | undefined;
       for (const [label, origin] of [
         ['Inherited from', member.inheritedFrom],
         ['Implements', member.implementedFrom]
       ] as const)
-        if (origin)
+        if (origin) {
+          const originFragment = referenceFragment(
+            context,
+            origin.type ?? origin.name,
+            origin.id ?? origin.name,
+            memberScope,
+            'origin'
+          );
+          if (label === 'Inherited from') inheritedFrom = originFragment;
           documentation.push({
             kind: 'paragraph',
-            parts: [
-              fragment('text', label + ' '),
-              referenceFragment(
-                context,
-                origin.type ?? origin.name,
-                origin.id ?? origin.name,
-                memberScope,
-                'origin'
-              )
-            ]
+            parts: [fragment('text', label + ' '), originFragment]
           });
+        }
       const type = typeFragments(
         context,
         angular && isBinding ? bindingType(member, output) : member.type,
@@ -293,6 +294,7 @@ export const prepareView = (
         badges: [kind, ...badges(member).filter(badge => badge !== 'readonly' || !isBinding)],
         type,
         ...(output ? { default: null } : rowDefault(context, member, memberScope, type)),
+        ...(inheritedFrom ? { inheritedFrom } : {}),
         documentation,
         signatures: isBinding
           ? []
@@ -338,7 +340,7 @@ export const prepareView = (
         ...(constantDefault !== null ? [fragment('code', ' = ' + constantDefault)] : [])
       ]
     : [
-        fragment('code', entry.kind + ' ' + entry.name),
+        fragment('code', entry.kind.replace(/^undecorated_/, '') + ' ' + entry.name),
         ...genericFragments(context, entry.generics ?? [], scope)
       ];
   for (const kind of ['extends', 'implements'] as const) {
