@@ -157,6 +157,8 @@ def preprocess_examples(html: str, examples_root: Path) -> str:
   unsafe paths, and unreadable required sources raise ``ValueError``. Adjacent
   HTML is optional; TypeScript is included exactly, without interpreting imports.
   """
+  if 'si-docs-component' not in html:
+    return html
   parser = _ExampleParser(html, examples_root)
   parser.feed(html)
   parser.close()

@@ -5,8 +5,8 @@
    has already printed a paragraph, don't repeat it under each overload. #}
 {% macro signatures(items, shared_documentation=[]) -%}
   {% for signature in items %}
-    <section id="{{ signature.anchor }}">
-      {{ content.type_target(signature.anchor) }}
+    {% set sig_anchor = anchor_of(signature) %}
+    <section id="{{ sig_anchor }}">
       <pre><code>{{ content.fragments(signature.label, local, false) }}</code></pre>
       {% for block in signature.documentation %}{% if block not in shared_documentation %}{{ content.blocks([block], local) }}{% endif %}{% endfor %}
       {% if signature.parameters %}{{ rows(signature.parameters, true, 'Parameters') }}{% endif %}
@@ -32,9 +32,10 @@
     </thead>
     <tbody>
       {% for row in items %}
-        <tr id="{{ row.anchor }}">
+        {% set row_anchor = anchor_of(row) %}
+        <tr id="{{ row_anchor }}">
           <td class="api-column-name">
-            {{ content.type_target(row.anchor) }}{% if row.sourceUrl %}
+            {% if row.sourceUrl %}
               <a href="{{ safe_url(row.sourceUrl) }}">{{ row.name }}</a>
             {% else %}
               {{ row.name }}
@@ -58,7 +59,6 @@
 {%- endmacro %}
 
 <section {% if symbol_anchor %}id="{{ symbol_anchor }}"{% endif %}>
-  {% if symbol_anchor %}{{ content.type_target(symbol_anchor) }}{% endif %}
   {% if not member %}
     {% if not no_heading %}
       <h3>
