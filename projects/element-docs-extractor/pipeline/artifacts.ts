@@ -61,12 +61,10 @@ function validatePreparedArtifacts(
   if (presentation.schemaVersion !== SCHEMA_VERSION)
     throw new Error(`Expected API presentation schemaVersion ${SCHEMA_VERSION}.`);
   type Page = ReferencePlan['pages'][number];
-  type Overview = Exclude<Page, { kind: 'symbol' }>;
-  const entriesOf = (page: Overview) =>
-    page.kind === 'category' ? page.groups.flatMap(group => group.entries) : page.entries;
+  type Overview = Extract<Page, { kind: 'root' | 'package' }>;
   const pages = new Map<string, Page>();
   const validatePath = (pagePath: string) => safePagePath(pagePath, referenceDir);
-  const { referencePaths } = references;
+  const { referencePaths, referenceModes } = references;
   for (const page of references.pages) {
     const pagePath = validatePath(page.path);
     if (pages.has(pagePath)) throw new Error(`Duplicate generated reference path: ${pagePath}`);
@@ -76,46 +74,55 @@ function validatePreparedArtifacts(
   const root = pages.get(rootPath);
   if (root?.kind !== 'root')
     throw new Error(`Reference catalog requires the ${rootPath} root overview.`);
+  const pageSymbols = new Map<string, Map<string, 'api' | 'type'>>();
+  const recordSections = (page: Extract<Page, { kind: 'entrypoint' | 'package' }>): void => {
+    const symbols = new Map<string, 'api' | 'type'>();
+    const categoriesSeen = new Set<string>();
+    for (const section of page.sections) {
+      if (!section.title.trim() || !section.symbols.length || categoriesSeen.has(section.category))
+        throw new Error(`Invalid reference section in ${page.path}.`);
+      categoriesSeen.add(section.category);
+      const mode = section.category === 'types' ? 'type' : 'api';
+      for (const name of section.symbols) {
+        const key = JSON.stringify([name, page.title]);
+        if (symbols.has(key)) throw new Error(`Duplicate symbol ${name} on ${page.path}.`);
+        symbols.set(key, mode);
+      }
+    }
+    pageSymbols.set(page.path, symbols);
+  };
   for (const page of pages.values()) {
-    if (page.kind === 'symbol') continue;
+    if (page.kind === 'entrypoint') {
+      if (!page.sections.length)
+        throw new Error(`Entry point reference page has no sections: ${page.path}`);
+      recordSections(page);
+      continue;
+    }
+    if (page.kind === 'package') recordSections(page);
     const labels = new Set<string>();
-    const entries = entriesOf(page);
+    const entries = page.entries;
     if (entries.some(entry => !entry.name || !entry.label.trim()))
       throw new Error('Invalid reference overview descriptor.');
-    if (page.kind === 'category') {
-      const { groups } = page;
-      const initials = [...new Set(entries.map(entry => entry.name[0].toUpperCase()))].sort();
-      if (
-        groups.length !== initials.length ||
-        groups.some(
-          (group, index) =>
-            !group.entries.length ||
-            group.letter !== (initials.length > 1 ? initials[index] : '') ||
-            group.entries.some(entry => entry.name[0].toUpperCase() !== initials[index])
-        )
-      )
-        throw new Error('Invalid prepared reference category groups.');
-    }
     for (const entry of entries) {
-      if (page.kind === 'category' && labels.has(entry.label))
-        throw new Error(`Duplicate reference category label: ${entry.label}`);
+      if (labels.has(entry.label))
+        throw new Error(`Duplicate reference overview label: ${entry.label}`);
       labels.add(entry.label);
       const target = pages.get(validatePath(entry.path));
       if (entry.href !== './' + path.posix.relative(path.posix.dirname(page.path), entry.path))
         throw new Error(`Invalid reference entry href: ${entry.href}`);
-      const expectedKind =
-        page.kind === 'category' ? 'symbol' : page.kind === 'package' ? 'category' : 'package';
+      const expectedKind = page.kind === 'package' ? 'entrypoint' : 'package';
       if (!target || target.kind !== expectedKind)
         throw new Error(
           `Reference overview points to a missing or incompatible page: ${entry.path}`
         );
-      if (target.kind === 'symbol' && target.name !== entry.name)
+      if (target.kind === 'entrypoint' && target.title !== entry.name)
         throw new Error(`Inconsistent reference overview entry: ${entry.path}`);
     }
   }
   for (const canonical of Object.values(referencePaths)) {
-    if (pages.get(validatePath(canonical))?.kind !== 'symbol')
-      throw new Error('Reference canonical path points to a missing symbol page.');
+    const page = pages.get(validatePath(canonical));
+    if (page?.kind !== 'entrypoint' && page?.kind !== 'package')
+      throw new Error('Reference canonical path points to a missing entry point or package page.');
   }
   const symbolIds = new Set<string>();
   const symbolPages = new Set<string>();
@@ -123,24 +130,24 @@ function validatePreparedArtifacts(
     if (symbolIds.has(symbol.id))
       throw new Error(`Duplicate API presentation symbol: ${symbol.id}`);
     symbolIds.add(symbol.id);
-    symbolPages.add(JSON.stringify([symbol.name, symbol.importPath]));
+    const key = JSON.stringify([symbol.name, symbol.importPath]);
+    symbolPages.add(key);
     if (symbol.referencePath !== (referencePaths[symbol.id] ?? null))
       throw new Error(`Inconsistent canonical reference path for ${symbol.id}.`);
+    if (symbol.referenceMode !== (referenceModes[symbol.id] ?? null))
+      throw new Error(`Inconsistent canonical reference mode for ${symbol.id}.`);
     if (symbol.referencePath !== null) {
-      const page = pages.get(validatePath(symbol.referencePath));
-      if (
-        page?.kind !== 'symbol' ||
-        page.name !== symbol.name ||
-        page.importPath !== symbol.importPath
-      )
+      const recordedMode = pageSymbols.get(validatePath(symbol.referencePath))?.get(key);
+      if (!recordedMode || recordedMode !== symbol.referenceMode)
         throw new Error(`Inconsistent canonical symbol descriptor for ${symbol.id}.`);
     }
   }
   for (const id of Object.keys(referencePaths))
     if (!symbolIds.has(id)) throw new Error(`Reference catalog contains an unknown symbol: ${id}`);
-  for (const page of pages.values())
-    if (page.kind === 'symbol' && !symbolPages.has(JSON.stringify([page.name, page.importPath])))
-      throw new Error(`Reference page contains an unknown symbol: ${page.name}`);
+  for (const [pagePath, symbols] of pageSymbols)
+    for (const key of symbols.keys())
+      if (!symbolPages.has(key))
+        throw new Error(`Reference page ${pagePath} contains an unknown symbol: ${key}`);
   const validateIndex = (
     index: Record<string, string[]>,
     exists: (id: string) => boolean,
@@ -235,28 +242,25 @@ function validatePreparedArtifacts(
   }
   validateIndex(presentation.memberIndex, id => Object.hasOwn(members, id), 'member');
   const validateNavigation = (nodes: ReferencePlan['navigation'], page: Overview): void => {
-    const entries = entriesOf(page);
+    const entries = page.entries;
     if (
       nodes.length !== entries.length + 1 ||
       JSON.stringify(nodes[0]) !== JSON.stringify({ Overview: page.path })
     )
       throw new Error('Invalid reference navigation overview or entry count.');
-    const remaining = new Map(entries.map(entry => [entry.label, entry.path]));
     for (const [index, item] of nodes.slice(1).entries()) {
-      if (Object.keys(item).length !== 1) throw new Error('Invalid reference navigation entry.');
-      for (const [label, target] of Object.entries(item)) {
-        const expectedPath = remaining.get(label);
-        if (!expectedPath || (page.kind !== 'category' && label !== entries[index].label))
-          throw new Error('Invalid reference navigation label or order.');
-        remaining.delete(label);
-        if (page.kind === 'category') {
-          if (target !== expectedPath) throw new Error('Unknown reference navigation page.');
-        } else {
-          const child = pages.get(expectedPath)!;
-          if (typeof target === 'string' || child.kind === 'symbol')
-            throw new Error('Invalid reference navigation subtree.');
-          validateNavigation(target, child);
-        }
+      const pairs = Object.entries(item);
+      if (pairs.length !== 1) throw new Error('Invalid reference navigation entry.');
+      const [[label, target]] = pairs;
+      const expected = entries[index];
+      if (label !== expected.label) throw new Error('Invalid reference navigation label or order.');
+      if (page.kind === 'package') {
+        if (target !== expected.path) throw new Error('Unknown reference navigation page.');
+      } else {
+        const child = pages.get(expected.path)!;
+        if (typeof target === 'string' || child.kind === 'entrypoint')
+          throw new Error('Invalid reference navigation subtree.');
+        validateNavigation(target, child);
       }
     }
   };

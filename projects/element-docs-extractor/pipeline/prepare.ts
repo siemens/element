@@ -12,6 +12,11 @@ import { writePreparedArtifacts } from './artifacts.ts';
 export async function prepare(config: ResolvedApiDocsConfig) {
   const documentation = await extractApiDocumentation(config);
   const references = prepareReferencePlan(documentation, config);
-  const presentation = prepareApiPresentation(documentation, references.referencePaths, config);
+  const presentation = prepareApiPresentation(
+    documentation,
+    references.referencePaths,
+    references.referenceModes,
+    config
+  );
   return writePreparedArtifacts(presentation, references, config);
 }

@@ -57,6 +57,7 @@ interface PresentationSymbol {
   importStatement: string | null;
   kind: string;
   referencePath: string | null;
+  referenceMode: 'api' | 'type' | null;
   sourceUrl: string | null;
   metadata: { label: string; value: string }[];
   api: PresentationView;

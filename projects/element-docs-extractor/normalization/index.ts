@@ -6,6 +6,7 @@ import type { ResolvedApiDocsConfig } from '../configuration.ts';
 import type { ApiDocumentation } from '../extraction/model.ts';
 import type { ApiPresentation, PresentationView } from './model.ts';
 import { memberId, referenceMembers } from './context.ts';
+import type { ReferenceMode } from './reference-plan.ts';
 import { createPresentationContext } from './resolver.ts';
 import { sourceUrl } from './routing.ts';
 import { prepareExplicitPublicApi, prepareView } from './views.ts';
@@ -14,6 +15,7 @@ import { prepareExplicitPublicApi, prepareView } from './views.ts';
 export function prepareApiPresentation(
   documentation: ApiDocumentation,
   referencePaths: Record<string, string>,
+  referenceModes: Record<string, ReferenceMode>,
   config: ResolvedApiDocsConfig
 ): ApiPresentation {
   const context = createPresentationContext(documentation, config);
@@ -29,6 +31,7 @@ export function prepareApiPresentation(
         : `import${entry.typeOnlyExport || ['interface', 'type_alias'].includes(entry.kind) ? ' type' : ''} { ${entry.name} } from '${entry.importPath.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}';`,
     kind: entry.kind,
     referencePath: referencePaths[entry.id] ?? null,
+    referenceMode: referenceModes[entry.id] ?? null,
     sourceUrl: sourceUrl(config.links.sourceBase, entry.source),
     metadata: [
       ...(entry.selector ? [{ label: 'Selector', value: entry.selector }] : []),
