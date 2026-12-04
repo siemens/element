@@ -139,6 +139,7 @@ class ApiRenderer:
     self.environment.globals['kind_documentation'] = KIND_DOCUMENTATION
     self.template = self.environment.get_template('html/symbol.html.jinja')
     self.member_template = self.environment.get_template('html/member.html.jinja')
+    self.structured_template = self.environment.get_template('llmstxt/structured.html.jinja')
 
   def for_page(self, current_file_path: str, *, has_types_section: bool = False):
     """Create a per-page rendering session for Zensical's Jinja macros."""
