@@ -28,6 +28,7 @@ class _ApiRegions(HTMLParser):
     self.literal_depth = 0
     self.regions = []
     self.active = None
+    self.in_types_section = False
     self.feed(source)
     self.close()
     if self.active is not None:
@@ -40,11 +41,14 @@ class _ApiRegions(HTMLParser):
   def handle_starttag(self, tag, attrs):
     attributes = dict(attrs)
     literal = self.literal_depth > 0
+    if not literal and self.active is None and tag in ('h1', 'h2', 'h3'):
+      self.in_types_section = tag == 'h3' and attributes.get('id', '').startswith('types-documentation')
     region = None
     if (not literal and self.active is None and tag == 'section' and
         'si-docs-api' in attributes.get('class', '').split() and
         'data-api-symbol' in attributes):
-      region = {'start': self.source_offset(), 'attrs': attributes, 'ids': []}
+      region = {'start': self.source_offset(), 'attrs': attributes, 'ids': [],
+                'in_types_section': self.in_types_section}
       self.regions.append(region)
       self.active = region
     if self.active is not None and not literal and attributes.get('id'):
@@ -131,6 +135,7 @@ def preprocess_api(html: str, data: dict, output: str, site_url: str | None = No
     occurrence = {'symbol': symbol, 'view': view, 'member': member_id is not None,
                   'source': reference_path(attrs.get('data-api-source')),
                   'heading': attrs.get('data-api-heading', symbol['name']),
+                  'heading_level': 4 if (region['in_types_section'] and mode == 'type') else 3,
                   'no_heading': attrs.get('data-api-no-heading') == 'true', 'local': {},
                   'node_anchors': node_anchors}
     # Match the prepared traversal to IDs actually emitted in this occurrence.

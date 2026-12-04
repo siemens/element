@@ -111,3 +111,19 @@ def test_resolves_relative_and_api_links_for_zensical_markdown_rewriting():
   assert 'href="#t:Base"' in result
   assert 'href="../../api/pkg/types/External/#t:External"' in result
   assert 'index.html' not in result
+
+
+def test_nests_types_headings_and_omits_source_links():
+  html = (
+    '<h3 id="types-documentation">Types Documentation</h3>'
+    '<section class="si-docs-api" data-api-symbol="pkg#Base" data-api-mode="type" data-api-source="components/demo.md">'
+    '<h3 id="t:Base">Base</h3>'
+    '<tr id="t:Base.fromBase"></tr>'
+    '</section>'
+  )
+
+  result = preprocess_api(html, _presentation(), 'components/demo/index.md')
+
+  assert '<h4 >Base</h4>' in result
+  assert '<h5 >Members</h5>' in result
+  assert 'https://github.com/' not in result

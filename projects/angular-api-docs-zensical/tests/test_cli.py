@@ -54,6 +54,13 @@ def test_exports_the_widget_api_in_markdown_and_lists_it_in_llms_txt(site):
   assert 'Heading displayed above the widget.' in markdown
   assert 'guide/index.md' in index
   assert f'{WIDGET_PAGE}/index.md' in index
+  assert '```typescript\nimport { WidgetComponent } from' in markdown
+  assert '#### MenuItem\n' in markdown
+  assert '**Returns:** `WidgetChangeEvent`' in markdown
+  assert '| Name | Type | Description |\n| --- | --- | --- |\n| options | `ExtendedWidgetMap` |' in markdown
+  assert 'class WidgetChangeEvent' in markdown
+  assert 'undecorated_class' not in markdown
+  assert 'https://github.com/' not in markdown
 
 
 def test_renders_linked_types_defaults_and_code_examples(site):

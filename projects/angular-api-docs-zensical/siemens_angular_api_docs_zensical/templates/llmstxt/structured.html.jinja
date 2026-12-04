@@ -1,17 +1,27 @@
 {# structured.py replaces browser API cards with this simpler HTML before
    Zensical converts the page to Markdown. The browser never displays it. #}
 {% import 'shared/content.html.jinja' as content with context %}
+{% macro heading_el(level, title, anchor=none) -%}
+  {% if level <= 6 %}
+    <h{{ level }} {% if anchor %}id="{{ anchor }}"{% endif %}>{{ title }}</h{{ level }}>
+  {% else %}
+    <p {% if anchor %}id="{{ anchor }}"{% endif %}><strong>{{ title }}</strong></p>
+  {% endif %}
+{%- endmacro %}
+
 {# Used for top-level functions and callable members. When a member summary
    has already printed a paragraph, don't repeat it under each overload. #}
-{% macro signatures(items, shared_documentation=[]) -%}
+{% macro signatures(items, shared_documentation=[], heading_level=4) -%}
   {% for signature in items %}
     {% set sig_anchor = anchor_of(signature) %}
     <section id="{{ sig_anchor }}">
-      <pre><code>{{ content.fragments(signature.label, local, false) }}</code></pre>
+      <pre><code class="language-typescript">{{ content.fragments(signature.label, local, false) }}</code></pre>
       {% for block in signature.documentation %}{% if block not in shared_documentation %}{{ content.blocks([block], local) }}{% endif %}{% endfor %}
-      {% if signature.parameters %}{{ rows(signature.parameters, true, 'Parameters') }}{% endif %}
+      {% if signature.parameters %}
+        {{ rows(signature.parameters, signature.parameters | selectattr('default', 'ne', none) | list | length > 0, 'Parameters', heading_level=heading_level) }}
+      {% endif %}
       {% if signature.returns %}
-        <p><strong>Returns: </strong>{{ content.fragments(signature.returns, local) }}</p>
+        <p><strong>Returns: </strong><code>{{ content.fragments(signature.returns, local, false) }}</code></p>
       {% endif %}
     </section>
   {% endfor %}
@@ -19,8 +29,8 @@
 
 {# Used for bindings and parameters. Put callable details after the table so
    their code blocks and parameter tables aren't nested inside Markdown cells. #}
-{% macro rows(items, show_defaults, title, anchor=none) -%}
-  <h4 {% if anchor %}id="{{ anchor }}"{% endif %}>{{ title }}</h4>
+{% macro rows(items, show_defaults, title, anchor=none, heading_level=4) -%}
+  {{ heading_el(heading_level, title, anchor) }}
   <table>
     <thead>
       <tr>
@@ -35,11 +45,7 @@
         {% set row_anchor = anchor_of(row) %}
         <tr id="{{ row_anchor }}">
           <td class="api-column-name">
-            {% if row.sourceUrl %}
-              <a href="{{ safe_url(row.sourceUrl) }}">{{ row.name }}</a>
-            {% else %}
-              {{ row.name }}
-            {% endif %}{% if row.badges %}({{ row.badges | join(', ') }}){% endif %}
+            {{ row.name }}{% if row.badges %} ({{ row.badges | join(', ') }}){% endif %}
           </td>
           <td class="api-column-type">
             <code>{{ content.fragments(row.type, local, false) }}</code>
@@ -53,34 +59,28 @@
     </tbody>
   </table>
   {% for row in items %}{% if row.signatures %}
-    <h5>{{ row.name }}</h5>
-    {{ signatures(row.signatures, row.documentation) }}
+    {{ heading_el(heading_level + 1, row.name) }}
+    {{ signatures(row.signatures, row.documentation, heading_level + 2) }}
   {% endif %}{% endfor %}
 {%- endmacro %}
 
 <section {% if symbol_anchor %}id="{{ symbol_anchor }}"{% endif %}>
   {% if not member %}
     {% if not no_heading %}
-      <h3>
-        {% if symbol.sourceUrl %}
-          <a href="{{ safe_url(symbol.sourceUrl) }}">{{ heading }}</a>
-        {% else %}
-          {{ heading }}
-        {% endif %}
-      </h3>
+      {{ heading_el(heading_level, heading) }}
     {% endif %}
     <p><strong>Kind: </strong>{{ symbol.kind.replace('undecorated_', '').replace('_', ' ') }}</p>
     {% for item in symbol.metadata %}
       <p><strong>{{ item.label }}: </strong><code>{{ item.value }}</code></p>
     {% endfor %}
-    {% if symbol.importStatement %}<pre><code>{{ symbol.importStatement }}</code></pre>{% endif %}
+    {% if symbol.importStatement %}<pre><code class="language-typescript">{{ symbol.importStatement }}</code></pre>{% endif %}
   {% endif %}
   {# The same main description shown by html/symbol.html.jinja, rendered here for the
    downloadable Markdown. Individual member descriptions are rendered below. #}
   {{ content.blocks(view.documentation, local) }}
-  {% if view.declaration %}<pre><code>{{ content.fragments(view.declaration, local, false) }}</code></pre>{% endif %}
-  {{ signatures(view.signatures) }}
+  {% if view.declaration %}<pre><code class="language-typescript">{{ content.fragments(view.declaration, local, false) }}</code></pre>{% endif %}
+  {{ signatures(view.signatures, [], heading_level + 1) }}
   {% if view.rows %}
-    {{ rows(view.rows, view.rows | selectattr('default', 'ne', none) | list | length > 0, 'Members') }}
+    {{ rows(view.rows, view.rows | selectattr('default', 'ne', none) | list | length > 0, 'Members', heading_level=heading_level + 1) }}
   {% endif %}
 </section>
