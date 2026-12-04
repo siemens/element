@@ -22,7 +22,6 @@ class ApiSelection:
   mode: str
   view: dict
   member: bool = False
-  member_id: str = ''
 
 
 def safe_url(value):
@@ -80,7 +79,7 @@ class PresentationAdapter:
       self.lookup(name, package)  # Keep the normal lookup's actionable diagnostic.
     member_id = candidates[0]
     member = self.data['members'][member_id]
-    return ApiSelection(self.symbols[member['symbolId']], mode, member['view'], member=True, member_id=member_id)
+    return ApiSelection(self.symbols[member['symbolId']], mode, member['view'], member=True)
 
   def related_types(self, selections):
     """Union prepared transitive IDs, excluding every explicitly embedded owner."""

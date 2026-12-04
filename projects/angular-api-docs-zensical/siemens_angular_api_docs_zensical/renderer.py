@@ -200,7 +200,7 @@ class ApiPageRenderer:
     return anchor
 
   def _render_occurrence(self, selection: ApiSelection, *, heading=None, no_heading=False,
-                         hide_implicitly_public=False, pending_type_ids=frozenset()) -> str:
+                         heading_level=3, pending_type_ids=frozenset()) -> str:
     symbol = selection.owner
     occurrence = {
       'symbol': symbol,
@@ -208,11 +208,9 @@ class ApiPageRenderer:
       'member': selection.member,
       'view': deepcopy(selection.view),
       'local': {},
-      'source': self.current_file_path,
       'heading': heading or symbol['name'],
+      'heading_level': heading_level,
       'no_heading': no_heading,
-      'hide_implicitly_public': hide_implicitly_public,
-      'member_id': selection.member_id,
     }
     if not occurrence['member']:
       occurrence['symbol_anchor'] = self._allocate(symbol['id'], occurrence)
@@ -260,8 +258,7 @@ class ApiPageRenderer:
     self.explicit.append(selection)
     pending = frozenset(selection.view['relatedTypeIds']) if self.has_types_section else frozenset()
     return '\n\n' + self._render_occurrence(
-      selection, heading=heading, no_heading=no_heading,
-      hide_implicitly_public=hide_implicitly_public, pending_type_ids=pending,
+      selection, heading=heading, no_heading=no_heading, pending_type_ids=pending,
     ) + '\n\n'
 
   def render_types(self) -> str:
@@ -297,5 +294,7 @@ class ApiPageRenderer:
     pending = frozenset(symbol['id'] for symbol in related)
     sections = [f'### Types Documentation {{#{anchor}}}']
     for symbol in related:
-      sections.append(self._render_occurrence(ApiSelection(symbol, 'type', symbol['type']), pending_type_ids=pending))
+      sections.append(self._render_occurrence(
+        ApiSelection(symbol, 'type', symbol['type']), heading_level=4, pending_type_ids=pending,
+      ))
     return '\n\n' + '\n\n'.join(sections) + '\n\n'

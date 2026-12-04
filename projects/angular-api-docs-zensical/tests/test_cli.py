@@ -28,6 +28,7 @@ def site(tmp_path_factory):
     'root': str(EXTRACTOR / 'fixtures'),
     'packages': ['library'],
     'output': {'dir': str(site / 'prepared')},
+    'links': {'sourceBase': 'https://github.com/example/library/blob/main/'},
   }
   (site / 'api-docs.config.mjs').write_text(f'export default {json.dumps(config)};\n', encoding='utf-8')
 
@@ -64,7 +65,7 @@ def test_renders_linked_types_defaults_and_code_examples(site):
   assert re.search(r'<a\b[^>]*href="?https://example\.com/widget#heading(?:"|\s|>)', reference)
   assert re.search(r'<a\b[^>]*href="?#t:DEFAULT_WIDGET_TITLE"?[^>]*>DEFAULT_WIDGET_TITLE</a>', reference)
   for symbol in ['DEFAULT_WIDGET_TITLE', 'WidgetChangeEvent', 'ExtendedWidgetMap']:
-    assert re.search(rf'<h3\b[^>]*id="?t:{symbol}(?:"|\s|>)', guide)
+    assert re.search(rf'<h4\b[^>]*id="?t:{symbol}(?:"|\s|>)', guide)
   assert 'Example:' in reference
   assert 'widget-theme.heading' in markdown
   assert "@use 'widget-theme';" in markdown
@@ -96,7 +97,7 @@ def test_type_card_kinds_link_to_language_documentation(site, symbol, label, url
 def test_type_card_constructors_render_in_unified_table(site):
   guide = (site / 'site/guide/index.html').read_text(encoding='utf-8')
   match = re.search(
-    r'<tr\b[^>]*id="?t:WidgetChangeEvent\.constructor"?.*?</tr>',
+    r'<li\b[^>]*id="?t:WidgetChangeEvent\.constructor"?.*?</li>',
     guide,
     re.S,
   )
@@ -109,6 +110,32 @@ def test_type_card_constructors_render_in_unified_table(site):
   assert 'Parameters' in row
   assert 'constructor(' not in row
   assert 'Returns:' not in row
+
+
+def test_markdown_export_contains_no_raw_html_tables_or_permalinks(site):
+  markdown = (site / 'site/guide/index.md').read_text(encoding='utf-8')
+
+  assert '<table' not in markdown
+  assert '¶' not in markdown
+  assert '[Source]' not in markdown
+  assert 'https://github.com/example/library/blob/main/' not in markdown
+  assert '**Selector** `fixture-widget`' in markdown
+  assert '#### ExtendedWidgetMap' in markdown
+  assert 'extends WidgetMap' in markdown
+  assert "import type { MenuItem } from '@fixture/library';" in markdown
+  assert '```ts\ntype WidgetLabel' in markdown
+  assert '- `options`: `ExtendedWidgetMap`' in markdown
+
+
+def test_standalone_type_page_uses_h3_and_keeps_api_links_relative(site):
+  html = (site / 'site/api/fixture/library/types/ExtendedWidgetMap/index.html').read_text(encoding='utf-8')
+  markdown = (site / 'site/api/fixture/library/types/ExtendedWidgetMap/index.md').read_text(encoding='utf-8')
+
+  assert re.search(r'<h3\b[^>]*id="?t:ExtendedWidgetMap"?', html)
+  assert '### ExtendedWidgetMap' in markdown
+  assert '#### ExtendedWidgetMap' not in markdown
+  assert '[Source]' not in markdown
+  assert 'https://docs.example/' not in markdown
 
 
 def test_symbol_card_header_renders_extends_and_implements_clauses(site):

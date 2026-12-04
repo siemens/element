@@ -14,10 +14,6 @@
   {% if no_heading %}id="{{ symbol_anchor }}"{% endif %}
   data-api-symbol="{{ symbol.id }}"
   data-api-mode="{{ mode }}"
-  data-api-source="{{ source }}"
-  data-api-heading="{{ heading }}"
-  data-api-no-heading="{{ 'true' if no_heading else 'false' }}"
-  {% if mode == 'api' and hide_implicitly_public %}data-api-hide-implicitly-public="true"{% endif %}
 >
   {{ content.type_target(symbol_anchor, mode == 'api') }}
   {% set kind_label = symbol.kind.replace('undecorated_', '').replace('_', ' ') %}
@@ -25,7 +21,16 @@
     {% set section_title = heading ~ ' API Documentation' if heading == symbol.name else heading %}
     <div class="api-symbol-header" {% if mode == 'api' %}markdown="1"{% endif %}>
       {% if mode == 'api' and not no_heading %}
-        {{ md.heading(3, section_title, symbol_anchor) }}
+        {{ md.heading(heading_level, section_title, symbol_anchor) }}
+      {% elif not no_heading and heading_level == 4 %}
+        <h4 id="{{ symbol_anchor }}">
+          {{ heading }}<a
+            class="headerlink"
+            href="#{{ symbol_anchor | urlencode }}"
+            title="Permanent link to {{ heading }}"
+            >¶</a
+          >
+        </h4>
       {% elif not no_heading %}
         <h3 id="{{ symbol_anchor }}">
           {{ heading }}<a
@@ -68,12 +73,13 @@
     </div>
     <div class="api-symbol-body" {% if mode == 'api' %}markdown="1"{% endif %}>
       {% if symbol.metadata %}
-        <dl class="api-metadata">
+        <div class="api-metadata">
           {% for item in symbol.metadata %}
-            <dt>{{ item.label }}</dt>
-            <dd><code>{{ item.value }}</code></dd>
+            <div class="api-metadata-row">
+              <strong>{{ item.label }}</strong> <code>{{ item.value }}</code>
+            </div>
           {% endfor %}
-        </dl>
+        </div>
       {% endif %}
       {% if symbol.importStatement %}
         {{ md.code_fence(symbol.importStatement, 'ts', linenums=false) }}
@@ -87,7 +93,7 @@
         {% set prefix = 'const ' ~ symbol.name ~ ': ' if symbol.kind == 'constant' else '' %}
         <pre
           class="api-declaration"
-        ><code>{{ prefix }}{{ content.fragments(view.declaration, local, false) }}</code></pre>
+        ><code class="language-ts">{{ prefix }}{{ content.fragments(view.declaration, local, false) }}</code></pre>
       {% endif %}
     </div>
   </div>

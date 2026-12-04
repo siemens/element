@@ -148,12 +148,9 @@ Before conversion, the plugin passes each page's HTML through `tools/docs/llms_p
 | Step                  | Module                   | Result                                                                                         |
 | --------------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | `preprocess_examples` | `structured_examples.py` | Replaces live examples with their TypeScript and optional HTML source from `src/app/examples`. |
-| `preprocess_content`  | `structured_content.py`  | Turns color swatches into readable values and makes content links absolute HTML URLs.          |
-| `preprocess_api`      | `structured.py`          | Re-renders API sections from the prepared JSON as plain headings, tables, and code blocks.     |
+| `preprocess_content`  | `structured_content.py`  | Turns color swatches into readable values and strips API card `Source` links.                  |
 
-The export renders API content from the same JSON as the browser and only reuses the identity and anchors of the browser sections.
-It includes type definitions even where the browser cards omit them.
-Content links point to canonical HTML URLs, while generated API links stay relative to the export, so they remain within the version being read.
+API sections and relative links are converted directly by Zensical's native `llmstxt` plugin from the rendered HTML without a separate API export template, keeping internal links relative to the exported Markdown version.
 Browser output and live previews are unaffected by this step.
 
 ## Quality checks
