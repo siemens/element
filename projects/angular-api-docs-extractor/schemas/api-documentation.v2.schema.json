@@ -51,6 +51,7 @@
         "importStatement",
         "kind",
         "referencePath",
+        "referenceMode",
         "sourceUrl",
         "metadata",
         "api",
@@ -64,6 +65,7 @@
         "importStatement": { "type": ["string", "null"] },
         "kind": { "type": "string" },
         "referencePath": { "type": ["string", "null"] },
+        "referenceMode": { "enum": ["api", "type", null] },
         "sourceUrl": { "type": ["string", "null"] },
         "metadata": {
           "type": "array",
