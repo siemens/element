@@ -117,7 +117,7 @@ class SiTestHelpers {
       async () => {
         this.testInfo.annotations.push({ type: SI_EXAMPLE_NAME_ID, description: name });
         const livePreviewer = !!this.testInfo.project.metadata.livePreviewer;
-        const theme = this.testInfo.project.metadata.theme;
+        const theme = this.getThemes()[0];
         const mode = this.testInfo.project.metadata.mode;
         const urlParams = [];
         if (theme) {
@@ -173,7 +173,11 @@ class SiTestHelpers {
   ): Promise<void> {
     const example = this.getExampleName() ?? this.testInfo.title;
     const testName = this.makeTestName(example, step);
-    let axeRulesSet = options?.axeRulesSet ?? [];
+    const themes = this.getThemes();
+    const isMultiTheme = themes.length > 1;
+    const projectSlug = this.testInfo.project.name.replace(/\//g, '-');
+    const themeLoop = isMultiTheme ? themes : [themes[0] ?? ''];
+
     await test.step(
       'runVisualAndA11yTests: ' + testName,
       async () => {
@@ -181,59 +185,34 @@ class SiTestHelpers {
           // force animations off for both A11y and VRT
           await this.enableDisableAnimations(this.page, false);
 
-          if (this.testInfo.project.metadata.isA11y) {
-            const rules = (options?.axeRulesSet ?? [])
-              .filter(
-                item =>
-                  typeof item === 'string' || (typeof item === 'object' && item?.enabled === true)
-              )
-              .map(item => (typeof item === 'object' ? item.id : item));
-
-            if (
-              !!process.env.PLAYWRIGHT_a11y_all &&
-              process.env.PLAYWRIGHT_a11y_all.toLocaleLowerCase() !== 'false'
-            ) {
-              // Only use global disabled rules.
-              axeRulesSet = [];
-            }
-
-            const disabledRules = [
-              'landmark-one-main',
-              'page-has-heading-one',
-              'region',
-              ...axeRulesSet
-                .filter(item => typeof item === 'object' && item?.enabled === false)
-                .map(item => (typeof item === 'object' ? item.id : item))
-            ];
-            let axeResults: axe.AxeResults;
-            if (rules.length) {
-              axeResults = (await new AxeBuilder({ page: this.page })
-                // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-                .exclude(
-                  '.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo'
-                )
-                .withRules(rules)
-                .disableRules(disabledRules)
-                .analyze()) as axe.AxeResults;
-            } else {
-              axeResults = (await new AxeBuilder({ page: this.page })
-                // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-                .exclude(
-                  '.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo'
-                )
-                .disableRules(disabledRules)
-                .analyze()) as axe.AxeResults;
-            }
-            await expectNoA11yViolations(this.testInfo, axeResults.violations, testName);
-          }
           if (this.testInfo.project.metadata.isVrt) {
             try {
               await this.waitForAllAnimationsToComplete();
               await this.showHideIgnores(this.page, false, options?.snapshotDelay);
-              await expect(this.page).toHaveScreenshot(testName + '.png', {
-                maxDiffPixels: options?.maxDiffPixels,
-                fullPage: options?.fullPage ?? true
-              });
+              for (let i = 0; i < themeLoop.length; i++) {
+                const theme = themeLoop[i];
+                if (i > 0) {
+                  await this.switchTheme(theme);
+                  await this.waitForAllAnimationsToComplete();
+                }
+                const screenshotName = isMultiTheme
+                  ? `${testName}-${projectSlug}-${theme}.png`
+                  : `${testName}.png`;
+                const capture = async (): Promise<void> => {
+                  await expect(this.page).toHaveScreenshot(screenshotName, {
+                    maxDiffPixels: options?.maxDiffPixels,
+                    fullPage: options?.fullPage ?? true
+                  });
+                };
+                if (isMultiTheme) {
+                  await test.step(`screenshot (${theme})`, capture, { box: true });
+                } else {
+                  await capture();
+                }
+              }
+              if (isMultiTheme) {
+                await this.switchTheme(themeLoop[0]);
+              }
             } finally {
               await this.showHideIgnores(this.page, true);
             }
@@ -244,12 +223,116 @@ class SiTestHelpers {
               });
             }
           }
+
+          if (this.testInfo.project.metadata.isA11y) {
+            for (let i = 0; i < themeLoop.length; i++) {
+              const theme = themeLoop[i];
+              if (i > 0) {
+                await this.switchTheme(theme);
+              }
+              const check = async (): Promise<void> => {
+                await this.runA11yCheck(testName, options?.axeRulesSet);
+              };
+              if (isMultiTheme) {
+                await test.step(`a11y (${theme})`, check, { box: true });
+              } else {
+                await check();
+              }
+            }
+            if (isMultiTheme) {
+              await this.switchTheme(themeLoop[0]);
+            }
+          }
         } finally {
           await this.enableDisableAnimations(this.page, true);
         }
       },
       { box: true }
     );
+  }
+
+  private getThemes(): string[] {
+    const { themes, theme } = this.testInfo.project.metadata as {
+      themes?: string[];
+      theme?: string;
+    };
+    if (themes?.length) {
+      return themes;
+    }
+    return theme ? [theme] : [];
+  }
+
+  private async switchTheme(theme: string): Promise<void> {
+    await this.page.evaluate(async nextTheme => {
+      const dark = nextTheme === 'dark';
+      document.documentElement.classList.toggle('app--dark', dark);
+      document.documentElement.classList.toggle('app--light', nextTheme === 'light');
+      let colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+      if (!colorSchemeMeta) {
+        colorSchemeMeta = document.createElement('meta');
+        colorSchemeMeta.name = 'color-scheme';
+        document.head.append(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = nextTheme;
+      document.querySelectorAll('element-overlay-root').forEach(element => {
+        element.classList.toggle('app--dark', dark);
+        (element as HTMLElement).style.setProperty('color-scheme', nextTheme);
+      });
+      window.dispatchEvent(
+        new CustomEvent('theme-switch', {
+          detail: { dark, colorScheme: nextTheme }
+        })
+      );
+      // Allow macrotasks (e.g. ECharts legend colors) and render frames to flush.
+      await new Promise<void>(resolve =>
+        setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())), 0)
+      );
+    }, theme);
+  }
+
+  private async runA11yCheck(
+    testName: string,
+    axeRulesOption?: (string | { id: string; enabled: boolean })[]
+  ): Promise<void> {
+    let axeRulesSet = axeRulesOption ?? [];
+    const rules = axeRulesSet
+      .filter(
+        item => typeof item === 'string' || (typeof item === 'object' && item?.enabled === true)
+      )
+      .map(item => (typeof item === 'object' ? item.id : item));
+
+    if (
+      !!process.env.PLAYWRIGHT_a11y_all &&
+      process.env.PLAYWRIGHT_a11y_all.toLocaleLowerCase() !== 'false'
+    ) {
+      // Only use global disabled rules.
+      axeRulesSet = [];
+    }
+
+    const disabledRules = [
+      'landmark-one-main',
+      'page-has-heading-one',
+      'region',
+      ...axeRulesSet
+        .filter(item => typeof item === 'object' && item?.enabled === false)
+        .map(item => (typeof item === 'object' ? item.id : item))
+    ];
+    let axeResults: axe.AxeResults;
+    if (rules.length) {
+      axeResults = (await new AxeBuilder({ page: this.page })
+        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
+        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
+        .withRules(rules)
+        .disableRules(disabledRules)
+        .analyze()) as axe.AxeResults;
+    } else {
+      axeResults = (await new AxeBuilder({ page: this.page })
+        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
+        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
+        .disableRules(disabledRules)
+        .analyze()) as axe.AxeResults;
+    }
+    await expectNoA11yViolations(this.testInfo, axeResults.violations, testName);
   }
 
   public async waitForAllAnimationsToComplete(threshold = 0): Promise<void> {
