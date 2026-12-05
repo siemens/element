@@ -277,7 +277,10 @@ export const parseDate = (input: string, format: string, locale: string): Date |
           : parsedNumber < 100
             ? parsedNumber + 1900
             : parsedNumber;
-    } else if (f === 'h' || f === 'HH') {
+    } else if (f === 'h' || f === 'hh' || f === 'HH') {
+      if ((f === 'h' || f === 'hh') && (parsedNumber < 1 || parsedNumber > 12)) {
+        return INVALID_DATE;
+      }
       hour = parsedNumber;
     } else if (f === 'mm') {
       minute = parsedNumber;
@@ -300,7 +303,16 @@ export const parseDate = (input: string, format: string, locale: string): Date |
       }
     }
   }
-  if (month > 12 || date > 31 || date > new Date(year, month, 0).getDate()) {
+  if (
+    month < 1 ||
+    month > 12 ||
+    date < 1 ||
+    date > new Date(year, month, 0).getDate() ||
+    hour > 23 ||
+    minute > 59 ||
+    second > 59 ||
+    milliseconds > 999
+  ) {
     return INVALID_DATE;
   }
   return new Date(year, month - 1, date, hour, minute, second, milliseconds);
