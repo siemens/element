@@ -49,7 +49,7 @@ export class SampleComponent {
     {
       type: 'action',
       label: 'Copy message',
-      icon: 'element-export',
+      icon: 'element-copy',
       action: (_message: UserChatMessage) =>
         this.logEvent(`Copy user message ${_message.content.slice(0, 20)}...`)
     },
@@ -66,13 +66,13 @@ export class SampleComponent {
     {
       type: 'action',
       label: 'Good response',
-      icon: 'element-plus',
+      icon: 'element-thumbs-up',
       action: (_message: AiChatMessage) => this.logEvent('Thumbs up for AI message')
     },
     {
       type: 'action',
       label: 'Copy response',
-      icon: 'element-export',
+      icon: 'element-copy',
       action: (_message: AiChatMessage) => this.logEvent('Copy AI message')
     }
   ];
@@ -98,7 +98,7 @@ and need assistance with the implementation.`,
         {
           type: 'action',
           label: 'Copy message',
-          icon: 'element-export',
+          icon: 'element-copy',
           action: (message: UserChatMessage) =>
             this.logEvent(`Copy user message ${message.content.slice(0, 20)}...`)
         }
