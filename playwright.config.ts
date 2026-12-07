@@ -28,8 +28,7 @@ if (!isA11y && !isVrt) {
 }
 // List of all projects, which will be used to automatically start the web server if necessary.
 let projectsToRun = [
-  `element-examples/chromium/light`,
-  `element-examples/chromium/dark`,
+  `element-examples/chromium`,
   `dashboards-demo/chromium/light`,
   `dashboards-demo/chromium/dark`,
   `dashboards-demo-esm/chromium/light`,
@@ -68,6 +67,15 @@ const chromeLaunchOptions = {
   ]
 };
 
+const defaultExpect: PlaywrightTestConfig['expect'] = {
+  /**
+   * Maximum time expect() should wait for the condition to be met.
+   * For example in `await expect(locator).toHaveText();`
+   */
+  timeout: 5000,
+  toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.05 }
+};
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -76,14 +84,7 @@ const config: PlaywrightTestConfig = {
   outputDir: './playwright/results/tests',
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,
-  expect: {
-    /**
-     * Maximum time expect() should wait for the condition to be met.
-     * For example in `await expect(locator).toHaveText();`
-     */
-    timeout: 5000,
-    toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.05 }
-  },
+  expect: defaultExpect,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -146,13 +147,16 @@ const config: PlaywrightTestConfig = {
   /* Configure projects for major browsers, webkit is currently flaky */
   projects: [
     {
-      name: `element-examples/chromium/light`,
-      metadata: { livePreviewer: true, theme: 'light', isA11y, isVrt },
-      testDir: './playwright/e2e/element-examples'
-    },
-    {
-      name: `element-examples/chromium/dark`,
-      metadata: { livePreviewer: true, theme: 'dark', skipAriaSnapshot: true, isA11y, isVrt },
+      name: `element-examples/chromium`,
+      metadata: { livePreviewer: true, themes: ['light', 'dark'], isA11y, isVrt },
+      expect: {
+        ...defaultExpect,
+        toHaveScreenshot: {
+          ...defaultExpect.toHaveScreenshot,
+          pathTemplate:
+            '{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}'
+        }
+      },
       testDir: './playwright/e2e/element-examples'
     },
     {
