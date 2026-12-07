@@ -171,6 +171,7 @@ jobs:
       - run: pnpm run lint:ng
       - run: pnpm run lint:playwright:eslint
       - run: pnpm run api-goldens:test
+      - run: pnpm run semantic-release:test
 
   e2e:
     runs-on: ubuntu-26.04
