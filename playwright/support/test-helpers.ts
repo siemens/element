@@ -53,7 +53,8 @@ export const VIEWPORTS = [
 export type Viewport = (typeof VIEWPORTS)[number];
 
 export type StaticTestOptions = {
-  delay?: number;
+  fastForward?: number;
+  settleCharts?: boolean;
   maxDiffPixels?: number;
   disabledA11yRules?: string[];
   viewports?: (Viewport | string)[];
@@ -78,6 +79,30 @@ class SiTestHelpers {
   ) {}
 
   /**
+   * Fast-forwards Playwright's installed clock by `ms` milliseconds, flushing
+   * one animation frame before and after so newly scheduled timers/clips run
+   * and render cleanly.
+   */
+  public async fastForward(ms: number): Promise<void> {
+    await this.page.evaluate(
+      () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+    );
+    await this.page.clock.fastForward(ms);
+    await this.page.evaluate(
+      () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+    );
+  }
+
+  /**
+   * Flushes `ResizeObserverService`'s 100ms throttle and completes ECharts JS
+   * canvas animations (`animationDuration: 700`) via Playwright's installed clock.
+   */
+  public async settleCharts(ms = 1000): Promise<void> {
+    await this.fastForward(150);
+    await this.fastForward(ms);
+  }
+
+  /**
    * Gets example name from test name and statically runs visual and a11y tests.
    */
   public async static(options?: StaticTestOptions): Promise<void> {
@@ -88,6 +113,10 @@ class SiTestHelpers {
       )
       .filter(viewport => !!viewport)
       .sort((a, b) => a.width * a.height - a.height * b.height); // This ensures the default viewport is first.
+
+    if (options?.fastForward || options?.settleCharts) {
+      await this.page.clock.install();
+    }
 
     for (const viewport of viewports) {
       const isDefaultViewport = viewport.height === 0 && viewport.width === 0;
@@ -100,8 +129,11 @@ class SiTestHelpers {
       if (options?.waitCallback) {
         await options?.waitCallback(this.page);
       }
-      if (options?.delay) {
-        await this.page.waitForTimeout(options?.delay);
+      if (options?.settleCharts) {
+        await this.settleCharts();
+      }
+      if (options?.fastForward) {
+        await this.fastForward(options.fastForward);
       }
       await this.runVisualAndA11yTests(step, {
         axeRulesSet: options?.disabledA11yRules?.map(item => ({ id: item, enabled: false })),

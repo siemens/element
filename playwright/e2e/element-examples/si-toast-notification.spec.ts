@@ -17,8 +17,7 @@ test.describe('si-toast-notification', () => {
     await page.locator('.btn').getByText('Success toast').click();
     await page.locator('.btn').getByText('Danger toast').click();
     await page.locator('.btn').getByText('Info toast').click();
-    await expect(page.locator('.toast-content').first()).toBeVisible();
-    await page.waitForTimeout(1000); // wait for animation
+    await expect(page.locator('.toast-content')).toHaveCount(3);
 
     await si.runVisualAndA11yTests('part-1');
   });
@@ -30,8 +29,8 @@ test.describe('si-toast-notification', () => {
     await page.locator('.btn').getByText('Actionable toast').click();
     await page.locator('.btn').getByText('Manual close only').click();
     await page.locator('.btn').getByText('Auto close only').click();
-    await expect(page.locator('.toast-content').first()).toBeVisible();
-    await page.waitForTimeout(1000); // wait for animation
+    await expect(page.locator('.toast-content', { hasText: 'Update installed' })).toBeVisible();
+    await expect(page.locator('.toast-content')).toHaveCount(3);
 
     await si.runVisualAndA11yTests('part-2');
   });

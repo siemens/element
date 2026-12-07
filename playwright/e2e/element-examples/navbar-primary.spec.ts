@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { test } from '../../support/test-helpers';
+import { expect, test } from '../../support/test-helpers';
 
 test.describe('navbar launchpad', () => {
   const example = 'si-navbar/si-navbar-primary';
@@ -17,7 +17,7 @@ test.describe('navbar launchpad', () => {
     await si.visitExample(example);
 
     await page.getByText('item 2', { exact: true }).click();
-    await page.waitForTimeout(400); // wait for expand-icon animation
+    await expect(page.getByRole('dialog', { name: 'item 2' })).toBeVisible();
     await si.runVisualAndA11yTests('normal-expanded');
   });
 
@@ -35,7 +35,7 @@ test.describe('navbar launchpad', () => {
 
     await page.getByRole('button', { name: 'Jane Smith' }).click();
     await page.getByText('Company').click();
-    await page.waitForTimeout(400); // wait for expand-icon animation
+    await expect(page.getByRole('dialog', { name: 'Company' })).toBeVisible();
     await si.runVisualAndA11yTests('normal-expanded', {
       axeRulesSet: [labelContentNameMismatchRule]
     });
@@ -47,7 +47,7 @@ test.describe('navbar launchpad', () => {
 
     await page.getByLabel('Show actions').click();
     await page.getByRole('button', { name: 'Help' }).click();
-    await page.waitForTimeout(400); // wait for expand-icon animation
+    await expect(page.getByRole('group', { name: 'Help' })).toBeVisible();
     await si.runVisualAndA11yTests('small-expanded', {
       axeRulesSet: [labelContentNameMismatchRule]
     });
