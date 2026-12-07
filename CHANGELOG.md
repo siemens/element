@@ -1,3 +1,10 @@
+## [49.21.1](https://github.com/siemens/element/compare/v49.21.0...v49.21.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **maps:** exclude GeoJSON features from cluster selection ([769309d](https://github.com/siemens/element/commit/769309d3ef1a74d75c1d8925beeb94dbacfd29c6)), closes [#3356](https://github.com/siemens/element/issues/3356)
+
 # [49.21.0](https://github.com/siemens/element/compare/v49.20.0...v49.21.0) (2026-11-23)
 
 
