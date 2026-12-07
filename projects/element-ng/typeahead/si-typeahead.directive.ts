@@ -358,18 +358,16 @@ export class SiTypeaheadDirective implements OnChanges, OnDestroy {
   });
   private readonly unprocessedSearch = computed(() => {
     this.selectionCounter(); // This is a workaround for the multi-select which needs to trigger a change detection in the typeahead component.
-    return this.typeaheadOptions().map(option => {
+    return this.typeaheadOptions().map(({ text, option }) => {
       const itemSelected = this.typeaheadMultiSelect()
         ? (option as Record<string, any>).selected
         : false;
       return {
         option,
-        text: option.text,
-        result: option.text
-          ? [{ text: option.text, isMatching: false, matches: 0, uniqueMatches: 0 }]
-          : [],
+        text,
+        result: text ? [{ text, isMatching: false, matches: 0, uniqueMatches: 0 }] : [],
         itemSelected,
-        iconClass: this.getOptionField(option.option, 'iconClass'),
+        iconClass: this.getOptionField(option, 'iconClass'),
         stringMatch: false,
         atBeginning: false,
         matches: 0,

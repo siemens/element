@@ -267,6 +267,21 @@ describe('SiTypeaheadDirective', () => {
     expect(await input.getItems()).toEqual(['foo', 'fuu', 'bar']);
   });
 
+  it('should emit the original option on select with process disabled', async () => {
+    wrapperComponent.items.set(testObjects);
+    wrapperComponent.process.set(false);
+    wrapperComponent.optionField.set('test');
+    wrapperComponent.minLength.set(0);
+    const selectSpy = vi.spyOn(wrapperComponent, 'onSelect');
+
+    const input = await loader.getHarness(SiTypeaheadInputHarness);
+    await input.focus();
+    await tick(0);
+    await input.select({ text: 'bar' });
+
+    expect(selectSpy).toHaveBeenCalledWith(expect.objectContaining({ option: testObjects[2] }));
+  });
+
   it('should contain matching items from observable', async () => {
     wrapperComponent.items.set(of(testItems));
 
