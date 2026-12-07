@@ -11,7 +11,7 @@ test.describe('si-typeahead', () => {
     await si.visitExample(example);
     await page.locator('input[type="text"]').fill('al');
     await expect(page.getByText('Alabama')).toHaveCount(1);
-    await page.waitForTimeout(1000); // Wait for model (output) to update
+    await expect(page.locator('.code-preview')).toHaveText('Model: "al"');
     await si.runVisualAndA11yTests();
   });
 
@@ -40,7 +40,7 @@ test.describe('si-typeahead', () => {
     await si.visitExample(customExample);
     await page.getByRole('combobox', { name: 'States' }).fill('al');
     await expect(page.getByText('Alabama')).toHaveCount(1);
-    await page.waitForTimeout(1000); // Wait for model (output) to update
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeVisible();
     await si.runVisualAndA11yTests(undefined, {
       axeRulesSet: [labelContentNameMismatchRule]
     });
