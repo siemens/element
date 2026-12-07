@@ -3,7 +3,12 @@
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
     "lib": ["es2022", "dom", "esnext.disposable"],
-    "types": ["@siemens/element-translate-ng/localize-types", "vitest/globals"]
+    "types": [
+      "@siemens/element-translate-ng/localize-types",
+      "vitest/globals",
+      "vitest/browser",
+      "node"
+    ]
   },
   "include": ["**/*.spec.ts", "**/*.d.ts"]
 }

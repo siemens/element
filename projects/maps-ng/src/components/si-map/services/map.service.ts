@@ -353,10 +353,10 @@ export class MapService {
    */
   getFeatureStyle(feature: Feature, cluster: boolean, features: Feature[], dummy = false): Style[] {
     const subFeatures = feature.getProperties()?.features;
-    const feat = cluster && features ? subFeatures[0] : feature;
-    const marker: MarkerOptions = feat.getProperties().marker;
+    const feat = cluster && features ? subFeatures?.[0] : feature;
 
     if (feat) {
+      const marker: MarkerOptions = feat.getProperties().marker;
       const uid = feat.getProperties().geometry.ol_uid + (dummy ? '~' : '');
       let style = this.styleCache[uid];
 
