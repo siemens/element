@@ -123,6 +123,31 @@ describe('SiNumberInputComponent', () => {
       expect(valueChangeSpy).toHaveBeenCalledWith(2.3);
     });
 
+    it('should increment and decrement by 1 when step is any', async () => {
+      step.set('any');
+      value.set(2.5);
+      await fixture.whenStable();
+
+      fakeClick('.inc');
+      expect(valueChangeSpy).toHaveBeenLastCalledWith(3.5);
+      fakeClick('.dec');
+      fakeClick('.dec');
+      expect(valueChangeSpy).toHaveBeenLastCalledWith(1.5);
+
+      max.set(2);
+      await fixture.whenStable();
+      fakeClick('.inc');
+      expect(valueChangeSpy).toHaveBeenLastCalledWith(2);
+    });
+
+    it('should not report a step mismatch when step is any', async () => {
+      step.set('any');
+      value.set(2.55);
+      await fixture.whenStable();
+
+      expect(element.querySelector('input')!.validity.stepMismatch).toBe(false);
+    });
+
     it('should support long press increments', async () => {
       value.set(50);
       await fixture.whenStable();
