@@ -45,6 +45,10 @@ jobs:
 
   build:
     runs-on: ubuntu-26.04
+    outputs:
+      e2e_mode: ${{ steps.e2e-plan.outputs.mode }}
+      e2e_shards: ${{ steps.e2e-plan.outputs.shards }}
+      e2e_shard_total: ${{ steps.e2e-plan.outputs.shard_total }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -75,9 +79,28 @@ jobs:
       - run: pnpm run prepare-brand
       - run: pnpm run build:all:update-translatable-keys # Output is needed in dist for providing default translations
       - run: git diff --exit-code "projects/**/*-translatable-keys.interface.ts"
-      - run: pnpm run build:examples --define="maptilerKey='$MAPTILER_KEY'" --define="maptilerUrl='$MAPTILER_URL'"
+      - run: pnpm run build:examples --stats-json --define="maptilerKey='$MAPTILER_KEY'" --define="maptilerUrl='$MAPTILER_URL'"
+      - name: Determine affected E2E tests
+        id: e2e-plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BASE_REF: ${{ github.base_ref }}
+        run: |
+          pnpm exec tsx tools/affected-e2e/cli.ts plan \
+            --stats dist/element-examples/stats.json \
+            --out e2e-plan.json \
+            --github-output "$GITHUB_OUTPUT" \
+            --github-summary "$GITHUB_STEP_SUMMARY"
+          rm -f dist/element-examples/stats.json
       - run: pnpm run dashboards-demo:build-all --no-progress
       - run: pnpm run dashboards-demo:build-all:esm
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: e2e-plan
+          path: e2e-plan.json
+          retention-days: 1
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -171,8 +194,10 @@ jobs:
       - run: pnpm run lint:ng
       - run: pnpm run lint:playwright:eslint
       - run: pnpm run api-goldens:test
+      - run: pnpm run e2e:affected:test
 
   e2e:
+    if: ${{ needs.build.outputs.e2e_mode != 'skip' }}
     runs-on: ubuntu-26.04
     container: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
     needs:
@@ -180,8 +205,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shardIndex: [1, 2, 3]
-        shardTotal: [3]
+        shardIndex: ${{ fromJSON(needs.build.outputs.e2e_shards) }}
     env:
       PW_WORKERS: 3
     steps:
@@ -201,12 +225,18 @@ jobs:
         with:
           name: dist
           path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-plan
       - name: Set up registry authentication
         run: pnpm config set "//code.siemens.com/:_authToken" "${SIEMENS_NPM_TOKEN}"
         env:
           SIEMENS_NPM_TOKEN: ${{ secrets.SIEMENS_NPM_TOKEN }}
       - run: pnpm install
-      - run: pnpm exec playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+      - run: >-
+          pnpm exec tsx tools/affected-e2e/cli.ts run
+          --plan e2e-plan.json
+          --shard=${{ matrix.shardIndex }}/${{ needs.build.outputs.e2e_shard_total }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
         with:
@@ -215,8 +245,8 @@ jobs:
           retention-days: 1
 
   e2e-merge-reports:
-    if: ${{ !cancelled() }}
-    needs: [e2e]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -224,11 +254,20 @@ jobs:
         with:
           node-version: lts/krypton
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: ${{ needs.build.outputs.e2e_mode == 'skip' }}
+        with:
+          name: e2e-plan
+      - name: Generate skipped E2E report
+        if: ${{ needs.build.outputs.e2e_mode == 'skip' }}
+        run: node tools/affected-e2e/write-skipped-report.mjs e2e-plan.json playwright-report
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: ${{ needs.build.outputs.e2e_mode != 'skip' }}
         with:
           path: all-blob-reports
           pattern: blob-report-*
           merge-multiple: true
-      - run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - if: ${{ needs.build.outputs.e2e_mode != 'skip' }}
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: html-report

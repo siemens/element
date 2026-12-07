@@ -36,16 +36,29 @@ let projectsToRun = [
   `dashboards-demo-esm/chromium/dark`
 ];
 
-// Check if only one is run using the command-line arguments. Do not use for any other reason because this won't be set for runner subprocesses.
-const onlySelectProjects = process.argv.find(val => val.startsWith('--project='));
-if (onlySelectProjects) {
-  let projectsGlob = onlySelectProjects.split('=')[1];
-  if (projectsGlob.endsWith('/*')) {
-    projectsGlob = projectsGlob.replace(/(\/\*)+$/, '');
-    projectsToRun = projectsToRun.filter(project => project.startsWith(projectsGlob));
-  } else {
-    projectsToRun = [projectsGlob];
+// Check if specific projects are selected using the command-line arguments. Do not use for any other reason because this won't be set for runner subprocesses.
+const selectedProjectArgs: string[] = [];
+for (let i = 0; i < process.argv.length; i++) {
+  const arg = process.argv[i];
+  if (arg.startsWith('--project=')) {
+    selectedProjectArgs.push(arg.slice('--project='.length));
+  } else if (arg === '--project' && i + 1 < process.argv.length) {
+    selectedProjectArgs.push(process.argv[++i]);
   }
+}
+if (selectedProjectArgs.length > 0) {
+  projectsToRun = projectsToRun.filter(project =>
+    selectedProjectArgs.some(pattern => {
+      if (pattern.endsWith('/*')) {
+        const prefix = pattern.replace(/(\/\*)+$/, '') + '/';
+        return project.startsWith(prefix);
+      }
+      if (pattern.endsWith('*')) {
+        return project.startsWith(pattern.slice(0, -1));
+      }
+      return project === pattern;
+    })
+  );
 }
 
 /* Use the same default viewport as cypress */
