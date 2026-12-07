@@ -1,5 +1,5 @@
 {
-  "name": "@siemens/angular-api-docs-extractor",
+  "name": "@siemens/element-docs-extractor",
   "description": "Extract Angular library API documentation as structured JSON.",
   "version": "51.7.0",
   "license": "MIT",
@@ -8,13 +8,13 @@
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/siemens/element.git",
-    "directory": "projects/angular-api-docs-extractor"
+    "directory": "projects/element-docs-extractor"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "bin": {
-    "angular-api-docs": "bin/angular-api-docs.ts"
+    "element-docs": "bin/element-docs.ts"
   },
   "exports": {
     ".": "./index.ts",

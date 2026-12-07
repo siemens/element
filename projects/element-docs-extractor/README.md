@@ -1,6 +1,6 @@
-# `@siemens/angular-api-docs-extractor`
+# `@siemens/element-docs-extractor`
 
-Extracts Angular library APIs and writes versioned JSON for the Zensical integration, `siemens-angular-api-docs-zensical`.
+Extracts Angular library APIs and writes versioned JSON for the Zensical integration, `siemens-element-docs-zensical`.
 The producer runs separately from the documentation site build.
 
 This package is workspace-only for now and runs directly from its TypeScript sources through Node.js type stripping, so no build step is needed.
@@ -10,7 +10,7 @@ The producer uses Angular 22's compiler CLI and TypeScript 6.0. Keep `@angular/c
 
 ```ts
 // api-docs.config.ts
-import { defineConfig } from '@siemens/angular-api-docs-extractor';
+import { defineConfig } from '@siemens/element-docs-extractor';
 
 export default defineConfig({
   packages: ['projects/my-library'],
@@ -26,7 +26,7 @@ The optional `root` is relative to the config file, and package paths and `outpu
 The renderer's artifact directory and reference pages directory must match `output.dir` and `reference.dir`.
 
 ```sh
-pnpm exec angular-api-docs extract
+pnpm exec element-docs extract
 ```
 
 This writes `api-documentation.json` and `api-reference-pages.json`. Their JSON Schemas are in `schemas/`.

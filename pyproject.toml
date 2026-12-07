@@ -8,7 +8,7 @@ requires-python = ">=3.11, <4"
 readme = "README.md"
 dependencies = [
     "mkdocs-code-siemens-code-docs-theme[zensical]>=9,<10",
-    "siemens-angular-api-docs-zensical",
+    "siemens-element-docs-zensical",
     "zensical==0.1.4",
 ]
 
@@ -30,7 +30,7 @@ explicit = true
 
 [tool.uv.sources]
 mkdocs-code-siemens-code-docs-theme = { index = "code-docs-theme" }
-siemens-angular-api-docs-zensical = { workspace = true }
+siemens-element-docs-zensical = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -38,5 +38,5 @@ build-backend = "hatchling.build"
 
 [tool.uv.workspace]
 members = [
-    "projects/angular-api-docs-zensical",
+    "projects/element-docs-zensical",
 ]

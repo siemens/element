@@ -12,7 +12,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest';
 import type { ApiPresentation } from './normalization/model.ts';
 import type { ReferencePlan } from './normalization/reference-plan.ts';
 
-const cli = fileURLToPath(new URL('./bin/angular-api-docs.ts', import.meta.url));
+const cli = fileURLToPath(new URL('./bin/element-docs.ts', import.meta.url));
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 const extract = (config: string) =>
   spawnSync(process.execPath, [cli, 'extract', '--config', config], { encoding: 'utf8' });
@@ -24,7 +24,7 @@ let catalog: { referencePages: Pick<ReferencePlan, 'pages'> };
 const readOutput = (file: string) => readFile(path.join(workDir, 'output', file), 'utf8');
 
 beforeAll(async () => {
-  workDir = await mkdtemp(path.join(tmpdir(), 'angular-api-docs-'));
+  workDir = await mkdtemp(path.join(tmpdir(), 'element-docs-'));
   const config = path.join(workDir, 'api-docs.config.mjs');
   await writeFile(
     config,
