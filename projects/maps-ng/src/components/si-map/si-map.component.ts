@@ -636,6 +636,7 @@ export class SiMapComponent implements AfterViewInit, OnChanges, OnDestroy, Afte
         maxZoom: this.featureClickZoom,
         zoomOnClick: this.autoZoomClusterClick,
         fitClusterPadding: this.fitClusterPadding,
+        layers: targetLayer => targetLayer.get(LAYER_NAME) === POINTS_LAYER,
         // Style the selection
         style: (feature: FeatureLike) => this.mapService.getClusterStyle(feature as Feature)
       });
