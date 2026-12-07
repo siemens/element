@@ -392,12 +392,12 @@ importers:
       '@semantic-release/git':
         specifier: 11.0.1
         version: 11.0.1(semantic-release@26.0.1(supports-color@8.1.1))(supports-color@8.1.1)
-      '@siemens/angular-api-docs-extractor':
-        specifier: workspace:*
-        version: link:projects/angular-api-docs-extractor
       '@siemens/commitlint-config':
         specifier: 5.1.0
         version: 5.1.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(@commitlint/config-conventional@21.3.0)
+      '@siemens/element-docs-extractor':
+        specifier: workspace:*
+        version: link:projects/element-docs-extractor
       '@siemens/eslint-config-angular':
         specifier: 5.1.0
         version: 5.1.0(@eslint/js@10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1)))(angular-eslint@22.8.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript-eslint@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3))(eslint-plugin-perfectionist@5.14.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint-plugin-prefer-arrow@1.2.3(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1)))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(typescript-eslint@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))
@@ -523,7 +523,23 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
 
-  projects/angular-api-docs-extractor:
+  projects/charts-ng:
+    publishDirectory: ../../dist/@siemens/charts-ng
+
+  projects/dashboards-demo:
+    dependencies:
+      '@ngx-translate/http-loader':
+        specifier: 18.1.0
+        version: 18.1.0(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(@ngx-translate/core@18.1.0(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))
+    devDependencies:
+      ngx-build-plus:
+        specifier: 20.0.0
+        version: 20.0.0(@angular-devkit/build-angular@22.0.8(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(@angular/compiler@22.0.8)(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(@angular/localize@22.0.8(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(@angular/compiler@22.0.8)(supports-color@8.1.1))(@angular/platform-browser@22.0.8(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2)))(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(ng-packagr@22.0.2(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(supports-color@8.1.1)(tslib@2.8.1)(typescript@6.0.3))(supports-color@8.1.1)(tsx@4.23.15)(typescript@6.0.3)(vitest@5.1.2))(@schematics/angular@22.3.0)(rxjs@7.8.2)
+
+  projects/dashboards-ng:
+    publishDirectory: ../../dist/@siemens/dashboards-ng
+
+  projects/element-docs-extractor:
     dependencies:
       '@mdn/browser-compat-data':
         specifier: 8.1.11
@@ -543,22 +559,6 @@ importers:
       unified:
         specifier: 11.0.5
         version: 11.0.5
-
-  projects/charts-ng:
-    publishDirectory: ../../dist/@siemens/charts-ng
-
-  projects/dashboards-demo:
-    dependencies:
-      '@ngx-translate/http-loader':
-        specifier: 18.1.0
-        version: 18.1.0(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(@ngx-translate/core@18.1.0(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))
-    devDependencies:
-      ngx-build-plus:
-        specifier: 20.0.0
-        version: 20.0.0(@angular-devkit/build-angular@22.0.8(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(@angular/compiler@22.0.8)(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(@angular/localize@22.0.8(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(@angular/compiler@22.0.8)(supports-color@8.1.1))(@angular/platform-browser@22.0.8(@angular/common@22.0.8(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.8(@angular/compiler@22.0.8)(rxjs@7.8.2)))(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(ng-packagr@22.0.2(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(supports-color@8.1.1)(tslib@2.8.1)(typescript@6.0.3))(supports-color@8.1.1)(tsx@4.23.15)(typescript@6.0.3)(vitest@5.1.2))(@schematics/angular@22.3.0)(rxjs@7.8.2)
-
-  projects/dashboards-ng:
-    publishDirectory: ../../dist/@siemens/dashboards-ng
 
   projects/element-ng:
     publishDirectory: ../../dist/@siemens/element-ng

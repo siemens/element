@@ -24,7 +24,7 @@ const pnpmPackageRoots = [
   'projects/map-styles',
   'dist/@siemens/map-styles',
   'projects/element-theme',
-  'projects/angular-api-docs-extractor',
+  'projects/element-docs-extractor',
   'projects/element-translate-cli',
   'projects/dashboards-demo',
   'projects/icon-viewer'
@@ -61,7 +61,7 @@ export default {
       {
         verifyConditionsCmd: 'pnpm publish --recursive --no-git-checks --dry-run',
         prepareCmd:
-          'uv version --package siemens-angular-api-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
+          'uv version --package siemens-element-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
         publishCmd:
           'pnpm publish --recursive --no-git-checks ${nextRelease.channel ? "--tag " + nextRelease.channel : ""}'
       }
@@ -76,7 +76,7 @@ export default {
                 'CHANGELOG.md',
                 'package.json',
                 'projects/*/package.json',
-                'projects/angular-api-docs-zensical/pyproject.toml',
+                'projects/element-docs-zensical/pyproject.toml',
                 'uv.lock'
               ],
               message: 'chore(release): ${nextRelease.version}'

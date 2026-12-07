@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util';
 
 import { loadConfig } from '../configuration.ts';
 
-const usage = 'Usage: angular-api-docs extract [--config <file>]';
+const usage = 'Usage: element-docs extract [--config <file>]';
 
 export async function main([command, ...args] = process.argv.slice(2)): Promise<number> {
   if (command === '--help' && !args.length) {
