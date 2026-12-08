@@ -726,7 +726,7 @@ wheels = [
 
 [[package]]
 name = "siemens-element-docs-zensical"
-version = "1.0.0"
+version = "51.9.0"
 source = { editable = "projects/element-docs-zensical" }
 dependencies = [
     { name = "jinja2" },
