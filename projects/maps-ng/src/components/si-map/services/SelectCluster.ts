@@ -5,20 +5,20 @@
 import { click } from 'ol/events/condition';
 import { createEmpty as createEmptyExtent, extend } from 'ol/extent';
 import Feature from 'ol/Feature';
-import Select, { SelectEvent } from 'ol/interaction/Select';
-import { StyleLike } from 'ol/style/Style';
+import Select, { Options as SelectOptions, SelectEvent } from 'ol/interaction/Select';
 
 export class SelectCluster extends Select {
   private zoomOnClick: () => boolean;
   private maxZoom: () => number;
   private fitClusterPadding: () => number[];
 
-  constructor(options: {
-    fitClusterPadding: () => number[];
-    maxZoom: () => number;
-    style?: StyleLike | null;
-    zoomOnClick: () => boolean;
-  }) {
+  constructor(
+    options: Pick<SelectOptions, 'layers' | 'style'> & {
+      fitClusterPadding: () => number[];
+      maxZoom: () => number;
+      zoomOnClick: () => boolean;
+    }
+  ) {
     super({ ...options, condition: click });
 
     this.zoomOnClick = options.zoomOnClick;

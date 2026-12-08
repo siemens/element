@@ -9,10 +9,10 @@ import subprocess
 import pytest
 
 
-EXTRACTOR = Path(__file__).resolve().parents[2] / 'angular-api-docs-extractor'
+EXTRACTOR = Path(__file__).resolve().parents[2] / 'element-docs-extractor'
 SITE_FIXTURE = Path(__file__).with_name('site')
 WIDGET_PAGE = 'api/fixture/library/components/WidgetComponent'
-GENERATE_PAGES = ('angular-api-docs-zensical', 'generate-pages', '--config', 'mkdocs.yml')
+GENERATE_PAGES = ('element-docs-zensical', 'generate-pages', '--config', 'mkdocs.yml')
 
 
 def run(site, *command):
@@ -32,7 +32,7 @@ def site(tmp_path_factory):
   }
   (site / 'api-docs.config.mjs').write_text(f'export default {json.dumps(config)};\n', encoding='utf-8')
 
-  run(site, 'node', str(EXTRACTOR / 'bin/angular-api-docs.ts'), 'extract')
+  run(site, 'node', str(EXTRACTOR / 'bin/element-docs.ts'), 'extract')
   run(site, *GENERATE_PAGES)
   run(site, 'zensical', 'build', '--clean', '--strict')
   return site

@@ -9,7 +9,7 @@ from .settings import load_settings
 
 THEME_DIR = Path(__file__).resolve().parent / 'theme'
 STYLESHEET = '_src/docs-builder.css'
-MACROS_MODULE = 'siemens_angular_api_docs_zensical.macros'
+MACROS_MODULE = 'siemens_element_docs_zensical.macros'
 MACROS_DEFAULTS = {
   # Avoid probing main.py / importing "main" on every page.
   'module_name': '',
