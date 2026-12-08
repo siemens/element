@@ -26,10 +26,8 @@ pnpm install
 ## Building
 
 We use path mappings within the repository.
-For development builds, they typically point to the sources,
+For development builds and unit tests, they point to the sources,
 so building submodules is not necessary.
-
-**IMPORTANT**: Always build the translation layer. It is not consumed form the sources.
 
 To build modules use the available pnpm scripts:
 
@@ -51,8 +49,7 @@ for declaring and rendering translatable text, extracting keys, and testing tran
 
 ## Running the example application
 
-As for other builds, the translation layer must be built before running the application.
-Then you can run the example application with the corresponding pnpm script:
+Run the example application with the corresponding pnpm script:
 
 ```shell
 # Run the example application
