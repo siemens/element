@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { A11yModule, CdkTrapFocus } from '@angular/cdk/a11y';
-import { Component, inject, viewChild, DOCUMENT } from '@angular/core';
+import { Component, DestroyRef, DOCUMENT, inject, viewChild } from '@angular/core';
 
 import { SiHeaderDropdownTriggerDirective } from './si-header-dropdown-trigger.directive';
 import { SI_HEADER_DROPDOWN_OPTIONS } from './si-header.model';
@@ -40,7 +40,7 @@ export class SiHeaderDropdownComponent {
   constructor() {
     // The autoFocus feature of the focus trap is not enough, as this component is not newly created when opened in mobile (inline).
     // But we still need autofocus in desktop mode, as the close event is never executed (component is destroyed before).
-    this.trigger.openChange.subscribe(change => {
+    const subscription = this.trigger.openChange.subscribe(change => {
       if (!this.trigger.isOverlay && this.trapFocus && change) {
         this.previousElement = this.document.activeElement;
         this.focusTrap().focusTrap.focusFirstTabbableElementWhenReady();
@@ -55,6 +55,7 @@ export class SiHeaderDropdownComponent {
         this.previousElement = null;
       }
     });
+    inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
   }
 
   /** @internal */
