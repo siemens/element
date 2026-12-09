@@ -159,14 +159,14 @@ To use a different configuration file, pass its path as the only argument.
 
 ```json
 {
-  "files": "dist/@siemens/**/fesm2022/**/*.mjs",
+  "files": "projects/*/dist/fesm2022/**/*.mjs",
   "configs": [
     {
       "name": "element",
       "locationPrefix": "projects/element-ng",
       "keysFile": "projects/element-ng/translate/si-translatable-keys.interface.ts",
       "keysInterfaceName": "SiTranslatableKeys",
-      "messagesFile": "dist/@siemens/element-ng/template-i18n.json"
+      "messagesFile": "projects/element-ng/dist/template-i18n.json"
     }
   ]
 }

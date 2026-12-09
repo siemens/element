@@ -7,8 +7,8 @@
     "inlineSources": true,
     "types": ["@siemens/element-translate-ng/localize-types", "geojson"],
     "paths": {
-      "@siemens/element-translate-ng/*": ["../../dist/@siemens/element-translate-ng/*"],
-      "@siemens/map-styles/*": ["../../dist/@siemens/map-styles/*"]
+      "@siemens/element-translate-ng/*": ["../element-translate-ng/dist/*"],
+      "@siemens/map-styles/*": ["../map-styles/dist/*"]
     }
   },
   "angularCompilerOptions": {
@@ -19,5 +19,5 @@
     "compilationMode": "partial"
   },
   "include": ["./**/*.ts"],
-  "exclude": ["**/*.spec.ts", "**/vitest*.ts", "**/schematics/", "**/testing/"]
+  "exclude": ["dist", "**/*.spec.ts", "**/vitest*.ts", "**/schematics/", "**/testing/"]
 }

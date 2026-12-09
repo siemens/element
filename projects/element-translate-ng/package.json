@@ -16,7 +16,7 @@
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
     "access": "public",
-    "directory": "../../dist/@siemens/element-translate-ng"
+    "directory": "dist"
   },
   "peerDependencies": {
     "@angular/common": "22",

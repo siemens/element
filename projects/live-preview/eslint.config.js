@@ -1,7 +1,8 @@
 import { tsConfig, templateConfig, strictLinterOptions } from '../../eslint.config.js';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig(
+  globalIgnores(['**/dist/**']),
   {
     extends: [...tsConfig],
     files: ['**/*.ts'],

@@ -11,6 +11,6 @@
       "@siemens/element-translate-ng/localize-types"
     ]
   },
-  "exclude": ["**/schematics/**"],
+  "exclude": ["dist", "**/schematics/**"],
   "include": ["**/*.spec.ts", "**/*.d.ts", "**/testing/**/*.ts", "./vitest*.ts"]
 }

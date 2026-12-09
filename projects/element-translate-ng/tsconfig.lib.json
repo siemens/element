@@ -16,5 +16,5 @@
     "compilationMode": "partial"
   },
   "include": ["./**/*.ts"],
-  "exclude": ["**/*.mock.ts", "**/*.spec.ts"]
+  "exclude": ["dist", "**/*.mock.ts", "**/*.spec.ts"]
 }

@@ -10,5 +10,6 @@
       "node"
     ]
   },
-  "include": ["./**/*.spec.ts", "./**/*.d.ts"]
+  "include": ["./**/*.spec.ts", "./**/*.d.ts"],
+  "exclude": ["dist"]
 }

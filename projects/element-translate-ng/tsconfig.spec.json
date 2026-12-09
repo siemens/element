@@ -8,5 +8,6 @@
       "@siemens/element-translate-ng/*": ["./*"]
     }
   },
-  "include": ["**/*.spec.ts", "**/*.d.ts", "**/*.mock.ts"]
+  "include": ["**/*.spec.ts", "**/*.d.ts", "**/*.mock.ts"],
+  "exclude": ["dist"]
 }

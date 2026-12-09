@@ -22,5 +22,6 @@
       "@siemens/dashboards-ng": ["./src/public-api.ts", "./src"]
     }
   },
-  "include": ["**/*.spec.ts", "**/*.d.ts", "**/test/**/*.ts"]
+  "include": ["**/*.spec.ts", "**/*.d.ts", "**/test/**/*.ts"],
+  "exclude": ["dist"]
 }

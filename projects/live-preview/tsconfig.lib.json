@@ -20,5 +20,5 @@
     "compilationMode": "partial"
   },
   "include": ["./**/*.ts"],
-  "exclude": ["./test.*.ts", "./**/*.spec.ts"]
+  "exclude": ["dist", "./test.*.ts", "./**/*.spec.ts"]
 }
