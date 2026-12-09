@@ -730,12 +730,14 @@ version = "51.9.0"
 source = { editable = "projects/element-docs-zensical" }
 dependencies = [
     { name = "jinja2" },
+    { name = "markdown" },
     { name = "zensical" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "jinja2", specifier = ">=3.1.2" },
+    { name = "markdown", specifier = ">=3.7" },
     { name = "zensical", specifier = ">=0.1.2,<0.2" },
 ]
 
