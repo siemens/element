@@ -1,7 +1,7 @@
 {
   "name": "@siemens/element-docs-extractor",
   "description": "Extract Angular library API documentation as structured JSON.",
-  "version": "51.9.0",
+  "version": "51.7.0",
   "license": "MIT",
   "private": true,
   "type": "module",
