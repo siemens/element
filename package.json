@@ -142,7 +142,7 @@
     "@microsoft/api-extractor": "7.60.2",
     "@microsoft/tsdoc": "0.17.1",
     "@microsoft/tsdoc-config": "0.18.3",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@schematics/angular": "22.3.0",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/exec": "7.1.0",
