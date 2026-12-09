@@ -37,7 +37,7 @@
     "build:examples:aot": "ng build --configuration aot",
     "build:all": "pnpm run translate:build && pnpm run \"/^(lib|schematics|live-preview|charts|native-charts|dashboards|map-styles|maps):build$/\"",
     "build:all:update-translatable-keys": "pnpm --filter . exec update-translatable-keys",
-    "lib:build": "ng build element-ng && cpy \"projects/element-ng/*.scss\" \"./dist/@siemens/element-ng\" && cpy \"README.md\" \"./dist/@siemens/element-ng/\"",
+    "lib:build": "ng build element-ng && cpy \"projects/element-ng/*.scss\" \"projects/element-ng/dist\" && cpy \"README.md\" \"projects/element-ng/dist/\"",
     "lib:test": "ng test element-ng",
     "schematics:build": "tsc -p projects/element-ng/tsconfig.schematics.json",
     "schematics:test": "vitest run --config projects/element-ng/vitest.config.schematics.ts",
@@ -74,7 +74,7 @@
     "dashboards-demo:build:webcomponents": "ng build dashboards-demo-webcomponents --configuration production --output-hashing none && node projects/dashboards-demo/webcomponents/concat.cjs",
     "api-goldens:test": "pnpm exec tsx tools/api-goldens/index",
     "api-goldens:accept": "pnpm exec tsx tools/api-goldens/index accept",
-    "api-goldens:build-accept": "rimraf dist && pnpm run build:all && pnpm run api-goldens:accept",
+    "api-goldens:build-accept": "rimraf -g \"projects/*/dist\" && pnpm run build:all && pnpm run api-goldens:accept",
     "semantic-release:test": "vitest run tools/semantic-release/preset.spec.js"
   },
   "dependencies": {

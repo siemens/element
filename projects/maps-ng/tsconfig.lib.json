@@ -7,9 +7,9 @@
     "inlineSources": true,
     "types": ["@siemens/element-translate-ng/localize-types"],
     "paths": {
-      "@siemens/element-translate-ng": ["../../dist/@siemens/element-translate-ng"],
-      "@siemens/element-translate-ng/*": ["../../dist/@siemens/element-translate-ng/*"],
-      "@siemens/map-styles/*": ["../../dist/@siemens/map-styles/*"]
+      "@siemens/element-translate-ng": ["../element-translate-ng/dist"],
+      "@siemens/element-translate-ng/*": ["../element-translate-ng/dist/*"],
+      "@siemens/map-styles/*": ["../map-styles/dist/*"]
     }
   },
   "angularCompilerOptions": {
@@ -19,5 +19,5 @@
     "enableResourceInlining": true
   },
   "include": ["./**/*.ts"],
-  "exclude": ["./**/*.spec.ts"]
+  "exclude": ["dist", "./**/*.spec.ts"]
 }

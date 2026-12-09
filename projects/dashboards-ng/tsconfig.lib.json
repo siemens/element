@@ -7,10 +7,10 @@
     "inlineSources": true,
     "types": ["@siemens/element-translate-ng/localize-types", "node"],
     "paths": {
-      "@siemens/element-translate-ng": ["../../dist/@siemens/element-translate-ng"],
-      "@siemens/element-translate-ng/*": ["../../dist/@siemens/element-translate-ng/*"],
-      "@siemens/element-ng": ["../../dist/@siemens/element-ng"],
-      "@siemens/element-ng/*": ["../../dist/@siemens/element-ng/*"],
+      "@siemens/element-translate-ng": ["../element-translate-ng/dist"],
+      "@siemens/element-translate-ng/*": ["../element-translate-ng/dist/*"],
+      "@siemens/element-ng": ["../element-ng/dist"],
+      "@siemens/element-ng/*": ["../element-ng/dist/*"],
       "@siemens/dashboards-ng": ["../../projects/dashboards-ng/src/public-api.ts"]
     }
   },
@@ -18,5 +18,5 @@
     "compilationMode": "partial"
   },
   "include": ["**/*.ts"],
-  "exclude": ["**/*.spec.ts", "test"]
+  "exclude": ["dist", "**/*.spec.ts", "test"]
 }

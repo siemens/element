@@ -13,7 +13,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "directory": "../../dist/@siemens/dashboards-ng"
+    "directory": "dist"
   },
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",

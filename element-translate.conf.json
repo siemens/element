@@ -1,26 +1,26 @@
 {
-  "files": "dist/@siemens/**/fesm2022/**/*.mjs",
+  "files": "projects/*/dist/fesm2022/**/*.mjs",
   "configs": [
     {
       "name": "siemens-element-ng",
       "locationPrefix": "projects/element-ng",
       "keysFile": "projects/element-ng/translate/si-translatable-keys.interface.ts",
       "keysInterfaceName": "SiTranslatableKeys",
-      "messagesFile": "dist/@siemens/element-ng/template-i18n.json"
+      "messagesFile": "projects/element-ng/dist/template-i18n.json"
     },
     {
       "name": "siemens-dashboards-ng",
       "locationPrefix": "projects/dashboards-ng",
       "keysFile": "projects/dashboards-ng/translate/si-translatable-keys.interface.ts",
       "keysInterfaceName": "SiTranslatableKeys",
-      "messagesFile": "dist/@siemens/dashboards-ng/template-i18n.json"
+      "messagesFile": "projects/dashboards-ng/dist/template-i18n.json"
     },
     {
       "name": "siemens-maps-ng",
       "locationPrefix": "projects/maps-ng",
       "keysFile": "projects/maps-ng/translate/si-translatable-keys.interface.ts",
       "keysInterfaceName": "SiTranslatableKeys",
-      "messagesFile": "dist/@siemens/maps-ng/template-i18n.json"
+      "messagesFile": "projects/maps-ng/dist/template-i18n.json"
     }
   ]
 }

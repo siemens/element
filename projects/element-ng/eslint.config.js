@@ -7,7 +7,7 @@ import {
 import defaultValuePlugin from '@siemens/eslint-plugin-defaultvalue';
 import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig(
-  globalIgnores(['**/schematics/**/files/**']),
+  globalIgnores(['**/dist/**', '**/schematics/**/files/**']),
   {
     extends: [...tsConfig],
     plugins: {
