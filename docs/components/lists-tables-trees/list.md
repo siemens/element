@@ -146,6 +146,15 @@ Add `.align-indicator-center` to `.list-item` to center both across the entire i
 </li>
 ```
 
+Titles use semibold typography by default. Add `.si-body` to `.list-item-title` for a
+regular-weight title.
+
+```html
+<li class="list-item">
+  <span class="list-item-title si-body">Regular-weight title</span>
+</li>
+```
+
 <si-docs-component example="list-item/list-item" height="400"></si-docs-component>
 
 ### Action list items
@@ -162,6 +171,7 @@ Use `aria-labelledby` and `aria-describedby` on the interactive element to provi
 ### Unread state
 
 Use the `.unread` class on `.list-item-title` to indicate unread items with a bold title and a dot indicator.
+Unread titles remain bold even when `.si-body` is applied.
 
 <si-docs-component example="list-item/list-item-unread" height="400"></si-docs-component>
 

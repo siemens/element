@@ -97,11 +97,13 @@ ol:has(.list-item) {
     padding-block: map.get(variables.$spacers-block, 4);
     margin-block-end: 0;
 
-    @include typography.si-font(
-      variables.$si-sys-typography-body-sbold-font-size,
-      variables.$si-sys-typography-body-sbold-line-height,
-      variables.$si-sys-typography-body-sbold-font-weight
-    );
+    &:not(.si-body) {
+      @include typography.si-font(
+        variables.$si-sys-typography-body-sbold-font-size,
+        variables.$si-sys-typography-body-sbold-line-height,
+        variables.$si-sys-typography-body-sbold-font-weight
+      );
+    }
 
     &.unread {
       position: relative;
