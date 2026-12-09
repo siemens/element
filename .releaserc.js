@@ -67,7 +67,7 @@ export default {
     [
       '@semantic-release/exec',
       {
-        verifyConditionsCmd: `pnpm publish --recursive --no-git-checks --dry-run ${pnpmPublishWorkspacePackages}`,
+        verifyConditionsCmd: `pnpm publish --recursive --no-git-checks --dry-run --force ${pnpmPublishWorkspacePackages}`,
         prepareCmd:
           'uv version --package siemens-element-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
         publishCmd: `pnpm publish --recursive --no-git-checks ${pnpmPublishWorkspacePackages} \${nextRelease.channel ? "--tag " + nextRelease.channel : ""}`
