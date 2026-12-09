@@ -15,8 +15,7 @@
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/native-charts-ng"
+    "access": "public"
   },
   "peerDependencies": {
     "@angular/common": "22",
