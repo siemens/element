@@ -10,7 +10,7 @@
         "build": {
           "builder": "@angular-builders/custom-esbuild:application",
           "options": {
-            "plugins": ["projects/live-preview/esbuild-component-loader.mjs"],
+            "plugins": ["projects/live-preview/esbuild-component-loader.mts"],
             "outputPath": {
               "base": "dist/element-examples",
               "browser": ""
@@ -277,6 +277,7 @@
             "cache": true,
             "lintFilePatterns": [
               "projects/live-preview/**/*.ts",
+              "projects/live-preview/*.{cts,mts}",
               "projects/live-preview/**/*.html"
             ],
             "eslintConfig": "projects/live-preview/eslint.config.js"
@@ -544,7 +545,7 @@
               "projects/dashboards-demo/src/styles.scss",
               "node_modules/gridstack/dist/gridstack.css"
             ],
-            "extraWebpackConfig": "projects/dashboards-demo/webpack.config.cjs",
+            "extraWebpackConfig": "projects/dashboards-demo/webpack.config.cts",
             "allowedCommonJsDependencies": [
               "echarts",
               "gridstack",
@@ -597,13 +598,13 @@
           "builder": "ngx-build-plus:dev-server",
           "options": {
             "port": 4201,
-            "extraWebpackConfig": "projects/dashboards-demo/webpack.config.cjs",
+            "extraWebpackConfig": "projects/dashboards-demo/webpack.config.cts",
             "buildTarget": "dashboards-demo:build"
           },
           "configurations": {
             "production": {
               "buildTarget": "dashboards-demo:build:production",
-              "extraWebpackConfig": "projects/dashboards-demo/webpack.config.prod.cjs"
+              "extraWebpackConfig": "projects/dashboards-demo/webpack.prod.config.cts"
             },
             "development": {
               "buildTarget": "dashboards-demo:build"
@@ -617,6 +618,7 @@
             "cache": true,
             "lintFilePatterns": [
               "projects/dashboards-demo/src/**/*.ts",
+              "projects/dashboards-demo/*.{cts,mts}",
               "projects/dashboards-demo/src/**/*.html"
             ],
             "eslintConfig": "projects/dashboards-demo/eslint.config.mjs"
@@ -819,6 +821,7 @@
             "cache": true,
             "lintFilePatterns": [
               "projects/dashboards-demo/webcomponents/**/*.ts",
+              "projects/dashboards-demo/webcomponents/*.{cts,mts}",
               "projects/dashboards-demo/webcomponents/**/*.html"
             ],
             "eslintConfig": "projects/dashboards-demo/webcomponents/eslint.config.mjs"
@@ -854,7 +857,7 @@
             },
             "styles": ["projects/dashboards-demo/mfe/src/styles.scss"],
             "scripts": [],
-            "extraWebpackConfig": "projects/dashboards-demo/mfe/webpack.config.cjs",
+            "extraWebpackConfig": "projects/dashboards-demo/mfe/webpack.config.cts",
             "commonChunk": false
           },
           "configurations": {
@@ -884,7 +887,7 @@
             "buildTarget": "dashboards-demo-mfe:build",
             "publicHost": "http://localhost:4203",
             "port": 4203,
-            "extraWebpackConfig": "projects/dashboards-demo/mfe/webpack.config.cjs"
+            "extraWebpackConfig": "projects/dashboards-demo/mfe/webpack.config.cts"
           },
           "configurations": {
             "development": {
@@ -902,6 +905,7 @@
             "cache": true,
             "lintFilePatterns": [
               "projects/dashboards-demo/mfe/**/*.ts",
+              "projects/dashboards-demo/mfe/*.{cts,mts}",
               "projects/dashboards-demo/mfe/**/*.html"
             ],
             "eslintConfig": "projects/dashboards-demo/mfe/eslint.config.mjs"

@@ -88,6 +88,9 @@
       "path": "./projects/live-preview/tsconfig.lib.json"
     },
     {
+      "path": "./projects/live-preview/tsconfig.scripts.json"
+    },
+    {
       "path": "./projects/dashboards-ng/tsconfig.lib.json"
     },
     {
@@ -113,6 +116,9 @@
     },
     {
       "path": "./projects/dashboards-demo/webcomponents/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/dashboards-demo/tsconfig.scripts.json"
     },
     {
       "path": "./projects/icon-viewer/tsconfig.app.json"

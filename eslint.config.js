@@ -11,130 +11,141 @@ import { defineConfig } from 'eslint/config';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const tsConfig = defineConfig({
-  extends: [...angularTypescriptConfig],
-  files: ['**/*.ts'],
-  languageOptions: {
-    parserOptions: {
-      project: ['src/tsconfig.app.json'],
-      tsconfigRootDir: __dirname
+export const tsConfig = defineConfig(
+  {
+    extends: [...angularTypescriptConfig],
+    files: ['**/*.ts', '**/*.cts', '**/*.mts'],
+    languageOptions: {
+      parserOptions: {
+        project: ['src/tsconfig.app.json'],
+        tsconfigRootDir: __dirname
+      }
+    },
+    plugins: {
+      'tsdoc': tsdocPlugin,
+      'headers': eslintPluginHeaders,
+      'vitest': vitest
+    },
+    rules: {
+      ...vitest.configs.recommended.rules, // you can also use vitest.configs.all.rules to enable all rules
+      'vitest/expect-expect': ['off'],
+      'vitest/require-awaited-expect-poll': 'error',
+      'vitest/prefer-vi-mocked': 'error',
+      'vitest/prefer-to-have-length': 'error',
+      'vitest/prefer-to-have-been-called-times': 'error',
+      'vitest/prefer-to-contain': 'error',
+      'vitest/prefer-to-be-object': 'error',
+      'vitest/prefer-each': 'error',
+      'vitest/prefer-comparison-matcher': 'error',
+      '@typescript-eslint/no-unused-vars': ['off'],
+      '@angular-eslint/directive-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'app',
+          style: 'camelCase'
+        }
+      ],
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'element',
+          prefix: 'app',
+          style: 'kebab-case'
+        }
+      ],
+      '@angular-eslint/prefer-signals': [
+        'error',
+        { preferInputSignals: false, preferQuerySignals: false }
+      ],
+      '@angular-eslint/no-experimental': ['off'],
+      '@angular-eslint/no-global-document': ['off'],
+      '@angular-eslint/no-developer-preview': ['error'],
+      '@angular-eslint/prefer-host-metadata-property': ['off'],
+      '@angular-eslint/inject-at-top': ['off'],
+      '@angular-eslint/prefer-service-decorator': ['off'],
+      'no-console': [
+        'error',
+        {
+          allow: ['warn', 'error']
+        }
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/localize/init',
+              importNames: ['$localize'],
+              message: 'Please use $localize from the global scope. No import required'
+            },
+            {
+              name: '@angular/cdk/coercion',
+              message: 'Use the convert functions from @angular/core instead.'
+            },
+            {
+              name: '@siemens/element-ng',
+              message: 'Use the secondary entrypoints instead.'
+            },
+            {
+              name: '@ngx-translate/core',
+              importNames: ['TranslatePipe'],
+              message:
+                'Use `SiTranslatePipe` from `@siemens/element-translate-ng/translate` instead.'
+            },
+            {
+              name: '@siemens/element-translate-ng',
+              message:
+                'Always use a dedicated secondary entrypoint, e.g. `@siemens/element-translate-ng/translate`.'
+            }
+          ]
+        }
+      ],
+      '@typescript-eslint/explicit-function-return-type': [
+        'error',
+        {
+          allowExpressions: true,
+          allowTypedFunctionExpressions: true,
+          allowDirectConstAssertionInArrowFunctions: true
+        }
+      ],
+      'tsdoc/syntax': ['error'],
+      '@typescript-eslint/no-deprecated': ['error'],
+      'headers/header-format': [
+        'error',
+        {
+          'source': 'string',
+          'content': 'Copyright (c) Siemens 2016 - 2026\nSPDX-License-Identifier: MIT'
+        }
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'TSEnumDeclaration',
+          message: "Don't declare enums"
+        },
+        {
+          selector: 'TSTypeReference:not([typeArguments]) > Identifier[name="SimpleChanges"]',
+          message: 'Use SimpleChanges<this> instead of plain SimpleChanges'
+        },
+        {
+          selector:
+            'Property[key.name="changeDetection"] :matches(Identifier[name="OnPush"], Literal[value="OnPush"])',
+          message:
+            'Do not explicitly set changeDetection: ChangeDetectionStrategy.OnPush. OnPush is the default in Angular v22+'
+        }
+      ]
     }
   },
-  plugins: {
-    'tsdoc': tsdocPlugin,
-    'headers': eslintPluginHeaders,
-    'vitest': vitest
-  },
-  rules: {
-    ...vitest.configs.recommended.rules, // you can also use vitest.configs.all.rules to enable all rules
-    'vitest/expect-expect': ['off'],
-    'vitest/require-awaited-expect-poll': 'error',
-    'vitest/prefer-vi-mocked': 'error',
-    'vitest/prefer-to-have-length': 'error',
-    'vitest/prefer-to-have-been-called-times': 'error',
-    'vitest/prefer-to-contain': 'error',
-    'vitest/prefer-to-be-object': 'error',
-    'vitest/prefer-each': 'error',
-    'vitest/prefer-comparison-matcher': 'error',
-    '@typescript-eslint/no-unused-vars': ['off'],
-    '@angular-eslint/directive-selector': [
-      'error',
-      {
-        type: 'attribute',
-        prefix: 'app',
-        style: 'camelCase'
-      }
-    ],
-    '@angular-eslint/component-selector': [
-      'error',
-      {
-        type: 'element',
-        prefix: 'app',
-        style: 'kebab-case'
-      }
-    ],
-    '@angular-eslint/prefer-signals': [
-      'error',
-      { preferInputSignals: false, preferQuerySignals: false }
-    ],
-    '@angular-eslint/no-experimental': ['off'],
-    '@angular-eslint/no-global-document': ['off'],
-    '@angular-eslint/no-developer-preview': ['error'],
-    '@angular-eslint/prefer-host-metadata-property': ['off'],
-    '@angular-eslint/inject-at-top': ['off'],
-    '@angular-eslint/prefer-service-decorator': ['off'],
-    'no-console': [
-      'error',
-      {
-        allow: ['warn', 'error']
-      }
-    ],
-    'no-restricted-imports': [
-      'error',
-      {
-        paths: [
-          {
-            name: '@angular/localize/init',
-            importNames: ['$localize'],
-            message: 'Please use $localize from the global scope. No import required'
-          },
-          {
-            name: '@angular/cdk/coercion',
-            message: 'Use the convert functions from @angular/core instead.'
-          },
-          {
-            name: '@siemens/element-ng',
-            message: 'Use the secondary entrypoints instead.'
-          },
-          {
-            name: '@ngx-translate/core',
-            importNames: ['TranslatePipe'],
-            message: 'Use `SiTranslatePipe` from `@siemens/element-translate-ng/translate` instead.'
-          },
-          {
-            name: '@siemens/element-translate-ng',
-            message:
-              'Always use a dedicated secondary entrypoint, e.g. `@siemens/element-translate-ng/translate`.'
-          }
-        ]
-      }
-    ],
-    '@typescript-eslint/explicit-function-return-type': [
-      'error',
-      {
-        allowExpressions: true,
-        allowTypedFunctionExpressions: true,
-        allowDirectConstAssertionInArrowFunctions: true
-      }
-    ],
-    'tsdoc/syntax': ['error'],
-    '@typescript-eslint/no-deprecated': ['error'],
-    'headers/header-format': [
-      'error',
-      {
-        'source': 'string',
-        'content': 'Copyright (c) Siemens 2016 - 2026\nSPDX-License-Identifier: MIT'
-      }
-    ],
-    'no-restricted-syntax': [
-      'error',
-      {
-        selector: 'TSEnumDeclaration',
-        message: "Don't declare enums"
-      },
-      {
-        selector: 'TSTypeReference:not([typeArguments]) > Identifier[name="SimpleChanges"]',
-        message: 'Use SimpleChanges<this> instead of plain SimpleChanges'
-      },
-      {
-        selector:
-          'Property[key.name="changeDetection"] :matches(Identifier[name="OnPush"], Literal[value="OnPush"])',
-        message:
-          'Do not explicitly set changeDetection: ChangeDetectionStrategy.OnPush. OnPush is the default in Angular v22+'
-      }
-    ]
+  {
+    files: ['**/*.cts'],
+    rules: {
+      // Node native type stripping requires CommonJS require() in .cts files
+      '@typescript-eslint/no-require-imports': ['off'],
+      '@typescript-eslint/no-var-requires': ['off']
+    }
   }
-});
+);
 
 export const templateConfig = defineConfig({
   extends: [...angularTemplateConfig],

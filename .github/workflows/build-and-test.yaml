@@ -170,6 +170,7 @@ jobs:
       - run: pnpm run lint:scss
       - run: pnpm run lint:ng
       - run: pnpm run lint:playwright:eslint
+      - run: pnpm run typecheck:scripts
       - run: pnpm run api-goldens:test
       - run: pnpm run semantic-release:test
 

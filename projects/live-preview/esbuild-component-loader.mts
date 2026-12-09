@@ -1,9 +1,21 @@
-import path from 'path';
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import type { Plugin } from 'esbuild';
 import { globIterate } from 'glob';
+import path from 'node:path';
 
-import { collectSupportingFiles } from './supporting-files-resolver.cjs';
+import { collectSupportingFiles } from './supporting-files-resolver.mts';
 
-const livePreviewComponentLoader = {
+interface LoaderPluginData {
+  root: string;
+  webcomponents: boolean;
+  examples: string;
+  rel: boolean;
+}
+
+const livePreviewComponentLoader: Plugin = {
   name: 'live-preview-component-loader',
   setup: build => {
     build.onResolve({ filter: /(@siemens|@simpl)\/live-preview\/component-loader.*/ }, args => {
@@ -14,14 +26,21 @@ const livePreviewComponentLoader = {
       const webcomponents = url.searchParams.get('webcomponents');
       const rel = url.searchParams.get('rel');
 
-      if (!root) {
-        throw 'config error: need to pass "root" (path)';
+      if (!root || !examples) {
+        throw new Error('config error: need to pass "root" (path) and "examples" (glob)');
       }
+
+      const pluginData: LoaderPluginData = {
+        root,
+        webcomponents: webcomponents === 'true',
+        examples,
+        rel: rel === 'true'
+      };
 
       return {
         namespace: 'live-preview-component-loader',
         path: args.path,
-        pluginData: { root, webcomponents: webcomponents === 'true', examples, rel: rel === 'true' }
+        pluginData
       };
     });
 
@@ -30,22 +49,23 @@ const livePreviewComponentLoader = {
         filter: /(@siemens|@simpl)\/live-preview\/component-loader.*/,
         namespace: 'live-preview-component-loader'
       },
-      async ({ pluginData: { root, webcomponents, examples, rel } }) => {
+      async ({ pluginData }) => {
+        const { root, webcomponents, examples, rel } = pluginData as LoaderPluginData;
         const watchDirs = [root];
 
         let code = 'export default { load: function (path) { switch (path) {';
-        const files = [];
-        const tsFiles = [];
-        const webcomponentsFiles = [];
-        const glob = path.posix.join(root, examples.replace(/\.ts$/, '.{ts,tsx,vue,js}'));
+        const files: string[] = [];
+        const tsFiles: string[] = [];
+        const webcomponentsFiles: string[] = [];
+        const globPattern = path.posix.join(root, examples.replace(/\.ts$/, '.{ts,tsx,vue,js}'));
         const rootNormalized = path.normalize(root);
         // posix: true needed for windows
-        for await (const file of globIterate(glob, { posix: true })) {
+        for await (const file of globIterate(globPattern, { posix: true })) {
           if (file.endsWith('.ts')) {
             const fileName = file
               .replace(new RegExp('^' + rootNormalized + '/'), '')
               .replace(/\.ts$/, '');
-            let importFileName = rel ? `./${fileName}` : file.replace(/\.ts$/, '');
+            const importFileName = rel ? `./${fileName}` : file.replace(/\.ts$/, '');
             code += `case '${fileName}': return import('${importFileName}');`;
             files.push(fileName);
             tsFiles.push(path.resolve(file));
