@@ -4,7 +4,6 @@
  */
 import { CdkMenuTrigger } from '@angular/cdk/menu';
 import {
-  afterRenderEffect,
   AfterViewInit,
   booleanAttribute,
   Component,
@@ -122,15 +121,6 @@ export class SiChatInputComponent implements AfterViewInit {
       if (parent) {
         this.sending.set(parent.inputSending());
         this.interruptible.set(parent.inputInterruptible());
-      }
-    });
-
-    afterRenderEffect(() => {
-      const value = this.value();
-      const textarea = this.textInput()?.nativeElement;
-      if (textarea) {
-        textarea.value = value;
-        this.setTextareaHeight(textarea);
       }
     });
   }
@@ -440,10 +430,6 @@ export class SiChatInputComponent implements AfterViewInit {
     }
   }
 
-  protected onInput(event: Event): void {
-    this.setTextareaHeight(event.target as HTMLTextAreaElement);
-  }
-
   protected onFilesAdded(uploadFiles: UploadFile[]): void {
     const validFiles = uploadFiles.filter(uploadFile => uploadFile.status === 'added');
 
@@ -490,13 +476,11 @@ export class SiChatInputComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     const textarea = this.textInput();
-    if (textarea?.nativeElement) {
-      if (this.autoFocus()) {
-        // Use setTimeout to ensure the element is fully rendered
-        setTimeout(() => {
-          textarea.nativeElement.focus();
-        }, 0);
-      }
+    if (textarea?.nativeElement && this.autoFocus()) {
+      // Use setTimeout to ensure the element is fully rendered
+      setTimeout(() => {
+        textarea.nativeElement.focus();
+      }, 0);
     }
   }
 
@@ -533,25 +517,5 @@ export class SiChatInputComponent implements AfterViewInit {
     event.preventDefault();
     event.stopPropagation();
     this.dragOver.set(true);
-  }
-
-  private setTextareaHeight(textarea: HTMLTextAreaElement): void {
-    textarea.style.blockSize = 'auto';
-
-    const computedStyle = window.getComputedStyle(textarea);
-    const lineHeight =
-      parseInt(computedStyle.lineHeight, 10) || parseInt(computedStyle.fontSize, 10) * 1.2;
-    const paddingTop = parseInt(computedStyle.paddingBlockStart, 10) || 0;
-    const paddingBottom = parseInt(computedStyle.paddingBlockEnd, 10) || 0;
-    const minHeight = lineHeight + paddingTop + paddingBottom;
-
-    const viewportHeight = window.innerHeight;
-    const maxViewportHeight = viewportHeight * 0.3;
-    const maxLinesHeight = lineHeight * 8;
-    const maxHeight = Math.min(maxViewportHeight, maxLinesHeight) + paddingTop + paddingBottom;
-
-    const scrollHeight = textarea.scrollHeight;
-    const finalHeight = Math.max(Math.min(scrollHeight, maxHeight), minHeight);
-    textarea.style.height = finalHeight + 'px';
   }
 }
