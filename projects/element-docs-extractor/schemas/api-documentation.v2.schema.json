@@ -67,6 +67,18 @@
         "referencePath": { "type": ["string", "null"] },
         "referenceMode": { "enum": ["api", "type", null] },
         "sourceUrl": { "type": ["string", "null"] },
+        "figmaLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "label"],
+            "properties": {
+              "url": { "type": "string" },
+              "label": { "type": ["string", "null"] }
+            }
+          }
+        },
         "metadata": {
           "type": "array",
           "items": {

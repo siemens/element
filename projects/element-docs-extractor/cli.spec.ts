@@ -32,7 +32,8 @@ beforeAll(async () => {
       root: fixtures,
       packages: ['library'],
       output: { dir: path.join(workDir, 'output') },
-      reference: { dir: 'reference' }
+      reference: { dir: 'reference' },
+      links: { figmaBase: 'https://www.figma.com/design/FILEKEY/Element-Web-Components' }
     })};`
   );
 
@@ -198,6 +199,26 @@ it('prefers host-directive binding docs and defaults over re-exposed class prope
   expect(textOf(colorInput)).toContain(
     'Component-specific color input overriding the host directive docs.'
   );
+});
+
+it('extracts @figmaMainComponentId tags into symbol figmaLinks and omits them from prose', () => {
+  const widget = documentation.symbols.find(symbol => symbol.name === 'WidgetComponent')!;
+
+  expect(widget.figmaLinks).toEqual([
+    {
+      url: 'https://www.figma.com/design/FILEKEY/Element-Web-Components?node-id=123-456',
+      label: 'Default'
+    },
+    {
+      url: 'https://www.figma.com/design/FILEKEY/Element-Web-Components?node-id=789-012',
+      label: 'Compact'
+    }
+  ]);
+  const docText = widget.api.documentation
+    .flatMap(block => block.parts.map(part => part.text))
+    .join('');
+  expect(docText).not.toContain('figmaMainComponentId');
+  expect(docText).not.toContain('123:456');
 });
 
 it('reports a missing package without replacing either previously generated file', async () => {

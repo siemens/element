@@ -55,6 +55,22 @@
         {% else %}
           <span class="api-kind">{{ kind_label }}</span>
         {% endif %}
+        {% set figma_links = symbol.get('figmaLinks') %}
+        {% if figma_links %}
+          {% for figma_link in figma_links %}
+            {% set figma_suffix = ' (' ~ figma_link.label ~ ')' if figma_link.label else (' ' ~ loop.index if figma_links | length > 1 else '') %}
+            {% set figma_label = 'Figma' ~ figma_suffix %}
+            {% set figma_aria = figma_label ~ ' for ' ~ symbol.name %}
+            <a
+              class="api-member-source"
+              href="{{ safe_url(figma_link.url) }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="{{ figma_aria }}"
+              >{{ figma_label }}</a
+            >
+          {% endfor %}
+        {% endif %}
         {% if symbol.sourceUrl %}
           <a
             class="api-member-source"
