@@ -500,6 +500,7 @@ describe('SiSplitComponent', () => {
         wrapperComponent.containerWidth.set(564);
         wrapperComponent.minSize3.set(175);
         await fixture.whenStable();
+        await new Promise(resolve => setTimeout(resolve));
 
         expect(wrapperComponent.measureSize1()).toBeCloseTo(186, 0);
         expect(wrapperComponent.measureSize2()).toBeCloseTo(139, 0);
@@ -510,6 +511,20 @@ describe('SiSplitComponent', () => {
 
         expect(wrapperComponent.measureSize1()).toBeCloseTo(400, 0);
         expect(wrapperComponent.measureSize2()).toBeCloseTo(300, 0);
+        expect(wrapperComponent.measureSize3()).toBeCloseTo(300, 0);
+
+        // Dragging another gutter while part 3 is clamped to minSize must not overwrite its fractional size.
+        wrapperComponent.containerWidth.set(564);
+        await fixture.whenStable();
+
+        dragFromElementToElement(getSplitGuttersElements(0), 50, 50, partElement2, 50, 50);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize3()).toBeCloseTo(175, 0);
+
+        wrapperComponent.containerWidth.set(1064);
+        await fixture.whenStable();
+
         expect(wrapperComponent.measureSize3()).toBeCloseTo(300, 0);
       });
 
@@ -545,6 +560,65 @@ describe('SiSplitComponent', () => {
         expect(wrapperComponent.measureSize1()).toBeCloseTo(200, 0);
         expect(wrapperComponent.measureSize2()).toBeCloseTo(100, 0);
         expect(wrapperComponent.measureSize3()).toBeCloseTo(300, 0);
+      });
+
+      it('should fill container when enlarging px part in a px + 1fr split', async () => {
+        wrapperComponent.showPart3.set(false);
+        wrapperComponent.size1.set(200);
+        wrapperComponent.unit1.set('px');
+        wrapperComponent.size2.set(1);
+        wrapperComponent.unit2.set('fr');
+        wrapperComponent.gutterSize.set(16);
+        wrapperComponent.containerWidth.set(516);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(200, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(300, 0);
+
+        dragFromElementToElement(getSplitGuttersElements(0), 50, 50, partElement2, 50, 50);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(357, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(143, 0);
+
+        wrapperComponent.containerWidth.set(716);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(357, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(343, 0);
+      });
+
+      it('should fill container when collapsing a sibling leaves a single fr part below 1fr', async () => {
+        wrapperComponent.showPart3.set(false);
+        wrapperComponent.size1.set(1);
+        wrapperComponent.unit1.set('fr');
+        wrapperComponent.size2.set(1);
+        wrapperComponent.unit2.set('fr');
+        wrapperComponent.collapsible2.set('to-end');
+        wrapperComponent.gutterSize.set(16);
+        wrapperComponent.containerWidth.set(516);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(250, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(250, 0);
+
+        dragFromElementToElement(getSplitGuttersElements(0), 50, 50, partElement1, 50, 50);
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(116, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(384, 0);
+
+        partElement2.querySelector<HTMLElement>('.si-split-part-collapse-button button')!.click();
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(472, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(44, 0);
+
+        partElement2.querySelector<HTMLElement>('.si-split-part-collapse-button button')!.click();
+        await fixture.whenStable();
+
+        expect(wrapperComponent.measureSize1()).toBeCloseTo(116, 0);
+        expect(wrapperComponent.measureSize2()).toBeCloseTo(384, 0);
       });
 
       it('should collapse part on click if enabled', async () => {
