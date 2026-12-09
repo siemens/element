@@ -1,11 +1,4 @@
-## [51.9.1](https://github.com/siemens/element/compare/v51.9.0...v51.9.1) (2026-12-09)
-
-### Bug Fixes
-
-* **header-dropdown:** unsubscribe from trigger openChange on destroy ([df5d7af](https://github.com/siemens/element/commit/df5d7afa7fcae553c288f3d195aa2b39fa446334))
-* **navbar-vertical:** dispose group overlay and flyout resources on destroy ([e9c0900](https://github.com/siemens/element/commit/e9c0900479fdae92dbc2b8da899352b99dcab170))
-
-# [51.9.0](https://github.com/siemens/element/compare/v51.8.0...v51.9.0) (2026-12-08)
+# [51.9.1](https://github.com/siemens/element/compare/v51.8.0...v51.9.1) (2026-12-09)
 
 ### Features
 
@@ -26,8 +19,10 @@
 * **chat-messages:** keep keyboard focus visible ([4ee030c](https://github.com/siemens/element/commit/4ee030c51011d6022b2c411711797c6957df0f54))
 * **dashboard:** render SVG icon in timeline widget menu button ([0b9ab33](https://github.com/siemens/element/commit/0b9ab33306d135e7e1a1c8797a0682cd130eda5c))
 * **file-uploader:** emit valid files once when dropping a directory ([d8b6c38](https://github.com/siemens/element/commit/d8b6c38fe3aba5421c86e22a5bdd104120607fb1))
+* **header-dropdown:** unsubscribe from trigger openChange on destroy ([df5d7af](https://github.com/siemens/element/commit/df5d7afa7fcae553c288f3d195aa2b39fa446334))
 * **maps:** exclude GeoJSON features from cluster selection ([ec0c20b](https://github.com/siemens/element/commit/ec0c20b32338fa82999f6ecf567a5e8dfe1371d3)), closes [#3356](https://github.com/siemens/element/issues/3356)
 * **maps:** update cluster chart border color on theme change ([0b5db96](https://github.com/siemens/element/commit/0b5db96b7155cf62b677a646142f47860236b5ed))
+* **navbar-vertical:** dispose group overlay and flyout resources on destroy ([e9c0900](https://github.com/siemens/element/commit/e9c0900479fdae92dbc2b8da899352b99dcab170))
 * **number-input:** keep step buttons enabled until the limit is reached ([f51f8d5](https://github.com/siemens/element/commit/f51f8d563d893745897f3fcd03c1398668ae1b38))
 * **pagination:** keep prev next navigation within page range ([a16e8a0](https://github.com/siemens/element/commit/a16e8a0306297f50cf938f16b1316f16803d90fc))
 * **password-strength:** detect all ascii punctuation as special characters ([44c4dfc](https://github.com/siemens/element/commit/44c4dfc19150f05a7844d0d043d10433a6c31f2f))
