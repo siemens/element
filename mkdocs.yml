@@ -318,6 +318,8 @@ plugins:
         Example blocks contain the original Angular component and template source.
         See [AI agent instructions](get-started/ai-instructions/index.md) for Element-specific
         rules, layout patterns, and common pitfalls.
+        See [Figma component mappings](figma-mappings.json) for mapping Element Figma component
+        node IDs to their documentation paths.
       # Checked-in callback; reads the loaded site config and renders on demand.
       preprocess: tools/docs/llms_preprocess.py
       sections:

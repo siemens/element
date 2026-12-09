@@ -1,6 +1,6 @@
 ---
 name: element
-description: Manages Siemens Element Angular components and projects — selecting, adding, searching, fixing, debugging, styling, theming, migrating, and composing accessible UI. Provides version-matched project context, component APIs, design guidance, documentation, and usage examples. Use this skill whenever a task involves developing an Angular frontend, Siemens Element, an Element component, or any @siemens/element-ng, @siemens/dashboards-ng, @siemens/charts-ng, @siemens/maps-ng, @siemens/element-translate-ng, @siemens/element-theme, or @siemens/element-icons package, even when the user does not explicitly ask for this skill.
+description: Manages Siemens Element Angular components and projects — selecting, adding, searching, fixing, debugging, styling, theming, migrating, composing accessible UI, and implementing Figma designs. Provides version-matched project context, component APIs, Figma component mappings, design guidance, documentation, and usage examples. Use this skill whenever a task involves developing an Angular frontend, Siemens Element, an Element component, or any @siemens/element-ng, @siemens/dashboards-ng, @siemens/charts-ng, @siemens/maps-ng, @siemens/element-translate-ng, @siemens/element-theme, or @siemens/element-icons package, even when the user does not explicitly ask for this skill.
 license: MIT
 metadata:
   author: Copyright (c) Siemens 2016 - 2026
@@ -19,6 +19,7 @@ Use this skill for tasks involving Siemens Element components and projects, incl
 - Debugging component behavior and package integration
 - Styling and theming Element applications
 - Composing components into maintainable user interfaces
+- Implementing Figma designs using Element components
 - Finding version-appropriate documentation and usage examples
 
 ## Supported packages
