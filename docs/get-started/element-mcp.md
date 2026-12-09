@@ -115,6 +115,9 @@ During `init` or `setup`, select which configuration(s) to create:
 After MCP configuration, set up Element instruction files so AI agents work more effectively with
 your codebase. Do this in each repository where you want instructions.
 
+See [AI agent instructions](ai-instructions.md) for Element-specific implementation rules, layout
+patterns, and common pitfalls.
+
 For this, you have two options:
 
 - **Symbolic link to receive updates**  
