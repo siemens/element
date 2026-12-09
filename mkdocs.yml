@@ -314,10 +314,14 @@ plugins:
       markdown_description: >-
         Siemens Element design system documentation, examples and complete API reference.
         Example blocks contain the original Angular component and template source.
+        See [AI agent instructions](get-started/ai-instructions/index.md) for Element-specific
+        rules, layout patterns, and common pitfalls.
       # Checked-in callback; reads the loaded site config and renders on demand.
       preprocess: tools/docs/llms_preprocess.py
       sections:
-        Home: ['README.md', 'get-started/*.md', 'update-guides/*.md', 'CHANGELOG.md']
+        Instructions:
+          - 'get-started/ai-instructions.md': 'Element-specific AI agent instructions, layout rules, and common pitfalls.'
+        Home: ['README.md', 'get-started/quickstart.md', 'get-started/element-mcp.md', 'update-guides/*.md', 'CHANGELOG.md']
         Fundamentals: ['fundamentals/*.md']
         Components: ['components/*.md']
         API reference: ['api/*.md']
