@@ -6,7 +6,11 @@ import { Component, OnInit, viewChild } from '@angular/core';
 import { SI_DATATABLE_CONFIG, SiDatatableModule } from '@siemens/element-ng/datatable';
 import { SiIconModule } from '@siemens/element-ng/icon';
 import { SiResizeObserverModule } from '@siemens/element-ng/resize-observer';
-import { DatatableComponent, NgxDatatableModule, TableColumn } from '@siemens/ngx-datatable';
+import {
+  DatatableGroupHeaderDirective,
+  NgxDatatableModule,
+  TableColumn
+} from '@siemens/ngx-datatable';
 
 @Component({
   selector: 'app-sample',
@@ -14,7 +18,7 @@ import { DatatableComponent, NgxDatatableModule, TableColumn } from '@siemens/ng
   templateUrl: './datatable-grouped-rows.html'
 })
 export class SampleComponent implements OnInit {
-  readonly table = viewChild.required(DatatableComponent);
+  readonly groupHeader = viewChild.required(DatatableGroupHeaderDirective);
 
   tableConfig = SI_DATATABLE_CONFIG;
   rows: any[] = groupedRows;
@@ -25,6 +29,7 @@ export class SampleComponent implements OnInit {
       {
         prop: 'toggle',
         name: '',
+        sortable: false,
         width: 85,
         canAutoResize: false,
         resizeable: false,
@@ -38,7 +43,7 @@ export class SampleComponent implements OnInit {
   }
 
   toggleExpandGroup(group: any): void {
-    this.table().groupHeader?.toggleExpandGroup(group);
+    this.groupHeader().toggleExpandGroup(group);
   }
 }
 
