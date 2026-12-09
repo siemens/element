@@ -1,0 +1,763 @@
+{
+  "8:1493": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "58777:48178": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "58777:48594": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "8:1121": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "58777:49010": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "58777:49743": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "15265:39078": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "503:205673": {
+    "documentation": "docs/components/buttons-menus/buttons.md"
+  },
+  "51948:98694": {
+    "documentation": "docs/components/buttons-menus/button-group.md"
+  },
+  "61939:65105": {
+    "documentation": "docs/components/buttons-menus/button-group.md"
+  },
+  "16488:46183": {
+    "documentation": "docs/components/buttons-menus/button-group.md"
+  },
+  "20736:48113": {
+    "documentation": "docs/components/buttons-menus/button-group.md"
+  },
+  "51948:94858": {
+    "documentation": "docs/components/buttons-menus/content-actions.md",
+    "component": "@siemens/element-ng/content-action-bar#SiContentActionBarComponent"
+  },
+  "22:3128": {
+    "documentation": "docs/components/buttons-menus/content-actions.md"
+  },
+  "8:1350": {
+    "documentation": "docs/components/buttons-menus/dropdowns.md"
+  },
+  "23657:59368": {
+    "documentation": "docs/components/buttons-menus/help-button.md",
+    "component": "@siemens/element-ng/help-button#SiHelpButtonComponent"
+  },
+  "56:3998": {
+    "documentation": "docs/components/buttons-menus/links.md"
+  },
+  "51928:87231": {
+    "documentation": "docs/components/buttons-menus/menu.md",
+    "component": "@siemens/element-ng/menu#SiMenuDirective"
+  },
+  "30:10267": {
+    "documentation": "docs/components/buttons-menus/menu.md",
+    "component": "@siemens/element-ng/menu#SiMenuItemComponent"
+  },
+  "278:27702": {
+    "documentation": "docs/components/layout-navigation/application-header.md",
+    "component": "@siemens/element-ng/application-header#SiHeaderAccountItemComponent"
+  },
+  "8:3383": {
+    "documentation": "docs/components/status-notifications/avatar.md",
+    "component": "@siemens/element-ng/avatar#SiAvatarComponent"
+  },
+  "8:3142": {
+    "documentation": "docs/components/status-notifications/avatar.md",
+    "component": "@siemens/element-ng/avatar#SiAvatarComponent"
+  },
+  "8:2047": {
+    "documentation": "docs/components/status-notifications/badges.md",
+    "component": "@siemens/element-ng/badge#SiBadgeComponent"
+  },
+  "18728:46386": {
+    "documentation": "docs/components/status-notifications/badges.md",
+    "component": "@siemens/element-ng/badge#SiBadgeComponent"
+  },
+  "13:2885": {
+    "documentation": "docs/components/status-notifications/badges.md",
+    "component": "@siemens/element-ng/badge#SiBadgeComponent"
+  },
+  "10:2877": {
+    "documentation": "docs/components/status-notifications/badges.md",
+    "component": "@siemens/element-ng/badge#SiBadgeComponent"
+  },
+  "59:2236": {
+    "documentation": "docs/components/status-notifications/circle-status.md",
+    "component": "@siemens/element-ng/circle-status#SiCircleStatusComponent"
+  },
+  "52164:69131": {
+    "documentation": "docs/components/status-notifications/circle-status.md",
+    "component": "@siemens/element-ng/circle-status#SiCircleStatusComponent"
+  },
+  "59:5762": {
+    "documentation": "docs/components/status-notifications/connection-strength.md",
+    "component": "@siemens/element-ng/connection-strength#SiConnectionStrengthComponent"
+  },
+  "8:7382": {
+    "documentation": "docs/components/status-notifications/empty-state.md",
+    "component": "@siemens/element-ng/empty-state#SiEmptyStateComponent"
+  },
+  "8:1933": {
+    "documentation": "docs/components/status-notifications/icon.md",
+    "component": "@siemens/element-ng/icon#SiStatusIconComponent"
+  },
+  "8:1847": {
+    "documentation": "docs/components/status-notifications/inline-notification.md",
+    "component": "@siemens/element-ng/inline-notification#SiInlineNotificationComponent"
+  },
+  "8:1872": {
+    "documentation": "docs/components/status-notifications/inline-notification.md",
+    "component": "@siemens/element-ng/inline-notification#SiInlineNotificationComponent"
+  },
+  "49519:28422": {
+    "documentation": "docs/components/status-notifications/notification-item.md",
+    "component": "@siemens/element-ng/notification-item#SiNotificationItemComponent"
+  },
+  "59:4152": {
+    "documentation": "docs/components/status-notifications/popover.md",
+    "component": "@siemens/element-ng/popover#SiPopoverDirective"
+  },
+  "52151:52271": {
+    "documentation": "docs/components/status-notifications/status-bar.md",
+    "component": "@siemens/element-ng/status-bar#SiStatusBarComponent"
+  },
+  "8:6252": {
+    "documentation": "docs/components/status-notifications/status-bar.md",
+    "component": "@siemens/element-ng/status-bar#SiStatusBarComponent"
+  },
+  "8:1910": {
+    "documentation": "docs/components/status-notifications/status-counter.md",
+    "component": "@siemens/element-ng/status-counter#SiStatusCounterComponent"
+  },
+  "13720:39589": {
+    "documentation": "docs/components/status-notifications/status-toggle.md",
+    "component": "@siemens/element-ng/status-toggle#SiStatusToggleComponent"
+  },
+  "9483:36611": {
+    "documentation": "docs/components/status-notifications/summary-chip.md",
+    "component": "@siemens/element-ng/summary-chip#SiSummaryChipComponent"
+  },
+  "9483:36580": {
+    "documentation": "docs/components/status-notifications/summary-widget.md",
+    "component": "@siemens/element-ng/summary-widget#SiSummaryWidgetComponent"
+  },
+  "12844:41027": {
+    "documentation": "docs/components/status-notifications/system-banner.md",
+    "component": "@siemens/element-ng/system-banner#SiSystemBannerComponent"
+  },
+  "8:1773": {
+    "documentation": "docs/components/status-notifications/toast-notification.md",
+    "component": "@siemens/element-ng/toast-notification#SiToastNotificationService"
+  },
+  "59:4094": {
+    "documentation": "docs/components/status-notifications/tooltip.md",
+    "component": "@siemens/element-ng/tooltip#SiTooltipDirective"
+  },
+  "8:1699": {
+    "documentation": "docs/components/forms-inputs/checkbox.md"
+  },
+  "5231:35580": {
+    "documentation": "docs/components/forms-inputs/color-picker.md",
+    "component": "@siemens/element-ng/color-picker#SiColorPickerComponent"
+  },
+  "60:10433": {
+    "documentation": "docs/components/forms-inputs/datepicker.md",
+    "component": "@siemens/element-ng/datepicker#SiDatepickerComponent"
+  },
+  "169:13656": {
+    "documentation": "docs/components/forms-inputs/datepicker.md",
+    "component": "@siemens/element-ng/datepicker#SiDatepickerDirective"
+  },
+  "2080:36343": {
+    "documentation": "docs/components/forms-inputs/datepicker.md",
+    "component": "@siemens/element-ng/datepicker#SiDateRangeComponent"
+  },
+  "3466:48348": {
+    "documentation": "docs/components/forms-inputs/datepicker.md",
+    "component": "@siemens/element-ng/datepicker#SiTimepickerComponent"
+  },
+  "2010:32225": {
+    "documentation": "docs/components/forms-inputs/date-range-filter.md",
+    "component": "@siemens/element-ng/date-range-filter#SiDateRangeFilterComponent"
+  },
+  "15552:69854": {
+    "documentation": "docs/components/forms-inputs/date-range-filter.md",
+    "component": "@siemens/element-ng/date-range-filter#SiDateRangeFilterComponent"
+  },
+  "15552:64546": {
+    "documentation": "docs/components/forms-inputs/date-range-filter.md",
+    "component": "@siemens/element-ng/date-range-filter#SiDateRangeFilterComponent"
+  },
+  "15552:56974": {
+    "documentation": "docs/components/forms-inputs/date-range-filter.md",
+    "component": "@siemens/element-ng/date-range-filter#SiDateRangeFilterComponent"
+  },
+  "77:4575": {
+    "documentation": "docs/components/forms-inputs/file-uploader.md",
+    "component": "@siemens/element-ng/file-uploader#SiFileUploaderComponent"
+  },
+  "51970:115147": {
+    "documentation": "docs/components/forms-inputs/forms.md",
+    "component": "@siemens/element-ng/form#SiFormContainerComponent"
+  },
+  "51970:116770": {
+    "documentation": "docs/components/forms-inputs/forms.md",
+    "component": "@siemens/element-ng/form#SiFormItemComponent"
+  },
+  "415:32636": {
+    "documentation": "docs/components/forms-inputs/forms.md"
+  },
+  "170:28863": {
+    "documentation": "docs/components/forms-inputs/input.md"
+  },
+  "59:6184": {
+    "documentation": "docs/components/forms-inputs/input.md",
+    "component": "@siemens/element-ng/password-strength#SiPasswordStrengthComponent"
+  },
+  "23454:47727": {
+    "documentation": "docs/components/forms-inputs/input.md"
+  },
+  "51948:109492": {
+    "documentation": "docs/components/forms-inputs/input.md",
+    "component": "@siemens/element-ng/password-toggle#SiPasswordToggleComponent"
+  },
+  "20239:46715": {
+    "documentation": "docs/components/forms-inputs/ip-input.md"
+  },
+  "51948:102988": {
+    "documentation": "docs/components/forms-inputs/number-input.md",
+    "component": "@siemens/element-ng/number-input#SiNumberInputComponent"
+  },
+  "99:12605": {
+    "documentation": "docs/components/forms-inputs/number-input.md",
+    "component": "@siemens/element-ng/number-input#SiNumberInputComponent"
+  },
+  "170:31817": {
+    "documentation": "docs/components/forms-inputs/phone-number-input.md",
+    "component": "@siemens/element-ng/phone-number#SiPhoneNumberInputComponent"
+  },
+  "164:15097": {
+    "documentation": "docs/components/forms-inputs/photo-upload.md",
+    "component": "@siemens/element-ng/photo-upload#SiPhotoUploadComponent"
+  },
+  "164:15131": {
+    "documentation": "docs/components/forms-inputs/photo-upload.md",
+    "component": "@siemens/element-ng/photo-upload#SiPhotoUploadComponent"
+  },
+  "164:15045": {
+    "documentation": "docs/components/forms-inputs/photo-upload.md",
+    "component": "@siemens/element-ng/photo-upload#SiPhotoUploadComponent"
+  },
+  "85:11882": {
+    "documentation": "docs/components/forms-inputs/pills-input.md",
+    "component": "@siemens/element-ng/pills-input#SiPillsInputComponent"
+  },
+  "8:1636": {
+    "documentation": "docs/components/forms-inputs/radio.md"
+  },
+  "170:30836": {
+    "documentation": "docs/components/forms-inputs/select.md"
+  },
+  "51948:103955": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiSelectComponent"
+  },
+  "99:23306": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiSelectComponent"
+  },
+  "51948:106152": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiSelectComponent"
+  },
+  "562:56588": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiSelectComponent"
+  },
+  "99:19376": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiSelectComponent"
+  },
+  "45189:10975": {
+    "documentation": "docs/components/forms-inputs/select.md",
+    "component": "@siemens/element-ng/select#SiCustomSelectDirective"
+  },
+  "45096:20560": {
+    "documentation": "docs/components/forms-inputs/select.md"
+  },
+  "45096:20456": {
+    "documentation": "docs/components/forms-inputs/select.md"
+  },
+  "59:4461": {
+    "documentation": "docs/components/forms-inputs/slider.md",
+    "component": "@siemens/element-ng/slider#SiSliderComponent"
+  },
+  "8:1584": {
+    "documentation": "docs/components/forms-inputs/switch.md"
+  },
+  "170:29855": {
+    "documentation": "docs/components/forms-inputs/text-area.md"
+  },
+  "99:14320": {
+    "documentation": "docs/components/forms-inputs/threshold.md",
+    "component": "@siemens/element-ng/threshold#SiThresholdComponent"
+  },
+  "99:14345": {
+    "documentation": "docs/components/forms-inputs/threshold.md",
+    "component": "@siemens/element-ng/threshold#SiThresholdComponent"
+  },
+  "110:48817": {
+    "documentation": "docs/components/forms-inputs/threshold.md",
+    "component": "@siemens/element-ng/threshold#SiThresholdComponent"
+  },
+  "59:5034": {
+    "documentation": "docs/components/progress-indication/progress-bar.md",
+    "component": "@siemens/element-ng/progressbar#SiProgressbarComponent"
+  },
+  "60823:3570": {
+    "documentation": "docs/components/progress-indication/result-details-list.md",
+    "component": "@siemens/element-ng/result-details-list#SiResultDetailsListComponent"
+  },
+  "59:5967": {
+    "documentation": "docs/components/progress-indication/result-details-list.md",
+    "component": "@siemens/element-ng/result-details-list#SiResultDetailsListComponent"
+  },
+  "123:19793": {
+    "documentation": "docs/components/progress-indication/skeleton.md"
+  },
+  "123:19743": {
+    "documentation": "docs/components/progress-indication/spinner.md",
+    "component": "@siemens/element-ng/loading-spinner#SiLoadingSpinnerComponent"
+  },
+  "98:8240": {
+    "documentation": "docs/components/sorting-filtering/filter-bar.md",
+    "component": "@siemens/element-ng/filter-bar#SiFilterBarComponent"
+  },
+  "78:5066": {
+    "documentation": "docs/components/sorting-filtering/filter-pills.md",
+    "component": "@siemens/element-ng/filter-bar#SiFilterPillComponent"
+  },
+  "98:5781": {
+    "documentation": "docs/components/sorting-filtering/filtered-search.md",
+    "component": "@siemens/element-ng/filtered-search#SiFilteredSearchComponent"
+  },
+  "85:12712": {
+    "documentation": "docs/components/sorting-filtering/search-bar.md",
+    "component": "@siemens/element-ng/search-bar#SiSearchBarComponent"
+  },
+  "123:12504": {
+    "documentation": "docs/components/sorting-filtering/typeahead.md",
+    "component": "@siemens/element-ng/typeahead#SiTypeaheadDirective"
+  },
+  "123:12271": {
+    "documentation": "docs/components/sorting-filtering/typeahead.md",
+    "component": "@siemens/element-ng/typeahead#SiTypeaheadDirective"
+  },
+  "52034:32689": {
+    "documentation": "docs/components/layout-navigation/accordion.md",
+    "component": "@siemens/element-ng/accordion#SiAccordionComponent"
+  },
+  "52034:31567": {
+    "documentation": "docs/components/layout-navigation/accordion.md",
+    "component": "@siemens/element-ng/accordion#SiCollapsiblePanelComponent"
+  },
+  "15510:43923": {
+    "documentation": "docs/components/layout-navigation/application-header.md",
+    "component": "@siemens/element-ng/application-header#SiApplicationHeaderComponent"
+  },
+  "56:3563": {
+    "documentation": "docs/components/layout-navigation/breadcrumb.md",
+    "component": "@siemens/element-ng/breadcrumb#SiBreadcrumbComponent"
+  },
+  "51992:55721": {
+    "documentation": "docs/components/layout-navigation/cards.md",
+    "component": "@siemens/element-ng/card#SiCardComponent"
+  },
+  "51992:59665": {
+    "documentation": "docs/components/layout-navigation/cards.md",
+    "component": "@siemens/element-ng/card#SiActionCardComponent"
+  },
+  "51992:57830": {
+    "documentation": "docs/components/layout-navigation/cards.md",
+    "component": "@siemens/element-ng/card#SiCardComponent"
+  },
+  "51992:60630": {
+    "documentation": "docs/components/layout-navigation/cards.md",
+    "component": "@siemens/element-ng/card#SiActionCardComponent"
+  },
+  "47748:20330": {
+    "documentation": "docs/components/layout-navigation/carousel.md",
+    "component": "@siemens/element-ng/carousel#SiCarouselComponent"
+  },
+  "151:10614": {
+    "documentation": "docs/components/layout-navigation/electron-titlebar.md",
+    "component": "@siemens/element-ng/electron-titlebar#SiElectrontitlebarComponent"
+  },
+  "77:5681": {
+    "documentation": "docs/components/layout-navigation/footer.md",
+    "component": "@siemens/element-ng/footer#SiFooterComponent"
+  },
+  "5016:35395": {
+    "documentation": "docs/components/layout-navigation/launchpad.md",
+    "component": "@siemens/element-ng/application-header#SiLaunchpadFactoryComponent"
+  },
+  "35404:15534": {
+    "documentation": "docs/components/layout-navigation/launchpad.md",
+    "component": "@siemens/element-ng/application-header#SiLaunchpadFactoryComponent"
+  },
+  "52106:112364": {
+    "documentation": "docs/components/layout-navigation/list-details.md",
+    "component": "@siemens/element-ng/list-details#SiListDetailsComponent"
+  },
+  "51994:63027": {
+    "documentation": "docs/components/layout-navigation/modals.md",
+    "component": "@siemens/element-ng/modal#SiModalService"
+  },
+  "51994:63309": {
+    "documentation": "docs/components/layout-navigation/modals.md",
+    "component": "@siemens/element-ng/modal#SiModalService"
+  },
+  "12523:39412": {
+    "documentation": "docs/components/layout-navigation/modals.md",
+    "component": "@siemens/element-ng/column-selection-dialog#SiColumnSelectionDialogService"
+  },
+  "12523:38574": {
+    "documentation": "docs/components/layout-navigation/modals.md",
+    "component": "@siemens/element-ng/column-selection-dialog#SiColumnSelectionDialogService"
+  },
+  "52103:41637": {
+    "documentation": "docs/fundamentals/layouts/header.md"
+  },
+  "52106:44917": {
+    "documentation": "docs/fundamentals/layouts/header.md"
+  },
+  "56:4759": {
+    "documentation": "docs/components/layout-navigation/pagination.md",
+    "component": "@siemens/element-ng/pagination#SiPaginationComponent"
+  },
+  "52069:31310": {
+    "documentation": "docs/components/layout-navigation/side-panel.md",
+    "component": "@siemens/element-ng/side-panel#SiSidePanelComponent"
+  },
+  "52069:34913": {
+    "documentation": "docs/components/layout-navigation/side-panel.md",
+    "component": "@siemens/element-ng/side-panel#SiSidePanelComponent"
+  },
+  "161:27305": {
+    "documentation": "docs/components/layout-navigation/side-panel.md"
+  },
+  "52096:39400": {
+    "documentation": "docs/components/layout-navigation/split.md",
+    "component": "@siemens/element-ng/split#SiSplitComponent"
+  },
+  "52096:40230": {
+    "documentation": "docs/components/layout-navigation/split.md",
+    "component": "@siemens/element-ng/split#SiSplitComponent"
+  },
+  "52096:39033": {
+    "documentation": "docs/components/layout-navigation/split.md",
+    "component": "@siemens/element-ng/split#SiSplitPartComponent"
+  },
+  "52096:40113": {
+    "documentation": "docs/components/layout-navigation/split.md",
+    "component": "@siemens/element-ng/split#SiSplitPartComponent"
+  },
+  "150:24283": {
+    "documentation": "docs/components/layout-navigation/split.md"
+  },
+  "150:24344": {
+    "documentation": "docs/components/layout-navigation/split.md"
+  },
+  "52006:74617": {
+    "documentation": "docs/components/layout-navigation/tabs.md",
+    "component": "@siemens/element-ng/tabs#SiTabsetComponent"
+  },
+  "52006:74212": {
+    "documentation": "docs/components/layout-navigation/tabs.md",
+    "component": "@siemens/element-ng/tabs#SiTabComponent"
+  },
+  "52106:53817": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:54132": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:54815": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:55040": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:57721": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:56775": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:56804": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "52106:56789": {
+    "documentation": "docs/fundamentals/layouts/anatomy.md"
+  },
+  "384:35005": {
+    "documentation": "docs/components/layout-navigation/tour.md",
+    "component": "@siemens/element-ng/tour#SiTourService"
+  },
+  "12700:46987": {
+    "documentation": "docs/components/layout-navigation/vertical-navigation.md",
+    "component": "@siemens/element-ng/navbar-vertical#SiNavbarVerticalComponent"
+  },
+  "52069:25520": {
+    "documentation": "docs/components/layout-navigation/vertical-navigation.md",
+    "component": "@siemens/element-ng/navbar-vertical#SiNavbarVerticalComponent"
+  },
+  "52069:25360": {
+    "documentation": "docs/components/layout-navigation/vertical-navigation.md",
+    "component": "@siemens/element-ng/navbar-vertical#SiNavbarVerticalComponent"
+  },
+  "52069:25343": {
+    "documentation": "docs/components/layout-navigation/vertical-navigation.md",
+    "component": "@siemens/element-ng/navbar-vertical#SiNavbarVerticalComponent"
+  },
+  "15486:47910": {
+    "documentation": "docs/components/layout-navigation/wizard.md",
+    "component": "@siemens/element-ng/wizard#SiWizardComponent"
+  },
+  "65:24023": {
+    "documentation": "docs/components/layout-navigation/wizard.md",
+    "component": "@siemens/element-ng/wizard#SiWizardComponent"
+  },
+  "52034:22170": {
+    "documentation": "docs/components/layout-navigation/wizard.md",
+    "component": "@siemens/element-ng/wizard#SiWizardComponent"
+  },
+  "54570:27704": {
+    "documentation": "docs/components/lists-tables-trees/list.md"
+  },
+  "54570:24713": {
+    "documentation": "docs/components/lists-tables-trees/list.md"
+  },
+  "52164:68057": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52178:115034": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52164:58803": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "57568:17802": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52171:11553": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52181:11758": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52401:26276": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52160:9338": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52181:11757": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "657:48780": {
+    "documentation": "docs/components/lists-tables-trees/overview.md"
+  },
+  "52139:32413": {
+    "documentation": "docs/components/lists-tables-trees/tree-view.md",
+    "component": "@siemens/element-ng/tree-view#SiTreeViewComponent"
+  },
+  "117:53909": {
+    "documentation": "docs/components/lists-tables-trees/tree-view.md",
+    "component": "@siemens/element-ng/tree-view#SiTreeViewItemComponent"
+  },
+  "55359:20119": {
+    "documentation": "docs/components/chat-messages/activity-message.md",
+    "component": "@siemens/element-ng/chat-messages#SiActivityMessageComponent"
+  },
+  "55365:1051": {
+    "documentation": "docs/components/chat-messages/activity-message.md",
+    "component": "@siemens/element-ng/chat-messages#SiActivityTraceComponent"
+  },
+  "20647:65879": {
+    "documentation": "docs/components/chat-messages/ai-chat.md",
+    "component": "@siemens/element-ng/chat-messages#SiAiChatComponent"
+  },
+  "35510:37518": {
+    "documentation": "docs/components/chat-messages/ai-welcome-screen.md",
+    "component": "@siemens/element-ng/chat-messages#SiAiWelcomeScreenComponent"
+  },
+  "20647:65374": {
+    "documentation": "docs/components/chat-messages/chat-input.md",
+    "component": "@siemens/element-ng/chat-messages#SiChatInputComponent"
+  },
+  "20647:65604": {
+    "documentation": "docs/components/chat-messages/chat-message.md",
+    "component": "@siemens/element-ng/chat-messages#SiAiMessageComponent"
+  },
+  "20647:65693": {
+    "documentation": "docs/components/chat-messages/chat-message.md",
+    "component": "@siemens/element-ng/chat-messages#SiUserMessageComponent"
+  },
+  "55159:53284": {
+    "documentation": "docs/components/chat-messages/markdown.md",
+    "component": "@siemens/element-ng/markdown#SiMarkdownComponent"
+  },
+  "35534:35348": {
+    "documentation": "docs/components/chat-messages/markdown.md",
+    "component": "@siemens/element-ng/markdown#SiMarkdownComponent"
+  },
+  "54433:71757": {
+    "documentation": "docs/components/chat-messages/source-chips.md",
+    "component": "@siemens/element-ng/source-chip#SiSourceChipComponent"
+  },
+  "54433:73153": {
+    "documentation": "docs/components/chat-messages/source-chips.md",
+    "component": "@siemens/element-ng/source-chip#SiSourceChipComponent"
+  },
+  "278:26917": {
+    "documentation": "docs/components/maps/maps.md",
+    "component": "@siemens/maps-ng#SiMapComponent"
+  },
+  "126:20017": {
+    "documentation": "docs/components/maps/maps.md"
+  },
+  "52178:107026": {
+    "documentation": "docs/components/dashboards/flexible-dashboards.md",
+    "component": "@siemens/dashboards-ng#SiFlexibleDashboardComponent"
+  },
+  "52178:112549": {
+    "documentation": "docs/components/dashboards/flexible-dashboards.md"
+  },
+  "43216:16123": {
+    "documentation": "docs/components/dashboards/link-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiLinkWidgetComponent"
+  },
+  "8269:35403": {
+    "documentation": "docs/components/dashboards/list-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiListWidgetComponent"
+  },
+  "43216:16758": {
+    "documentation": "docs/components/dashboards/timeline-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiTimelineWidgetComponent"
+  },
+  "52178:101414": {
+    "documentation": "docs/components/dashboards/value-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiValueWidgetComponent"
+  },
+  "52173:98087": {
+    "documentation": "docs/components/dashboards/value-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiValueWidgetComponent"
+  },
+  "52178:100740": {
+    "documentation": "docs/components/dashboards/value-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiValueWidgetComponent"
+  },
+  "46394:3316": {
+    "documentation": "docs/components/dashboards/weather-widget.md",
+    "component": "@siemens/element-ng/dashboard#SiWeatherWidgetComponent"
+  },
+  "169:27949": {
+    "documentation": "docs/components/charts/bar-chart.md",
+    "component": "@siemens/charts-ng/cartesian#SiChartCartesianComponent"
+  },
+  "2139:36070": {
+    "documentation": "docs/components/charts/bar-chart.md",
+    "component": "@siemens/charts-ng/cartesian#SiChartCartesianComponent"
+  },
+  "180:90311": {
+    "documentation": "docs/components/charts/circle-chart.md",
+    "component": "@siemens/charts-ng/circle#SiChartCircleComponent"
+  },
+  "180:99291": {
+    "documentation": "docs/components/charts/gauge-chart.md",
+    "component": "@siemens/charts-ng/gauge#SiChartGaugeComponent"
+  },
+  "169:69019": {
+    "documentation": "docs/components/charts/line-chart.md",
+    "component": "@siemens/charts-ng/cartesian#SiChartCartesianComponent"
+  },
+  "169:33571": {
+    "documentation": "docs/components/charts/line-chart.md",
+    "component": "@siemens/charts-ng/cartesian#SiChartCartesianComponent"
+  },
+  "21455:48896": {
+    "documentation": "docs/components/charts/micro-charts.md"
+  },
+  "21455:49327": {
+    "documentation": "docs/components/charts/micro-charts.md"
+  },
+  "35456:1841": {
+    "documentation": "docs/components/charts/micro-charts.md"
+  },
+  "2139:37121": {
+    "documentation": "docs/components/charts/progress-chart.md",
+    "component": "@siemens/charts-ng/progress#SiChartProgressComponent"
+  },
+  "16162:47140": {
+    "documentation": "docs/components/charts/index.md"
+  },
+  "169:26384": {
+    "documentation": "docs/components/charts/index.md"
+  },
+  "9838:36388": {
+    "documentation": "docs/components/pages/info-page.md",
+    "component": "@siemens/element-ng/info-page#SiInfoPageComponent"
+  },
+  "150:11752": {
+    "documentation": "docs/components/pages/landing-page.md",
+    "component": "@siemens/element-ng/landing-page#SiLandingPageComponent"
+  },
+  "412:29900": {
+    "documentation": "docs/patterns/backdrop.md"
+  },
+  "54286:16319": {
+    "documentation": "docs/patterns/ai/ai-chat-history.md"
+  },
+  "54286:16296": {
+    "documentation": "docs/patterns/ai/ai-chat-history.md"
+  },
+  "52190:181279": {
+    "documentation": "docs/patterns/http-error-pages.md"
+  },
+  "52190:181086": {
+    "documentation": "docs/patterns/http-error-pages.md"
+  },
+  "49519:29161": {
+    "documentation": "docs/patterns/notifications.md"
+  },
+  "49519:29238": {
+    "documentation": "docs/patterns/notifications.md"
+  },
+  "3409:44252": {
+    "documentation": "docs/components/status-notifications/icon.md",
+    "component": "@siemens/element-ng/icon#SiIconComponent"
+  },
+  "592:62184": {
+    "documentation": "docs/patterns/drag-and-drop.md"
+  },
+  "278:27874": {
+    "documentation": "docs/patterns/drag-and-drop.md"
+  },
+  "592:62377": {
+    "documentation": "docs/patterns/drag-and-drop.md"
+  },
+  "90:5193": {
+    "documentation": "docs/components/forms-inputs/phone-number-input.md"
+  },
+  "5021:272": {
+    "documentation": "docs/fundamentals/layouts/spacing.md"
+  }
+}
