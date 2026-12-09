@@ -43,6 +43,10 @@ export interface ThresholdStep {
   aliasLabel?: TranslatableString;
 }
 
+/**
+ * @figmaMainComponentId 99:14345 Vertical
+ * @figmaMainComponentId 99:14320 Horizontal
+ */
 @Component({
   selector: 'si-threshold',
   imports: [

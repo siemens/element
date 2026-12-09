@@ -23,6 +23,9 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { Filter } from './filter';
 import { SiFilterPillComponent } from './si-filter-pill.component';
 
+/**
+ * @figmaMainComponentId 98:8240
+ */
 @Component({
   selector: 'si-filter-bar',
   imports: [

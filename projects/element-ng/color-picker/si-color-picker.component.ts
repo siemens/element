@@ -43,6 +43,9 @@ const defaultDataColors: string[] = [
   'si-sys-color-data-categorical-15',
   'si-sys-color-data-categorical-16'
 ];
+/**
+ * @figmaMainComponentId 5231:35580
+ */
 @Component({
   selector: 'si-color-picker',
   imports: [

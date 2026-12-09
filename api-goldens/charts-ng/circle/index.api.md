@@ -70,7 +70,7 @@ export interface CircleValueUpdate {
     valueIndex: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartCircleComponent extends SiChartBaseComponent {
     changeMultiValues(updateValues: CircleValueUpdate[]): void;
     changeSingleValue(index: number, valueIndex: number, value: number): void;

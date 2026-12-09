@@ -33,7 +33,7 @@ export class SiAvatarBackgroundColorDirective implements OnChanges {
     readonly color: _angular_core.InputSignalWithTransform<number | undefined, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export class SiAvatarComponent {
     constructor();
     readonly altText: _angular_core.InputSignal<string>;

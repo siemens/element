@@ -12,7 +12,7 @@ import { OnInit } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate-types';
 
-// @public (undocumented)
+// @public
 export class SiStatusToggleComponent implements ControlValueAccessor, OnInit, OnDestroy, OnChanges {
     readonly disabled: _angular_core.InputSignal<boolean>;
     readonly itemClick: _angular_core.OutputEmitterRef<string | number>;

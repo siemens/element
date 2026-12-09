@@ -67,7 +67,7 @@ export interface FavoriteChangeEvent {
     favorite: boolean;
 }
 
-// @public (undocumented)
+// @public
 export class SiAccountDetailsComponent {
     readonly company: _angular_core.InputSignal<string | undefined>;
     readonly email: _angular_core.InputSignal<string | undefined>;
@@ -127,7 +127,7 @@ export class SiHeaderSelectionItemComponent extends SiHeaderActionItemBase {
     readonly open: _angular_core.InputSignal<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export class SiLaunchpadFactoryComponent {
     readonly apps: _angular_core.InputSignal<App[] | AppCategory[]>;
     readonly closeText: _angular_core.InputSignal<TranslatableString>;

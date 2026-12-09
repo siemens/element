@@ -88,6 +88,8 @@ const SCROLL_STALL_THRESHOLD = 0.25;
  * })
  * export class MyComponent {}
  * ```
+ *
+ * @figmaMainComponentId 47748:20330
  */
 @Component({
   selector: 'si-carousel',

@@ -10,7 +10,7 @@ import { OnInit } from '@angular/core';
 import { Signal } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiPillsInputComponent implements OnInit, ControlValueAccessor, SiFormItemControl {
     readonly disabledInput: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly errormessageId: _angular_core.InputSignal<string>;

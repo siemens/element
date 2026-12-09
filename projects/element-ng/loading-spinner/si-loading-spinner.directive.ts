@@ -22,6 +22,9 @@ import { BehaviorSubject, combineLatest, merge, Subscription, timer } from 'rxjs
 import { filter, map, switchMap, takeUntil } from 'rxjs/operators';
 
 import { SiLoadingSpinnerComponent } from './si-loading-spinner.component';
+/**
+ * @figmaMainComponentId 123:19743
+ */
 @Directive({
   selector: '[siLoading]',
   host: {

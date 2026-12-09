@@ -9,6 +9,9 @@ import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 import { SiIconComponent } from './si-icon.component';
 import { STATUS_ICON_CONFIG } from './status-icon';
 
+/**
+ * @figmaMainComponentId 8:1933
+ */
 @Component({
   selector: 'si-status-icon',
   imports: [SiIconComponent, SiTranslatePipe],

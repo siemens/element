@@ -6,7 +6,7 @@
 
 import * as _angular_core from '@angular/core';
 
-// @public (undocumented)
+// @public
 export class SiStatusCounterComponent {
     readonly color: _angular_core.InputSignal<string | undefined>;
     readonly count: _angular_core.InputSignalWithTransform<number, unknown>;

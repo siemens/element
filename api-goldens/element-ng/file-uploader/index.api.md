@@ -84,7 +84,7 @@ export class SiFileUploadDirective {
     readonly validFiles: _angular_core.OutputEmitterRef<UploadFile[]>;
 }
 
-// @public (undocumented)
+// @public
 export class SiFileUploaderComponent {
     constructor();
     readonly accept: _angular_core.InputSignal<string | undefined>;

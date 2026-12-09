@@ -49,6 +49,8 @@ import { LandingPageWarning } from './si-landing-page.model';
 
  * </si-landing-page>
  * ```
+ *
+ * @figmaMainComponentId 150:11752
  */
 @Component({
   selector: 'si-landing-page',

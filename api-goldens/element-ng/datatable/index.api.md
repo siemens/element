@@ -22,7 +22,7 @@ export const provideSiDatatableConfig: (configOverrides?: NgxDatatableConfig) =>
 // @public (undocumented)
 export const SI_DATATABLE_CONFIG: SiDatatableConfig;
 
-// @public (undocumented)
+// @public
 export class SiDatatableInteractionDirective implements OnDestroy, OnInit {
     readonly datatableInteractionAutoSelect: i0.InputSignalWithTransform<boolean, unknown>;
 }

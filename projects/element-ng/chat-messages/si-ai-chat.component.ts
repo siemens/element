@@ -71,6 +71,8 @@ interface ActivityInputPart {
  * @see {@link SiChatMessageComponent} for the base wrapper chat message component used by AI and user message components
  *
  * @experimental
+ *
+ * @figmaMainComponentId 20647:65879
  */
 @Component({
   selector: 'si-ai-chat',

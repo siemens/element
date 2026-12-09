@@ -21,6 +21,9 @@ import { SiDateInputDirective } from './si-date-input.directive';
 import { SiDatepickerOverlayComponent } from './si-datepicker-overlay.component';
 import { SiDatepickerOverlayDirective } from './si-datepicker-overlay.directive';
 
+/**
+ * @figmaMainComponentId 169:13656
+ */
 @Directive({
   selector: '[siDatepicker]',
   providers: [

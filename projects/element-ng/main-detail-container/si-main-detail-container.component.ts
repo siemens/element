@@ -32,6 +32,9 @@ import { SiSplitComponent, SiSplitPartComponent, SplitUnit } from '@siemens/elem
 import { SiTranslatePipe, t, TranslatableString } from '@siemens/element-translate-ng/translate';
 import { timer } from 'rxjs';
 
+/**
+ * @figmaMainComponentId 52106:112364
+ */
 @Component({
   selector: 'si-main-detail-container',
   imports: [

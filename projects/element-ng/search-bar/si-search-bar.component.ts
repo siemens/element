@@ -28,6 +28,9 @@ import { debounceTime } from 'rxjs/operators';
 
 import { SiSearchBarInputDirective } from './si-search-bar-input.directive';
 
+/**
+ * @figmaMainComponentId 85:12712
+ */
 @Component({
   selector: 'si-search-bar',
   imports: [SiIconComponent, SiTranslatePipe],

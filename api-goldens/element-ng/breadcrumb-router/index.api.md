@@ -34,7 +34,7 @@ export interface SiBreadcrumbResolverService {
     resolve(route: ActivatedRouteSnapshot): BreadcrumbItem[] | Observable<BreadcrumbItem[]>;
 }
 
-// @public (undocumented)
+// @public
 export class SiBreadcrumbRouterComponent implements OnInit, OnDestroy {
     readonly ariaLabel: i0.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
 }

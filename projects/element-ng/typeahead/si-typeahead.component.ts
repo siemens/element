@@ -17,6 +17,9 @@ import { SiTypeaheadItemTemplateDirective } from './si-typeahead-item-template.d
 import { SiTypeaheadDirective } from './si-typeahead.directive';
 import { TypeaheadMatch } from './si-typeahead.model';
 
+/**
+ * @figmaMainComponentId 123:12504
+ */
 @Component({
   selector: 'si-typeahead',
   imports: [

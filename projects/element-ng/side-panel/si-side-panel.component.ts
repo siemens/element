@@ -42,6 +42,10 @@ import { debounceTime } from 'rxjs/operators';
 import { SiSidePanelService } from './si-side-panel.service';
 import { SidePanelMode, SidePanelSize } from './side-panel.model';
 
+/**
+ * @figmaMainComponentId 52069:31310 Default
+ * @figmaMainComponentId 52069:34913 Extended
+ */
 @Component({
   selector: 'si-side-panel',
   imports: [PortalModule],

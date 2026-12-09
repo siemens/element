@@ -100,7 +100,7 @@ export class SiMenuBarDirective {
     readonly disabled: i0.InputSignal<boolean | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuDirective {
 }
 
@@ -108,7 +108,7 @@ export class SiMenuDirective {
 export class SiMenuDividerDirective {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuFactoryComponent {
     readonly actionParam: i0.InputSignal<unknown>;
     readonly items: i0.InputSignal<readonly (MenuItem_2 | MenuItem)[] | undefined>;
@@ -118,15 +118,15 @@ export class SiMenuFactoryComponent {
 export class SiMenuHeaderDirective {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemCheckboxComponent extends SiMenuItemBase {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemComponent extends SiMenuItemBase {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemRadioComponent extends SiMenuItemBase {
 }
 

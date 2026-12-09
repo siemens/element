@@ -57,7 +57,7 @@ export interface SearchCriteria {
     value: string;
 }
 
-// @public (undocumented)
+// @public
 export class SiFilteredSearchComponent implements OnInit, OnChanges {
     constructor();
     readonly clearButtonLabel: _angular_core.InputSignal<TranslatableString>;

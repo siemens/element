@@ -13,6 +13,9 @@ import { SiApplicationHeaderComponent } from '../si-application-header.component
 import { SiLaunchpadCategoryComponent } from './si-launchpad-category.component';
 import { App, AppCategory, FavoriteChangeEvent } from './si-launchpad.model';
 
+/**
+ * @figmaMainComponentId 5016:35395
+ */
 @Component({
   selector: 'si-launchpad-factory',
   imports: [

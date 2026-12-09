@@ -25,6 +25,9 @@ import { SiCardHeaderComponent } from './si-card-header.component';
  * or as a navigation card:
  * `<a si-action-card href="/details">...</a>`
  * `<a si-action-card routerLink="/details" routerLinkActive="selected">...</a>`
+ *
+ * @figmaMainComponentId 51992:59665 Default
+ * @figmaMainComponentId 51992:60630 Image
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector

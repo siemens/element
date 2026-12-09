@@ -33,6 +33,8 @@ import { SiWeatherWidgetData, SiWeatherWidgetLayout } from './si-weather-widget.
  * Weather illustrations are resolved by an optional `SiWeatherIconResolver`
  * that application developers register. Without a resolver the widget only
  * renders illustrations when callers pass a direct `illustration.src`.
+ *
+ * @figmaMainComponentId 46394:3316
  */
 @Component({
   selector: 'si-weather-widget',

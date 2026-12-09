@@ -12,7 +12,7 @@ export interface MicrochartLineSeries {
     values: number[];
 }
 
-// @public (undocumented)
+// @public
 export class SiMicrochartLineComponent {
     readonly height: _angular_core.InputSignal<number>;
     readonly lineWidth: _angular_core.InputSignal<number>;

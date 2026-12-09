@@ -35,6 +35,8 @@ import {
  * @see {@link SiChatMessageComponent} for the chat message wrapper component to slot in other messages
  *
  * @experimental
+ *
+ * @figmaMainComponentId 20647:65879
  */
 @Component({
   selector: 'si-chat-container',

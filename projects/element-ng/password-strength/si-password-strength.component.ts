@@ -15,6 +15,9 @@ import { SiPasswordToggleComponent } from '@siemens/element-ng/password-toggle';
 
 import { SiPasswordStrengthDirective } from './si-password-strength.directive';
 
+/**
+ * @figmaMainComponentId 59:6184
+ */
 @Component({
   selector: 'si-password-strength',
   imports: [SiPasswordToggleComponent],

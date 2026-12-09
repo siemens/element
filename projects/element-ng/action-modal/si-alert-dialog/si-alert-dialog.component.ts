@@ -13,6 +13,9 @@ import { take } from 'rxjs';
 
 import { AlertDialogResult } from '../si-action-dialog.types';
 
+/**
+ * @figmaMainComponentId 51994:63309
+ */
 @Component({
   selector: 'si-alert-dialog',
   imports: [AsyncPipe, SiIconComponent, SiTranslatePipe, SiLoadingButtonComponent],

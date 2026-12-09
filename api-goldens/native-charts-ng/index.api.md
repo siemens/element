@@ -30,7 +30,7 @@ class SiNativeChartsNgModule {
 export { SiNativeChartsNgModule }
 export { SiNativeChartsNgModule as SimplNativeChartsNgModule }
 
-// @public (undocumented)
+// @public
 export class SiNChartGaugeComponent implements OnInit, OnChanges {
     readonly axisLabelFormatter: i0.InputSignal<((val: number) => string) | undefined>;
     readonly axisNumberOfDecimals: i0.InputSignal<number>;

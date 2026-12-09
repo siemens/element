@@ -27,6 +27,9 @@ import { SiAccordionService } from './si-accordion.service';
 
 let controlIdCounter = 1;
 
+/**
+ * @figmaMainComponentId 52034:31567
+ */
 @Component({
   selector: 'si-collapsible-panel',
   imports: [SiIconComponent, SiTranslatePipe, SiTooltipDirective],

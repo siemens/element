@@ -5,6 +5,9 @@
 import { Component, computed, input } from '@angular/core';
 import { SiTranslatePipe, t, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 59:5034
+ */
 @Component({
   selector: 'si-progressbar',
   imports: [SiTranslatePipe],

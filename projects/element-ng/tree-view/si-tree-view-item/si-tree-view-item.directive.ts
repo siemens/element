@@ -23,6 +23,9 @@ import { TREE_ITEM_CONTEXT } from '../si-tree-view-item-context';
 import { TreeItem, TreeItemContext } from '../si-tree-view.model';
 import { SI_TREE_VIEW } from '../si-tree-view.token';
 
+/**
+ * @figmaMainComponentId 117:53909
+ */
 @Directive({
   selector: '[siTreeViewItem]'
 })
