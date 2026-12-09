@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { page } from 'vitest/browser';
 
 import { SiMarkdownComponent } from '../../si-markdown.component';
 
@@ -16,6 +17,24 @@ describe('SiMarkdownTableComponent', () => {
   });
 
   afterEach(() => vi.useRealTimers());
+
+  it.each(['Copy table as CSV', 'Download table as CSV'])(
+    'shows the %s tooltip on keyboard focus',
+    async name => {
+      fixture.componentRef.setInput('markdown', '| Name |\n| --- |\n| Ada |');
+      await fixture.whenStable();
+
+      const action = page.elementLocator(element).getByRole('button', { name });
+      await expect.element(action).toBeVisible();
+      const button = action.element();
+      using matches = vi.spyOn(button, 'matches');
+      matches.mockImplementation(selector => selector === ':focus-visible');
+      button.dispatchEvent(new FocusEvent('focus'));
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip', { name })).toBeVisible();
+    }
+  );
 
   it('renders a table with cell alignment and source-line attributes', async () => {
     fixture.componentRef.setInput(

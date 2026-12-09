@@ -20,6 +20,7 @@
         type="button"
         class="btn btn-tertiary btn-icon btn-sm"
         [aria-label]="labelCopy | translate"
+        [siTooltip]="labelCopy"
         (click)="copy()"
       >
         <si-icon class="icon" [icon]="icons.elementCopy" />

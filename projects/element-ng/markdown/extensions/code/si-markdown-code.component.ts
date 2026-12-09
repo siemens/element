@@ -6,6 +6,7 @@ import { NgComponentOutlet } from '@angular/common';
 import { Component, computed, input, linkedSignal, OnDestroy, signal } from '@angular/core';
 import { elementCopy, elementDocument, elementOk } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
+import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { Code, type Node, type Parent } from 'mdast';
 
@@ -17,7 +18,7 @@ export interface MarkdownCodeOptions {
 
 @Component({
   selector: 'si-markdown-code',
-  imports: [NgComponentOutlet, SiIconComponent, SiTranslatePipe],
+  imports: [NgComponentOutlet, SiIconComponent, SiTooltipDirective, SiTranslatePipe],
   templateUrl: './si-markdown-code.component.html',
   host: {
     class: 'd-flex flex-column px-6 py-5 mb-6 border rounded',

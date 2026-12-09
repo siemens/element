@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { page } from 'vitest/browser';
 
 import { SiMarkdownComponent } from '../../si-markdown.component';
 
@@ -16,6 +17,21 @@ describe('SiMarkdownCodeComponent', () => {
   });
 
   afterEach(() => vi.useRealTimers());
+
+  it('shows the copy tooltip on keyboard focus', async () => {
+    fixture.componentRef.setInput('markdown', '```typescript\nconst answer = 42;\n```');
+    await fixture.whenStable();
+
+    const copy = page.elementLocator(element).getByRole('button', { name: 'Copy code' });
+    await expect.element(copy).toBeVisible();
+    const button = copy.element();
+    using matches = vi.spyOn(button, 'matches');
+    matches.mockImplementation(selector => selector === ':focus-visible');
+    button.dispatchEvent(new FocusEvent('focus'));
+    await fixture.whenStable();
+
+    await expect.element(page.getByRole('tooltip', { name: 'Copy code' })).toBeVisible();
+  });
 
   it('renders a fenced code block without a highlighter', async () => {
     fixture.componentRef.setInput('markdown', '```typescript\nconst answer = 42;\n```');
