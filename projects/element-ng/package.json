@@ -14,8 +14,7 @@
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/element-ng"
+    "access": "public"
   },
   "type": "module",
   "schematics": "./schematics/collection.json",

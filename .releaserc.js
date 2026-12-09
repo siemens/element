@@ -30,6 +30,14 @@ const pnpmPackageRoots = [
   'projects/icon-viewer'
 ];
 
+const pnpmPublishWorkspacePackages = [
+  'dist/@siemens/*',
+  'projects/element-theme',
+  'projects/element-translate-cli'
+]
+  .map(pkg => `--workspace-packages '${pkg}'`)
+  .join(' ');
+
 export default {
   branches: [
     {
@@ -59,11 +67,10 @@ export default {
     [
       '@semantic-release/exec',
       {
-        verifyConditionsCmd: 'pnpm publish --recursive --no-git-checks --dry-run',
+        verifyConditionsCmd: `pnpm publish --recursive --no-git-checks --dry-run ${pnpmPublishWorkspacePackages}`,
         prepareCmd:
           'uv version --package siemens-element-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
-        publishCmd:
-          'pnpm publish --recursive --no-git-checks ${nextRelease.channel ? "--tag " + nextRelease.channel : ""}'
+        publishCmd: `pnpm publish --recursive --no-git-checks ${pnpmPublishWorkspacePackages} \${nextRelease.channel ? "--tag " + nextRelease.channel : ""}`
       }
     ],
     ...(skipCommits

@@ -12,8 +12,7 @@
     "email": "info@siemens.com"
   },
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/map-styles"
+    "access": "public"
   },
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
