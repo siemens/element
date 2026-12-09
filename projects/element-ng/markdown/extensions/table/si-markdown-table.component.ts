@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { elementCopy, elementDownload, elementOk } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
+import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { type Node, type Parent, type Table } from 'mdast';
 
@@ -23,7 +24,7 @@ import { SiMarkdownExtensionComponent } from '../../si-markdown.types';
 
 @Component({
   selector: 'si-markdown-table',
-  imports: [SiIconComponent, SiMarkdownFragmentComponent, SiTranslatePipe],
+  imports: [SiIconComponent, SiMarkdownFragmentComponent, SiTooltipDirective, SiTranslatePipe],
   templateUrl: './si-markdown-table.component.html',
   styleUrl: './si-markdown-table.component.scss'
 })
