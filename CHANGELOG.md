@@ -1,3 +1,10 @@
+## [51.9.1](https://github.com/siemens/element/compare/v51.9.0...v51.9.1) (2026-12-09)
+
+### Bug Fixes
+
+* **header-dropdown:** unsubscribe from trigger openChange on destroy ([df5d7af](https://github.com/siemens/element/commit/df5d7afa7fcae553c288f3d195aa2b39fa446334))
+* **navbar-vertical:** dispose group overlay and flyout resources on destroy ([e9c0900](https://github.com/siemens/element/commit/e9c0900479fdae92dbc2b8da899352b99dcab170))
+
 # [51.9.0](https://github.com/siemens/element/compare/v51.8.0...v51.9.0) (2026-12-08)
 
 ### Features
