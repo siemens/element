@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -10,8 +10,11 @@ readme = "README.md"
 authors = [{ name = "Siemens AG", email = "info@siemens.com" }]
 requires-python = ">=3.11, <4"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["angular", "documentation", "markdown", "zensical"]
 dependencies = [
     "Jinja2>=3.1.2",
+    "Markdown>=3.7",
     "zensical>=0.1.2,<0.2",
 ]
 
@@ -19,12 +22,16 @@ dependencies = [
 Homepage = "https://github.com/siemens/element"
 Repository = "https://github.com/siemens/element.git"
 Documentation = "https://github.com/siemens/element/blob/main/docs/contributing/documentation.md"
+Issues = "https://github.com/siemens/element/issues"
 
 [project.scripts]
 element-docs-zensical = "siemens_element_docs_zensical.cli:main"
 
-[tool.hatch.build.targets.wheel]
-packages = ["md_extension_element_docs", "siemens_element_docs_zensical"]
-
 [project.entry-points."markdown.extensions"]
 element-docs = "md_extension_element_docs.extension:ElementDocsExtension"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["md_extension_element_docs", "siemens_element_docs_zensical"]
