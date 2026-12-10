@@ -24,6 +24,25 @@ class TestHostComponent {}
 })
 class NoAutoScrollHostComponent {}
 
+@Component({
+  imports: [SiChatContainerComponent],
+  template: `
+    <div style="height: 200px; display: flex; flex-direction: column;">
+      <si-chat-container [noAutoScroll]="noAutoScroll()">
+        @for (item of items(); track $index) {
+          <div style="height: 100px; flex-shrink: 0;">{{ item }}</div>
+        }
+        <div style="flex-shrink: 0;" [style.height.px]="expandableHeight()"></div>
+      </si-chat-container>
+    </div>
+  `
+})
+class ScrollHostComponent {
+  readonly items = signal<string[]>(['msg-1', 'msg-2', 'msg-3']);
+  readonly expandableHeight = signal(0);
+  readonly noAutoScroll = signal(false);
+}
+
 describe('SiChatContainerComponent', () => {
   let fixture: ComponentFixture<SiChatContainerComponent>;
   let debugElement: DebugElement;
@@ -170,5 +189,125 @@ describe('SiChatContainerComponent', () => {
     const ngAfterContentInitSpy = vi.spyOn(newComponent, 'ngAfterContentInit');
     newComponent.ngAfterContentInit();
     expect(ngAfterContentInitSpy).toHaveBeenCalled();
+  });
+
+  describe('auto-scroll behavior', () => {
+    const getDistanceFromBottom = (el: HTMLElement): number =>
+      el.scrollHeight - el.scrollTop - el.clientHeight;
+
+    it('should follow content height growth including non-mutating resizes', async () => {
+      const hostFixture = TestBed.createComponent(ScrollHostComponent);
+      await hostFixture.whenStable();
+
+      const containerEl = hostFixture.nativeElement.querySelector(
+        '.messages-container'
+      ) as HTMLElement;
+
+      await vi.waitFor(() => {
+        expect(containerEl.scrollHeight).toBeGreaterThan(containerEl.clientHeight);
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+
+      hostFixture.componentInstance.expandableHeight.set(300);
+      await hostFixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+    });
+
+    it('should pause auto-scroll when user scrolls up and resume when scrolled back to bottom', async () => {
+      const hostFixture = TestBed.createComponent(ScrollHostComponent);
+      await hostFixture.whenStable();
+
+      const containerEl = hostFixture.nativeElement.querySelector(
+        '.messages-container'
+      ) as HTMLElement;
+
+      await vi.waitFor(() => {
+        expect(containerEl.scrollTop).toBeGreaterThan(0);
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+
+      // Scroll up away from the bottom
+      containerEl.scrollTop = 0;
+      containerEl.dispatchEvent(new Event('scroll'));
+
+      hostFixture.componentInstance.items.update(items => [...items, 'msg-4', 'msg-5']);
+      await hostFixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(containerEl.scrollHeight).toBeGreaterThan(500);
+      });
+      expect(containerEl.scrollTop).toBe(0);
+
+      // Scroll back down to bottom and verify auto-scroll resumes
+      containerEl.scrollTop = containerEl.scrollHeight;
+      containerEl.dispatchEvent(new Event('scroll'));
+
+      hostFixture.componentInstance.expandableHeight.set(200);
+      await hostFixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+    });
+
+    it('should re-engage auto-scroll when content shrinks near the bottom', async () => {
+      const hostFixture = TestBed.createComponent(ScrollHostComponent);
+      hostFixture.componentInstance.expandableHeight.set(300);
+      await hostFixture.whenStable();
+
+      const containerEl = hostFixture.nativeElement.querySelector(
+        '.messages-container'
+      ) as HTMLElement;
+
+      await vi.waitFor(() => {
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+
+      // Scroll up above the 300px expandable section so collapsing it lands at the bottom
+      containerEl.scrollTop = containerEl.scrollHeight - containerEl.clientHeight - 300;
+      containerEl.dispatchEvent(new Event('scroll'));
+
+      // Collapse the expandable section so scroll position is now near bottom
+      hostFixture.componentInstance.expandableHeight.set(0);
+      await hostFixture.whenStable();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+
+      // Subsequent growth should follow again
+      hostFixture.componentInstance.expandableHeight.set(250);
+      await hostFixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+      });
+    });
+
+    it('should not auto-scroll when noAutoScroll is true but still allow scrollToBottom()', async () => {
+      const hostFixture = TestBed.createComponent(ScrollHostComponent);
+      hostFixture.componentInstance.noAutoScroll.set(true);
+      await hostFixture.whenStable();
+
+      const containerEl = hostFixture.nativeElement.querySelector(
+        '.messages-container'
+      ) as HTMLElement;
+      const containerCmp = hostFixture.debugElement.query(
+        By.directive(SiChatContainerComponent)
+      ).componentInstance;
+
+      hostFixture.componentInstance.expandableHeight.set(200);
+      await hostFixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(containerEl.scrollHeight).toBeGreaterThan(containerEl.clientHeight);
+      });
+      expect(containerEl.scrollTop).toBe(0);
+
+      containerCmp.scrollToBottom();
+      expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+    });
   });
 });

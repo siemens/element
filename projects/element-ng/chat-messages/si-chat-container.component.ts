@@ -36,6 +36,9 @@ import {
  *
  * @experimental
  */
+const BOTTOM_EPSILON_PX = 2;
+const REATTACH_THRESHOLD_PX = 50;
+
 @Component({
   selector: 'si-chat-container',
   imports: [CdkScrollableModule],
@@ -48,15 +51,14 @@ import {
 })
 export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
   private readonly messagesContainer = viewChild<ElementRef<HTMLDivElement>>('messagesContainer');
+  private readonly messagesContent = viewChild<ElementRef<HTMLDivElement>>('messagesContent');
   private readonly platformId = inject(PLATFORM_ID);
 
-  private isUserAtBottom = true;
-  private scrollTimeout: ReturnType<typeof setTimeout> | undefined;
-  private lastScrollTime = 0;
-  private pendingScroll = false;
-  private scrollDebounceMs = 7; // ~144fps
+  private isAutoScrollActive = true;
+  private lastScrollTop = 0;
+  private ignoreScrollToTop: number | undefined;
+  private previousContentHeight: number | undefined;
   private resizeObserver: ResizeObserver | undefined;
-  private contentObserver: MutationObserver | undefined;
 
   /**
    * The color variant to apply to the container.
@@ -74,120 +76,122 @@ export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
 
   constructor() {
     effect(() => {
-      if (this.messagesContainer()) {
-        this.setupResizeObserver();
-        this.setupContentObserver();
+      const container = this.messagesContainer();
+      const content = this.messagesContent();
+      if (container && content) {
+        this.setupResizeObserver(container.nativeElement, content.nativeElement);
       }
     });
   }
 
   ngAfterContentInit(): void {
-    this.scrollToBottomDuringStreaming();
+    if (!this.noAutoScroll() && this.isAutoScrollActive) {
+      this.scrollToBottomImmediate();
+    }
   }
 
   ngOnDestroy(): void {
-    if (this.scrollTimeout) {
-      clearTimeout(this.scrollTimeout);
-    }
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
-    if (this.contentObserver) {
-      this.contentObserver.disconnect();
-    }
   }
 
-  private scrollToBottomDuringStreaming(): void {
-    if (this.noAutoScroll() || !this.isUserAtBottom) {
-      return;
-    }
+  private getDistanceFromBottom(element: HTMLElement): number {
+    return element.scrollHeight - element.scrollTop - element.clientHeight;
+  }
 
+  private scrollToBottomImmediate(): void {
     const container = this.messagesContainer();
     if (!container) {
       return;
     }
 
     const element = container.nativeElement;
+    const previousScrollTop = element.scrollTop;
     element.scrollTop = element.scrollHeight;
+    const nextScrollTop = element.scrollTop;
+    if (nextScrollTop !== previousScrollTop) {
+      this.ignoreScrollToTop = nextScrollTop;
+    }
+    this.lastScrollTop = nextScrollTop;
   }
 
-  private debouncedScrollToBottom(): void {
-    const now = Date.now();
-    const timeSinceLastScroll = now - this.lastScrollTime;
-
-    if (timeSinceLastScroll >= this.scrollDebounceMs) {
-      this.lastScrollTime = now;
-      this.scrollToBottomDuringStreaming();
-      this.pendingScroll = false;
-    } else {
-      this.pendingScroll = true;
+  private handleResize(): void {
+    const container = this.messagesContainer()?.nativeElement;
+    const content = this.messagesContent()?.nativeElement;
+    if (!container || !content) {
+      return;
     }
 
-    if (this.scrollTimeout) {
-      clearTimeout(this.scrollTimeout);
+    const currentHeight = content.getBoundingClientRect().height;
+    const previousHeight = this.previousContentHeight;
+    this.previousContentHeight = currentHeight;
+
+    if (this.noAutoScroll()) {
+      return;
     }
 
-    this.scrollTimeout = setTimeout(() => {
-      if (this.pendingScroll) {
-        this.lastScrollTime = Date.now();
-        this.scrollToBottomDuringStreaming();
-        this.pendingScroll = false;
+    if (previousHeight !== undefined && currentHeight < previousHeight) {
+      if (
+        !this.isAutoScrollActive &&
+        this.getDistanceFromBottom(container) <= REATTACH_THRESHOLD_PX
+      ) {
+        this.isAutoScrollActive = true;
       }
-    }, this.scrollDebounceMs);
+    }
+
+    if (this.isAutoScrollActive) {
+      this.scrollToBottomImmediate();
+    }
   }
 
-  private setupResizeObserver(): void {
-    if (!isPlatformBrowser(this.platformId)) {
+  private setupResizeObserver(container: HTMLDivElement, content: HTMLDivElement): void {
+    if (!isPlatformBrowser(this.platformId) || this.resizeObserver) {
       return;
     }
 
-    const container = this.messagesContainer();
-    if (!container || this.resizeObserver) {
-      return;
-    }
-
+    this.previousContentHeight = content.getBoundingClientRect().height;
     this.resizeObserver = new ResizeObserver(() => {
-      this.debouncedScrollToBottom();
+      this.handleResize();
     });
 
-    this.resizeObserver.observe(container.nativeElement);
-  }
-
-  private setupContentObserver(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    const container = this.messagesContainer();
-    if (!container || this.contentObserver) {
-      return;
-    }
-
-    this.contentObserver = new MutationObserver(() => {
-      this.debouncedScrollToBottom();
-    });
-
-    this.contentObserver.observe(container.nativeElement, {
-      childList: true,
-      subtree: true,
-      characterData: true
-    });
-  }
-
-  private checkIfUserAtBottom(): void {
-    const container = this.messagesContainer();
-    if (!container) {
-      return;
-    }
-
-    const element = container.nativeElement;
-    const threshold = 100;
-    this.isUserAtBottom =
-      element.scrollHeight - element.scrollTop - element.clientHeight < threshold;
+    this.resizeObserver.observe(content);
+    this.resizeObserver.observe(container);
   }
 
   protected onScroll(): void {
-    this.checkIfUserAtBottom();
+    const container = this.messagesContainer();
+    if (!container) {
+      return;
+    }
+
+    const element = container.nativeElement;
+    const currentScrollTop = element.scrollTop;
+
+    if (
+      this.ignoreScrollToTop !== undefined &&
+      Math.abs(currentScrollTop - this.ignoreScrollToTop) <= BOTTOM_EPSILON_PX
+    ) {
+      this.ignoreScrollToTop = undefined;
+      this.lastScrollTop = currentScrollTop;
+      return;
+    }
+
+    this.ignoreScrollToTop = undefined;
+    const distanceFromBottom = this.getDistanceFromBottom(element);
+
+    if (distanceFromBottom <= BOTTOM_EPSILON_PX) {
+      this.isAutoScrollActive = true;
+    } else if (currentScrollTop < this.lastScrollTop) {
+      this.isAutoScrollActive = false;
+    } else if (
+      currentScrollTop > this.lastScrollTop &&
+      distanceFromBottom <= REATTACH_THRESHOLD_PX
+    ) {
+      this.isAutoScrollActive = true;
+    }
+
+    this.lastScrollTop = currentScrollTop;
   }
 
   /**
@@ -195,8 +199,8 @@ export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
    * This method forces a scroll even if the user has scrolled up.
    */
   public scrollToBottom(): void {
-    this.isUserAtBottom = true;
-    this.scrollToBottomDuringStreaming();
+    this.isAutoScrollActive = true;
+    this.scrollToBottomImmediate();
   }
 
   /**
@@ -209,8 +213,14 @@ export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
     }
 
     const element = container.nativeElement;
+    const previousScrollTop = element.scrollTop;
     element.scrollTop = 0;
-    this.isUserAtBottom = false;
+    const nextScrollTop = element.scrollTop;
+    if (nextScrollTop !== previousScrollTop) {
+      this.ignoreScrollToTop = nextScrollTop;
+    }
+    this.lastScrollTop = nextScrollTop;
+    this.isAutoScrollActive = this.getDistanceFromBottom(element) <= BOTTOM_EPSILON_PX;
   }
 
   /**

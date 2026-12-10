@@ -54,6 +54,18 @@ $gap-inline: calc(map.get(variables.$spacers-inline, 9) + map.get(variables.$spa
   overflow-x: visible;
   // Ensure the messages can still be seen on very short screens
   min-block-size: 5rem;
+
+  ::ng-deep &:not(:has(si-ai-welcome-screen)) {
+    max-inline-size: $container-max-inline-size;
+  }
+
+  ::ng-deep &:has(si-ai-welcome-screen) {
+    inline-size: 100%;
+  }
+}
+
+.messages-content {
+  flex-shrink: 0;
   gap: $gap-block $gap-inline;
 
   // Padding is included here, cancel out the gap on the messages container
@@ -66,14 +78,6 @@ $gap-inline: calc(map.get(variables.$spacers-inline, 9) + map.get(variables.$spa
   > ::ng-deep :is(si-activity-message, si-activity-trace):has(+ si-ai-message),
   > ::ng-deep si-ai-message:has(+ :is(si-activity-message, si-activity-trace)) {
     margin-block-end: $response-gap-block-neg;
-  }
-
-  ::ng-deep &:not(:has(si-ai-welcome-screen)) {
-    max-inline-size: $container-max-inline-size;
-  }
-
-  ::ng-deep &:has(si-ai-welcome-screen) {
-    inline-size: 100%;
   }
 }
 
@@ -102,7 +106,7 @@ $gap-inline: calc(map.get(variables.$spacers-inline, 9) + map.get(variables.$spa
   }
 }
 
-.chat-container:has(.messages-container:not(:empty)) .messages-empty-state {
+.chat-container:has(.messages-content:not(:empty)) .messages-empty-state {
   // stylelint-disable-next-line declaration-no-important
   display: none !important;
 }

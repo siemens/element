@@ -797,4 +797,129 @@ describe('SiAiChatComponent', () => {
 
     expect(actionButtons).toHaveLength(4);
   });
+
+  describe('auto-scroll on fresh load', () => {
+    const getDistanceFromBottom = (el: HTMLElement): number =>
+      el.scrollHeight - el.scrollTop - el.clientHeight;
+
+    const createConversationWithTrace = (): ChatMessage[] => [
+      { type: 'user', content: 'First question about the dataset structure.' },
+      {
+        type: 'ai',
+        content:
+          'Here is a detailed analysis of the dataset and its columns.\n\n- Column A\n- Column B\n- Column C'
+      },
+      { type: 'user', content: 'Can you inspect the performance bottlenecks?' },
+      {
+        type: 'activity-trace',
+        name: 'Analyzing performance',
+        autoExpand: true,
+        messages: [
+          {
+            type: 'activity',
+            name: 'Inspecting files',
+            content: 'Loaded the dataset and checked memory profile across all partitions.'
+          },
+          {
+            type: 'activity',
+            name: 'Evaluating optimizations',
+            content: 'Chunked reading reduces peak memory usage significantly.'
+          }
+        ]
+      },
+      {
+        type: 'ai',
+        content: 'Process the file in chunks and stream the aggregation step.'
+      }
+    ];
+
+    it('should scroll to the bottom when messages with activity traces load after welcome screen', async () => {
+      fixture.nativeElement.style.maxHeight = '240px';
+      await fixture.whenStable();
+
+      // Starts on the welcome screen
+      await expect
+        .element(fixture.nativeElement.querySelector('si-ai-welcome-screen'))
+        .toBeInTheDocument();
+
+      // Pass messages asynchronously once available
+      fixture.componentRef.setInput('messages', createConversationWithTrace());
+      await fixture.whenStable();
+
+      const containerEl = fixture.nativeElement.querySelector('.messages-container') as HTMLElement;
+
+      await vi.waitFor(
+        () => {
+          const traceContent = fixture.nativeElement.querySelector(
+            'si-activity-trace .content-motion'
+          ) as HTMLElement | null;
+          expect(traceContent).toBeTruthy();
+          expect(traceContent!.classList.contains('content-enter')).toBe(false);
+          expect(traceContent!.getBoundingClientRect().height).toBeGreaterThan(0);
+          expect(containerEl.scrollHeight).toBeGreaterThan(containerEl.clientHeight);
+          expect(containerEl.textContent).toContain('Process the file in chunks');
+          expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+        },
+        { timeout: 3000 }
+      );
+    });
+
+    it('should stay at the top when noAutoScroll is true on fresh load', async () => {
+      fixture.nativeElement.style.maxHeight = '240px';
+      fixture.componentRef.setInput('noAutoScroll', true);
+      await fixture.whenStable();
+
+      fixture.componentRef.setInput('messages', createConversationWithTrace());
+      await fixture.whenStable();
+
+      const containerEl = fixture.nativeElement.querySelector('.messages-container') as HTMLElement;
+
+      await vi.waitFor(
+        () => {
+          expect(containerEl.scrollHeight).toBeGreaterThan(containerEl.clientHeight);
+          expect(containerEl.textContent).toContain('Process the file in chunks');
+        },
+        { timeout: 3000 }
+      );
+      expect(containerEl.scrollTop).toBe(0);
+    });
+
+    it('should not pull user back to bottom when new messages arrive after scrolling up', async () => {
+      fixture.nativeElement.style.maxHeight = '240px';
+      fixture.componentRef.setInput('messages', createConversationWithTrace());
+      await fixture.whenStable();
+
+      const containerEl = fixture.nativeElement.querySelector('.messages-container') as HTMLElement;
+
+      await vi.waitFor(
+        () => {
+          const traceContent = fixture.nativeElement.querySelector(
+            'si-activity-trace .content-motion'
+          ) as HTMLElement | null;
+          expect(traceContent).toBeTruthy();
+          expect(traceContent!.classList.contains('content-enter')).toBe(false);
+          expect(traceContent!.getBoundingClientRect().height).toBeGreaterThan(0);
+          expect(containerEl.scrollHeight).toBeGreaterThan(containerEl.clientHeight);
+          expect(containerEl.textContent).toContain('Process the file in chunks');
+          expect(getDistanceFromBottom(containerEl)).toBeLessThanOrEqual(2);
+        },
+        { timeout: 3000 }
+      );
+
+      // User scrolls up to read earlier messages
+      containerEl.scrollTop = 0;
+      containerEl.dispatchEvent(new Event('scroll'));
+
+      fixture.componentRef.setInput('messages', [
+        ...createConversationWithTrace(),
+        { type: 'ai', content: 'A newly arrived follow-up answer.' }
+      ]);
+      await fixture.whenStable();
+
+      await vi.waitFor(() => {
+        expect(containerEl.textContent).toContain('A newly arrived follow-up answer.');
+      });
+      expect(containerEl.scrollTop).toBe(0);
+    });
+  });
 });

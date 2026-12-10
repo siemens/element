@@ -6,7 +6,9 @@
     tabindex="0"
     (scroll)="onScroll()"
   >
-    <ng-content />
+    <div #messagesContent class="messages-content d-flex flex-column w-100">
+      <ng-content />
+    </div>
   </div>
 
   <div class="chat-input-area py-3 pt-0 mt-6 d-flex flex-column align-items-center">
