@@ -26,7 +26,7 @@
     "start": "ng serve",
     "start:prod": "http-server dist/element-examples -s -p 4200 -a 127.0.0.1",
     "format": "prettier --log-level warn --write .",
-    "sync:tokens": "cpy --flat \"node_modules/@siemens-ux/design-tokens/dist/siemens/scss/{si-sys-variables,si-sys-{sizing,typography}.{default,compact}.map-flat}.scss\" projects/element-theme/src/styles/variables",
+    "sync:tokens": "cpy --flat \"node_modules/@siemens-ux/design-tokens/dist/siemens/scss/{si-sys-variables,si-sys-typography-map,si-sys-{sizing,typography}.{default,compact}.map-flat}.scss\" projects/element-theme/src/styles/variables",
     "lint:format": "prettier --check .",
     "lint:commit": "commitlint --from=origin/main",
     "lint:scss": "stylelint \"**/*.scss\"",

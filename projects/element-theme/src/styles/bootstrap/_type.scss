@@ -1,3 +1,4 @@
+@use '../variables/si-sys-typography-map';
 @use '../variables/si-sys-variables';
 @use '../variables/typography';
 @use './mixins/lists';
@@ -104,13 +105,8 @@
 }
 
 h1,
-.h1,
-.si-h1 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h1-font-size,
-    si-sys-variables.$si-sys-typography-h1-line-height,
-    si-sys-variables.$si-sys-typography-h1-font-weight
-  );
+.h1 {
+  @include typography.si-typography('h1');
 }
 
 // DEPRECATED: Use .si-h1 instead.
@@ -123,23 +119,13 @@ h1,
 }
 
 h2,
-.h2,
-.si-h2 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h2-font-size,
-    si-sys-variables.$si-sys-typography-h2-line-height,
-    si-sys-variables.$si-sys-typography-h2-font-weight
-  );
+.h2 {
+  @include typography.si-typography('h2');
 }
 
 h3,
-.h3,
-.si-h3 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h3-font-size,
-    si-sys-variables.$si-sys-typography-h3-line-height,
-    si-sys-variables.$si-sys-typography-h3-font-weight
-  );
+.h3 {
+  @include typography.si-typography('h3');
 }
 
 // DEPRECATED: Use .si-h4 instead.
@@ -152,164 +138,31 @@ h3,
 }
 
 h4,
-.h4,
-.si-h4 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h4-font-size,
-    si-sys-variables.$si-sys-typography-h4-line-height,
-    si-sys-variables.$si-sys-typography-h4-font-weight
-  );
-}
-
-.si-h5-bold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h5-bold-font-size,
-    si-sys-variables.$si-sys-typography-h5-bold-line-height,
-    si-sys-variables.$si-sys-typography-h5-bold-font-weight
-  );
+.h4 {
+  @include typography.si-typography('h4');
 }
 
 h5,
-.h5,
-.si-h5 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h5-font-size,
-    si-sys-variables.$si-sys-typography-h5-line-height,
-    si-sys-variables.$si-sys-typography-h5-font-weight
-  );
+.h5 {
+  @include typography.si-typography('h5');
 }
 
 h6,
-.h6,
-.si-h6 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h6-font-size,
-    si-sys-variables.$si-sys-typography-h6-line-height,
-    si-sys-variables.$si-sys-typography-h6-font-weight
-  );
-}
-
-.si-body-lg {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-lg-font-size,
-    si-sys-variables.$si-sys-typography-body-lg-line-height,
-    si-sys-variables.$si-sys-typography-body-lg-font-weight
-  );
-}
-
-.si-body-lg-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-lg-sbold-font-size,
-    si-sys-variables.$si-sys-typography-body-lg-sbold-line-height,
-    si-sys-variables.$si-sys-typography-body-lg-sbold-font-weight
-  );
-}
-
-.si-body {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-font-size,
-    si-sys-variables.$si-sys-typography-body-line-height,
-    si-sys-variables.$si-sys-typography-body-font-weight
-  );
-}
-
-.si-body-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-sbold-font-size,
-    si-sys-variables.$si-sys-typography-body-sbold-line-height,
-    si-sys-variables.$si-sys-typography-body-sbold-font-weight
-  );
-}
-
-.si-body-paragraph {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-paragraph-font-size,
-    si-sys-variables.$si-sys-typography-body-paragraph-line-height,
-    si-sys-variables.$si-sys-typography-body-paragraph-font-weight
-  );
-}
-
-.si-body-paragraph-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-paragraph-sbold-font-size,
-    si-sys-variables.$si-sys-typography-body-paragraph-sbold-line-height,
-    si-sys-variables.$si-sys-typography-body-paragraph-sbold-font-weight
-  );
-}
-
-.si-body-sm {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-sm-font-size,
-    si-sys-variables.$si-sys-typography-body-sm-line-height,
-    si-sys-variables.$si-sys-typography-body-sm-font-weight
-  );
-}
-
-.si-body-sm-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-sm-sbold-font-size,
-    si-sys-variables.$si-sys-typography-body-sm-sbold-line-height,
-    si-sys-variables.$si-sys-typography-body-sm-sbold-font-weight
-  );
+.h6 {
+  @include typography.si-typography('h6');
 }
 
 // DEPRECATED: Use .si-body-sm instead.
 .si-caption {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-sm-font-size,
-    si-sys-variables.$si-sys-typography-body-sm-line-height,
-    si-sys-variables.$si-sys-typography-body-sm-font-weight
-  );
+  @include typography.si-typography('body-sm');
 }
 
-.si-display-xl,
 .display-1 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-xl-font-size,
-    si-sys-variables.$si-sys-typography-display-xl-line-height,
-    si-sys-variables.$si-sys-typography-display-xl-font-weight
-  );
+  @include typography.si-typography('display-xl');
 }
 
-.si-display-xl-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-xl-sbold-font-size,
-    si-sys-variables.$si-sys-typography-display-xl-sbold-line-height,
-    si-sys-variables.$si-sys-typography-display-xl-sbold-font-weight
-  );
-}
-
-.si-display-xxl {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-xxl-font-size,
-    si-sys-variables.$si-sys-typography-display-xxl-line-height,
-    si-sys-variables.$si-sys-typography-display-xxl-font-weight
-  );
-}
-
-.si-display-xxl-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-xxl-sbold-font-size,
-    si-sys-variables.$si-sys-typography-display-xxl-sbold-line-height,
-    si-sys-variables.$si-sys-typography-display-xxl-sbold-font-weight
-  );
-}
-
-.si-display-lg,
 .display-2 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-lg-font-size,
-    si-sys-variables.$si-sys-typography-display-lg-line-height,
-    si-sys-variables.$si-sys-typography-display-lg-font-weight
-  );
-}
-
-.si-display-lg-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-lg-sbold-font-size,
-    si-sys-variables.$si-sys-typography-display-lg-sbold-line-height,
-    si-sys-variables.$si-sys-typography-display-lg-sbold-font-weight
-  );
+  @include typography.si-typography('display-lg');
 }
 
 // DEPRECATED: Use .si-display-lg-sbold instead of .si-display-bold.
@@ -322,51 +175,14 @@ h6,
   );
 }
 
-.si-display-sbold {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-sbold-font-size,
-    si-sys-variables.$si-sys-typography-display-sbold-line-height,
-    si-sys-variables.$si-sys-typography-display-sbold-font-weight
-  );
-}
-
-.si-display,
 .display-4 {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-display-font-size,
-    si-sys-variables.$si-sys-typography-display-line-height,
-    si-sys-variables.$si-sys-typography-display-font-weight
-  );
+  @include typography.si-typography('display');
 }
 
-.si-code-sm,
-.si-code,
-.si-code-lg {
-  font-family: si-sys-variables.$si-sys-typography-code-font-family;
-}
-
-.si-code-sm {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-code-sm-font-size,
-    si-sys-variables.$si-sys-typography-code-sm-line-height,
-    si-sys-variables.$si-sys-typography-code-sm-font-weight
-  );
-}
-
-.si-code {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-code-font-size,
-    si-sys-variables.$si-sys-typography-code-line-height,
-    si-sys-variables.$si-sys-typography-code-font-weight
-  );
-}
-
-.si-code-lg {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-code-lg-font-size,
-    si-sys-variables.$si-sys-typography-code-lg-line-height,
-    si-sys-variables.$si-sys-typography-code-lg-font-weight
-  );
+@each $name, $_ in si-sys-typography-map.$si-typography {
+  .si-#{$name} {
+    @include typography.si-typography($name);
+  }
 }
 
 .text-pre {

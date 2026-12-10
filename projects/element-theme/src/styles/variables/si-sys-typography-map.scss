@@ -1,0 +1,216 @@
+/**
+ * Copyright (c) Siemens 2026
+ * Siemens Design Language Tokens
+ * Version 1.0.0
+ * Do not edit directly, this file was auto-generated.
+ */
+
+@use "sass:map";
+
+$si-typography: (
+  'body': (
+    font-family: var(--si-sys-typography-body-font-family),
+    font-weight: var(--si-sys-typography-body-font-weight),
+    font-size: var(--si-sys-typography-body-font-size),
+    line-height: var(--si-sys-typography-body-line-height),
+    letter-spacing: var(--si-sys-typography-body-letter-spacing)
+  ),
+  'body-lg': (
+    font-family: var(--si-sys-typography-body-lg-font-family),
+    font-weight: var(--si-sys-typography-body-lg-font-weight),
+    font-size: var(--si-sys-typography-body-lg-font-size),
+    line-height: var(--si-sys-typography-body-lg-line-height),
+    letter-spacing: var(--si-sys-typography-body-lg-letter-spacing)
+  ),
+  'body-lg-sbold': (
+    font-family: var(--si-sys-typography-body-lg-sbold-font-family),
+    font-weight: var(--si-sys-typography-body-lg-sbold-font-weight),
+    font-size: var(--si-sys-typography-body-lg-sbold-font-size),
+    line-height: var(--si-sys-typography-body-lg-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-body-lg-sbold-letter-spacing)
+  ),
+  'body-paragraph': (
+    font-family: var(--si-sys-typography-body-paragraph-font-family),
+    font-weight: var(--si-sys-typography-body-paragraph-font-weight),
+    font-size: var(--si-sys-typography-body-paragraph-font-size),
+    line-height: var(--si-sys-typography-body-paragraph-line-height),
+    letter-spacing: var(--si-sys-typography-body-paragraph-letter-spacing)
+  ),
+  'body-paragraph-sbold': (
+    font-family: var(--si-sys-typography-body-paragraph-sbold-font-family),
+    font-weight: var(--si-sys-typography-body-paragraph-sbold-font-weight),
+    font-size: var(--si-sys-typography-body-paragraph-sbold-font-size),
+    line-height: var(--si-sys-typography-body-paragraph-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-body-paragraph-sbold-letter-spacing)
+  ),
+  'body-sbold': (
+    font-family: var(--si-sys-typography-body-sbold-font-family),
+    font-weight: var(--si-sys-typography-body-sbold-font-weight),
+    font-size: var(--si-sys-typography-body-sbold-font-size),
+    line-height: var(--si-sys-typography-body-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-body-sbold-letter-spacing)
+  ),
+  'body-sm': (
+    font-family: var(--si-sys-typography-body-sm-font-family),
+    font-weight: var(--si-sys-typography-body-sm-font-weight),
+    font-size: var(--si-sys-typography-body-sm-font-size),
+    line-height: var(--si-sys-typography-body-sm-line-height),
+    letter-spacing: var(--si-sys-typography-body-sm-letter-spacing)
+  ),
+  'body-sm-sbold': (
+    font-family: var(--si-sys-typography-body-sm-sbold-font-family),
+    font-weight: var(--si-sys-typography-body-sm-sbold-font-weight),
+    font-size: var(--si-sys-typography-body-sm-sbold-font-size),
+    line-height: var(--si-sys-typography-body-sm-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-body-sm-sbold-letter-spacing)
+  ),
+  'code': (
+    font-family: var(--si-sys-typography-code-font-family),
+    font-weight: var(--si-sys-typography-code-font-weight),
+    font-size: var(--si-sys-typography-code-font-size),
+    line-height: var(--si-sys-typography-code-line-height),
+    letter-spacing: var(--si-sys-typography-code-letter-spacing)
+  ),
+  'code-lg': (
+    font-family: var(--si-sys-typography-code-lg-font-family),
+    font-weight: var(--si-sys-typography-code-lg-font-weight),
+    font-size: var(--si-sys-typography-code-lg-font-size),
+    line-height: var(--si-sys-typography-code-lg-line-height),
+    letter-spacing: var(--si-sys-typography-code-lg-letter-spacing)
+  ),
+  'code-sm': (
+    font-family: var(--si-sys-typography-code-sm-font-family),
+    font-weight: var(--si-sys-typography-code-sm-font-weight),
+    font-size: var(--si-sys-typography-code-sm-font-size),
+    line-height: var(--si-sys-typography-code-sm-line-height),
+    letter-spacing: var(--si-sys-typography-code-sm-letter-spacing)
+  ),
+  'display': (
+    font-family: var(--si-sys-typography-display-font-family),
+    font-weight: var(--si-sys-typography-display-font-weight),
+    font-size: var(--si-sys-typography-display-font-size),
+    line-height: var(--si-sys-typography-display-line-height),
+    letter-spacing: var(--si-sys-typography-display-letter-spacing)
+  ),
+  'display-lg': (
+    font-family: var(--si-sys-typography-display-lg-font-family),
+    font-weight: var(--si-sys-typography-display-lg-font-weight),
+    font-size: var(--si-sys-typography-display-lg-font-size),
+    line-height: var(--si-sys-typography-display-lg-line-height),
+    letter-spacing: var(--si-sys-typography-display-lg-letter-spacing)
+  ),
+  'display-lg-sbold': (
+    font-family: var(--si-sys-typography-display-lg-sbold-font-family),
+    font-weight: var(--si-sys-typography-display-lg-sbold-font-weight),
+    font-size: var(--si-sys-typography-display-lg-sbold-font-size),
+    line-height: var(--si-sys-typography-display-lg-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-display-lg-sbold-letter-spacing)
+  ),
+  'display-sbold': (
+    font-family: var(--si-sys-typography-display-sbold-font-family),
+    font-weight: var(--si-sys-typography-display-sbold-font-weight),
+    font-size: var(--si-sys-typography-display-sbold-font-size),
+    line-height: var(--si-sys-typography-display-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-display-sbold-letter-spacing)
+  ),
+  'display-xl': (
+    font-family: var(--si-sys-typography-display-xl-font-family),
+    font-weight: var(--si-sys-typography-display-xl-font-weight),
+    font-size: var(--si-sys-typography-display-xl-font-size),
+    line-height: var(--si-sys-typography-display-xl-line-height),
+    letter-spacing: var(--si-sys-typography-display-xl-letter-spacing)
+  ),
+  'display-xl-sbold': (
+    font-family: var(--si-sys-typography-display-xl-sbold-font-family),
+    font-weight: var(--si-sys-typography-display-xl-sbold-font-weight),
+    font-size: var(--si-sys-typography-display-xl-sbold-font-size),
+    line-height: var(--si-sys-typography-display-xl-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-display-xl-sbold-letter-spacing)
+  ),
+  'display-xxl': (
+    font-family: var(--si-sys-typography-display-xxl-font-family),
+    font-weight: var(--si-sys-typography-display-xxl-font-weight),
+    font-size: var(--si-sys-typography-display-xxl-font-size),
+    line-height: var(--si-sys-typography-display-xxl-line-height),
+    letter-spacing: var(--si-sys-typography-display-xxl-letter-spacing)
+  ),
+  'display-xxl-sbold': (
+    font-family: var(--si-sys-typography-display-xxl-sbold-font-family),
+    font-weight: var(--si-sys-typography-display-xxl-sbold-font-weight),
+    font-size: var(--si-sys-typography-display-xxl-sbold-font-size),
+    line-height: var(--si-sys-typography-display-xxl-sbold-line-height),
+    letter-spacing: var(--si-sys-typography-display-xxl-sbold-letter-spacing)
+  ),
+  'h1': (
+    font-family: var(--si-sys-typography-h1-font-family),
+    font-weight: var(--si-sys-typography-h1-font-weight),
+    font-size: var(--si-sys-typography-h1-font-size),
+    line-height: var(--si-sys-typography-h1-line-height),
+    letter-spacing: var(--si-sys-typography-h1-letter-spacing)
+  ),
+  'h2': (
+    font-family: var(--si-sys-typography-h2-font-family),
+    font-weight: var(--si-sys-typography-h2-font-weight),
+    font-size: var(--si-sys-typography-h2-font-size),
+    line-height: var(--si-sys-typography-h2-line-height),
+    letter-spacing: var(--si-sys-typography-h2-letter-spacing)
+  ),
+  'h3': (
+    font-family: var(--si-sys-typography-h3-font-family),
+    font-weight: var(--si-sys-typography-h3-font-weight),
+    font-size: var(--si-sys-typography-h3-font-size),
+    line-height: var(--si-sys-typography-h3-line-height),
+    letter-spacing: var(--si-sys-typography-h3-letter-spacing)
+  ),
+  'h4': (
+    font-family: var(--si-sys-typography-h4-font-family),
+    font-weight: var(--si-sys-typography-h4-font-weight),
+    font-size: var(--si-sys-typography-h4-font-size),
+    line-height: var(--si-sys-typography-h4-line-height),
+    letter-spacing: var(--si-sys-typography-h4-letter-spacing)
+  ),
+  'h5': (
+    font-family: var(--si-sys-typography-h5-font-family),
+    font-weight: var(--si-sys-typography-h5-font-weight),
+    font-size: var(--si-sys-typography-h5-font-size),
+    line-height: var(--si-sys-typography-h5-line-height),
+    letter-spacing: var(--si-sys-typography-h5-letter-spacing)
+  ),
+  'h5-bold': (
+    font-family: var(--si-sys-typography-h5-bold-font-family),
+    font-weight: var(--si-sys-typography-h5-bold-font-weight),
+    font-size: var(--si-sys-typography-h5-bold-font-size),
+    line-height: var(--si-sys-typography-h5-bold-line-height),
+    letter-spacing: var(--si-sys-typography-h5-bold-letter-spacing)
+  ),
+  'h6': (
+    font-family: var(--si-sys-typography-h6-font-family),
+    font-weight: var(--si-sys-typography-h6-font-weight),
+    font-size: var(--si-sys-typography-h6-font-size),
+    line-height: var(--si-sys-typography-h6-line-height),
+    letter-spacing: var(--si-sys-typography-h6-letter-spacing)
+  )
+);
+
+/// Apply a typography token by name.
+///
+/// @example scss
+///   .my-heading { @include typography(h1); }
+///   .my-heading { @include typography(h1, $important: true); }
+///
+/// @param {String} $name - Typography key (e.g. `body-sm`, `h1`).
+/// @param {Boolean} $important [false] - Append `!important` to each declaration.
+@mixin typography($name, $important: false) {
+  $config: map.get($si-typography, $name);
+  @if $config == null {
+    @error "Unknown typography token '#{$name}'. Available: #{map.keys($si-typography)}.";
+  }
+  @each $prop, $value in $config {
+    @if $important {
+      // stylelint-disable-next-line declaration-no-important
+      #{$prop}: $value !important;
+    } @else {
+      #{$prop}: $value;
+    }
+  }
+}
