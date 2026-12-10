@@ -9,7 +9,7 @@ readme = "README.md"
 dependencies = [
     "mkdocs-code-siemens-code-docs-theme[zensical]>=9,<10",
     "siemens-element-docs-zensical",
-    "zensical==0.1.4",
+    "zensical==0.1.6",
 ]
 
 [dependency-groups]
