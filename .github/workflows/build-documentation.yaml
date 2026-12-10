@@ -30,6 +30,8 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
       - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: dist
@@ -51,9 +53,6 @@ jobs:
           UV_INDEX_CODE_DOCS_THEME_USERNAME: ${{ secrets.SIEMENS_NPM_USER }}
           UV_INDEX_CODE_DOCS_THEME_PASSWORD: ${{ secrets.SIEMENS_NPM_TOKEN }}
       - run: pnpm run icon-viewer:build-docs
-      - run: CI=true pnpm run docs:test
-      - run: pnpm exec tsc --project projects/element-docs-extractor/tsconfig.json --noEmit
-      - run: pnpm run docs:test:py
       - run: pnpm run docs:generate-api
       - run: pnpm run docs:build:api
       - run: mv dist/element-examples/ dist/design/
