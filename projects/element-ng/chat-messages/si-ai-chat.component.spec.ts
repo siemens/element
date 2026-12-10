@@ -5,7 +5,11 @@
 import { DebugElement, provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { ChatMessage, SiAiChatComponent } from '@siemens/element-ng/chat-messages';
+import {
+  ChatMessage,
+  SiAiChatComponent,
+  SiChatContainerComponent
+} from '@siemens/element-ng/chat-messages';
 import { MenuItemAction } from '@siemens/element-ng/menu';
 import { page } from 'vitest/browser';
 
@@ -796,5 +800,34 @@ describe('SiAiChatComponent', () => {
     const actionButtons = fixture.nativeElement.querySelectorAll('[siChatMessageAction] button');
 
     expect(actionButtons).toHaveLength(4);
+  });
+
+  it('should re-arm auto-scroll when transitioning from welcome screen to messages', async () => {
+    fixture.componentRef.setInput('messages', []);
+    await fixture.whenStable();
+
+    const chatContainer = fixture.debugElement.query(
+      By.directive(SiChatContainerComponent)
+    ).componentInstance;
+    using scrollToBottomSpy = vi.spyOn(chatContainer, 'scrollToBottom');
+
+    fixture.componentRef.setInput('messages', [{ type: 'user', content: 'Hello' }]);
+    await fixture.whenStable();
+
+    expect(scrollToBottomSpy).toHaveBeenCalledOnce();
+  });
+
+  it('should not scroll on input send when noAutoScroll is true', async () => {
+    fixture.componentRef.setInput('noAutoScroll', true);
+    await fixture.whenStable();
+
+    const chatContainer = fixture.debugElement.query(
+      By.directive(SiChatContainerComponent)
+    ).componentInstance;
+    using scrollToBottomSpy = vi.spyOn(chatContainer, 'scrollToBottom');
+
+    component.onInputSend();
+
+    expect(scrollToBottomSpy).not.toHaveBeenCalled();
   });
 });
