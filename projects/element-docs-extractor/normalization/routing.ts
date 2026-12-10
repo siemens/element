@@ -186,3 +186,33 @@ export const sourceUrl = (sourceBase: string | null, source?: ApiSource): string
     `#L${source.startLine}-L${source.endLine}`
   );
 };
+
+export interface FigmaLink {
+  url: string;
+  label: string | null;
+}
+
+export const figmaLinks = (
+  figmaBase: string | null,
+  jsdocTags?: readonly { name: string; comment: string }[]
+): FigmaLink[] => {
+  if (!figmaBase || !jsdocTags?.length) return [];
+  const links: FigmaLink[] = [];
+  const seen = new Set<string>();
+  for (const tag of jsdocTags) {
+    if (tag.name.replace(/^@/, '').toLowerCase() !== 'figmamaincomponentid') continue;
+    for (const raw of tag.comment.split(',')) {
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const match = /^(\d+[:-]\d+)(?:\s+(.+))?$/.exec(trimmed);
+      if (!match) continue;
+      const id = match[1].replaceAll(':', '-');
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const url = new URL(figmaBase);
+      url.searchParams.set('node-id', id);
+      links.push({ url: url.href, label: match[2]?.trim() || null });
+    }
+  }
+  return links;
+};

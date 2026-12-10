@@ -55,7 +55,8 @@ export const hiddenTags = new Set([
   'abstract',
   'typeparam',
   'template',
-  'param'
+  'param',
+  'figmamaincomponentid'
 ]);
 export const visible = (item: {
   jsdocTags: { name: string }[];

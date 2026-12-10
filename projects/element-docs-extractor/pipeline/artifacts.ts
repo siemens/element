@@ -223,6 +223,7 @@ function validatePreparedArtifacts(
     const owner = symbol.id;
     targetFor(owner, owner);
     if (symbol.sourceUrl !== null) safeUrl(symbol.sourceUrl);
+    for (const link of symbol.figmaLinks ?? []) safeUrl(link.url);
     validateView(symbol.api, owner);
     if (symbol.explicitPublicApi) validateView(symbol.explicitPublicApi, owner);
     validateView(symbol.type, owner);

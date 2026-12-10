@@ -11,6 +11,10 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
 import { SiCardBaseDirective } from './si-card-base.directive';
 import { SiCardHeaderComponent } from './si-card-header.component';
 
+/**
+ * @figmaMainComponentId 51992:55721 Default
+ * @figmaMainComponentId 51992:57830 Image
+ */
 @Component({
   selector: 'si-card',
   imports: [SiCardHeaderComponent, SiTranslatePipe],

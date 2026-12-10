@@ -59,6 +59,7 @@ interface PresentationSymbol {
   referencePath: string | null;
   referenceMode: 'api' | 'type' | null;
   sourceUrl: string | null;
+  figmaLinks?: { url: string; label: string | null }[];
   metadata: { label: string; value: string }[];
   api: PresentationView;
   /** Optional API view for embeds that hide implicitly public members. */
