@@ -46,7 +46,7 @@ import {
  */
 export class SiMarkdownOptions {
   private readonly plugins: PluginWithOptions[] = [];
-  private types: TypeHandler[] = [];
+  private types = new Map<string, TypeHandler>();
   private codeTypes = new Map<string, TypeHandler>();
   private directives = new Map<string, TypeHandler>();
   private highlighter?: SiMarkdownHighlighter;
@@ -96,7 +96,9 @@ export class SiMarkdownOptions {
       this.plugins.push(...extension.plugins);
     }
     if (extension.types) {
-      this.types.push(...extension.types);
+      for (const t of extension.types) {
+        this.types.set(t.type, t);
+      }
     }
     if (extension.codeTypes) {
       for (const ct of extension.codeTypes) {
@@ -139,7 +141,7 @@ export class SiMarkdownOptions {
    * @returns All type handlers
    */
   getTypeHandlers(): TypeHandler[] {
-    return this.types;
+    return Array.from(this.types.values());
   }
 
   /**
