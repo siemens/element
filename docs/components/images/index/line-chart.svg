@@ -1,0 +1,5 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="110" y="40" width="180" height="120" rx="2"/>
+  <polyline class="ill-line-hover" stroke-width="2" points="128,132 158,126 188,116 218,122 248,102 272,106"/>
+  <polyline class="ill-line-accent" stroke-width="2" points="128,118 158,94 188,104 218,72 248,84 272,56"/>
+</svg>

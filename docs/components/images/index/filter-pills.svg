@@ -1,0 +1,8 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-hover" x="108" y="88" width="88" height="24" rx="12"/>
+  <rect class="ill-panel-fill" x="122" y="97" width="40" height="6"/>
+  <path class="ill-stroke" style="stroke-width: 1.5" d="M174 96l8 8M182 96l-8 8"/>
+  <rect class="ill-hover" x="204" y="88" width="88" height="24" rx="12"/>
+  <rect class="ill-panel-fill" x="218" y="97" width="40" height="6"/>
+  <path class="ill-stroke" style="stroke-width: 1.5" d="M270 96l8 8M278 96l-8 8"/>
+</svg>

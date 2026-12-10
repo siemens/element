@@ -1,0 +1,44 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="100" y="30" width="120" height="20" rx="2"/>
+  <rect class="ill-hover" x="108" y="38" width="36" height="5"/>
+  <rect class="ill-hover" x="150" y="40" width="8" height="2"/>
+  <rect class="ill-hover" x="164" y="38" width="36" height="5"/>
+  <rect class="ill-panel" x="100" y="56" width="200" height="116" rx="2"/>
+  <rect class="ill-hover" x="110" y="68" width="32" height="5"/>
+  <rect class="ill-hover" x="110" y="84" width="32" height="5"/>
+  <rect class="ill-hover" x="110" y="100" width="32" height="5"/>
+  <rect class="ill-hover" x="110" y="116" width="32" height="5"/>
+  <rect class="ill-hover" x="110" y="132" width="32" height="5"/>
+  <rect class="ill-hover" x="156" y="56" width="1" height="116"/>
+  <rect class="ill-hover" x="190" y="68" width="28" height="5"/>
+  <rect class="ill-hover" x="226" y="68" width="22" height="5"/>
+  <rect class="ill-hover" x="168" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="186" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="204" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="222" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="240" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="258" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="276" y="88" width="12" height="12"/>
+  <rect class="ill-hover" x="168" y="106" width="12" height="12"/>
+  <rect class="ill-hover" x="186" y="106" width="12" height="12"/>
+  <rect class="ill-hover" x="204" y="106" width="12" height="12"/>
+  <rect class="ill-accent" x="222" y="106" width="12" height="12"/>
+  <rect class="ill-accent" x="240" y="106" width="12" height="12"/>
+  <rect class="ill-accent" x="258" y="106" width="12" height="12"/>
+  <rect class="ill-accent" x="276" y="106" width="12" height="12"/>
+  <rect class="ill-accent" x="168" y="124" width="12" height="12"/>
+  <rect class="ill-accent" x="186" y="124" width="12" height="12"/>
+  <rect class="ill-accent" x="204" y="124" width="12" height="12"/>
+  <rect class="ill-hover" x="222" y="124" width="12" height="12"/>
+  <rect class="ill-hover" x="240" y="124" width="12" height="12"/>
+  <rect class="ill-hover" x="258" y="124" width="12" height="12"/>
+  <rect class="ill-hover" x="276" y="124" width="12" height="12"/>
+  <rect class="ill-hover" x="168" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="186" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="204" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="222" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="240" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="258" y="142" width="12" height="12"/>
+  <rect class="ill-hover" x="276" y="142" width="12" height="12"/>
+  <rect class="ill-accent" x="208" y="160" width="32" height="5"/>
+</svg>

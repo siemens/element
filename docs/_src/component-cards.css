@@ -1,0 +1,134 @@
+/*
+ * Component cards. The illustrations are inlined (see docs/components/index.md)
+ * so they can use the Element design tokens below and follow the docs color scheme.
+ * Each illustration uses at most three of: background-4 (component surface),
+ * background-hover (layered on top), background-active (highlight),
+ * background-accent (accent) and text-secondary (icons and strokes).
+ */
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 1em 0 2em;
+}
+
+.md-typeset a.component-card {
+  /* Element design tokens, resolved for the light scheme. */
+  --si-sys-color-background-4: #fafafa;
+  --si-sys-color-background-hover: #ededed;
+  --si-sys-color-background-active: #e0e0de;
+  --si-sys-color-background-accent: #006b80;
+  --si-sys-color-text-secondary: #4c4c68;
+  --si-sys-color-border-4: #e5e5e9;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--si-sys-color-border-4);
+  border-radius: 4px;
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+[data-md-color-scheme='dark'] .md-typeset a.component-card {
+  --si-sys-color-background-4: #161632;
+  --si-sys-color-background-hover: #333353;
+  --si-sys-color-background-active: #40405e;
+  --si-sys-color-background-accent: #00cccc;
+  --si-sys-color-text-secondary: #b3b3be;
+  --si-sys-color-border-4: #4c4c68;
+}
+
+.md-typeset a.component-card:hover .component-card__title,
+.md-typeset a.component-card:hover .component-card__description {
+  background-color: var(--si-sys-color-background-hover);
+}
+
+.md-typeset a.component-card:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.component-card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  box-sizing: border-box;
+  aspect-ratio: 2 / 1;
+  border-block-end: 1px solid var(--si-sys-color-border-4);
+}
+
+.component-card__image .ill-panel {
+  fill: var(--si-sys-color-background-4);
+  stroke: var(--si-sys-color-background-hover);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Shapes that cut out of a hover-colored layer show the surface color. */
+.component-card__image .ill-panel-fill {
+  fill: var(--si-sys-color-background-4);
+}
+
+.component-card__image .ill-hover {
+  fill: var(--si-sys-color-background-hover);
+}
+
+.component-card__image .ill-active {
+  fill: var(--si-sys-color-background-active);
+}
+
+.component-card__image .ill-accent {
+  fill: var(--si-sys-color-background-accent);
+}
+
+.component-card__image .ill-text {
+  fill: var(--si-sys-color-text-secondary);
+}
+
+.component-card__image .ill-check {
+  fill: none;
+  stroke: var(--si-sys-color-background-4);
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.component-card__image .ill-line-accent,
+.component-card__image .ill-line-hover {
+  fill: none;
+}
+
+.component-card__image .ill-line-accent {
+  stroke: var(--si-sys-color-background-accent);
+}
+
+.component-card__image .ill-line-hover {
+  stroke: var(--si-sys-color-background-hover);
+}
+
+.component-card__image .ill-stroke {
+  fill: none;
+  stroke: var(--si-sys-color-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.component-card__title,
+.component-card__description {
+  display: block;
+  padding-inline: 1rem;
+}
+
+.component-card__title {
+  padding-block-start: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.component-card__description {
+  flex: 1;
+  padding-block-end: 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
