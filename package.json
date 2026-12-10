@@ -192,6 +192,6 @@
   },
   "optionalDependencies": {
     "@siemens-ux/design-tokens": "0.17.0",
-    "@simpl/brand": "4.2.0"
+    "@simpl/brand": "4.3.0"
   }
 }
