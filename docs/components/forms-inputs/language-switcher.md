@@ -1,3 +1,7 @@
+---
+description: A dropdown to switch the language used by the configured translation framework.
+---
+
 # Language switcher
 
 ## Code ---

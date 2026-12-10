@@ -1,3 +1,7 @@
+---
+description: Inline notifications give feedback on the status of an action within the task flow.
+---
+
 # Inline notification
 
 **Inline notifications** show up in the task flow to provide feedback or the status

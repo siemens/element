@@ -1,3 +1,7 @@
+---
+description: A status toggle lets users quickly set a status by tapping the desired option.
+---
+
 # Status toggle
 
 A status toggle allows a user to quickly set a status by tapping (primary action) on the desired status. Tap and drag to change the status (secondary-action) is also supported.

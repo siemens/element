@@ -1,3 +1,7 @@
+---
+description: A skeleton is a placeholder that mimics the structure of content that is still loading.
+---
+
 # Skeleton
 
 The **skeleton** component is an animated placeholder for the information that

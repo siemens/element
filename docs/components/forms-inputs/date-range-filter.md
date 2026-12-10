@@ -1,3 +1,7 @@
+---
+description: A date range filter lets users select an interval with absolute or relative dates.
+---
+
 # Date range filter
 
 **Date range filter** allows users to select specific date intervals,

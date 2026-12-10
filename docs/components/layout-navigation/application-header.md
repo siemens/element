@@ -1,3 +1,7 @@
+---
+description: The application header organizes the structure of an application and its main actions.
+---
+
 # Application header
 
 The **Application header** organizes an application's structure and content, making it easy to find information and achieve tasks.

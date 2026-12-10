@@ -1,3 +1,7 @@
+---
+description: A tour is a guided walkthrough of an application's key features.
+---
+
 # Tour
 
 **Tour** provides a guided walkthrough of an application's key features and functions,

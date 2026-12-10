@@ -1,6 +1,11 @@
 """Zensical Jinja macros for rendering Angular API documentation directly."""
 
-from pathlib import Path
+from html import escape
+from pathlib import Path, PurePosixPath
+import posixpath
+from urllib.parse import urlsplit
+
+import yaml
 
 from .adapter import ApiRenderError
 from .renderer import load_renderer
@@ -41,6 +46,43 @@ def _page_has_types_section(docs_dir: Path, page_path: str) -> bool:
     return 'api_types(' in candidate.read_text(encoding='utf-8')
   except OSError:
     return False
+
+
+def _read_frontmatter(path: Path) -> dict[str, object]:
+  text = path.read_text(encoding='utf-8')
+  if not text.startswith('---\n'):
+    return {}
+  end = text.find('\n---\n', 4)
+  if end == -1:
+    return {}
+  data = yaml.safe_load(text[4:end])
+  return data if isinstance(data, dict) else {}
+
+
+def _read_component_svg(images_dir: Path, href: str, image: str | None) -> str | None:
+  if image is None:
+    path = PurePosixPath(urlsplit(href).path.rstrip('/'))
+    stem = path.parent.name if path.stem == 'index' and path.parent.name else path.stem
+    image = f'{stem}.svg'
+  svg_path = (images_dir / image).resolve()
+  if not svg_path.is_relative_to(images_dir):
+    raise ValueError(f'component_index image escapes images directory: {image!r}')
+  if not svg_path.is_file():
+    return None
+  return svg_path.read_text(encoding='utf-8').strip()
+
+
+def _iter_nav_leaves(entries: list[object], parent_title: str):
+  for entry in entries:
+    if not isinstance(entry, dict):
+      continue
+    title = str(entry.get('title') or '')
+    url = entry.get('url')
+    children = entry.get('children')
+    if isinstance(url, str) and url:
+      yield parent_title if title == 'Overview' else title, url
+    if isinstance(children, list) and children:
+      yield from _iter_nav_leaves(children, title or parent_title)
 
 
 def define_env(env) -> None:
@@ -110,3 +152,53 @@ def define_env(env) -> None:
     if renderer is None:
       return ''
     return renderer.render_types(heading_level=_require_heading_level('heading_level', heading_level))
+
+  @env.macro
+  def component_index(images: str, section: str = 'Components') -> str:
+    """Render grouped component cards from mkdocs.yml navigation and page frontmatter."""
+    nonlocal settings
+    if settings is None:
+      settings = load_settings(env.conf)
+    nav_section = next(
+      (entry.get('children') for entry in env.conf.get('nav', []) if isinstance(entry, dict) and entry.get('title') == section),
+      None,
+    )
+    if not isinstance(nav_section, list):
+      raise ValueError(f'Navigation section {section!r} not found')
+
+    current_path = Path(env.page.path).as_posix() if env.page and env.page.path else ''
+    current_dir = posixpath.dirname(current_path) or '.'
+    images_dir = (settings.root_dir / images).resolve()
+
+    sections: list[str] = []
+    for group in nav_section:
+      if not isinstance(group, dict):
+        continue
+      group_name = str(group.get('title') or '')
+      children = group.get('children')
+      if not isinstance(children, list) or not children or group_name == settings.nav_title:
+        continue
+      cards: list[str] = []
+      for label, page_path in _iter_nav_leaves(children, group_name):
+        if page_path == current_path:
+          continue
+        meta = _read_frontmatter(settings.docs_dir / page_path)
+        href = posixpath.relpath(page_path, current_dir)
+        title = str(meta['title']) if isinstance(meta.get('title'), str) else label
+        description = str(meta['description']).strip() if isinstance(meta.get('description'), str) else ''
+        explicit_image = str(meta['image']) if isinstance(meta.get('image'), str) else None
+        svg = _read_component_svg(images_dir, href, explicit_image)
+
+        parts = ['<li class="component-card">']
+        if svg:
+          parts.append(svg)
+        parts.append(f'<a class="component-card__title" href="{escape(href, quote=True)}">{escape(title)}</a>')
+        if description:
+          parts.append(f'<p class="component-card__description">{escape(description)}</p>')
+        parts.append('</li>')
+        cards.append('\n'.join(parts))
+
+      if cards:
+        sections.append(f'## {group_name}\n\n<ul class="component-grid">\n' + '\n'.join(cards) + '\n</ul>')
+
+    return '\n\n'.join(sections)

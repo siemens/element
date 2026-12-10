@@ -1,3 +1,7 @@
+---
+description: Filter pills show the applied filters and let users edit or remove them.
+---
+
 # Filter pills
 
 The **filter pills** represent a set of filters, allowing users to see which

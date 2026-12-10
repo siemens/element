@@ -1,3 +1,7 @@
+---
+description: Lists organize related content into rows that are easy to scan.
+---
+
 # List
 
 Lists organize related content into rows that are easy to scan.

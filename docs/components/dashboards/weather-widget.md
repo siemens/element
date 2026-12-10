@@ -1,3 +1,7 @@
+---
+description: A weather dashboard widget displays current weather conditions and an optional short-term forecast for a location.
+---
+
 # Weather dashboard widget
 
 **Weather dashboard widget** displays current weather conditions

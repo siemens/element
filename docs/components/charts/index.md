@@ -1,3 +1,7 @@
+---
+description: A collection of charts for different kinds of datasets, based on ECharts.
+---
+
 # Charts
 
 The **Element charts** library is a collection of charts based on [ECharts](https://echarts.apache.org/).

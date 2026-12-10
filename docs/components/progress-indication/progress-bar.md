@@ -1,3 +1,7 @@
+---
+description: A progress bar shows that an action needs more time and how far it has come.
+---
+
 # Progress bar
 
 **Progress bars** notify users that an app needs more time to process a user action,

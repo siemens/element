@@ -1,3 +1,7 @@
+---
+description: A dashboard gives a summarized overview of key metrics, trends and other insights.
+---
+
 # Dashboard
 
 A **dashboard** is a visual representation of different data and information

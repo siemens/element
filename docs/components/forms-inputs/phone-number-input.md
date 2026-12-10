@@ -1,3 +1,7 @@
+---
+description: A phone number input combines a country code dropdown with the rest of the number.
+---
+
 # Phone number input
 
 The **phone number input** allows a user to enter a phone number by selecting the country

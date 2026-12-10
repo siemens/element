@@ -1,3 +1,7 @@
+---
+description: An input lets users provide single-line text in different formats.
+---
+
 # Input
 
 **Input** allows a user to provide text based input in different formats. They are usually found within a form but can also be part of a modal, search, or card.

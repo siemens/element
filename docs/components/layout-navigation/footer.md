@@ -1,3 +1,7 @@
+---
+description: The footer provides legal information and links to legal artifacts.
+---
+
 # Footer
 
 The **footer** provides legal information like copyrights and further links to legal

@@ -1,3 +1,7 @@
+---
+description: A spinner indicates that an app is loading content or performing a process.
+---
+
 # Spinner
 
 **Spinners** are visual indicators that an app is loading content or performing another process that

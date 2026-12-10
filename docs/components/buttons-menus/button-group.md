@@ -1,3 +1,7 @@
+---
+description: A button group visually organizes related buttons into a single, cohesive control.
+---
+
 # Button group
 
 A **button group** visually organizes related buttons into a single, cohesive control, helping users understand that they belong to the same context or task.

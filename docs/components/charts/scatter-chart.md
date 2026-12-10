@@ -1,3 +1,7 @@
+---
+description: A scatter chart uses dots to show the relationship between two numeric variables.
+---
+
 # Scatter chart
 
 A **Scatter chart** uses dots to represent values for two different numeric

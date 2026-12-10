@@ -5,14 +5,16 @@
  * background-hover (layered on top), background-active (highlight),
  * background-accent (accent) and text-secondary (icons and strokes).
  */
-.component-grid {
+.md-typeset ul.component-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 0.75rem;
+  list-style: none;
+  padding: 0;
   margin: 1em 0 2em;
 }
 
-.md-typeset a.component-card {
+.md-typeset li.component-card {
   /* Element design tokens, resolved for the light scheme. */
   --si-sys-color-background-4: #fafafa;
   --si-sys-color-background-hover: #ededed;
@@ -21,16 +23,17 @@
   --si-sys-color-text-secondary: #4c4c68;
   --si-sys-color-border-4: #e5e5e9;
 
+  position: relative;
   display: flex;
   flex-direction: column;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--si-sys-color-border-4);
   border-radius: 4px;
   color: var(--md-default-fg-color);
-  text-decoration: none;
 }
 
-[data-md-color-scheme='dark'] .md-typeset a.component-card {
+[data-md-color-scheme='dark'] .md-typeset li.component-card {
   --si-sys-color-background-4: #161632;
   --si-sys-color-background-hover: #333353;
   --si-sys-color-background-active: #40405e;
@@ -39,23 +42,28 @@
   --si-sys-color-border-4: #4c4c68;
 }
 
-.md-typeset a.component-card:hover .component-card__title,
-.md-typeset a.component-card:hover .component-card__description {
+.md-typeset li.component-card:hover .component-card__title,
+.md-typeset li.component-card:hover .component-card__description {
   background-color: var(--si-sys-color-background-hover);
 }
 
-.md-typeset a.component-card:focus-visible {
+.md-typeset li.component-card:has(.component-card__title:focus-visible) {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }
 
-.component-card__image {
+.component-card__image,
+.md-typeset li.component-card:not(:has(.component-card__image))::before {
   display: block;
   inline-size: 100%;
   block-size: auto;
   box-sizing: border-box;
   aspect-ratio: 2 / 1;
   border-block-end: 1px solid var(--si-sys-color-border-4);
+}
+
+.md-typeset li.component-card:not(:has(.component-card__image))::before {
+  content: '';
 }
 
 .component-card__image .ill-panel {
@@ -119,14 +127,27 @@
   padding-inline: 1rem;
 }
 
-.component-card__title {
+.md-typeset a.component-card__title {
   padding-block-start: 0.75rem;
+  color: inherit;
   font-size: 1rem;
   font-weight: 600;
+  text-decoration: none;
 }
 
-.component-card__description {
+.md-typeset a.component-card__title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.md-typeset a.component-card__title:focus-visible {
+  outline: none;
+}
+
+.md-typeset p.component-card__description {
   flex: 1;
+  margin: 0;
   padding-block-end: 1rem;
   color: var(--md-default-fg-color--light);
   font-size: 0.85em;

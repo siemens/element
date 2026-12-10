@@ -1,3 +1,7 @@
+---
+description: Summary chips are compact components that concisely summarize data or states.
+---
+
 # Summary chip
 
 **Summary chips** are compact components designed to quickly and concisely summarize data.

@@ -1,3 +1,7 @@
+---
+description: A badge is a small, non-interactive indicator that shows a status, category or count.
+---
+
 <!-- markdownlint-disable-file MD024 -->
 
 # Badges

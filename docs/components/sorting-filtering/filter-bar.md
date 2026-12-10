@@ -1,3 +1,7 @@
+---
+description: A filter bar is a horizontal collection of non-editable pills showing the applied filters.
+---
+
 # Filter bar
 
 A **Filter bar** is a horizontal collection of non-editable pills used to

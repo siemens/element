@@ -1,3 +1,7 @@
+---
+description: A dropdown is a toggleable overlay that shows actions related to the content.
+---
+
 # Dropdowns
 
 **Dropdowns** are toggleable, contextual overlays for displaying actions related to the content.

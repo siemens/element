@@ -1,3 +1,7 @@
+---
+description: MapLibre renders interactive WebGL vector maps with Element control styles and theme-aware map styling.
+---
+
 # MapLibre
 
 **MapLibre** is an open-source library for rendering interactive vector maps with WebGL.

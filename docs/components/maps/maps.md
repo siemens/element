@@ -1,3 +1,7 @@
+---
+description: Maps represent geographical information and provide location-aware context.
+---
+
 # Maps
 
 Maps represent geographical information. They provide location-aware context and

@@ -1,3 +1,7 @@
+---
+description: Notifications keep users updated on changes and prompt timely responses.
+---
+
 # Notification item
 
 ## Usage ---

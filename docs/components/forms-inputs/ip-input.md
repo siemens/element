@@ -1,3 +1,7 @@
+---
+description: An IP input lets users enter and validate IPv4 and IPv6 addresses.
+---
+
 # IP input
 
 ## Usage ---

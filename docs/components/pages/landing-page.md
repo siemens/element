@@ -1,3 +1,7 @@
+---
+description: A landing page is usually the first page shown to a user of an application.
+---
+
 # Landing page
 
 This component provides an application landing page, which is usually the first

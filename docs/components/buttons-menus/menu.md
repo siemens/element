@@ -1,3 +1,7 @@
+---
+description: A menu displays a list of actions related to a specific element or context.
+---
+
 # Menu
 
 **Menus** display a list of actions related to a specific element or context.

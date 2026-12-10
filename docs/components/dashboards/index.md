@@ -1,3 +1,7 @@
+---
+description: Dashboards provide a summarized visual overview of key metrics, trends and other insights.
+---
+
 # Dashboards overview
 
 **Dashboards** are a visual representations of different data and information

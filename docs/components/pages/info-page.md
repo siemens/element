@@ -1,3 +1,7 @@
+---
+description: An info page explains a page-level situation and offers users a way forward.
+---
+
 # Info page
 
 **Info pages** are used when a page-level situation interrupts the normal route and users need a clear explanation and a way forward.

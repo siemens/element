@@ -1,3 +1,7 @@
+---
+description: A search bar lets users quickly find content using free text.
+---
+
 # Search bar
 
 The **search bar** allows users to quickly find content using free text.

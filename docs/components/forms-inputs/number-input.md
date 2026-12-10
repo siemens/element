@@ -1,3 +1,7 @@
+---
+description: A number input lets users enter and modify a numeric value with an optional unit.
+---
+
 # Number input
 
 The **number input** allows users to enter and modify a numeric value with an
