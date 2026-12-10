@@ -383,12 +383,14 @@ export class SiPhotoUploadComponent implements OnChanges, OnDestroy {
       const sourcePhoto = this.sourcePhoto();
       this.setPhoto(sourcePhoto);
       this.cropperPosition = undefined;
-      this.croppedPhoto.set(undefined);
+      if (!changes.croppedPhoto) {
+        this.croppedPhoto.set(undefined);
+      }
       this.imageCropperPhoto.set(sourcePhoto);
     }
     if (
       changes.croppedPhoto &&
-      (changes.croppedPhoto?.previousValue?.length ?? 0) > 0 &&
+      (changes.croppedPhoto.currentValue || changes.croppedPhoto.previousValue) &&
       changes.croppedPhoto.previousValue !== changes.croppedPhoto.currentValue
     ) {
       this.setPhoto(this.croppedPhoto());

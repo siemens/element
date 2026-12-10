@@ -103,6 +103,28 @@ describe(`SiPhotoUploadComponent`, () => {
     expect(fixture.debugElement.query(By.css('img'))!.attributes.src).toBeTruthy();
   });
 
+  it('should show the initial cropped photo', () => {
+    componentRef.setInput('sourcePhoto', redPng);
+    componentRef.setInput('croppedPhoto', redCropped);
+    fixture.detectChanges();
+
+    expect(component.croppedPhoto()).toBe(redCropped);
+    expect(fixture.debugElement.query(By.css('img'))!.attributes.src).toBe(redCropped);
+  });
+
+  it('should show the restored cropped photo when source and cropped photo change together', () => {
+    componentRef.setInput('sourcePhoto', redPng);
+    componentRef.setInput('croppedPhoto', redCropped);
+    fixture.detectChanges();
+
+    componentRef.setInput('sourcePhoto', redCropped);
+    componentRef.setInput('croppedPhoto', redPng);
+    fixture.detectChanges();
+
+    expect(component.croppedPhoto()).toBe(redPng);
+    expect(fixture.debugElement.query(By.css('img'))!.attributes.src).toBe(redPng);
+  });
+
   it('should have two buttons if a photo is applied in edit mode', () => {
     componentRef.setInput('sourcePhoto', redCropped);
     fixture.detectChanges();
