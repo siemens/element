@@ -272,6 +272,20 @@ describe('SiDateRangeComponent with a signal form field', () => {
       expect.objectContaining({ kind: 'invalidStartDateFormat' })
     ]);
   });
+
+  it('should emit null when the date range is cleared', async () => {
+    const fixture = TestBed.createComponent(SignalFormWrapperComponent);
+    await fixture.whenStable();
+
+    enterValue(startInput(fixture.nativeElement), '01-03-2023');
+    startInput(fixture.nativeElement).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    enterValue(startInput(fixture.nativeElement), '');
+    startInput(fixture.nativeElement).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.model().dateRange).toBeNull();
+  });
 });
 
 describe('SiDateRangeComponent within form', () => {
