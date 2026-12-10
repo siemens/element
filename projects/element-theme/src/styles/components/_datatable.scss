@@ -262,6 +262,66 @@ $datatable-ghost-cell-strip-radius: 0 !default;
     .datatable-header-cell:focus-visible {
       @include focus.make-outline-focus-inside();
     }
+
+    // Compat for ngx-datatable v28 header slot & sort-button layout
+    .datatable-header-cell {
+      &.dragging {
+        z-index: 1;
+      }
+
+      > .datatable-header-cell-label {
+        display: flex;
+        align-items: center;
+        justify-content: inherit;
+        flex: auto;
+      }
+
+      > .datatable-header-cell-label,
+      .datatable-header-cell-label-content {
+        @include text-truncate.text-truncate;
+      }
+
+      &:has(.datatable-header-cell-sort-button) {
+        background-color: si-sys-variables.$si-sys-color-background-1;
+      }
+
+      &:has(.datatable-header-cell-sort-button:not(:is(:disabled, .disabled)):is(:hover, .hover)) {
+        background-color: si-sys-variables.$si-sys-color-background-hover;
+      }
+
+      &:has(
+        .datatable-header-cell-sort-button:not(:is(:disabled, .disabled)):is(:active, .active)
+      ) {
+        background-color: si-sys-variables.$si-sys-color-background-active;
+      }
+
+      &:has(.datatable-header-cell-sort-button:focus-visible) {
+        @include focus.make-outline-focus-inside();
+      }
+    }
+
+    .datatable-header-cell-sort-button {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      block-size: 100%;
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      .sort-btn {
+        flex-shrink: 0;
+      }
+    }
+
+    .datatable-header-cell-actions {
+      margin-inline-start: map.get(spacers.$spacers-inline, 2);
+    }
   }
 
   // Summary Styles
