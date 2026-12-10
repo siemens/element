@@ -1,3 +1,15 @@
+# [51.10.0](https://github.com/siemens/element/compare/v51.9.1...v51.10.0) (2026-12-10)
+
+### Features
+
+* **markdown:** add tooltips to code and table actions ([9cc913f](https://github.com/siemens/element/commit/9cc913ff514527ba784b1657ea432bca337f98ec))
+
+### Bug Fixes
+
+* **chat-messages:** reliably keep chat container scrolled to the bottom ([a50265e](https://github.com/siemens/element/commit/a50265ec6c931bb0683de86d2886028c7deaca49))
+* **number-input:** support step buttons when step is any ([1e1991c](https://github.com/siemens/element/commit/1e1991cf49e662eb62299f10b89a5a43ea9ecf7b))
+* **split:** preserve fractional sizes when parts are constrained by minSize ([47f70ec](https://github.com/siemens/element/commit/47f70ec2efcabb444e41e43c452f4290fd2156b0))
+
 # [51.9.1](https://github.com/siemens/element/compare/v51.8.0...v51.9.1) (2026-12-09)
 
 ### Features
