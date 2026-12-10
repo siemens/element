@@ -43,7 +43,7 @@ export interface PhoneNumberModel {
     phoneNumber?: string;
 }
 
-// @public (undocumented)
+// @public
 export class SiPhoneNumberInputComponent implements ControlValueAccessor, Validator, OnChanges, SiFormItemControl {
     readonly country: _angular_core.ModelSignal<string | undefined>;
     readonly defaultCountry: _angular_core.InputSignal<string | undefined>;

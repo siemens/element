@@ -21,7 +21,7 @@ import { Signal } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 import { Type } from '@angular/core';
 
-// @public (undocumented)
+// @public
 export class SiSummaryChipComponent {
     readonly color: _angular_core.InputSignal<string | undefined>;
     readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;

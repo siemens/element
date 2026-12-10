@@ -68,6 +68,9 @@ export class SiNavbarVerticalItemGuardDirective {
   }
 }
 
+/**
+ * @figmaMainComponentId 12700:46987
+ */
 @Component({
   selector: 'si-navbar-vertical',
   imports: [

@@ -26,6 +26,8 @@ import { SiListWidgetItem } from './si-list-widget-item.component';
 /**
  * The `<si-list-widget>` supports an easy composition of links and actions
  * with support for skeleton loading indicator, wrapped in a card.
+ *
+ * @figmaMainComponentId 8269:35403
  */
 @Component({
   selector: 'si-list-widget',

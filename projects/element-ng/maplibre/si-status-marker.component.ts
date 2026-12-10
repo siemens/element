@@ -6,6 +6,9 @@ import { Component, input } from '@angular/core';
 
 import type { MarkerStatus } from './marker-types';
 
+/**
+ * @figmaMainComponentId 126:20017
+ */
 @Component({
   selector: 'si-status-marker',
   templateUrl: './si-status-marker.component.html',

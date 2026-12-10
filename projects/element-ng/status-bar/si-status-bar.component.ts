@@ -52,6 +52,9 @@ let idCounter = 1;
 /**
  * The status bar is the main component within an application to inform users at all times
  * about important status information.
+ *
+ * @figmaMainComponentId 52151:52271 Default
+ * @figmaMainComponentId 8:6252 Responsive
  */
 @Component({
   selector: 'si-status-bar',

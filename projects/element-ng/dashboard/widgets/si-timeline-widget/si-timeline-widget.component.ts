@@ -16,6 +16,9 @@ import { SiWidgetBaseDirective } from '../si-widget-base.directive';
 import { SiTimelineWidgetBodyComponent } from './si-timeline-widget-body.component';
 import { SiTimelineWidgetItem } from './si-timeline-widget-item.component';
 
+/**
+ * @figmaMainComponentId 43216:16758
+ */
 @Component({
   selector: 'si-timeline-widget',
   imports: [

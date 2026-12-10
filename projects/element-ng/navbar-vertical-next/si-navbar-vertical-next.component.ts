@@ -53,7 +53,11 @@ interface UIState {
   expandedItems: Record<string, boolean>;
 }
 
-/** @experimental */
+/**
+ * @experimental
+ *
+ * @figmaMainComponentId 52069:25520
+ */
 @Component({
   selector: 'si-navbar-vertical-next',
   imports: [

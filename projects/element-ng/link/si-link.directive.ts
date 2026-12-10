@@ -31,6 +31,9 @@ export const SI_LINK_DEFAULT_NAVIGATION_EXTRA = new InjectionToken<NavigationExt
   'SI_LINK_DEFAULT_NAVIGATION_EXTRA'
 );
 
+/**
+ * @figmaMainComponentId 56:3998
+ */
 @Directive({
   selector: '[siLink]',
   host: {

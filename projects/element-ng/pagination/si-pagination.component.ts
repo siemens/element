@@ -7,6 +7,9 @@ import { elementLeft3, elementRight3 } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 56:4759
+ */
 @Component({
   selector: 'si-pagination',
   imports: [SiIconComponent, SiTranslatePipe],

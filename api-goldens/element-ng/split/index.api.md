@@ -30,7 +30,7 @@ export interface PartState {
     size?: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiSplitComponent {
     constructor();
     readonly gutterSize: _angular_core.InputSignal<number>;
@@ -43,7 +43,7 @@ export class SiSplitComponent {
 export class SiSplitModule {
 }
 
-// @public (undocumented)
+// @public
 export class SiSplitPartComponent {
     constructor();
     readonly actions: _angular_core.InputSignal<Action[]>;

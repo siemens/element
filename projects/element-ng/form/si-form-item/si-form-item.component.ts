@@ -44,6 +44,9 @@ export interface SiFormError {
   params: any;
 }
 
+/**
+ * @figmaMainComponentId 51970:115147
+ */
 @Component({
   selector: 'si-form-item',
   imports: [SiTranslatePipe, NgTemplateOutlet],

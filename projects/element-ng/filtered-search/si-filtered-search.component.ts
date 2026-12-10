@@ -64,6 +64,9 @@ interface InternalCriterion {
   initialValueText?: string;
 }
 
+/**
+ * @figmaMainComponentId 98:5781
+ */
 @Component({
   selector: 'si-filtered-search',
   imports: [

@@ -12,6 +12,9 @@ import { SiSelectGroupTemplateDirective } from '../si-select-group-template.dire
 import { SiSelectOptionRowTemplateDirective } from '../si-select-option-row-template.directive';
 import { SiSelectListBase } from './si-select-list.base';
 
+/**
+ * @figmaMainComponentId 51948:106152
+ */
 @Component({
   selector: 'si-select-list',
   imports: [

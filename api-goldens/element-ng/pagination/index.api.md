@@ -7,7 +7,7 @@
 import * as _angular_core from '@angular/core';
 import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiPaginationComponent {
     readonly backButtonText: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     readonly currentPage: _angular_core.ModelSignal<number>;

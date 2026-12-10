@@ -13,6 +13,9 @@ import { CircleChartData, CircleChartSeries, CircleValueUpdate } from './si-char
 
 echarts.use([PieChart, LegendComponent]);
 
+/**
+ * @figmaMainComponentId 180:90311
+ */
 @Component({
   selector: 'si-chart-circle',
   imports: [SiCustomLegendComponent, SiChartLoadingSpinnerComponent],

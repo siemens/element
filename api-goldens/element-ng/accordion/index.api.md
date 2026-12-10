@@ -10,7 +10,7 @@ import { OnChanges } from '@angular/core';
 import { Subject } from 'rxjs';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiAccordionComponent implements AfterContentInit, OnChanges {
     readonly expandFirstPanel: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly fullHeight: _angular_core.InputSignalWithTransform<boolean, unknown>;
@@ -21,7 +21,7 @@ export class SiAccordionComponent implements AfterContentInit, OnChanges {
 export class SiAccordionModule {
 }
 
-// @public (undocumented)
+// @public
 export class SiCollapsiblePanelComponent {
     constructor();
     readonly badge: _angular_core.InputSignal<string | number | undefined>;

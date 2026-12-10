@@ -9,7 +9,7 @@ import * as _angular_core from '@angular/core';
 // @public (undocumented)
 export type BadgeType = StatusType | 'default' | 'inverse' | 'info-emphasis' | 'success-emphasis' | 'warning-emphasis' | 'danger-emphasis' | 'critical-emphasis' | 'caution-emphasis';
 
-// @public (undocumented)
+// @public
 export class SiBadgeComponent {
     readonly icon: _angular_core.InputSignal<string | undefined>;
     readonly type: _angular_core.InputSignal<BadgeType>;

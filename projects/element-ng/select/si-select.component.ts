@@ -24,6 +24,10 @@ import { SiSelectOptionTemplateDirective } from './si-select-option-template.dir
 import { SiSelectValueTemplateDirective } from './si-select-value-template.directive';
 import { SelectGroup, SelectOption } from './si-select.types';
 
+/**
+ * @figmaMainComponentId 51948:103955 Form
+ * @figmaMainComponentId 99:23306 Inline
+ */
 @Component({
   selector: 'si-select',
   imports: [

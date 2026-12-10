@@ -14,7 +14,7 @@ export interface MicrochartBarSeries {
     values: number[];
 }
 
-// @public (undocumented)
+// @public
 export class SiMicrochartBarComponent {
     readonly height: _angular_core.InputSignal<number>;
     readonly series: _angular_core.InputSignal<MicrochartBarSeries>;

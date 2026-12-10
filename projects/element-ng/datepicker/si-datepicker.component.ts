@@ -59,6 +59,9 @@ type ViewType = 'week' | 'month' | 'year' | undefined;
 
 export type RangeType = 'START' | 'END' | undefined;
 
+/**
+ * @figmaMainComponentId 60:10433
+ */
 @Component({
   selector: 'si-datepicker',
   imports: [

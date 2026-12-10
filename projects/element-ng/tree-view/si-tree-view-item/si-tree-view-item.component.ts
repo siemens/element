@@ -46,6 +46,9 @@ import {
   setActive
 } from '../si-tree-view.utils';
 
+/**
+ * @figmaMainComponentId 117:53909
+ */
 @Component({
   selector: 'si-tree-view-item',
   imports: [

@@ -5,6 +5,9 @@
 import { Component, input } from '@angular/core';
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 278:27702
+ */
 @Component({
   selector: 'si-account-details',
   imports: [SiTranslatePipe],

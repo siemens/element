@@ -12,6 +12,8 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
  * and a link. Replace the integrated icon by content projection of another icon or image with the
  * CSS class `.si-info-image`. Use content projection with the CSS class `si-info-actions` to inject more buttons
  * and options to interact with the page.
+ *
+ * @figmaMainComponentId 9838:36388
  */
 @Component({
   selector: 'si-info-page',

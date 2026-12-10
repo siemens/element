@@ -9,7 +9,7 @@ import * as _angular_core from '@angular/core';
 import { OnChanges } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiThresholdComponent implements OnChanges {
     readonly addAriaLabel: _angular_core.InputSignal<TranslatableString>;
     readonly canAddRemoveSteps: _angular_core.InputSignalWithTransform<boolean, unknown>;

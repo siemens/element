@@ -13,7 +13,7 @@ export interface MicrochartDonutSeries {
     valuePercent: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiMicrochartDonutComponent {
     readonly radius: _angular_core.InputSignalWithTransform<number, unknown>;
     readonly series: _angular_core.InputSignal<MicrochartDonutSeries[]>;

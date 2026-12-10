@@ -17,6 +17,10 @@ export type BadgeType =
   | 'critical-emphasis'
   | 'caution-emphasis';
 
+/**
+ * @figmaMainComponentId 8:2047 Default
+ * @figmaMainComponentId 18728:46386 With Icon
+ */
 @Component({
   selector: 'si-badge',
   imports: [SiIconComponent],

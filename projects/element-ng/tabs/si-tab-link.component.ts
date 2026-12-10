@@ -24,6 +24,8 @@ import { SiTabBaseDirective } from './si-tab-base.directive';
  *   <router-outlet />
  * </si-tabset>
  * ```
+ *
+ * @figmaMainComponentId 52006:74212
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
