@@ -47,3 +47,4 @@ lockfileIncludeTarballUrl: true
 # First-party icon set; we bump it as soon as a new version is published.
 minimumReleaseAgeExclude:
   - '@siemens/element-icons'
+  - '@siemens/ngx-datatable@28.0.0-rc.2'
