@@ -63,12 +63,8 @@ jobs:
       - name: Check system tokens (run pnpm sync:tokens to update)
         run: |
           pnpm run sync:tokens
-          git diff --exit-code -- \
-            projects/element-theme/src/styles/variables/si-sys-variables.scss \
-            projects/element-theme/src/styles/variables/si-sys-sizing.default.map-flat.scss \
-            projects/element-theme/src/styles/variables/si-sys-sizing.compact.map-flat.scss \
-            projects/element-theme/src/styles/variables/si-sys-typography.default.map-flat.scss \
-            projects/element-theme/src/styles/variables/si-sys-typography.compact.map-flat.scss
+          git diff --exit-code -- projects/element-theme/src/styles/variables
+          test -z "$(git status --porcelain -- projects/element-theme/src/styles/variables)"
       - run: pnpm list @simpl/brand --json
       - run: pnpm run lint:commit
       - run: pnpm run build:all

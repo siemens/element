@@ -256,7 +256,17 @@ Change text alignment, colors, decoration, line-height, style, transform and wei
 
 ### Typography specification
 
-Font families, font sizes, line heights, and font weights are available as system-token
+Use the `si-typography($name, $important: false)` mixin to apply a complete typography style (`font-size`, `font-weight`, `line-height`, and `font-family` for `code*` styles):
+
+```scss
+@use '@siemens/element-theme/src/styles/variables';
+
+.my-heading {
+  @include variables.si-typography('h1');
+}
+```
+
+Individual font families, font sizes, line heights, and font weights are also available as system-token
 SASS variables in the form `$si-sys-typography-[name]-[property]`.
 They reference CSS custom properties, with font sizes and line heights adapting to the active density.
 

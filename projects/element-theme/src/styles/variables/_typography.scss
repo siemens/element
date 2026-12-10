@@ -1,10 +1,30 @@
+@use 'sass:map';
 @use 'sass:math';
+@use 'sass:string';
+@use './si-sys-typography-map';
 @use './system-tokens';
 
 @mixin si-font($font-size, $line-height, $font-weight) {
   font-size: $font-size;
   font-weight: $font-weight;
   line-height: $line-height;
+}
+
+@mixin si-typography($name, $important: false) {
+  $props: map.get(si-sys-typography-map.$si-typography, $name);
+  @if $props == null {
+    @error "Unknown typography token '#{$name}'. Available: #{map.keys(si-sys-typography-map.$si-typography)}.";
+  }
+  $imp: null;
+  @if $important {
+    $imp: string.unquote('!important');
+  }
+  @if string.index($name, 'code') == 1 {
+    font-family: system-tokens.$si-sys-typography-code-font-family $imp;
+  }
+  font-size: map.get($props, font-size) $imp;
+  font-weight: map.get($props, font-weight) $imp;
+  line-height: map.get($props, line-height) $imp;
 }
 
 @function px-to-rem($value) {
