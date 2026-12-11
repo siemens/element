@@ -1,13 +1,15 @@
-<si-status-icon class="icon me-4 flex-shrink-0" [status]="severity()" />
+<si-status-icon class="icon" [status]="severity()" />
 
-<div class="d-flex flex-grow-1 flex-wrap">
-  @if (heading()) {
-    <strong class="pe-2">{{ heading() | translate: translationParams() }} </strong>
+<div class="alert-content">
+  <div class="alert-copy">
+    @if (heading()) {
+      <strong class="alert-heading">{{ heading() | translate: translationParams() }}</strong>
+    }
+    <span>{{ message() | translate: translationParams() }}</span>
+  </div>
+  @if (action() && action()?.title) {
+    <a class="alert-link" [siLink]="action()">
+      {{ action()?.title | translate: translationParams() }}
+    </a>
   }
-  <span>{{ message() | translate: translationParams() }}</span>
 </div>
-@if (action() && action()?.title) {
-  <a class="alert-link ms-4 flex-shrink-0" [siLink]="action()">
-    {{ action()?.title | translate: translationParams() }}
-  </a>
-}
