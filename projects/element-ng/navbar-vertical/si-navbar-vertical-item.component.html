@@ -2,7 +2,7 @@
 @if (icon) {
   <si-icon class="icon dropdown-item-icon" [icon]="icon" />
 }
-<div class="item-title text-truncate">
+<div #title class="item-title text-truncate">
   <ng-content />
 </div>
 @if (!navbar.textOnly() && formattedBadge()) {
