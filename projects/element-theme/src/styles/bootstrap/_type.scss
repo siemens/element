@@ -154,7 +154,7 @@ h6,
 
 // DEPRECATED: Use .si-body-sm instead.
 .si-caption {
-  @include typography.si-typography('body-sm');
+  @include typography.si-typography('body-sm', $important: true);
 }
 
 .display-1 {
@@ -181,7 +181,7 @@ h6,
 
 @each $name, $_ in si-sys-typography-map.$si-typography {
   .si-#{$name} {
-    @include typography.si-typography($name);
+    @include typography.si-typography($name, $important: true);
   }
 }
 
