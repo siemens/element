@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { JsonValue, normalize } from '@angular-devkit/core';
+import { normalize } from '@angular-devkit/core';
 import { SchematicContext, SchematicsException, Tree } from '@angular-devkit/schematics';
 import {
   allTargetOptions,
@@ -21,26 +21,6 @@ export interface DiscoveredSourceFile {
   typeChecker: ts.TypeChecker;
   program: ts.Program;
 }
-
-export const getGlobalStyles = async (tree: Tree): Promise<string[]> => {
-  const globalStyles = new Set<string>();
-
-  for (const [name, target] of allWorkspaceTargets(await getWorkspace(tree))) {
-    if (['build', 'test'].includes(name)) {
-      for (const [, opt] of allTargetOptions(target)) {
-        if (opt.styles && Array.isArray(opt.styles)) {
-          opt.styles.forEach((style: JsonValue) => {
-            if (typeof style === 'string') {
-              globalStyles.add(normalize(style));
-            }
-          });
-        }
-      }
-    }
-  }
-
-  return [...globalStyles];
-};
 
 export const getTsConfigPaths = async (tree: Tree): Promise<string[]> => {
   const buildPaths = new Set<string>();

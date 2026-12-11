@@ -7,8 +7,7 @@ import {
   ParseTreeResult,
   RecursiveVisitor,
   visitAll,
-  type Element,
-  type Attribute
+  type Element
 } from '@angular/compiler';
 
 export const findElement = (template: string, filter: (node: Element) => boolean): Element[] => {
@@ -16,21 +15,6 @@ export const findElement = (template: string, filter: (node: Element) => boolean
   // Only evaluate templates without parse errors.
   if (!errors.length) {
     const visitor = new ElementCollector(filter);
-    visitAll(visitor, rootNodes);
-    return visitor.matches;
-  }
-
-  return [];
-};
-
-export const findAttribute = (
-  template: string,
-  filter: (node: Attribute) => boolean
-): Attribute[] => {
-  const { rootNodes, errors } = parseTemplate(template);
-  // Only evaluate templates without parse errors.
-  if (!errors.length) {
-    const visitor = new AttributeCollector(filter);
     visitAll(visitor, rootNodes);
     return visitor.matches;
   }
@@ -67,27 +51,5 @@ class ElementCollector extends RecursiveVisitor {
       this.matches.push(ast);
     }
     super.visitElement(ast, context);
-  }
-}
-
-class AttributeCollector extends RecursiveVisitor {
-  private filter: (node: Attribute) => boolean;
-  /**
-   * All attributes which match the filter
-   *
-   * @defaultValue []
-   */
-  public matches: Attribute[] = [];
-
-  constructor(filter: (node: Attribute) => boolean) {
-    super();
-    this.filter = filter;
-  }
-
-  override visitAttribute(ast: Attribute, context: any): any {
-    if (this.filter(ast)) {
-      this.matches.push(ast);
-    }
-    super.visitAttribute(ast, context);
   }
 }

@@ -70,18 +70,3 @@ export const addTestFiles = (tree: Tree, files: { [path: string]: string }): Tre
   });
   return tree;
 };
-
-export const readLines = (tree: UnitTestTree, path: string): string[] =>
-  tree
-    .readContent(path)
-    .split('\n')
-    .filter(l => l.length > 0);
-
-export const removeTestFiles = (tree: Tree, files: string[]): Tree => {
-  files.forEach(path => {
-    if (tree.exists(path)) {
-      tree.delete(path);
-    }
-  });
-  return tree;
-};
