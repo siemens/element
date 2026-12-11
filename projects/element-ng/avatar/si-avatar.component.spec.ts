@@ -114,6 +114,16 @@ describe('SiAvatarComponent', () => {
     );
   });
 
+  it('should set a valid color automatically for initials with digits', async () => {
+    initials.set('3P');
+    autoColor.set(true);
+    await fixture.whenStable();
+
+    expect(element.style.getPropertyValue('--background')).toBe(
+      'var(--si-sys-color-data-categorical-16)'
+    );
+  });
+
   describe('auto-calculated initials', () => {
     it('should support account with first and last name', async () => {
       altText.set('Jane Smith');
