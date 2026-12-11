@@ -1,50 +1,25 @@
 <div class="d-flex flex-wrap gap-4" [class.justify-content-end]="alignment() === 'end'">
   @for (attachment of attachments(); track $index) {
-    <div class="attachment-item d-flex align-items-stretch" role="group">
+    <div class="attachment-item" role="group" [class.removable]="removable()">
       @if (attachment.previewTemplate) {
         <button
           type="button"
-          class="attachment-main focus-inside d-flex align-items-center flex-grow-1 min-width-0"
-          [attr.title]="attachment.name"
-          [attr.aria-label]="attachment.name"
+          class="attachment-main focus-inside"
+          [title]="attachment.name"
           (click)="openPreview($event, attachment)"
-          (keydown.enter)="openPreview($event, attachment)"
-          (keydown.space)="openPreview($event, attachment)"
         >
-          <si-icon
-            class="attachment-icon icon flex-shrink-0 m-2"
-            [icon]="getFileIcon(attachment.name)"
-          />
-          <div class="attachment-info flex-grow-1 min-width-0">
-            <span
-              class="attachment-name me-4 text-truncate si-body d-block"
-              [title]="attachment.name"
-            >
-              {{ attachment.name }}
-            </span>
-          </div>
+          <ng-container *ngTemplateOutlet="attachmentContent; context: { $implicit: attachment }" />
         </button>
       } @else {
-        <div class="attachment-main--static d-flex align-items-center flex-grow-1 min-width-0">
-          <si-icon
-            class="attachment-icon icon flex-shrink-0 m-2"
-            [icon]="getFileIcon(attachment.name)"
-          />
-          <div class="attachment-info flex-grow-1 min-width-0">
-            <span
-              class="attachment-name me-4 text-truncate si-body d-block"
-              [title]="attachment.name"
-            >
-              {{ attachment.name }}
-            </span>
-          </div>
+        <div class="attachment-main attachment-main--static">
+          <ng-container *ngTemplateOutlet="attachmentContent; context: { $implicit: attachment }" />
         </div>
       }
 
       @if (removable()) {
         <button
           type="button"
-          class="btn btn-tertiary-ghost btn-sm btn-icon expand-button flex-shrink-0 ms-auto align-self-center focus-inside m-2"
+          class="btn btn-tertiary-ghost btn-sm btn-icon attachment-remove focus-inside"
           [attr.aria-label]="removeLabel() | translate: { attachment: attachment.name }"
           (click)="remove.emit(attachment); $event.stopPropagation()"
         >
@@ -54,3 +29,10 @@
     </div>
   }
 </div>
+
+<ng-template #attachmentContent let-attachment>
+  <si-icon class="attachment-icon icon" [icon]="getFileIcon(attachment.name)" />
+  <div class="attachment-info">
+    <span class="attachment-name si-body" [title]="attachment.name">{{ attachment.name }}</span>
+  </div>
+</ng-template>
