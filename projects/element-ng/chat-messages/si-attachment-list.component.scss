@@ -1,51 +1,64 @@
 @use 'sass:map';
 @use '@siemens/element-theme/src/styles/variables';
 
-$attachment-list-bg: var(--attachment-list-bg, transparent);
-$attachment-name-color: var(--attachment-name-color, variables.$si-sys-color-text-secondary);
-
 .attachment-item {
-  border-radius: variables.$si-sys-sizing-border-radius-sm;
-  overflow: hidden;
-  background-color: $attachment-list-bg;
-  color: $attachment-name-color;
+  display: flex;
+  align-items: center;
+  gap: map.get(variables.$spacers-inline, 2);
+  padding-block: map.get(variables.$spacers-block, 2);
+  padding-inline: map.get(variables.$spacers-inline, 2) map.get(variables.$spacers-inline, 4);
+  border-radius: variables.$si-sys-sizing-border-radius-xs;
+  background-color: var(--attachment-list-bg, transparent);
+  color: var(--attachment-name-color, variables.$si-sys-color-text-secondary);
   border: 1px solid variables.$si-sys-color-border-4;
+  max-inline-size: 100%;
+
+  &.removable {
+    block-size: variables.$si-sys-sizing-size-80;
+    padding-block: 0;
+    padding-inline-end: map.get(variables.$spacers-inline, 2);
+  }
 }
 
 .attachment-main {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: map.get(variables.$spacers-inline, 2);
+  flex-grow: 1;
+  min-inline-size: 0;
   appearance: none;
   border: 0;
   background: none;
   padding: 0;
   margin: 0;
-  inline-size: 100%;
   text-align: inherit;
   color: inherit;
   cursor: pointer;
+
+  &--static {
+    cursor: default;
+  }
 }
 
 .attachment-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
   color: variables.$si-sys-color-text-primary;
 }
 
 .attachment-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  flex-grow: 1;
   min-inline-size: 0;
-
-  .attachment-name {
-    line-height: 1.2;
-  }
-
-  .attachment-size {
-    line-height: 1;
-  }
 }
 
-.expand-button {
-  border-radius: variables.$si-sys-sizing-border-radius-sm;
+.attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-remove {
+  flex-shrink: 0;
 }
