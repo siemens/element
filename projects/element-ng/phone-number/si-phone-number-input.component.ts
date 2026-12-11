@@ -416,12 +416,7 @@ export class SiPhoneNumberInputComponent
       (phoneNumber.getCountryCode() === 44 && nationalNumber.length >= 4)
     ) {
       return this.phoneUtil.getRegionCodeForNumber(
-        this.phoneUtil.parse(
-          '+' +
-            phoneNumber.getCountryCode() +
-            nationalNumber +
-            new Array(10 - nationalNumber.length).fill(5).join('')
-        )
+        this.phoneUtil.parse('+' + phoneNumber.getCountryCode() + nationalNumber.padEnd(10, '5'))
       );
     }
 
