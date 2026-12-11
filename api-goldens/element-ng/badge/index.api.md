@@ -6,8 +6,8 @@
 
 import * as _angular_core from '@angular/core';
 
-// @public (undocumented)
-export type BadgeType = StatusType | 'default' | 'inverse' | 'info-emphasis' | 'success-emphasis' | 'warning-emphasis' | 'danger-emphasis' | 'critical-emphasis' | 'caution-emphasis';
+// @public
+export type BadgeType = StatusType | 'default' | 'primary' | 'secondary' | 'inverse' | 'info-emphasis' | 'success-emphasis' | 'warning-emphasis' | 'danger-emphasis' | 'critical-emphasis' | 'caution-emphasis';
 
 // @public (undocumented)
 export class SiBadgeComponent {
