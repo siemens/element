@@ -12,13 +12,12 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
   selector: 'si-inline-notification',
   imports: [SiLinkDirective, SiTranslatePipe, SiStatusIconComponent],
   templateUrl: './si-inline-notification.component.html',
-  styleUrl: './si-inline-notification.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     role: 'alert',
     'aria-atomic': 'true',
     'aria-live': 'assertive',
-    class: 'alert d-flex align-items-start flex-shrink-0',
+    class: 'alert flex-shrink-0',
     '[class]': 'severity() ? `alert-${severity()}` : ""',
     '[hidden]': '!severity()'
   }
