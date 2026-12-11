@@ -65,7 +65,7 @@ describe('SiInlineNotificationComponent', () => {
     translationParams.set({ param: 'something' });
     fixture.detectChanges();
 
-    expect(element.querySelector<HTMLElement>('.alert strong')!).toHaveTextContent(
+    expect(element.querySelector<HTMLElement>('strong')!).toHaveTextContent(
       'translated=>MSG.HEADING-{"param":"something"}'
     );
     expect(element.querySelector<HTMLElement>('div > span:not(.icon)')!).toHaveTextContent(
@@ -74,13 +74,13 @@ describe('SiInlineNotificationComponent', () => {
     expect(element.querySelector<HTMLElement>('a')!).toHaveTextContent(
       'translated=>MSG.ACTION-{"param":"something"}'
     );
-    expect(element.querySelector('.alert.alert-danger')!.innerHTML).toBeDefined();
+    expect(element).toHaveClass('alert', 'alert-danger');
   });
 
   it('should display empty title', () => {
     severity.set('info');
     message.set('There is no Title');
     fixture.detectChanges();
-    expect(element.querySelector('.alert strong')).not.toBeInTheDocument();
+    expect(element.querySelector('strong')).not.toBeInTheDocument();
   });
 });
