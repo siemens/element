@@ -1,6 +1,5 @@
 @use 'sass:map';
 @use '@siemens/element-theme/src/styles/variables';
-@use '@siemens/element-theme/src/styles/variables/typography';
 
 // Base layout applies to every body instance. The host always carries one of
 // the three layout discriminator classes (`-vertical`, `-horizontal`,
@@ -18,11 +17,7 @@
 .si-weather-widget-condition,
 :host.si-weather-widget-vertical .si-weather-widget-range,
 :host.si-weather-widget-horizontal .si-weather-widget-range {
-  @include typography.si-font(
-    variables.$si-sys-typography-body-lg-font-size,
-    variables.$si-sys-typography-body-lg-line-height,
-    variables.$si-sys-typography-body-lg-font-weight
-  );
+  @include variables.si-typography('body-lg');
 }
 
 .si-weather-widget-today {
@@ -52,11 +47,7 @@
 }
 
 .si-weather-widget-temperature {
-  @include typography.si-font(
-    variables.$si-sys-typography-display-xl-font-size,
-    variables.$si-sys-typography-display-xl-line-height,
-    variables.$si-sys-typography-display-xl-font-weight
-  );
+  @include variables.si-typography('display-xl');
   color: variables.$si-sys-color-text-primary;
 }
 
