@@ -4,6 +4,7 @@
 @use '../variables/si-sys-variables';
 @use '../variables/semantic-tokens';
 @use '../variables/spacers';
+@use '../variables/typography';
 @use '../variables/zindex';
 
 @use 'sass:map';
@@ -153,9 +154,7 @@
   position: relative;
   color: si-sys-variables.$si-sys-color-text-primary;
   inline-size: 100%;
-  font-size: si-sys-variables.$si-sys-typography-h4-font-size;
-  line-height: si-sys-variables.$si-sys-typography-h4-line-height;
-  font-weight: si-sys-variables.$si-sys-typography-h4-font-weight;
+  @include typography.si-typography('h4');
   padding-block: map.get(spacers.$spacers-block, 5);
   padding-inline: map.get(spacers.$spacers-inline, 5);
   background: none;
@@ -198,9 +197,7 @@
 
   &.header-selection-item {
     color: si-sys-variables.$si-sys-color-text-accent;
-    font-size: si-sys-variables.$si-sys-typography-h5-font-size;
-    font-weight: si-sys-variables.$si-sys-typography-h5-font-weight;
-    line-height: si-sys-variables.$si-sys-typography-h5-line-height;
+    @include typography.si-typography('h5');
 
     &:hover {
       color: si-sys-variables.$si-sys-color-text-accent-hover;

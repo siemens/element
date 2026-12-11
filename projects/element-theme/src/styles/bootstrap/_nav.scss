@@ -1,5 +1,6 @@
 @use '../variables/si-sys-variables';
 @use '../variables/spacers';
+@use '../variables/typography';
 @use './variables';
 
 @use 'sass:map';
@@ -86,9 +87,7 @@ $nav-tabs-min-width: 100px;
 
     &.active {
       border-color: si-sys-variables.$si-sys-color-border-accent-hover;
-      font-size: si-sys-variables.$si-sys-typography-body-lg-sbold-font-size;
-      font-weight: si-sys-variables.$si-sys-typography-body-lg-sbold-font-weight;
-      line-height: si-sys-variables.$si-sys-typography-body-lg-sbold-line-height;
+      @include typography.si-typography('body-lg-sbold');
     }
 
     &:hover {
