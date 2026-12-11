@@ -1,0 +1,108 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
+import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
+import {
+  elementInkPen,
+  elementLine,
+  elementMove,
+  elementRedo,
+  elementText,
+  elementUndo
+} from '@siemens/element-icons';
+import {
+  SiApplicationHeaderComponent,
+  SiHeaderBrandDirective,
+  SiHeaderLogoDirective
+} from '@siemens/element-ng/application-header';
+import { provideSiFormFieldConfig, SiFormFieldComponent } from '@siemens/element-ng/form';
+import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
+import { NavbarVerticalItem, SiNavbarVerticalComponent } from '@siemens/element-ng/navbar-vertical';
+import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
+import { LOG_EVENT } from '@siemens/live-preview';
+
+type ToolbarPlacement = 'top' | 'bottom' | 'start' | 'end';
+
+@Component({
+  selector: 'app-sample',
+  imports: [
+    FormField,
+    NgTemplateOutlet,
+    RouterLink,
+    SiApplicationHeaderComponent,
+    SiFormFieldComponent,
+    SiHeaderBrandDirective,
+    SiHeaderLogoDirective,
+    SiIconComponent,
+    SiNavbarVerticalComponent,
+    SiTooltipDirective,
+    TitleCasePipe,
+    Toolbar,
+    ToolbarWidget
+  ],
+  templateUrl: './si-toolbar-docked.html',
+  styles: `
+    .toolbar-workspace .toolbar {
+      max-inline-size: none;
+      max-block-size: none;
+    }
+  `,
+  providers: [provideSiFormFieldConfig()],
+  host: { class: 'si-layout-fixed-height' }
+})
+export class SampleComponent {
+  readonly logEvent = inject(LOG_EVENT);
+  readonly icons = addIcons({
+    elementInkPen,
+    elementLine,
+    elementMove,
+    elementRedo,
+    elementText,
+    elementUndo
+  });
+
+  readonly tools = [
+    { id: 'pen', label: 'Pen', icon: this.icons.elementInkPen },
+    { id: 'move', label: 'Move', icon: this.icons.elementMove },
+    { id: 'line', label: 'Line', icon: this.icons.elementLine },
+    { id: 'text', label: 'Text', icon: this.icons.elementText }
+  ];
+  readonly activeTool = signal('move');
+
+  readonly placements: ToolbarPlacement[] = ['start', 'end', 'top', 'bottom'];
+  readonly placement = signal<ToolbarPlacement>('start');
+  readonly orientation = computed(() =>
+    this.placement() === 'start' || this.placement() === 'end' ? 'vertical' : 'horizontal'
+  );
+
+  readonly dockToLayout = signal(false);
+  readonly dockToLayoutField = form(this.dockToLayout);
+  readonly withoutBackground = signal(false);
+  readonly withoutBackgroundField = form(this.withoutBackground);
+
+  readonly navbarItems: NavbarVerticalItem[] = [
+    {
+      type: 'action',
+      label: 'Canvas',
+      icon: 'element-document',
+      active: true,
+      action: () => this.logEvent('Canvas')
+    },
+    {
+      type: 'action',
+      label: 'Layers',
+      icon: 'element-brush',
+      action: () => this.logEvent('Layers')
+    }
+  ];
+
+  selectTool(tool: string): void {
+    this.activeTool.set(tool);
+    this.logEvent(`Selected tool: ${tool}`);
+  }
+}

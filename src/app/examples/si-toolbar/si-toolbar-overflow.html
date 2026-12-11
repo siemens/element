@@ -1,0 +1,57 @@
+<si-form-field class="mb-0" label="Workspace width">
+  <input type="range" class="form-range" [formField]="workspaceWidthField" />
+</si-form-field>
+
+<div class="flex-grow-1 background-0 border rounded-2 p-5" [style.inline-size.%]="workspaceWidth()">
+  <div class="d-flex justify-content-center" (siResizeObserver)="onResize($event)">
+    <div ngToolbar class="toolbar" aria-label="Editor toolbar">
+      @for (group of layout().visibleGroups; track group.label) {
+        <div #sectionGroup class="toolbar-group" role="group" [attr.aria-label]="group.label">
+          @for (action of group.actions; track action.id) {
+            <button
+              type="button"
+              class="btn btn-icon btn-tertiary-ghost"
+              ngToolbarWidget
+              [value]="action.id"
+              [attr.aria-label]="action.label"
+              [siTooltip]="action.label"
+              (click)="runAction(action)"
+            >
+              <si-icon class="icon" [icon]="action.icon" />
+            </button>
+          }
+        </div>
+      }
+      @if (layout().overflowGroups.length) {
+        <div #overflowGroup class="toolbar-group" role="group" aria-label="More actions">
+          <button
+            type="button"
+            class="btn btn-icon btn-tertiary-ghost"
+            ngToolbarWidget
+            value="overflow"
+            aria-label="More actions"
+            siTooltip="More actions"
+            [cdkMenuTriggerFor]="overflowMenu"
+          >
+            <si-icon class="icon" [icon]="icons.elementOptions" />
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #overflowMenu>
+  <si-menu>
+    @for (group of layout().overflowGroups; track group.label; let first = $first) {
+      @if (!first) {
+        <si-menu-divider />
+      }
+      @for (action of group.actions; track action.id) {
+        <si-menu-item [icon]="action.icon" (triggered)="runAction(action)">
+          {{ action.label }}
+        </si-menu-item>
+      }
+    }
+  </si-menu>
+</ng-template>
