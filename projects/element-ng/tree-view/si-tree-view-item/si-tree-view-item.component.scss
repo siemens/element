@@ -177,7 +177,6 @@
   > * {
     white-space: nowrap;
     margin-block: 0;
-    line-height: var(--si-tree-view-item-line-height);
 
     :host.si-tree-ellipsis & {
       overflow: hidden;
