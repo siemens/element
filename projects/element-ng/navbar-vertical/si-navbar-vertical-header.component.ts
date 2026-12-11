@@ -12,7 +12,7 @@ import { SI_NAVBAR_VERTICAL } from './si-navbar-vertical.provider';
   imports: [SiNavbarVerticalDividerComponent],
   template: `
     @if (!navbar.collapsed()) {
-      <div class="title si-h5 text-secondary text-truncate p-5" animate.leave="title-leave">
+      <div class="title si-body-sbold text-secondary text-truncate p-5" animate.leave="title-leave">
         <ng-content />
       </div>
     } @else {
