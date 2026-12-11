@@ -1,0 +1,108 @@
+@use '@siemens/element-theme/src/styles/all-variables';
+
+$toolbar-docked-size: 2.5rem;
+
+:host {
+  display: inline-flex;
+  align-items: stretch;
+  max-inline-size: 100%;
+  // Items which do not fit are clipped by default.
+  // Consumers can override it, e.g. with the `overflow-auto` class to make the toolbar scrollable.
+  overflow: hidden;
+  border-radius: all-variables.$element-radius-2;
+  background-color: all-variables.$si-sys-color-background-3;
+  box-shadow: all-variables.$si-sys-color-effects-shadow-30;
+  color: all-variables.$si-sys-color-text-primary;
+}
+
+:host(.vertical) {
+  flex-direction: column;
+  max-inline-size: none;
+  max-block-size: 100%;
+}
+
+:host(.docked) {
+  display: flex;
+  min-block-size: $toolbar-docked-size;
+  border-radius: 0;
+  background-color: all-variables.$si-sys-color-background-1;
+  box-shadow: none;
+}
+
+:host(.docked.vertical) {
+  min-block-size: 0;
+  min-inline-size: $toolbar-docked-size;
+}
+
+:host(.disabled) {
+  pointer-events: none;
+  opacity: all-variables.$si-sys-color-effects-disable-opacity;
+}
+
+// Placement within the closest positioned ancestor
+:host(.placement-top),
+:host(.placement-bottom),
+:host(.placement-start),
+:host(.placement-end) {
+  position: absolute;
+}
+
+:host(.placement-top) {
+  inset-block-start: 0;
+}
+
+:host(.placement-bottom) {
+  inset-block-end: 0;
+}
+
+:host(.placement-start) {
+  inset-inline-start: 0;
+}
+
+:host(.placement-end) {
+  inset-inline-end: 0;
+}
+
+:host(:is(.placement-top, .placement-bottom)) {
+  inset-inline: 0;
+  inline-size: fit-content;
+}
+
+:host(.align-center:is(.placement-top, .placement-bottom)) {
+  justify-self: safe center;
+}
+
+:host(.align-start:is(.placement-top, .placement-bottom)) {
+  justify-self: start;
+}
+
+:host(.align-end:is(.placement-top, .placement-bottom)) {
+  justify-self: safe end;
+}
+
+:host(:is(.placement-start, .placement-end)) {
+  inset-block: 0;
+  block-size: fit-content;
+}
+
+:host(.align-center:is(.placement-start, .placement-end)) {
+  align-self: safe center;
+}
+
+:host(.align-start:is(.placement-start, .placement-end)) {
+  align-self: start;
+}
+
+:host(.align-end:is(.placement-start, .placement-end)) {
+  align-self: safe end;
+}
+
+:host(.docked:is(.placement-top, .placement-bottom)) {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+:host(.docked:is(.placement-start, .placement-end)) {
+  block-size: max-content;
+  min-block-size: 100%;
+}
