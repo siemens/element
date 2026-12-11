@@ -75,9 +75,15 @@ jobs:
       - run: pnpm run prepare-brand
       - run: pnpm run build:all:update-translatable-keys # Output is needed in dist for providing default translations
       - run: git diff --exit-code "projects/**/*-translatable-keys.interface.ts"
-      - run: pnpm run build:examples --define="maptilerKey='$MAPTILER_KEY'" --define="maptilerUrl='$MAPTILER_URL'"
-      - run: pnpm run dashboards-demo:build-all --no-progress
-      - run: pnpm run dashboards-demo:build-all:esm
+      - name: Build examples and dashboards demos
+        run: |
+          xargs -d '\n' -P 4 -I {} bash -eo pipefail -c '{}' <<'EOF'
+          pnpm run build:examples --define="maptilerKey='$MAPTILER_KEY'" --define="maptilerUrl='$MAPTILER_URL'"
+          pnpm run dashboards-demo:build:app
+          pnpm run dashboards-demo:build:app:esm
+          pnpm exec ng build dashboards-demo-webcomponents --configuration production --output-hashing none
+          EOF
+      - run: node projects/dashboards-demo/webcomponents/concat.cjs
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
