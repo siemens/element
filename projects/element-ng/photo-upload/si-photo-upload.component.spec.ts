@@ -180,6 +180,38 @@ describe(`SiPhotoUploadComponent`, () => {
     expect(fileReaderSpy).toHaveBeenCalled();
   });
 
+  it('should keep the cropped photo when switching to readonly', async () => {
+    fixture.detectChanges();
+    const input = fixture.debugElement.query(By.css('input[type="file"]'));
+    vi.spyOn(input.nativeElement, 'click').mockImplementation(() => {
+      input.triggerEventHandler('change', {
+        target: {
+          files: [generateImage()]
+        }
+      });
+    });
+    using fileReaderSpy = mockFileReader(redPng);
+
+    fixture.debugElement.query(By.css('button'))!.nativeElement.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await expect.poll(() => document.querySelector('si-modal img')).toBeInTheDocument();
+
+    getButton(document.querySelector('si-modal')!, 'Apply').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fileReaderSpy).toHaveBeenCalled();
+    const croppedPhoto = component.croppedPhoto();
+    expect(croppedPhoto).toBeTruthy();
+
+    componentRef.setInput('readonly', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(component.croppedPhoto()).toBe(croppedPhoto);
+    expect(fixture.debugElement.query(By.css('img'))!.attributes.src).toBe(croppedPhoto);
+  });
+
   it('should apply photo without modal when disabledCropping = true', async () => {
     componentRef.setInput('disabledCropping', true);
     fixture.detectChanges();
