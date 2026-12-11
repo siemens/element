@@ -84,7 +84,8 @@ test('si-status-counter/si-status-counter', ({ si }) => si.static());
 test('si-info-page/si-info-page', ({ si }) => si.static());
 test('si-info-page/si-info-page-stacked-icon', ({ si }) => si.static());
 test('si-info-page/si-info-page-illustration', ({ si }) => si.static());
-test('si-inline-notification/si-inline-notification', ({ si }) => si.static());
+test('si-inline-notification/si-inline-notification', ({ si }) =>
+  si.static({ viewports: ['default', { name: 'narrow', width: 400, height: 600 }] }));
 test('si-landing-page/si-landing-page-custom', ({ si }) =>
   si.static({ viewports: [{ name: 'desktop', width: 1000, height: 794 }] }));
 test('si-landing-page/si-landing-page-change-password', ({ si }) =>

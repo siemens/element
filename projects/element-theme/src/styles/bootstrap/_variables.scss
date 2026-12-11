@@ -585,10 +585,12 @@ $modal-scale-transform: scale(1.02) !default;
 //
 // Define alert colors, border radius, and padding.
 
-$alert-padding-y: 10px !default;
+$alert-padding-y: calc(
+  map.get(spacers.$spacers-block, 2) + map.get(spacers.$spacers-block, 3)
+) !default;
 $alert-padding-x: map.get(spacers.$spacers-inline, 5) !default;
 $alert-margin-bottom: 0 !default;
-$alert-border-radius: 0 !default;
+$alert-border-radius: si-sys-variables.$si-sys-sizing-border-radius-sm !default;
 $alert-link-font-weight: $font-weight-bold !default;
 $alert-border-width: 0 !default;
 $alert-dismissible-padding-r: calc(

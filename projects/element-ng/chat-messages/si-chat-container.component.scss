@@ -111,13 +111,3 @@ $gap-inline: calc(map.get(variables.$spacers-inline, 9) + map.get(variables.$spa
   // stylelint-disable-next-line declaration-no-important
   display: none !important;
 }
-
-// In mobile mode the inline-notification is massive compared to the scrollable area
-:host-context(.si-container-xs, .si-container-sm) ::ng-deep {
-  si-inline-notification {
-    &.alert,
-    .alert-link {
-      font-size: variables.$si-sys-typography-body-font-size;
-    }
-  }
-}

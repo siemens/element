@@ -1,13 +1,13 @@
 - alert:
   - text: Information
-  - strong: Update Available
+  - strong: Update available
   - text: New software version 3.2.1 is now available for download.
-  - link "Read More":
+  - link "Read more":
     - /url: https://www.lipsum.com/
 - alert:
   - text: Success
   - strong: Upload
-  - text: Your document has been uploaded to the cloud. Action
+  - text: Your document has been uploaded to the cloud. View file
 - alert:
   - text: Caution
   - strong: File operation
@@ -15,13 +15,13 @@
 - alert:
   - text: Warning
   - strong: Storage
-  - text: Your storage space is running low. Please consider archiving old files. Action
+  - text: Your storage space is running low. Please consider archiving old files. Manage storage
 - alert:
   - text: Danger
   - strong: Access
-  - text: You do not have permission to access this resource. Action
+  - text: You do not have permission to access this resource. Request access
 - alert:
   - text: Critical
-  - strong: Data Loss
+  - strong: Data loss
   - text: Disk array failure detected. Contact support immediately.
 - alert: Success Message without a heading

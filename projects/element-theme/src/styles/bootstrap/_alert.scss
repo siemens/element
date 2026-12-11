@@ -1,12 +1,19 @@
 @use '../variables/si-sys-variables';
+@use '../variables/typography';
 @use 'variables';
 
 .alert {
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  column-gap: si-sys-variables.$si-sys-sizing-spacing-x-40;
   padding-block: variables.$alert-padding-y;
   padding-inline: variables.$alert-padding-x;
   margin-block-end: variables.$alert-margin-bottom;
+  border-radius: variables.$alert-border-radius;
+
+  @include typography.si-typography('body-paragraph');
 
   &::before {
     content: '';
@@ -19,14 +26,29 @@
   }
 }
 
-.alert,
+// When constrained, the action wraps below the copy and the message below the heading.
+.alert-content {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: si-sys-variables.$si-sys-sizing-spacing-y-40 si-sys-variables.$si-sys-sizing-spacing-x-50;
+  min-inline-size: 0;
+}
+
+.alert-copy {
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  gap: si-sys-variables.$si-sys-sizing-spacing-y-10 si-sys-variables.$si-sys-sizing-spacing-x-40;
+  overflow-wrap: anywhere;
+}
+
+.alert-heading,
 .alert-link {
-  font-size: si-sys-variables.$si-sys-typography-h4-font-size;
-  line-height: si-sys-variables.$si-sys-typography-h4-line-height;
+  font-weight: si-sys-variables.$si-sys-typography-body-paragraph-sbold-font-weight;
 }
 
 .alert-link {
-  font-weight: si-sys-variables.$si-sys-typography-h4-font-weight;
   color: inherit;
 
   &:hover {
