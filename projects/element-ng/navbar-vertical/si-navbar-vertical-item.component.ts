@@ -2,12 +2,13 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { Component, computed, inject, input, OnInit } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, OnInit, viewChild } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { elementDown2 } from '@siemens/element-icons';
 import { MenuItem } from '@siemens/element-ng/common';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiLinkDirective } from '@siemens/element-ng/link';
+import { SiTooltipService } from '@siemens/element-ng/tooltip';
 
 import { SiNavbarVerticalGroupTriggerDirective } from './si-navbar-vertical-group-trigger.directive';
 import {
@@ -28,6 +29,7 @@ type NavbarVerticalItemInteractive =
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'a[si-navbar-vertical-item], button[si-navbar-vertical-item]',
   imports: [SiIconComponent],
+  providers: [SiTooltipService],
   templateUrl: './si-navbar-vertical-item.component.html',
   styleUrl: './si-navbar-vertical-item.component.scss',
   host: {
@@ -59,6 +61,24 @@ export class SiNavbarVerticalItemComponent implements OnInit {
   });
   private readonly routerLinkActive = inject(RouterLinkActive, { optional: true });
   private readonly siLink = inject(SiLinkDirective, { optional: true });
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
+
+  constructor() {
+    inject(SiTooltipService).createTooltip({
+      element: this.element,
+      placement: () => 'end',
+      canShow: () => {
+        const title = this.title().nativeElement;
+        return (
+          (this.navbar.collapsed() && !this.parent?.group?.flyout()) ||
+          title.scrollWidth > title.clientWidth
+        );
+      },
+      tooltip: () => this.title(),
+      tooltipContext: () => undefined
+    });
+  }
 
   /**
    * Hides the badge in collapsed state
