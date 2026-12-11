@@ -12,11 +12,11 @@ import {
   elementValidationWarning
 } from '@siemens/element-icons';
 import { SiBadgeComponent } from '@siemens/element-ng/badge';
-import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
+import { addIcons } from '@siemens/element-ng/icon';
 
 @Component({
   selector: 'app-sample',
-  imports: [SiBadgeComponent, SiIconComponent],
+  imports: [SiBadgeComponent],
   templateUrl: './icon.html',
   host: {
     class: 'p-5 background-1'

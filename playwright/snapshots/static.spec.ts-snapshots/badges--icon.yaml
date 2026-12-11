@@ -1,6 +1,7 @@
 - heading "Default size" [level=3]
 - status: Badge default
-- text: Badge primary Badge secondary
+- status: Badge primary
+- status: Badge secondary
 - status: Badge inverse
 - status: Badge info
 - status: Badge success

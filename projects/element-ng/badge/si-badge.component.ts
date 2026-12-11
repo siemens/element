@@ -6,9 +6,12 @@ import { Component, input } from '@angular/core';
 import { type StatusType } from '@siemens/element-ng/common';
 import { SiIconComponent } from '@siemens/element-ng/icon';
 
+/** Available badge background variants. */
 export type BadgeType =
   | StatusType
   | 'default'
+  | 'primary'
+  | 'secondary'
   | 'inverse'
   | 'info-emphasis'
   | 'success-emphasis'
