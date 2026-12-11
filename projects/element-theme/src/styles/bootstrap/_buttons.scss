@@ -249,6 +249,42 @@ button {
   }
 }
 
+// Disabled colors. They replace the generic disabled opacity, so the opacity is reset.
+.btn-primary,
+.btn-danger,
+.btn-warning,
+.btn-ghost {
+  &:is(:disabled, .disabled),
+  fieldset:disabled & {
+    --btn-bg: #{si-sys-variables.$si-sys-color-background-disabled};
+    --btn-color: #{si-sys-variables.$si-sys-color-text-on-disabled};
+    opacity: 1;
+  }
+}
+
+.btn-secondary,
+.btn-secondary-warning,
+.btn-secondary-danger,
+.btn-secondary-ghost {
+  &:is(:disabled, .disabled),
+  fieldset:disabled & {
+    --btn-color: #{si-sys-variables.$si-sys-color-text-disabled};
+    --btn-border-color: #{si-sys-variables.$si-sys-color-border-disabled};
+    opacity: 1;
+  }
+}
+
+.btn-tertiary,
+.btn-tertiary-warning,
+.btn-tertiary-danger,
+.btn-tertiary-ghost {
+  &:is(:disabled, .disabled),
+  fieldset:disabled & {
+    --btn-color: #{si-sys-variables.$si-sys-color-text-disabled};
+    opacity: 1;
+  }
+}
+
 // This button should look like an input field. See .form-control.
 .btn-input {
   --btn-bg: #{bootstrap-variables.$input-bg};
