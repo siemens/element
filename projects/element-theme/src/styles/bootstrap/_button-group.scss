@@ -113,7 +113,7 @@
   }
 
   .btn-check + .btn:hover,
-  label:has(.btn-check:not(:checked)):hover > * {
+  label:has(.btn-check:not(:checked, :disabled)):hover > * {
     color: si-sys-variables.$si-sys-color-text-accent-hover;
   }
 
@@ -128,6 +128,22 @@
     + .btn:hover,
     &:hover + .btn {
       color: si-sys-variables.$si-sys-color-text-primary;
+    }
+  }
+
+  .btn-check:disabled {
+    + .btn {
+      --btn-border-color: #{si-sys-variables.$si-sys-color-border-disabled};
+      border-color: si-sys-variables.$si-sys-color-border-disabled;
+      color: si-sys-variables.$si-sys-color-text-disabled;
+      cursor: default;
+    }
+
+    &:checked + .btn {
+      --btn-border-color: #{si-sys-variables.$si-sys-color-background-disabled};
+      background: si-sys-variables.$si-sys-color-background-disabled;
+      border-color: si-sys-variables.$si-sys-color-background-disabled;
+      color: si-sys-variables.$si-sys-color-text-on-disabled;
     }
   }
 
