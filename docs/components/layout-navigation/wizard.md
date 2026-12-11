@@ -1,3 +1,7 @@
+---
+description: A wizard is a step-by-step process that collects information in a predefined order.
+---
+
 # Wizard
 
 A wizard is a **step-by-step** process that allows users to input information in

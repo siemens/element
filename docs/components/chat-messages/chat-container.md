@@ -1,3 +1,7 @@
+---
+description: A chat container provides the foundational layout for messages, input and status notifications in chat experiences.
+---
+
 # Chat container
 
 The **chat container** is the foundational layout for building chat experiences.

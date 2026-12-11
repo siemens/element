@@ -1,3 +1,7 @@
+---
+description: A layout pattern that shows a list of items and the details of the selected item.
+---
+
 # List-Details
 
 **List-Details** (formerly Main-detail container) is a layout pattern that shows a list of items and the corresponding

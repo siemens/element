@@ -1,0 +1,6 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-text" x="160" y="66" width="80" height="28" rx="2"/>
+  <polygon class="ill-text" points="192,94 208,94 200,102"/>
+  <rect class="ill-panel-fill" x="172" y="77" width="56" height="6"/>
+  <rect class="ill-hover" x="176" y="108" width="48" height="24" rx="2"/>
+</svg>

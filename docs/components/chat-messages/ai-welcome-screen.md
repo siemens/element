@@ -1,3 +1,7 @@
+---
+description: An AI welcome screen introduces the AI and offers starting prompts before the first message is sent.
+---
+
 # AI welcome screen
 
 The **AI welcome screen** is the first thing users see when they open an AI chat.

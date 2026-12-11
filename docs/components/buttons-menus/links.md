@@ -1,3 +1,7 @@
+---
+description: Links navigate users to other pages or change how content is displayed.
+---
+
 # Links
 
 Links are used primarily as a navigational element. Links may also change what or how data is displayed (i.e., view more, show all).

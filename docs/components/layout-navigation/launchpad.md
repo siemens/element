@@ -1,3 +1,7 @@
+---
+description: The launchpad lets users easily navigate between applications.
+---
+
 # Launchpad
 
 The **launchpad** provides a way for the user to easily navigate between applications.

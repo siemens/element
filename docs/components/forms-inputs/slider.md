@@ -1,3 +1,7 @@
+---
+description: A slider lets users adjust a value by moving a thumb along a horizontal track.
+---
+
 # Slider
 
 A **Slider** provides a visual indication of adjustable content, where the user

@@ -1,3 +1,7 @@
+---
+description: A value dashboard widget highlights key metrics such as numerical values with optional icons or status indicators.
+---
+
 # Value dashboard widget
 
 **Value dashboard widget** displays key information and offers interactive features

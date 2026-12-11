@@ -1,3 +1,7 @@
+---
+description: A line chart shows shifts or changes in data, usually over a period of time.
+---
+
 # Line chart
 
 **Line charts** help to understand shifts or changes in data. They are usually

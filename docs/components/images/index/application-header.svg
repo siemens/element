@@ -1,0 +1,9 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="70" y="45" width="260" height="110" rx="2"/>
+  <path class="ill-hover" d="M70 73V47a2 2 0 0 1 2-2h256a2 2 0 0 1 2 2v26z"/>
+  <rect class="ill-active" x="82" y="53" width="16" height="12" rx="2"/>
+  <rect class="ill-panel-fill" x="106" y="56" width="50" height="6"/>
+  <circle class="ill-active" cx="298" cy="59" r="5"/>
+  <circle class="ill-active" cx="314" cy="59" r="5"/>
+  <rect class="ill-hover" x="82" y="85" width="236" height="58" rx="2"/>
+</svg>

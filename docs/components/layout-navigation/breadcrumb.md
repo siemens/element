@@ -1,3 +1,7 @@
+---
+description: Breadcrumbs show users their current location within the hierarchy of an application.
+---
+
 # Breadcrumb
 
 **Breadcrumbs** help users to see their current location in relation to the rest of the website or application.

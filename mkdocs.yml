@@ -250,6 +250,7 @@ theme:
 extra_css:
   - '_src/dos-and-donts.css'
   - '_src/color-grid.css'
+  - '_src/component-cards.css'
   - '_src/version-selector.css'
 
 extra_javascript:

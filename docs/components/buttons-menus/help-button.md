@@ -1,3 +1,7 @@
+---
+description: A help button offers contextual assistance in a popover without leaving the page.
+---
+
 # Help button
 
 The **help button** provides immediate, contextual assistance via a [popover](../status-notifications/popover.md).

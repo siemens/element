@@ -1,3 +1,7 @@
+---
+description: A threshold compares an input signal to specific values and produces an output.
+---
+
 # Threshold
 
 The **threshold** component compares an input signal to specific threshold

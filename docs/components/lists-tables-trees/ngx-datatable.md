@@ -1,3 +1,7 @@
+---
+description: ngx-datatable is the default data table for large, interactive datasets with sorting, paging and virtualization.
+---
+
 # ngx-datatable
 
 **ngx-datatable** is the default solution for large and interactive tables.

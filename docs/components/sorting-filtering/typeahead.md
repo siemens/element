@@ -1,3 +1,7 @@
+---
+description: Typeahead provides real-time, context-aware text completion while users type.
+---
+
 # Typeahead
 
 **Typeahead** provides real-time, context-aware text completion.

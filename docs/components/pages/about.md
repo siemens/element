@@ -1,3 +1,7 @@
+---
+description: The about page provides legal, license and version information about the product.
+---
+
 # About
 
 [//]: # (This (including the ":") is needed for search because "about" is a stopword.)

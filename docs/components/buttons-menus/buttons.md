@@ -1,3 +1,7 @@
+---
+description: Buttons initiate actions and communicate their purpose through labels.
+---
+
 # Buttons
 
 **Buttons** initiate actions and communicate their purpose through labels.

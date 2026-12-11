@@ -1,3 +1,7 @@
+---
+description: A timeline dashboard widget displays a chronological view of events, tasks or milestones.
+---
+
 # Timeline dashboard widget
 
 The **timeline dashboard widget** offers users a chronological view of events, tasks, or milestones, enabling them to quickly scan items by date.

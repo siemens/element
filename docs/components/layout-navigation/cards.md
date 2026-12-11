@@ -1,3 +1,7 @@
+---
+description: A card is a content container that displays important and useful information, such as trend charts or key data.
+---
+
 # Cards
 
 A card is a content container to display important and useful information, e.g. trend charts, key data etc.

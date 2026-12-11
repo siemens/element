@@ -1,0 +1,5 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <circle class="ill-line-hover" stroke-width="12" cx="200" cy="100" r="34"/>
+  <circle class="ill-line-accent" stroke-width="12" stroke-dasharray="138.8 213.6" transform="rotate(-90 200 100)" cx="200" cy="100" r="34"/>
+  <rect class="ill-hover" x="188" y="97" width="24" height="6"/>
+</svg>

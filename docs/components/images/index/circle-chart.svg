@@ -1,0 +1,5 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <path class="ill-accent" d="M200.0 56.0A44 44 0 0 1 222.0 138.1L213.0 122.5A26 26 0 0 0 200.0 74.0Z"/>
+  <path class="ill-text" d="M222.0 138.1A44 44 0 0 1 158.7 115.0L175.6 108.9A26 26 0 0 0 213.0 122.5Z"/>
+  <path class="ill-hover" d="M158.7 115.0A44 44 0 0 1 200.0 56.0L200.0 74.0A26 26 0 0 0 175.6 108.9Z"/>
+</svg>

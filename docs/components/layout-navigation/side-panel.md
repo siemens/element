@@ -1,3 +1,7 @@
+---
+description: A side panel is a layout container that pushes in from the side of an application.
+---
+
 # Side panel
 
 The **side panel** is a layout container that pushes-in from the

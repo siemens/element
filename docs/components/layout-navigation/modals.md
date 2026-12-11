@@ -1,3 +1,7 @@
+---
+description: Modals are dialog prompts that block the parent window and require a user interaction.
+---
+
 # Modals
 
 Modals are flexible dialog prompts which offer minimal required functionality

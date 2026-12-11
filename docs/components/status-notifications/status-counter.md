@@ -1,3 +1,7 @@
+---
+description: A status counter is a customizable icon with a counter.
+---
+
 # Status counter
 
 The **status counter** component (formerly **icon status**) represents a customizable icon with a counter.

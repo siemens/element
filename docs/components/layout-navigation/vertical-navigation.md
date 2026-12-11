@@ -1,3 +1,7 @@
+---
+description: Vertical navigation displays hierarchical global navigation options along the side of the screen.
+---
+
 # Vertical navigation
 
 <!-- markdownlint-disable MD033 -->
