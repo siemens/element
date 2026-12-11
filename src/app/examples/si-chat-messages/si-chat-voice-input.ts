@@ -26,6 +26,7 @@ export class SampleComponent {
   private readonly logEvent = inject(LOG_EVENT);
   readonly value = signal('');
   readonly language = signal('');
+  readonly mode = signal<'toggle' | 'push-to-talk'>('toggle');
   readonly useMicrophoneLevel = signal(true);
   readonly error = signal<string | undefined>(undefined);
 
@@ -43,6 +44,13 @@ export class SampleComponent {
         : `Voice input failed: ${error}`;
     this.error.set(message);
     this.logEvent(`Voice input failed: ${error}`);
+  }
+
+  setMode(event: Event): void {
+    const mode = (event.target as HTMLSelectElement).value;
+    if (mode === 'toggle' || mode === 'push-to-talk') {
+      this.mode.set(mode);
+    }
   }
 
   sendMessage(event: { content: string; attachments: ChatInputAttachment[] }): void {

@@ -99,6 +99,31 @@ describe('SiVoiceInputComponent', () => {
     expect(value()).toBe('Draft');
   });
 
+  it('uses hold/release labels and forwards push-to-talk mode', async () => {
+    const mode = signal<'toggle' | 'push-to-talk'>('push-to-talk');
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [inputBinding('mode', mode)]
+    });
+    await fixture.whenStable();
+
+    const host = page.elementLocator(fixture.nativeElement);
+    const holdButton = host.getByRole('button', { name: 'Hold to dictate', exact: true });
+    await expect.element(holdButton).toBeInTheDocument();
+
+    const buttonEl: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    buttonEl.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1 }));
+    await fixture.whenStable();
+
+    await expect
+      .element(host.getByRole('button', { name: 'Release to stop', exact: true }))
+      .not.toHaveAttribute('aria-pressed');
+
+    buttonEl.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 1 }));
+    recognition.onend?.();
+    await fixture.whenStable();
+    expect(recognition.stop).toHaveBeenCalledOnce();
+  });
+
   it('disables the button when unsupported', async () => {
     TestBed.overrideProvider(SI_VOICE_INPUT_RECOGNITION, { useFactory: () => undefined });
     const fixture = TestBed.createComponent(SiVoiceInputComponent);
