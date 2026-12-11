@@ -47,9 +47,11 @@ jobs:
           role-to-assume: arn:aws:iam::974483672234:role/simpl-element-preview
           role-session-name: element-preview
           aws-region: eu-west-1
-      - run: |
+      # CRT sizes its connection pool from target_bandwidth (~0.4 Gbps per
+      # connection); 25Gb/s opens ~68 connections instead of the default 10.
+      - name: Upload preview to S3
+        run: |
           aws configure set default.s3.preferred_transfer_client crt
-          aws configure set default.s3.max_concurrent_requests 100
           aws configure set default.s3.target_bandwidth 25Gb/s
           aws s3 cp --quiet --no-progress --recursive ./preview s3://${{ env.BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}
       - name: Build PR description block

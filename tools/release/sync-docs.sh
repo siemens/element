@@ -24,6 +24,12 @@ for pattern in "${HASHED_PATTERNS[@]}"; do
   MUTABLE_FILTERS+=(--exclude "$pattern")
 done
 
+# Use the CRT transfer client with a higher target bandwidth to open ~68
+# concurrent connections (CRT sizes connections at ~0.4 Gbps each, defaulting
+# to 10 connections on untuned runners).
+aws configure set default.s3.preferred_transfer_client crt
+aws configure set default.s3.target_bandwidth 25Gb/s
+
 # Upload content-hashed assets first and cache them for a year as immutable.
 # Retain older hashes so existing pages can still load their referenced assets.
 # Sync leaves unchanged objects untouched in both passes.
