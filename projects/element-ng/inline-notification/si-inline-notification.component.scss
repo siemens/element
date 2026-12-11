@@ -1,12 +1,9 @@
 @use '@siemens/element-theme/src/styles/variables/si-sys-variables';
 
 :host {
-  display: block;
-  overflow: hidden;
-  flex-shrink: 0;
   border-radius: si-sys-variables.$si-sys-sizing-border-radius-xs;
 }
 
-.alert :is(div, a) {
+:is(div, a) {
   padding-block-start: 1px; // vertically align title/message with icon
 }
