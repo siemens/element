@@ -184,6 +184,7 @@
           "options": {
             "tsConfig": "projects/element-ng/tsconfig.spec.json",
             "buildTarget": "element-ng:test-target",
+            "setupFiles": ["projects/element-ng/test-main.ts"],
             "browsers": ["chromium"],
             "browserViewport": "1024x768",
             "exclude": ["schematics/**"],

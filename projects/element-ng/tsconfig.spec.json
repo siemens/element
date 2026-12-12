@@ -12,5 +12,5 @@
     ]
   },
   "exclude": ["**/schematics/**"],
-  "include": ["**/*.spec.ts", "**/*.d.ts", "**/testing/**/*.ts", "./vitest*.ts"]
+  "include": ["**/*.spec.ts", "**/*.d.ts", "**/testing/**/*.ts", "./vitest*.ts", "./test-main.ts"]
 }
