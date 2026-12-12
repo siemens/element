@@ -11,7 +11,8 @@ import {
   Injector,
   runInInjectionContext,
   signal,
-  viewChild
+  viewChild,
+  ViewEncapsulation
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { defaultConnectedOverlayScrollStrategy } from '@siemens/element-ng/common';
@@ -467,6 +468,493 @@ describe('SiTooltipDirective', () => {
       await vi.advanceTimersByTimeAsync(0);
       await fixture.whenStable();
 
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('stale-hover prevention', () => {
+    @Component({
+      imports: [SiTooltipModule],
+      template: `
+        <button
+          #first
+          type="button"
+          [siTooltip]="firstTooltip()"
+          [isDisabled]="isDisabled()"
+          [disabled]="buttonDisabled()"
+          [style.margin-top.px]="offsetTop()"
+        >
+          First
+        </button>
+        <button #second type="button" siTooltip="second tooltip">Second</button>
+        <div class="outside">Outside</div>
+      `
+    })
+    class StaleHoverHostComponent {
+      readonly firstTooltip = signal('first tooltip');
+      readonly isDisabled = signal(false);
+      readonly buttonDisabled = signal(false);
+      readonly offsetTop = signal(0);
+    }
+
+    let fixture: ComponentFixture<StaleHoverHostComponent>;
+    let component: StaleHoverHostComponent;
+    let firstButton: HTMLButtonElement;
+    let secondButton: HTMLButtonElement;
+    let outside: HTMLDivElement;
+
+    beforeEach(async () => {
+      fixture = TestBed.createComponent(StaleHoverHostComponent);
+      component = fixture.componentInstance;
+      await fixture.whenStable();
+      const buttons = fixture.nativeElement.querySelectorAll('button');
+      firstButton = buttons[0] as HTMLButtonElement;
+      secondButton = buttons[1] as HTMLButtonElement;
+      outside = fixture.nativeElement.querySelector('.outside') as HTMLDivElement;
+      // Prevent the real browser cursor from interfering with synthetic hover tests.
+      firstButton.style.pointerEvents = 'none';
+      secondButton.style.pointerEvents = 'none';
+    });
+
+    it('should cancel pending hover timer on Escape', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer on touchstart', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      firstButton.dispatchEvent(new Event('touchstart'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer on window blur', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      window.dispatchEvent(new Event('blur'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer when document becomes hidden', async () => {
+      using hiddenSpy = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(200);
+      await fixture.whenStable();
+
+      // visibilitychange while still visible must not cancel the timer
+      document.dispatchEvent(new Event('visibilitychange'));
+      await vi.advanceTimersByTimeAsync(100);
+
+      hiddenSpy.mockReturnValue(true);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer when canShow turns false and stays cancelled if re-enabled', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(200);
+      await fixture.whenStable();
+
+      component.isDisabled.set(true);
+      await fixture.whenStable();
+
+      component.isDisabled.set(false);
+      await fixture.whenStable();
+
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer on pointermove outside the trigger', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(200);
+      await fixture.whenStable();
+
+      // Pointer moving inside the trigger must keep the pending timer alive
+      firstButton.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+      await vi.advanceTimersByTimeAsync(100);
+
+      // Pointer moving outside the trigger cancels the pending timer
+      outside.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer on pointerdown', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      firstButton.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should cancel pending hover timer and remove listeners when destroyed while waiting', async () => {
+      using windowAdd = vi.spyOn(window, 'addEventListener');
+      using windowRemove = vi.spyOn(window, 'removeEventListener');
+      using docAdd = vi.spyOn(document, 'addEventListener');
+      using docRemove = vi.spyOn(document, 'removeEventListener');
+
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      const blurListener = windowAdd.mock.calls.find(([type]) => type === 'blur')?.[1];
+      const pointerMoveListener = docAdd.mock.calls.find(([type]) => type === 'pointermove')?.[1];
+      expect(blurListener).toBeDefined();
+      expect(pointerMoveListener).toBeDefined();
+
+      fixture.destroy();
+      await vi.advanceTimersByTimeAsync(500);
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+      expect(windowRemove).toHaveBeenCalledWith('blur', blurListener, undefined);
+      expect(docRemove).toHaveBeenCalledWith('pointermove', pointerMoveListener, {
+        capture: true,
+        passive: true
+      });
+    });
+
+    it('should not show hover tooltip if host no longer matches :hover when timer fires', async () => {
+      let hovered = true;
+      vi.spyOn(firstButton, 'matches').mockImplementation(
+        selector => selector === ':hover' && hovered
+      );
+
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      hovered = false;
+      await vi.advanceTimersByTimeAsync(300);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should not show hover tooltip if host becomes disabled before timer fires', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      component.buttonDisabled.set(true);
+      await fixture.whenStable();
+
+      await vi.advanceTimersByTimeAsync(300);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should not show hover tooltip if host is disconnected before timer fires', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      await fixture.whenStable();
+
+      firstButton.remove();
+      await vi.advanceTimersByTimeAsync(300);
+      await fixture.whenStable();
+
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should dismiss open hover and focus tooltips on window blur', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      window.dispatchEvent(new Event('blur'));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+
+      // Re-hovering after returning to the window should work cleanly
+      vi.spyOn(firstButton, 'matches').mockImplementation(
+        selector => selector === ':focus-visible'
+      );
+      firstButton.dispatchEvent(new FocusEvent('focus'));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      window.dispatchEvent(new Event('blur'));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should dismiss open tooltip on visibilitychange when hidden and ignore when visible', async () => {
+      using hiddenSpy = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false);
+
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      document.dispatchEvent(new Event('visibilitychange'));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      hiddenSpy.mockReturnValue(true);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should attach global blur/visibility/pointer listeners only while active and remove them when idle', async () => {
+      using windowAdd = vi.spyOn(window, 'addEventListener');
+      using windowRemove = vi.spyOn(window, 'removeEventListener');
+      using docAdd = vi.spyOn(document, 'addEventListener');
+      using docRemove = vi.spyOn(document, 'removeEventListener');
+
+      expect(windowAdd.mock.calls.filter(([type]) => type === 'blur')).toHaveLength(0);
+      expect(
+        docAdd.mock.calls.filter(
+          ([type]) =>
+            type === 'visibilitychange' || type === 'pointermove' || type === 'pointerdown'
+        )
+      ).toHaveLength(0);
+
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+
+      const blurListener = windowAdd.mock.calls.find(([type]) => type === 'blur')?.[1];
+      const visibilityListener = docAdd.mock.calls.find(
+        ([type]) => type === 'visibilitychange'
+      )?.[1];
+      const pointerMoveListener = docAdd.mock.calls.find(([type]) => type === 'pointermove')?.[1];
+      const pointerDownListener = docAdd.mock.calls.find(([type]) => type === 'pointerdown')?.[1];
+
+      expect(blurListener).toBeDefined();
+      expect(visibilityListener).toBeDefined();
+      expect(pointerMoveListener).toBeDefined();
+      expect(pointerDownListener).toBeDefined();
+
+      firstButton.dispatchEvent(new MouseEvent('mouseleave'));
+      await fixture.whenStable();
+
+      expect(windowRemove).toHaveBeenCalledWith('blur', blurListener, undefined);
+      expect(docRemove).toHaveBeenCalledWith('visibilitychange', visibilityListener, undefined);
+      expect(docRemove).toHaveBeenCalledWith('pointermove', pointerMoveListener, {
+        capture: true,
+        passive: true
+      });
+      expect(docRemove).toHaveBeenCalledWith('pointerdown', pointerDownListener, {
+        capture: true,
+        passive: true
+      });
+    });
+
+    it('should dismiss open hover tooltip on pointermove outside trigger without mouseleave', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      // Pointer moving inside trigger keeps tooltip open
+      firstButton.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      // Pointer moving outside trigger dismisses stale hover tooltip
+      outside.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should keep a keyboard-focused tooltip open when pointer moves outside', async () => {
+      vi.spyOn(firstButton, 'matches').mockImplementation(
+        selector => selector === ':focus-visible'
+      );
+
+      firstButton.dispatchEvent(new FocusEvent('focus'));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      outside.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+    });
+
+    it('should dismiss open hover tooltip on pointerdown outside trigger', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      outside.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should dismiss open hover tooltip if clicking trigger moves it away from click point', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      const rect = firstButton.getBoundingClientRect();
+      const clickX = rect.left + rect.width / 2;
+      const clickY = rect.top + rect.height / 2;
+
+      // Clicking while trigger stays in place keeps tooltip open (e.g. text update)
+      firstButton.dispatchEvent(
+        new MouseEvent('click', { detail: 1, clientX: clickX, clientY: clickY })
+      );
+      component.firstTooltip.set('updated tooltip');
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'updated tooltip' }))
+        .toBeInTheDocument();
+
+      // Keyboard-triggered click (detail === 0, coordinates (0, 0)) must not dismiss hover tooltip
+      firstButton.dispatchEvent(new MouseEvent('click', { detail: 0, clientX: 0, clientY: 0 }));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'updated tooltip' }))
+        .toBeInTheDocument();
+
+      // Clicking when trigger moves out from under the click point dismisses tooltip
+      firstButton.dispatchEvent(
+        new MouseEvent('click', { detail: 1, clientX: clickX, clientY: clickY })
+      );
+      component.offsetTop.set(200);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should keep at most one hover tooltip open at a time without breaking keyboard focus', async () => {
+      firstButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      // Entering a second trigger without mouseleave on the first immediately closes the first
+      secondButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .not.toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'second tooltip' }))
+        .toBeInTheDocument();
+
+      // Keyboard-focused first trigger stays open even when hovering a second trigger
+      secondButton.dispatchEvent(new MouseEvent('mouseleave'));
+      await fixture.whenStable();
+
+      vi.spyOn(firstButton, 'matches').mockImplementation(
+        selector => selector === ':focus-visible'
+      );
+      firstButton.dispatchEvent(new FocusEvent('focus'));
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+
+      secondButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'first tooltip' }))
+        .toBeInTheDocument();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'second tooltip' }))
+        .toBeInTheDocument();
+    });
+
+    it('should handle pointermove inside and outside a trigger in open Shadow DOM', async () => {
+      @Component({
+        imports: [SiTooltipModule],
+        template: `
+          <button type="button" siTooltip="shadow tooltip">Shadow</button>
+          <div class="shadow-outside">Outside</div>
+        `,
+        encapsulation: ViewEncapsulation.ShadowDom
+      })
+      class ShadowDomHostComponent {}
+
+      const shadowFixture = TestBed.createComponent(ShadowDomHostComponent);
+      await shadowFixture.whenStable();
+
+      const shadowRoot = shadowFixture.nativeElement.shadowRoot!;
+      const shadowButton = shadowRoot.querySelector('button') as HTMLButtonElement;
+      const shadowOutside = shadowRoot.querySelector('.shadow-outside') as HTMLDivElement;
+      shadowButton.style.pointerEvents = 'none';
+
+      shadowButton.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await shadowFixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'shadow tooltip' }))
+        .toBeInTheDocument();
+
+      // Pointer moving inside Shadow DOM trigger keeps tooltip open
+      shadowButton.dispatchEvent(
+        new PointerEvent('pointermove', { bubbles: true, composed: true })
+      );
+      await shadowFixture.whenStable();
+      await expect
+        .element(page.getByRole('tooltip', { name: 'shadow tooltip' }))
+        .toBeInTheDocument();
+
+      // Pointer moving to a sibling inside the same open Shadow DOM dismisses tooltip
+      shadowOutside.dispatchEvent(
+        new PointerEvent('pointermove', { bubbles: true, composed: true })
+      );
+      await shadowFixture.whenStable();
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
   });
