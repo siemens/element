@@ -30,7 +30,10 @@ describe('SiFormValidationTooltipDirective', () => {
     vi.setTimerTickMode('nextTimerAsync');
     fixture = TestBed.createComponent(TestHostComponent);
     inputElement = fixture.nativeElement.querySelector('input')!;
-    vi.spyOn(inputElement, 'matches').mockReturnValue(true);
+    const matches = inputElement.matches.bind(inputElement);
+    vi.spyOn(inputElement, 'matches').mockImplementation(
+      selector => selector === ':hover' || selector === ':focus-visible' || matches(selector)
+    );
     harness = await TestbedHarnessEnvironment.loader(fixture).getHarness(
       SiFormValidationTooltipHarness
     );
