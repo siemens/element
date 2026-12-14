@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use '@siemens/element-theme/src/styles/variables';
 @use '@siemens/element-theme/src/styles/all-variables';
+@use '@siemens/element-theme/src/styles/variables/si-sys-variables';
 
 :host {
   display: inline-block;
@@ -25,4 +26,10 @@
   &.disabled {
     color: all-variables.$si-sys-color-text-disabled;
   }
+}
+
+// When used inline as a button, only the text is disabled. The background stays as it is.
+:host(.btn.disabled) {
+  --btn-bg: #{si-sys-variables.$si-sys-color-background-1};
+  --btn-color: #{si-sys-variables.$si-sys-color-text-secondary};
 }

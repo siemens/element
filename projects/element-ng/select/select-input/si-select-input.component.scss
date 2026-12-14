@@ -11,6 +11,12 @@
   );
 }
 
+:host-context(.btn.disabled) {
+  :host {
+    color: all-variables.$si-sys-color-text-secondary;
+  }
+}
+
 :host-context(.form-control) {
   :host {
     padding-block: calc(map.get(all-variables.$spacers-block, 2) - 1px);
