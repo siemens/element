@@ -8,5 +8,5 @@
   <circle class="ill-hover" cx="260" cy="70" r="10"/>
   <rect class="ill-panel" x="110" y="100" width="180" height="50" rx="2"/>
   <rect class="ill-hover" x="124" y="112" width="100" height="6"/>
-  <rect class="ill-hover" x="124" y="126" width="140" height="5"/>
+  <rect class="ill-hover" x="124" y="125.5" width="140" height="6"/>
 </svg>

@@ -1,5 +1,6 @@
 ---
 description: Dashboards provide a summarized visual overview of key metrics, trends and other insights.
+image: dashboard.svg
 ---
 
 # Dashboards overview

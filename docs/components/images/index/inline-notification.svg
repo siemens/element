@@ -3,5 +3,5 @@
   <rect class="ill-accent" x="90" y="80" width="4" height="40"/>
   <circle class="ill-accent" cx="112" cy="100" r="6"/>
   <rect class="ill-hover" x="128" y="92" width="110" height="6"/>
-  <rect class="ill-hover" x="128" y="104" width="80" height="5"/>
+  <rect class="ill-hover" x="128" y="103.5" width="80" height="6"/>
 </svg>

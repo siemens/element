@@ -7,7 +7,7 @@
   <rect class="ill-hover" x="203" y="99" width="8" height="18"/>
   <rect class="ill-accent" x="217" y="87" width="8" height="30"/>
   <rect class="ill-panel" x="245" y="75" width="70" height="50" rx="2"/>
-  <rect class="ill-hover" x="255" y="86" width="24" height="4"/>
+  <rect class="ill-hover" x="255" y="85" width="24" height="6"/>
   <rect class="ill-hover" x="255" y="102" width="50" height="6"/>
   <rect class="ill-accent" x="255" y="102" width="30" height="6"/>
 </svg>

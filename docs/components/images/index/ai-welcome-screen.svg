@@ -1,0 +1,10 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <path class="ill-accent" d="M141 45l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/>
+  <rect class="ill-text" x="162" y="52" width="94" height="6"/>
+  <rect class="ill-panel" x="117" y="83" width="166" height="21" rx="2"/>
+  <rect class="ill-hover" x="129" y="90.5" width="100" height="6"/>
+  <rect class="ill-panel" x="117" y="111" width="166" height="21" rx="2"/>
+  <rect class="ill-hover" x="129" y="118.5" width="116" height="6"/>
+  <rect class="ill-panel" x="117" y="139" width="166" height="21" rx="2"/>
+  <rect class="ill-hover" x="129" y="146.5" width="89" height="6"/>
+</svg>
