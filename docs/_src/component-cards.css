@@ -155,6 +155,7 @@
   display: inline;
   padding: 0;
   color: var(--si-sys-color-text-accent);
+  font-size: inherit;
   font-weight: normal;
   text-decoration: underline;
 }
