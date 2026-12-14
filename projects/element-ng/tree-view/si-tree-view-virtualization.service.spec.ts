@@ -114,4 +114,12 @@ describe('ListVirtualizationService', () => {
     listItemHeightService.itemHeight = 0;
     listVirtualizationService.handleScroll(2, treeRoot);
   });
+
+  it('should keep the virtualized items when scrolled before the items are measured', () => {
+    listVirtualizationService.resetVirtualizedItemList(treeRoot);
+
+    listVirtualizationService.handleScroll(100, treeRoot);
+
+    expect(listVirtualizationService.itemsVirtualized).toEqual(treeRoot);
+  });
 });
