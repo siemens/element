@@ -1,16 +1,16 @@
 @if (rootAncestor(); as root) {
-  <nav class="si-tree-view-sticky-header" [attr.aria-label]="ariaLabel() | translate">
+  <nav #header class="si-tree-view-sticky-header" [attr.aria-label]="ariaLabel() | translate">
     <ol
       class="si-tree-view-sticky-list"
       [class.has-breadcrumb]="!!directParent()"
       [class.has-root-icon]="showRootIcon()"
     >
-      <li class="si-tree-view-sticky-root-item">
+      <li #rootRow class="si-tree-view-sticky-root-item">
         <button
           type="button"
           class="si-tree-view-sticky-root-btn focus-inside"
           [attr.aria-current]="!directParent() ? 'true' : null"
-          (click)="onSelect(root)"
+          (click)="navigateTo(root)"
         >
           @if (showRootIcon()) {
             <si-icon class="si-tree-view-sticky-root-icon" [icon]="root.icon!" />
@@ -26,7 +26,7 @@
           <button
             type="button"
             class="si-tree-view-sticky-breadcrumb-btn focus-inside"
-            (click)="onSelect(first)"
+            (click)="navigateTo(first)"
           >
             <span class="si-tree-view-sticky-label" siTooltipOverflow>{{
               first.label | translate
@@ -65,7 +65,7 @@
             type="button"
             class="si-tree-view-sticky-breadcrumb-btn si-tree-view-sticky-current-btn focus-inside"
             aria-current="true"
-            (click)="onSelect(parent)"
+            (click)="navigateTo(parent)"
           >
             <span class="si-tree-view-sticky-label" siTooltipOverflow>{{
               parent.label | translate
@@ -83,7 +83,7 @@
           type="button"
           si-menu-item
           [icon]="enableIcon() && item.icon ? item.icon : undefined"
-          (triggered)="onSelect(item)"
+          (triggered)="navigateTo(item)"
         >
           {{ item.label | translate }}
         </button>

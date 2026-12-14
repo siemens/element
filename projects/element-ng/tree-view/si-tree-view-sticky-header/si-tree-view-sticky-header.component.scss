@@ -2,20 +2,32 @@
 
 @use '@siemens/element-theme/src/styles/variables';
 
+$root-row-height: variables.$si-sys-sizing-size-80;
+$breadcrumb-row-height: variables.$si-sys-sizing-size-70;
+
 :host {
-  --__root-row-height: #{variables.$si-sys-sizing-size-80};
-  --__breadcrumb-row-height: #{variables.$si-sys-sizing-size-70};
   --__inline-padding: #{map.get(variables.$spacers-inline, 6)};
   --__icon-gap: #{map.get(variables.$spacers-inline, 4)};
 
+  // Zero-height anchor above the scroll container. The header overlays the first rows instead of
+  // taking up space, so the rows do not move when the header appears, grows or shrinks.
   display: block;
-  min-inline-size: 0;
+  position: relative;
+  z-index: 1;
+}
+
+// Rows that get focused or scrolled into view have to end up below the header. The space of the
+// highest header is reserved, as the header can grow once such a row is the first visible one.
+:host + ::ng-deep .si-tree-view {
+  scroll-padding-block-start: calc(#{$root-row-height} + #{$breadcrumb-row-height});
 }
 
 .si-tree-view-sticky-header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
   background-color: var(--si-tree-view-background);
   box-shadow: variables.$si-sys-color-effects-shadow-30;
-  min-inline-size: 0;
 }
 
 .si-tree-view-sticky-list {
@@ -23,7 +35,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  block-size: var(--__root-row-height);
+  block-size: $root-row-height;
   min-inline-size: 0;
   overflow: hidden;
 
@@ -31,8 +43,8 @@
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    block-size: calc(var(--__root-row-height) + var(--__breadcrumb-row-height));
-    padding-block-start: var(--__root-row-height);
+    block-size: calc(#{$root-row-height} + #{$breadcrumb-row-height});
+    padding-block-start: $root-row-height;
     padding-inline: var(--__inline-padding);
 
     &.has-root-icon {
@@ -47,7 +59,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: var(--__root-row-height);
+  block-size: $root-row-height;
   display: flex;
   align-items: center;
   min-inline-size: 0;
@@ -89,7 +101,7 @@
 .si-tree-view-sticky-breadcrumb-item {
   display: flex;
   align-items: center;
-  block-size: var(--__breadcrumb-row-height);
+  block-size: $breadcrumb-row-height;
   min-inline-size: 0;
 }
 

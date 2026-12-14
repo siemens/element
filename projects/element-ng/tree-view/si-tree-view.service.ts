@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { ElementRef, Injectable, signal } from '@angular/core';
+import { ElementRef, Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 
 import {
@@ -54,10 +54,6 @@ export class SiTreeViewService {
   groupedList = false;
   /** @internal */
   triggerMarkForCheck: Subject<void> = new Subject<void>();
-  /** @internal */
-  readonly flashedItem = signal<TreeItem | undefined>(undefined);
-  /** @internal */
-  readonly stickyHeaderHeight = signal(0);
   /** @internal */
   scroll$!: Observable<Event>;
   /** Indicate whether item is a group item. */

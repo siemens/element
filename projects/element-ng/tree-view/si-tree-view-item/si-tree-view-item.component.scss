@@ -33,6 +33,25 @@
   }
 }
 
+// Briefly highlights a row the user navigated to from the sticky ancestors header.
+// Without a `to` keyframe the highlight fades to the current background of the row.
+:host(.si-tree-view-item-flash) {
+  .si-tree-view-li-item,
+  .si-tree-view-item-end-icons {
+    animation: si-tree-view-item-flash 1.5s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-timing-function: step-end;
+    }
+  }
+}
+
+@keyframes si-tree-view-item-flash {
+  from {
+    background-color: var(--si-tree-view-item-flash-color);
+  }
+}
+
 :host-context(.cdk-drop-list-dragging),
 :host .cdk-drop-list-dragging {
   *:hover,
@@ -55,30 +74,10 @@
   }
 
   &.si-tree-view-item-selected {
-    --si-tree-view-item-flash-end-color: var(--si-tree-view-item-select-color);
-
     background-color: var(--si-tree-view-item-select-color);
 
     .si-tree-view-item-end-icons {
       background-color: var(--si-tree-view-item-select-color);
-    }
-  }
-
-  &.si-tree-view-item-flash {
-    animation: si-tree-view-item-flash 1.5s ease-out;
-
-    .si-tree-view-item-end-icons {
-      animation: si-tree-view-item-flash 1.5s ease-out;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-      background-color: var(--si-tree-view-item-flash-color);
-
-      .si-tree-view-item-end-icons {
-        animation: none;
-        background-color: var(--si-tree-view-item-flash-color);
-      }
     }
   }
 
@@ -257,14 +256,4 @@
 
 si-loading-spinner {
   --loading-spinner-size: var(--si-tree-view-icon-size);
-}
-
-@keyframes si-tree-view-item-flash {
-  from {
-    background-color: var(--si-tree-view-item-flash-color);
-  }
-
-  to {
-    background-color: var(--si-tree-view-item-flash-end-color, transparent);
-  }
 }

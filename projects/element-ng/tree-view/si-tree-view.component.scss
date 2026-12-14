@@ -7,25 +7,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-inline-size: 0;
   background-color: var(--si-tree-view-background);
-}
-
-.si-tree-view-viewport {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1 0 0;
-  min-block-size: 0;
-  min-inline-size: 0;
-}
-
-.si-tree-view-sticky-header-overlay {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
-  z-index: 2;
 }
 
 .si-tree-view-header {
@@ -51,7 +33,6 @@
   overflow: auto;
   flex: 1 0 0; // note: this is important for scrolling
   min-block-size: 0;
-  min-inline-size: 0;
 
   &.si-tree-horizontal-scroll {
     display: flex;
@@ -65,7 +46,6 @@
   padding: 0;
   margin: 0;
   flex: 1 1 auto;
-  min-inline-size: 0;
 }
 
 ::ng-deep {

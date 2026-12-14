@@ -475,9 +475,6 @@ export class SiTreeViewVirtualizationService {
     const totalDeltaScrollVirt: number = scrollTop - this.heightBefore;
     let updateVirtList = false;
     const pageHeight: number = this.pageSize * (this.siTreeViewItemHeightService.itemHeight ?? 0);
-    if (pageHeight <= 0) {
-      return;
-    }
     const pageBaseOld: number = this.pageBase;
 
     const pageChangeDownTrigger = 3;

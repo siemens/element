@@ -436,10 +436,9 @@ export class SiTreeViewComponent
 
   protected readonly svgIcons = addIcons({ elementExpandAll, elementCollapseAll });
 
-  protected readonly isStickyHeaderActive = computed(
+  protected readonly showStickyAncestors = computed(
     () => this.stickyAncestors() && !this.flatTree() && !this.groupedList()
   );
-  protected readonly stickyHeaderHeight = this.siTreeViewService.stickyHeaderHeight;
 
   private updateTreeItemDefaults(item: TreeItem): void {
     item.showCheckbox ??= this.enableCheckbox();
@@ -513,6 +512,16 @@ export class SiTreeViewComponent
   get activeIndex(): number | null {
     // This method is called before afterViewInit. Everywhere else keymanager can be expected to exist.
     return this.keyManager?.activeItemIndex;
+  }
+
+  /**
+   * @internal
+   * Makes the rendered item at the given index the active one of the keyboard navigation
+   * without moving the focus.
+   */
+  setActiveIndex(index: number): void {
+    this.keyManager.updateActiveItem(index);
+    this.cdRef.markForCheck();
   }
 
   /** Can be used for [cdkDropListData] when using cdk drag and drop. */
@@ -640,10 +649,6 @@ export class SiTreeViewComponent
   }
 
   ngAfterViewChecked(): void {
-    this.updateItemHeights();
-  }
-
-  private updateItemHeights(): void {
     if (
       this.updateTreeItemHeightRequired &&
       this.siTreeViewConverterService.flattenedTrees.length > 0
@@ -1137,8 +1142,8 @@ export class SiTreeViewComponent
     return undefined;
   }
 
-  protected readonly treeViewInnerElement =
-    viewChild.required<ElementRef<HTMLDivElement>>('treeViewInner');
+  /** @internal */
+  readonly treeViewInnerElement = viewChild.required<ElementRef<HTMLDivElement>>('treeViewInner');
 
   private onItemFolderClicked(eventArgs: FolderStateEventArgs): void {
     this.treeItemFolderClicked.emit(eventArgs);
@@ -1207,9 +1212,6 @@ export class SiTreeViewComponent
 
   private onScroll(event: Event): void {
     if (this.isVirtualized()) {
-      if (this.updateTreeItemHeightRequired) {
-        this.updateItemHeights();
-      }
       const scrollTop: number = (event.target as Element).scrollTop;
       this.siTreeViewVirtualizationService.handleScroll(
         scrollTop,
@@ -1242,14 +1244,16 @@ export class SiTreeViewComponent
   }
 
   private onScrollIntoView(elementTreeItem: ElementRef): void {
+    const scroller = this.treeViewInnerElement().nativeElement;
     const clientRectNode = elementTreeItem.nativeElement.getBoundingClientRect();
-    const clientRect = this.treeViewInnerElement().nativeElement.getBoundingClientRect();
-    const headerHeight = this.stickyHeaderHeight();
+    const clientRect = scroller.getBoundingClientRect();
+    // The sticky ancestors header covers the scroll padding of the scroll container.
+    const paddingTop = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
     if (
-      clientRectNode.top < clientRect.top + headerHeight ||
-      clientRectNode.top + (this.siTreeViewItemHeightService.itemHeight ?? 0) > clientRect.bottom
+      clientRectNode.top < clientRect.top + paddingTop ||
+      clientRectNode.top + this.siTreeViewItemHeightService.itemHeight > clientRect.bottom
     ) {
-      elementTreeItem.nativeElement.scrollIntoView({ block: 'nearest' });
+      elementTreeItem.nativeElement.scrollIntoView();
     }
     this.cdRef.markForCheck();
   }
@@ -1263,36 +1267,6 @@ export class SiTreeViewComponent
       this.updateVirtualizedItemList();
     }
     this.evaluateForTreeItemsDiffer.next();
-  }
-
-  protected onStickyAncestorSelected(target: TreeItem): void {
-    if (!this.enableSelection() || !target.selectable) {
-      return;
-    }
-    this.manuallySelectedTreeItems = true;
-    this.multiSelectionStart = target;
-    for (const element of this._items()) {
-      selectRecursive(element, false);
-      resetActive(element);
-    }
-    target.selected = true;
-    this.selectedTreeItems = [target];
-    setActive(target, true);
-    this.treeItemClicked.emit(target);
-    this.emitSelectedItems();
-    this.siTreeViewService.triggerMarkForCheck.next();
-    this.cdRef.markForCheck();
-  }
-
-  /** @internal */
-  focusItemWithoutScroll(item: TreeItem): boolean {
-    const component = this.getChildren()()?.find(child => child.treeItem === item);
-    if (!component) {
-      return false;
-    }
-    this.keyManager?.updateActiveItem(component);
-    component.focusWithoutScroll();
-    return true;
   }
 
   private focusFirstItemFlattened(): void {

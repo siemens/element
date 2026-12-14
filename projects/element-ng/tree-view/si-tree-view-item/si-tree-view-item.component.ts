@@ -236,10 +236,6 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
     return this.treeItem.state === 'expanding';
   }
 
-  protected get isFlashing(): boolean {
-    return this.siTreeViewService.flashedItem() === this.treeItem;
-  }
-
   protected readonly showStateIndicator = this.treeViewComponent.enableStateIndicator;
 
   protected readonly showIcon = computed(() => {
@@ -348,16 +344,15 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
               const scrollElement = (targetElement.firstChild as HTMLElement) ?? targetElement;
               if (fits) {
                 scrollElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-              } else {
+              } else if (container) {
                 // scrollIntoView messes up with page scroll when body also has a scroll for { block : 'start' }
-                const totalScrollTop = Math.max(
-                  0,
-                  container?.scrollTop +
-                    first?.getBoundingClientRect().top -
-                    container?.getBoundingClientRect().top -
-                    this.siTreeViewService.stickyHeaderHeight()
-                );
-                container?.scrollTo({ top: totalScrollTop, behavior: 'smooth' });
+                // The sticky ancestors header covers the scroll padding of the container.
+                const totalScrollTop =
+                  container.scrollTop +
+                  first.getBoundingClientRect().top -
+                  container.getBoundingClientRect().top -
+                  (parseFloat(getComputedStyle(container).scrollPaddingTop) || 0);
+                container.scrollTo({ top: totalScrollTop, behavior: 'smooth' });
               }
             });
             observer.disconnect();
@@ -518,14 +513,6 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
    */
   focus(): void {
     this.element.nativeElement.focus();
-  }
-
-  /**
-   * Focuses the tree item without triggering browser scroll-into-view.
-   * @internal
-   */
-  focusWithoutScroll(): void {
-    this.element.nativeElement.focus({ preventScroll: true });
   }
 
   /**

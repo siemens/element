@@ -1639,7 +1639,7 @@ describe('SiTreeViewComponent stickyAncestors', () => {
     onClicked?: (item: TreeItem) => void;
     onSelected?: (items: TreeItem[]) => void;
   }): Promise<ComponentFixture<SiTreeViewComponent>> => {
-    const items = signal(createDeepTree());
+    const items = signal<TreeItem[]>([]);
     const stickyAncestors = signal(options?.stickyAncestors ?? true);
     const enableSelection = signal(options?.enableSelection ?? true);
     const isVirtualized = signal(options?.isVirtualized ?? true);
@@ -1663,8 +1663,9 @@ describe('SiTreeViewComponent stickyAncestors', () => {
     host.style.height = '240px';
     host.style.width = '300px';
     await treeFixture.whenStable();
-    await expect.element(page.elementLocator(host).getByRole('treeitem').first()).toBeVisible();
+    items.set(createDeepTree());
     await treeFixture.whenStable();
+    await expect.element(page.elementLocator(host).getByRole('treeitem').first()).toBeVisible();
     return treeFixture;
   };
 
@@ -1780,6 +1781,54 @@ describe('SiTreeViewComponent stickyAncestors', () => {
     expect(clicked.at(-1)?.label).toBe('Campus North');
     expect(selected.at(-1)?.map(i => i.label)).toEqual(['Campus North']);
     await expect.poll(() => scroller.scrollTop).toBe(0);
+  });
+
+  it('should navigate to an ancestor that is virtualized away', async () => {
+    const treeFixture = await createTree({ stickyAncestors: true });
+    const tree = treeFixture.componentInstance;
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+    const buildingA = container.getByRole('treeitem', { name: 'Building A' });
+
+    const eastWing = tree.items()[0].children![0].children![0].children![0].children![0];
+    tree.addChildItems(
+      Array.from({ length: 300 }, (_, idx) => ({ label: `Meter ${idx + 1}`, state: 'leaf' })),
+      eastWing
+    );
+    await treeFixture.whenStable();
+    await scrollTree(treeFixture, 6000);
+    await expect.element(buildingA).not.toBeInTheDocument();
+
+    await userEvent.click(nav.getByRole('button', { name: 'Building A' }));
+
+    await expect.element(buildingA).toHaveFocus();
+    // The row sits right below the header, which only pins the parent of Building A there.
+    await expect
+      .poll(
+        () =>
+          buildingA.element().getBoundingClientRect().top -
+          nav.element().getBoundingClientRect().bottom
+      )
+      .toBe(0);
+    await expect.element(nav.getByRole('button')).toHaveTextContent('Campus North');
+  });
+
+  it('should scroll items into view below the header', async () => {
+    const treeFixture = await createTree({ stickyAncestors: true });
+    const tree = treeFixture.componentInstance;
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+    const zoneC = container.getByRole('treeitem', { name: 'Zone C' });
+
+    await scrollTree(treeFixture, 260);
+    tree.scrollItemIntoView(tree.items()[0].children![0].children![0].children![0]);
+
+    await expect
+      .poll(
+        () =>
+          zoneC.element().getBoundingClientRect().top - nav.element().getBoundingClientRect().bottom
+      )
+      .toBe(0);
   });
 
   it('should work without virtualization and update when collapsing a pinned ancestor', async () => {
