@@ -18,3 +18,11 @@
     pointer-events: none;
   }
 }
+
+:host(:not(.form-control, .btn)) {
+  color: all-variables.$si-sys-color-text-primary;
+
+  &.disabled {
+    color: all-variables.$si-sys-color-text-disabled;
+  }
+}
