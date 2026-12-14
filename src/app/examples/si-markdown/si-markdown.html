@@ -21,9 +21,14 @@
       <si-form-item label="Use KaTeX" class="mb-0 py-4">
         <input type="checkbox" class="form-check-input" [(ngModel)]="useKatex" />
       </si-form-item>
-      <si-form-item label="Use Mermaid" class="mb-0 py-4">
-        <input type="checkbox" class="form-check-input" [(ngModel)]="useMermaid" />
-      </si-form-item>
+      <div class="d-flex align-items-center gap-3">
+        <label for="mermaid-renderer" class="form-label mb-0">Mermaid</label>
+        <select id="mermaid-renderer" class="form-select w-auto" [(ngModel)]="mermaidRenderer">
+          <option value="off">Off</option>
+          <option value="mermaid">Mermaid</option>
+          <option value="pele">Pele</option>
+        </select>
+      </div>
       <si-form-item label="Support Gemojis" class="mb-0 py-4">
         <input type="checkbox" class="form-check-input" [(ngModel)]="useGemojis" />
       </si-form-item>

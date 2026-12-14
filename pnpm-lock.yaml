@@ -301,6 +301,9 @@ importers:
       ol-mapbox-style:
         specifier: 13.10.0
         version: 13.10.0(ol@10.11.0)
+      pele:
+        specifier: ^1.13.0
+        version: 1.13.0
       remark-directive:
         specifier: ^4.0.0
         version: 4.0.0(supports-color@8.1.1)
@@ -7308,6 +7311,10 @@ packages:
   pbf@5.2.1:
     resolution: {integrity: sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==, tarball: https://registry.npmjs.org/pbf/-/pbf-5.2.1.tgz}
     hasBin: true
+
+  pele@1.13.0:
+    resolution: {integrity: sha512-Ie8UKY9x00MsuR3jO6AzUwzK2Z6MIV3Tf4EDdITiuk8Uaz8K7g0R082WqsqNaSU8DdgkrRvZThzhit83mi/uiw==, tarball: https://registry.npmjs.org/pele/-/pele-1.13.0.tgz}
+    engines: {node: '>=20'}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==, tarball: https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz}
@@ -16297,6 +16304,8 @@ snapshots:
   pbf@5.2.1:
     dependencies:
       protocol-buffers-schema: 3.6.1
+
+  pele@1.13.0: {}
 
   picocolors@1.1.1: {}
 
