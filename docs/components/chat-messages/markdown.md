@@ -136,6 +136,7 @@ Optional integrations are configured through `SiMarkdownOptions`:
 | ------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [KaTeX](https://katex.org/)                 | `.installExtension(siMarkdownMathKaTeX())`     | Parses and renders inline and block LaTeX math expressions. It accepts optional `remark-math` parser and KaTeX rendering options. |
 | [Mermaid](https://mermaid.js.org/)          | `.installExtension(siMarkdownMermaid())`       | Renders fenced code blocks declared as `mermaid` as diagrams. It accepts optional Mermaid configuration.                          |
+| [Mermaid (Pele)](https://pele.run/)         | `.installExtension(siMarkdownMermaidPele())`   | Renders fenced code blocks declared as `mermaid` as SVG diagrams using Pele. It accepts optional Pele render options.             |
 | [Highlight.js](https://highlightjs.org/)    | `.setCodeHighlighter(siMarkdownHighlightJs())` | Adds syntax highlighting to fenced code blocks. It accepts Highlight.js options, including automatic language detection.          |
 | [Gemojis](https://github.com/github/gemoji) | `.installUnifiedPlugin(remarkGemoji)`          | Converts emoji shortcodes such as `:rocket:` to emoji.                                                                            |
 

@@ -17,6 +17,7 @@ import { siMarkdownTabsetDirective } from '@siemens/element-ng/markdown/directiv
 import { siMarkdownCitations } from '@siemens/element-ng/markdown/extensions/citations';
 import { siMarkdownMathKaTeX } from '@siemens/element-ng/markdown/extensions/katex';
 import { siMarkdownMermaid } from '@siemens/element-ng/markdown/extensions/mermaid';
+import { siMarkdownMermaidPele } from '@siemens/element-ng/markdown/extensions/mermaid-pele';
 import { siMarkdownHighlightJs } from '@siemens/element-ng/markdown/hightlighter/highlightjs';
 import { SiNumberInputComponent } from '@siemens/element-ng/number-input';
 import { LOG_EVENT } from '@siemens/live-preview';
@@ -60,8 +61,13 @@ export class SampleComponent implements OnInit {
         siMarkdownMathKaTeX(undefined, { output: 'htmlAndMathml' })
       );
     }
-    if (this.useMermaid()) {
-      opts.installExtension(siMarkdownMermaid());
+    switch (this.mermaidRenderer()) {
+      case 'mermaid':
+        opts.installExtension(siMarkdownMermaid());
+        break;
+      case 'pele':
+        opts.installExtension(siMarkdownMermaidPele());
+        break;
     }
     if (this.useGemojis()) {
       opts.installUnifiedPlugin(remarkGemoji);
@@ -131,7 +137,7 @@ export class SampleComponent implements OnInit {
   protected readonly autoDetectLang = signal(true);
   protected readonly useCitations = signal(true);
   protected readonly useKatex = signal(true);
-  protected readonly useMermaid = signal(true);
+  protected readonly mermaidRenderer = signal<'off' | 'mermaid' | 'pele'>('mermaid');
   protected readonly useGemojis = signal(true);
   protected readonly useTabsetDirective = signal(true);
   protected readonly debug = signal(false);

@@ -1,0 +1,32 @@
+@use '@siemens/element-theme/src/styles/variables';
+
+// Map Pele SVG CSS variables to Element Design System tokens.
+// Automatically adapts to light and dark themes without re-rendering.
+:host {
+  display: block;
+
+  --pele-bg: #{variables.$si-sys-color-background-1};
+  --pele-fg: #{variables.$si-sys-color-text-primary};
+  --pele-muted: #{variables.$si-sys-color-text-secondary};
+  --pele-line: #{variables.$si-sys-color-border-1};
+  --pele-surface: #{variables.$si-sys-color-background-2};
+  --pele-surface-alt: #{variables.$si-sys-color-background-4};
+  --pele-border: #{variables.$si-sys-color-border-2};
+  --pele-accent: #{variables.$si-sys-color-background-accent};
+  --pele-critical: #{variables.$si-sys-color-background-critical};
+  --pele-error: #{variables.$si-sys-color-text-danger};
+  --pele-font: #{variables.$si-sys-typography-body-font-family};
+  --pele-font-mono: #{variables.$si-sys-typography-code-font-family};
+  --pele-title-weight: #{variables.$si-font-weight-bold};
+  --pele-heading-weight: #{variables.$si-font-weight-sbold};
+  --pele-bold-weight: #{variables.$si-font-weight-sbold};
+  --pele-radius: #{variables.$si-sys-sizing-border-radius-sm};
+  --pele-series-1: #{variables.$si-sys-color-data-categorical-1};
+  --pele-series-2: #{variables.$si-sys-color-data-categorical-2};
+  --pele-series-3: #{variables.$si-sys-color-data-categorical-3};
+  --pele-series-4: #{variables.$si-sys-color-data-categorical-4};
+  --pele-series-5: #{variables.$si-sys-color-data-categorical-5};
+  --pele-series-6: #{variables.$si-sys-color-data-categorical-6};
+  --pele-series-7: #{variables.$si-sys-color-data-categorical-7};
+  --pele-series-8: #{variables.$si-sys-color-data-categorical-8};
+}
