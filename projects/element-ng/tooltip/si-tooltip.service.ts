@@ -25,8 +25,8 @@ import {
   PLATFORM_ID
 } from '@angular/core';
 import { isRTL, positions } from '@siemens/element-ng/common';
-import { fromEvent, Subject, Subscription, timer } from 'rxjs';
-import { delayWhen, filter, takeUntil } from 'rxjs/operators';
+import { fromEvent, merge, Subject, Subscription, timer } from 'rxjs';
+import { filter, takeUntil } from 'rxjs/operators';
 
 import { TooltipComponent } from './si-tooltip.component';
 import { SiTooltipContent } from './si-tooltip.model';
@@ -57,12 +57,16 @@ class BrowserTooltipRef {
   private readonly injector = inject(Injector);
   private readonly scrollDispatcher = inject(ScrollDispatcher);
   private readonly destroy$ = new Subject<void>();
-  private readonly detached$ = new Subject<void>();
+  private readonly deactivation$ = merge(
+    fromEvent(this.document, 'visibilitychange').pipe(filter(() => this.document.hidden)),
+    fromEvent(this.document.defaultView!, 'blur')
+  );
+  private pendingHover?: Subscription;
+  private hoverSession?: Subscription;
   private isFocused = false;
   private isHovered = false;
   private overlayRef?: OverlayRef;
   private positionStrategy?: FlexibleConnectedPositionStrategy;
-  private positionSubscription?: Subscription;
   private canShowEffect?: EffectRef;
   private placementEffect?: EffectRef;
 
@@ -79,7 +83,7 @@ class BrowserTooltipRef {
       tooltipContext: () => unknown;
     }
   ) {
-    const nativeElement = this.config.element.nativeElement;
+    const host: HTMLElement = this.config.element.nativeElement;
     this.destroyRef.onDestroy(() => this.destroy());
 
     if (this.config.canShow) {
@@ -88,47 +92,108 @@ class BrowserTooltipRef {
 
     this.placementEffect = effect(() => this.updatePlacement(this.config.placement()));
 
-    fromEvent(nativeElement, 'focus')
+    fromEvent(host, 'focus')
       .pipe(
         filter(event => event instanceof FocusEvent),
         takeUntil(this.destroy$)
       )
       .subscribe(event => this.onFocus(event));
 
-    fromEvent(nativeElement, 'mouseenter')
-      .pipe(
-        delayWhen(() =>
-          // UX Guideline: tooltips on hover should be delayed by 500ms
-          timer(500).pipe(
-            takeUntil(fromEvent(nativeElement, 'mouseleave')),
-            takeUntil(fromEvent(nativeElement, 'focusout')), // user started using keyboard
-            takeUntil(this.detached$)
-          )
-        ),
-        takeUntil(this.destroy$)
-      )
-      .subscribe(() => this.onMouseEnter());
-
-    fromEvent(nativeElement, 'focusout')
+    fromEvent<MouseEvent>(host, 'mouseenter')
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.onFocusOut());
+      .subscribe(event => {
+        this.endHover();
+        this.trackHoverEnd(event.isTrusted);
+        // UX Guideline: tooltips on hover should be delayed by 500ms.
+        this.pendingHover = timer(500).subscribe(() => {
+          this.pendingHover = undefined;
+          if (
+            !this.document.hidden &&
+            (!event.isTrusted || host.matches(':hover')) &&
+            this.canShowHover()
+          ) {
+            this.isHovered = true;
+            this.show();
+          } else {
+            this.endHover();
+          }
+        });
+      });
 
-    fromEvent(nativeElement, 'mouseleave')
+    merge(
+      fromEvent(host, 'focusout'),
+      // On touch devices a tooltip would obscure the content the user just tapped.
+      fromEvent(host, 'touchstart', { passive: true })
+    )
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.onMouseLeave());
-
-    fromEvent(nativeElement, 'touchstart')
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.onTouchStart());
+      .subscribe(() => this.dismiss());
 
     this.showForCurrentInteraction();
   }
 
+  private isHostEligible(): boolean {
+    const host: HTMLElement = this.config.element.nativeElement;
+    return host.isConnected && !host.matches(':disabled');
+  }
+
+  private canShowHover(): boolean {
+    return this.isHostEligible() && (!this.config.canShow || this.config.canShow());
+  }
+
+  private trackHoverEnd(trusted?: boolean): void {
+    this.hoverSession?.unsubscribe();
+    const host: HTMLElement = this.config.element.nativeElement;
+    this.hoverSession = merge(
+      fromEvent(this.document, 'mouseleave', { passive: true }),
+      // mouseleave is not emitted when the host is moved/re-inserted under a
+      // stationary pointer; the element now under the pointer still gets mouseover.
+      fromEvent<MouseEvent>(this.document, 'mouseover', { capture: true, passive: true }).pipe(
+        filter(e => !e.composedPath().includes(host))
+      )
+    )
+      .pipe(filter(e => trusted === undefined || e.isTrusted === trusted))
+      .subscribe(() => this.endHover());
+  }
+
+  private startHover(): void {
+    if (!this.canShowHover()) {
+      return;
+    }
+
+    this.trackHoverEnd();
+    this.isHovered = true;
+    this.show();
+  }
+
+  private endHover(): void {
+    this.pendingHover?.unsubscribe();
+    this.pendingHover = undefined;
+    this.hoverSession?.unsubscribe();
+    this.hoverSession = undefined;
+    if (!this.isHovered) {
+      return;
+    }
+    this.isHovered = false;
+    this.hide();
+  }
+
+  private resetInteraction(): void {
+    this.pendingHover?.unsubscribe();
+    this.pendingHover = undefined;
+    this.hoverSession?.unsubscribe();
+    this.hoverSession = undefined;
+    this.isFocused = false;
+    this.isHovered = false;
+  }
+
+  private dismiss(): void {
+    this.resetInteraction();
+    this.hide();
+  }
+
   private updateCanShow(): void {
     if (!this.config.canShow!()) {
-      this.isFocused = false;
-      this.isHovered = false;
-      this.hide();
+      this.dismiss();
       return;
     }
 
@@ -136,6 +201,9 @@ class BrowserTooltipRef {
   }
 
   private showForCurrentInteraction(): void {
+    if (!this.isHostEligible()) {
+      return;
+    }
     const nativeElement = this.config.element.nativeElement;
     // The tooltip may become eligible after the element is already focused or
     // hovered (e.g. validation errors appear on blur while the pointer still
@@ -144,41 +212,19 @@ class BrowserTooltipRef {
       this.isFocused = true;
       this.show();
     } else if (nativeElement.matches(':hover')) {
-      this.onMouseEnter();
+      this.startHover();
     }
   }
 
   private onFocus(event: FocusEvent): void {
-    if (event.target instanceof Element) {
-      if (event.target.matches(':focus-visible')) {
-        this.isFocused = true;
-        this.show();
-      }
+    if (
+      event.target instanceof Element &&
+      event.target.matches(':focus-visible') &&
+      this.isHostEligible()
+    ) {
+      this.isFocused = true;
+      this.show();
     }
-  }
-
-  private onFocusOut(): void {
-    this.isFocused = false;
-    this.isHovered = false;
-    this.hide();
-  }
-
-  private onMouseEnter(): void {
-    this.isHovered = true;
-    this.show();
-  }
-
-  private onMouseLeave(): void {
-    this.isHovered = false;
-    this.hide();
-  }
-
-  private onTouchStart(): void {
-    // On touch devices a tooltip is not useful and would obscure the content the
-    // user just tapped. Reset the hover/focus state so it is hidden immediately.
-    this.isFocused = false;
-    this.isHovered = false;
-    this.hide();
   }
 
   private getOrCreateOverlay(): OverlayRef {
@@ -199,12 +245,7 @@ class BrowserTooltipRef {
       this.overlayRef
         .detachments()
         .pipe(takeUntil(this.destroy$))
-        .subscribe(() => {
-          this.detached$.next();
-          this.isFocused = false;
-          this.isHovered = false;
-          this.positionSubscription?.unsubscribe();
-        });
+        .subscribe(() => this.resetInteraction());
     }
     return this.overlayRef;
   }
@@ -235,6 +276,10 @@ class BrowserTooltipRef {
     ]);
     const tooltipRef: ComponentRef<TooltipComponent> = overlayRef.attach(toolTipPortal);
 
+    this.deactivation$
+      .pipe(takeUntil(overlayRef.detachments()), takeUntil(this.destroy$))
+      .subscribe(() => this.dismiss());
+
     // Wait until rendering so an Escape press that opens the tooltip (e.g. by
     // restoring focus) does not also dismiss it as the same event bubbles.
     afterNextRender(
@@ -249,25 +294,20 @@ class BrowserTooltipRef {
             takeUntil(overlayRef.detachments()),
             takeUntil(this.destroy$)
           )
-          .subscribe(() => {
-            this.isFocused = false;
-            this.isHovered = false;
-            this.hide();
-          });
+          .subscribe(() => this.dismiss());
       },
       { injector: this.injector }
     );
 
-    this.positionSubscription?.unsubscribe();
-    this.positionSubscription = this.positionStrategy?.positionChanges.subscribe(change => {
-      if (change.scrollableViewProperties.isOriginOutsideView) {
-        this.isFocused = false;
-        this.isHovered = false;
-        this.hide();
-        return;
-      }
-      tooltipRef.instance.updateTooltipPosition(change, this.config.element);
-    });
+    this.positionStrategy?.positionChanges
+      .pipe(takeUntil(overlayRef.detachments()), takeUntil(this.destroy$))
+      .subscribe(change => {
+        if (change.scrollableViewProperties.isOriginOutsideView) {
+          this.dismiss();
+          return;
+        }
+        tooltipRef.instance.updateTooltipPosition(change, this.config.element);
+      });
   }
 
   private getPlacement(): keyof typeof positions {
@@ -286,17 +326,15 @@ class BrowserTooltipRef {
       return;
     }
     this.overlayRef?.detach();
-    this.positionSubscription?.unsubscribe();
   }
 
   destroy(): void {
+    this.resetInteraction();
     this.destroy$.next();
     this.destroy$.complete();
-    this.detached$.complete();
     this.canShowEffect?.destroy();
     this.placementEffect?.destroy();
     this.overlayRef?.dispose();
-    this.positionSubscription?.unsubscribe();
   }
 }
 

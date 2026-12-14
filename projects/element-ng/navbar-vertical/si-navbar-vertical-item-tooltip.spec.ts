@@ -50,7 +50,7 @@ describe('vertical navbar item tooltip', () => {
       .element(page.getByRole('tooltip'))
       .toHaveTextContent('A long navigation label for testing');
 
-    link.dispatchEvent(new MouseEvent('mouseleave'));
+    document.dispatchEvent(new MouseEvent('mouseleave'));
     title.style.width = '1000px';
     link.dispatchEvent(new MouseEvent('mouseenter'));
     await vi.advanceTimersByTimeAsync(500);
