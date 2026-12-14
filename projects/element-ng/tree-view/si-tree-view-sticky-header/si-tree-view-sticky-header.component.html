@@ -1,0 +1,93 @@
+@if (rootAncestor(); as root) {
+  <nav class="si-tree-view-sticky-header" [attr.aria-label]="ariaLabel() | translate">
+    <ol
+      class="si-tree-view-sticky-list"
+      [class.has-breadcrumb]="!!directParent()"
+      [class.has-root-icon]="showRootIcon()"
+    >
+      <li class="si-tree-view-sticky-root-item">
+        <button
+          type="button"
+          class="si-tree-view-sticky-root-btn focus-inside"
+          [attr.aria-current]="!directParent() ? 'true' : null"
+          (click)="onSelect(root)"
+        >
+          @if (showRootIcon()) {
+            <si-icon class="si-tree-view-sticky-root-icon" [icon]="root.icon!" />
+          }
+          <span class="si-tree-view-sticky-label" siTooltipOverflow>{{
+            root.label | translate
+          }}</span>
+        </button>
+      </li>
+
+      @if (firstSubAncestor(); as first) {
+        <li class="si-tree-view-sticky-breadcrumb-item si-tree-view-sticky-breadcrumb-first">
+          <button
+            type="button"
+            class="si-tree-view-sticky-breadcrumb-btn focus-inside"
+            (click)="onSelect(first)"
+          >
+            <span class="si-tree-view-sticky-label" siTooltipOverflow>{{
+              first.label | translate
+            }}</span>
+          </button>
+        </li>
+      }
+
+      @if (hiddenAncestors().length) {
+        <li class="si-tree-view-sticky-breadcrumb-item si-tree-view-sticky-breadcrumb-ellipsis">
+          <si-icon
+            aria-hidden="true"
+            class="si-tree-view-sticky-separator flip-rtl"
+            [icon]="icons.elementRight2"
+          />
+          <button
+            type="button"
+            class="si-tree-view-sticky-ellipsis-btn focus-inside"
+            [attr.aria-label]="hiddenItemsLabel | translate"
+            [cdkMenuTriggerFor]="hiddenAncestorsMenu"
+            >...</button
+          >
+        </li>
+      }
+
+      @if (directParent(); as parent) {
+        <li class="si-tree-view-sticky-breadcrumb-item si-tree-view-sticky-breadcrumb-current">
+          @if (firstSubAncestor()) {
+            <si-icon
+              aria-hidden="true"
+              class="si-tree-view-sticky-separator flip-rtl"
+              [icon]="icons.elementRight2"
+            />
+          }
+          <button
+            type="button"
+            class="si-tree-view-sticky-breadcrumb-btn si-tree-view-sticky-current-btn focus-inside"
+            aria-current="true"
+            (click)="onSelect(parent)"
+          >
+            <span class="si-tree-view-sticky-label" siTooltipOverflow>{{
+              parent.label | translate
+            }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <ng-template #hiddenAncestorsMenu>
+    <si-menu [attr.aria-label]="hiddenItemsLabel | translate">
+      @for (item of hiddenAncestors(); track item) {
+        <button
+          type="button"
+          si-menu-item
+          [icon]="enableIcon() && item.icon ? item.icon : undefined"
+          (triggered)="onSelect(item)"
+        >
+          {{ item.label | translate }}
+        </button>
+      }
+    </si-menu>
+  </ng-template>
+}

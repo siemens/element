@@ -55,10 +55,30 @@
   }
 
   &.si-tree-view-item-selected {
+    --si-tree-view-item-flash-end-color: var(--si-tree-view-item-select-color);
+
     background-color: var(--si-tree-view-item-select-color);
 
     .si-tree-view-item-end-icons {
       background-color: var(--si-tree-view-item-select-color);
+    }
+  }
+
+  &.si-tree-view-item-flash {
+    animation: si-tree-view-item-flash 1.5s ease-out;
+
+    .si-tree-view-item-end-icons {
+      animation: si-tree-view-item-flash 1.5s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      background-color: var(--si-tree-view-item-flash-color);
+
+      .si-tree-view-item-end-icons {
+        animation: none;
+        background-color: var(--si-tree-view-item-flash-color);
+      }
     }
   }
 
@@ -237,4 +257,14 @@
 
 si-loading-spinner {
   --loading-spinner-size: var(--si-tree-view-icon-size);
+}
+
+@keyframes si-tree-view-item-flash {
+  from {
+    background-color: var(--si-tree-view-item-flash-color);
+  }
+
+  to {
+    background-color: var(--si-tree-view-item-flash-end-color, transparent);
+  }
 }

@@ -46,6 +46,7 @@ import { SiTreeViewItemHeightService } from './si-tree-view-item-height.service'
 import { SiTreeViewItemTemplateDirective } from './si-tree-view-item-template.directive';
 import { SiTreeViewItemComponent } from './si-tree-view-item/si-tree-view-item.component';
 import { SiTreeViewItemDirective } from './si-tree-view-item/si-tree-view-item.directive';
+import { SiTreeViewStickyHeaderComponent } from './si-tree-view-sticky-header/si-tree-view-sticky-header.component';
 import { SiTreeViewVirtualizationService } from './si-tree-view-virtualization.service';
 import {
   CheckboxClickEventArgs,
@@ -108,6 +109,7 @@ const rootDefaults: TreeItem = {
   imports: [
     SiTranslatePipe,
     SiTreeViewItemComponent,
+    SiTreeViewStickyHeaderComponent,
     CdkScrollableModule,
     SiTreeViewItemDirective,
     SiIconComponent
@@ -349,6 +351,26 @@ export class SiTreeViewComponent
   readonly ariaLabelledBy = input<string>();
 
   /**
+   * Pins scrolled-past ancestors of the first visible item at the top of the tree viewport.
+   * Ignored when `flatTree` or `groupedList` is enabled.
+   *
+   * @defaultValue false
+   */
+  readonly stickyAncestors = input(false, { transform: booleanAttribute });
+
+  /**
+   * Aria label for the sticky ancestors navigation landmark.
+   *
+   * @defaultValue
+   * ```
+   * t(() => $localize`:@@SI_TREE_VIEW.STICKY_ANCESTORS:Ancestors of visible items`)
+   * ```
+   */
+  readonly stickyAncestorsAriaLabel = input(
+    t(() => $localize`:@@SI_TREE_VIEW.STICKY_ANCESTORS:Ancestors of visible items`)
+  );
+
+  /**
    * Triggered upon virtualization (or unvirtualization) of a tree item.
    */
   readonly itemsVirtualizedChanged = output<ItemsVirtualizedArgs>();
@@ -413,6 +435,11 @@ export class SiTreeViewComponent
   private readonly _items = signal(this.items());
 
   protected readonly svgIcons = addIcons({ elementExpandAll, elementCollapseAll });
+
+  protected readonly isStickyHeaderActive = computed(
+    () => this.stickyAncestors() && !this.flatTree() && !this.groupedList()
+  );
+  protected readonly stickyHeaderHeight = this.siTreeViewService.stickyHeaderHeight;
 
   private updateTreeItemDefaults(item: TreeItem): void {
     item.showCheckbox ??= this.enableCheckbox();
@@ -613,6 +640,10 @@ export class SiTreeViewComponent
   }
 
   ngAfterViewChecked(): void {
+    this.updateItemHeights();
+  }
+
+  private updateItemHeights(): void {
     if (
       this.updateTreeItemHeightRequired &&
       this.siTreeViewConverterService.flattenedTrees.length > 0
@@ -1176,6 +1207,9 @@ export class SiTreeViewComponent
 
   private onScroll(event: Event): void {
     if (this.isVirtualized()) {
+      if (this.updateTreeItemHeightRequired) {
+        this.updateItemHeights();
+      }
       const scrollTop: number = (event.target as Element).scrollTop;
       this.siTreeViewVirtualizationService.handleScroll(
         scrollTop,
@@ -1209,12 +1243,13 @@ export class SiTreeViewComponent
 
   private onScrollIntoView(elementTreeItem: ElementRef): void {
     const clientRectNode = elementTreeItem.nativeElement.getBoundingClientRect();
-    const clientRect = this.element.nativeElement.getBoundingClientRect();
+    const clientRect = this.treeViewInnerElement().nativeElement.getBoundingClientRect();
+    const headerHeight = this.stickyHeaderHeight();
     if (
-      clientRectNode.top < clientRect.top ||
-      clientRectNode.top + this.siTreeViewItemHeightService.itemHeight > clientRect.bottom
+      clientRectNode.top < clientRect.top + headerHeight ||
+      clientRectNode.top + (this.siTreeViewItemHeightService.itemHeight ?? 0) > clientRect.bottom
     ) {
-      elementTreeItem.nativeElement.scrollIntoView();
+      elementTreeItem.nativeElement.scrollIntoView({ block: 'nearest' });
     }
     this.cdRef.markForCheck();
   }
@@ -1228,6 +1263,36 @@ export class SiTreeViewComponent
       this.updateVirtualizedItemList();
     }
     this.evaluateForTreeItemsDiffer.next();
+  }
+
+  protected onStickyAncestorSelected(target: TreeItem): void {
+    if (!this.enableSelection() || !target.selectable) {
+      return;
+    }
+    this.manuallySelectedTreeItems = true;
+    this.multiSelectionStart = target;
+    for (const element of this._items()) {
+      selectRecursive(element, false);
+      resetActive(element);
+    }
+    target.selected = true;
+    this.selectedTreeItems = [target];
+    setActive(target, true);
+    this.treeItemClicked.emit(target);
+    this.emitSelectedItems();
+    this.siTreeViewService.triggerMarkForCheck.next();
+    this.cdRef.markForCheck();
+  }
+
+  /** @internal */
+  focusItemWithoutScroll(item: TreeItem): boolean {
+    const component = this.getChildren()()?.find(child => child.treeItem === item);
+    if (!component) {
+      return false;
+    }
+    this.keyManager?.updateActiveItem(component);
+    component.focusWithoutScroll();
+    return true;
   }
 
   private focusFirstItemFlattened(): void {

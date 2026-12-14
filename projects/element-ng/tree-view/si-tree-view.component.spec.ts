@@ -2,7 +2,14 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { Component, signal, TrackByFunction, viewChild } from '@angular/core';
+import {
+  Component,
+  inputBinding,
+  outputBinding,
+  signal,
+  TrackByFunction,
+  viewChild
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MenuItem as MenuItemLegacy } from '@siemens/element-ng/common';
@@ -1556,5 +1563,243 @@ describe('SiTreeViewComponent', () => {
       tree.style.height = '100px';
       expect(component.treeViewComponent().pageSize()).toBe(oldPageSize);
     });
+  });
+});
+
+describe('SiTreeViewComponent stickyAncestors', () => {
+  const createDeepTree = (): TreeItem[] => [
+    {
+      label: 'Campus North',
+      icon: 'element-project',
+      state: 'expanded',
+      children: [
+        {
+          label: 'Building A',
+          icon: 'element-plant',
+          state: 'expanded',
+          children: [
+            {
+              label: 'Floor 02',
+              icon: 'element-plant',
+              state: 'expanded',
+              children: [
+                {
+                  label: 'Zone C',
+                  icon: 'element-plant',
+                  state: 'expanded',
+                  children: [
+                    {
+                      label: 'East wing',
+                      icon: 'element-plant',
+                      state: 'expanded',
+                      children: Array.from({ length: 12 }, (_, idx) => ({
+                        label: `Sensor ${idx + 1}`,
+                        state: 'leaf'
+                      }))
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      label: 'Campus South',
+      icon: 'element-project',
+      state: 'expanded',
+      children: Array.from({ length: 8 }, (_, idx) => ({
+        label: `South Building ${idx + 1}`,
+        state: 'leaf'
+      }))
+    }
+  ];
+
+  const getScroller = (treeFixture: ComponentFixture<SiTreeViewComponent>): HTMLElement =>
+    (treeFixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.si-tree-view')!;
+
+  const scrollTree = async (
+    treeFixture: ComponentFixture<SiTreeViewComponent>,
+    scrollTop: number
+  ): Promise<void> => {
+    const scroller = getScroller(treeFixture);
+    scroller.scrollTop = scrollTop;
+    scroller.dispatchEvent(new Event('scroll'));
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    await treeFixture.whenStable();
+  };
+
+  const createTree = async (options?: {
+    stickyAncestors?: boolean;
+    enableSelection?: boolean;
+    isVirtualized?: boolean;
+    flatTree?: boolean;
+    groupedList?: boolean;
+    onClicked?: (item: TreeItem) => void;
+    onSelected?: (items: TreeItem[]) => void;
+  }): Promise<ComponentFixture<SiTreeViewComponent>> => {
+    const items = signal(createDeepTree());
+    const stickyAncestors = signal(options?.stickyAncestors ?? true);
+    const enableSelection = signal(options?.enableSelection ?? true);
+    const isVirtualized = signal(options?.isVirtualized ?? true);
+    const flatTree = signal(options?.flatTree ?? false);
+    const groupedList = signal(options?.groupedList ?? false);
+
+    const treeFixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('stickyAncestors', stickyAncestors),
+        inputBinding('enableSelection', enableSelection),
+        inputBinding('singleSelectMode', signal(true)),
+        inputBinding('isVirtualized', isVirtualized),
+        inputBinding('flatTree', flatTree),
+        inputBinding('groupedList', groupedList),
+        ...(options?.onClicked ? [outputBinding('treeItemClicked', options.onClicked)] : []),
+        ...(options?.onSelected ? [outputBinding('treeItemsSelected', options.onSelected)] : [])
+      ]
+    });
+    const host = treeFixture.nativeElement as HTMLElement;
+    host.style.height = '240px';
+    host.style.width = '300px';
+    await treeFixture.whenStable();
+    await expect.element(page.elementLocator(host).getByRole('treeitem').first()).toBeVisible();
+    await treeFixture.whenStable();
+    return treeFixture;
+  };
+
+  it('should not render sticky header at top, when disabled, or in flatTree/groupedList mode', async () => {
+    const treeFixture = await createTree({ stickyAncestors: true });
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+
+    await expect.element(nav).not.toBeInTheDocument();
+    await scrollTree(treeFixture, 4);
+    await expect.element(nav).not.toBeInTheDocument();
+
+    const flatFixture = await createTree({ stickyAncestors: true, flatTree: true });
+    await scrollTree(flatFixture, 120);
+    await expect
+      .element(page.elementLocator(flatFixture.nativeElement).getByRole('navigation'))
+      .not.toBeInTheDocument();
+
+    const groupedFixture = await createTree({ stickyAncestors: true, groupedList: true });
+    await scrollTree(groupedFixture, 120);
+    await expect
+      .element(page.elementLocator(groupedFixture.nativeElement).getByRole('navigation'))
+      .not.toBeInTheDocument();
+  });
+
+  it('should transition through root-only, 1-level, 2-level, and 3+-level variants with overflow menu', async () => {
+    const treeFixture = await createTree({ stickyAncestors: true });
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+
+    // Scroll past root (Campus North) -> Root only
+    await scrollTree(treeFixture, 48);
+    await expect.element(nav).toBeVisible();
+    const rootBtn = nav.getByRole('button', { name: 'Campus North' });
+    await expect.element(rootBtn).toHaveAttribute('aria-current', 'true');
+    await expect.element(nav.getByRole('button', { name: 'Building A' })).not.toBeInTheDocument();
+
+    // Scroll past Building A -> 1 level (Building A)
+    await scrollTree(treeFixture, 64);
+    await expect
+      .element(nav.getByRole('button', { name: 'Building A' }))
+      .toHaveAttribute('aria-current', 'true');
+
+    // Scroll past Floor 02 -> 2 levels (Building A > Floor 02)
+    await scrollTree(treeFixture, 100);
+    await expect.element(nav.getByRole('button', { name: 'Building A' })).toBeVisible();
+    await expect
+      .element(nav.getByRole('button', { name: 'Floor 02' }))
+      .toHaveAttribute('aria-current', 'true');
+
+    // Scroll past East wing -> 3+ levels (Building A > ... > East wing)
+    await scrollTree(treeFixture, 260);
+    await expect.element(nav.getByRole('button', { name: 'Building A' })).toBeVisible();
+    await expect
+      .element(nav.getByRole('button', { name: 'East wing' }))
+      .toHaveAttribute('aria-current', 'true');
+
+    // Open ... menu -> lists hidden ancestors outermost to innermost
+    const ellipsisBtn = nav.getByRole('button', { name: 'Hidden ancestor levels' });
+    await userEvent.click(ellipsisBtn);
+    const menuItems = page.getByRole('menuitem');
+    await expect.element(menuItems.nth(0)).toHaveTextContent('Floor 02');
+    await expect.element(menuItems.nth(1)).toHaveTextContent('Zone C');
+
+    // Scrolling to another ancestor path closes the open menu
+    await scrollTree(treeFixture, 88);
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+  });
+
+  it('should hide header when scrolling to a subsequent root node', async () => {
+    const treeFixture = await createTree({ stickyAncestors: true });
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+
+    await scrollTree(treeFixture, 260);
+    await expect.element(nav).toBeVisible();
+
+    // Scroll directly to Campus South (index 17)
+    const scroller = getScroller(treeFixture);
+    const southIndex = 17;
+    await scrollTree(treeFixture, southIndex * 40 + 8);
+    expect(scroller.scrollTop).toBeGreaterThan(0);
+    await expect.element(nav).not.toBeInTheDocument();
+  });
+
+  it('should scroll to, focus, and select an ancestor clicked in the header or overflow menu', async () => {
+    const clicked: TreeItem[] = [];
+    const selected: TreeItem[][] = [];
+    const treeFixture = await createTree({
+      stickyAncestors: true,
+      enableSelection: true,
+      onClicked: item => clicked.push(item),
+      onSelected: items => selected.push(items)
+    });
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+    const scroller = getScroller(treeFixture);
+
+    await scrollTree(treeFixture, 260);
+    await userEvent.click(nav.getByRole('button', { name: 'Hidden ancestor levels' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Floor 02' }));
+    await treeFixture.whenStable();
+
+    expect(clicked.at(-1)?.label).toBe('Floor 02');
+    expect(selected.at(-1)?.map(i => i.label)).toEqual(['Floor 02']);
+    await expect.poll(() => scroller.scrollTop).toBeLessThan(260);
+
+    // Click root row -> scrolls back to 0 and selects root
+    await scrollTree(treeFixture, 260);
+    await userEvent.click(nav.getByRole('button', { name: 'Campus North' }));
+    await treeFixture.whenStable();
+
+    expect(clicked.at(-1)?.label).toBe('Campus North');
+    expect(selected.at(-1)?.map(i => i.label)).toEqual(['Campus North']);
+    await expect.poll(() => scroller.scrollTop).toBe(0);
+  });
+
+  it('should work without virtualization and update when collapsing a pinned ancestor', async () => {
+    const treeFixture = await createTree({
+      stickyAncestors: true,
+      isVirtualized: false,
+      enableSelection: false
+    });
+    const container = page.elementLocator(treeFixture.nativeElement);
+    const nav = container.getByRole('navigation', { name: 'Ancestors of visible items' });
+
+    await scrollTree(treeFixture, 160);
+    await expect.element(nav).toBeVisible();
+    await expect.element(nav.getByRole('button', { name: 'Campus North' })).toBeVisible();
+
+    treeFixture.componentInstance.collapseTreeItem(treeFixture.componentInstance.items()[0]);
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    await treeFixture.whenStable();
+
+    await expect.element(nav.getByRole('button', { name: 'Campus North' })).not.toBeInTheDocument();
+    await expect.element(nav.getByRole('button', { name: 'Campus South' })).toBeVisible();
   });
 });

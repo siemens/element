@@ -1,0 +1,151 @@
+@use 'sass:map';
+
+@use '@siemens/element-theme/src/styles/variables';
+
+:host {
+  --__root-row-height: #{variables.$si-sys-sizing-size-80};
+  --__breadcrumb-row-height: #{variables.$si-sys-sizing-size-70};
+  --__inline-padding: #{map.get(variables.$spacers-inline, 6)};
+  --__icon-gap: #{map.get(variables.$spacers-inline, 4)};
+
+  display: block;
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-header {
+  background-color: var(--si-tree-view-background);
+  box-shadow: variables.$si-sys-color-effects-shadow-30;
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  block-size: var(--__root-row-height);
+  min-inline-size: 0;
+  overflow: hidden;
+
+  &.has-breadcrumb {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    block-size: calc(var(--__root-row-height) + var(--__breadcrumb-row-height));
+    padding-block-start: var(--__root-row-height);
+    padding-inline: var(--__inline-padding);
+
+    &.has-root-icon {
+      padding-inline-start: calc(
+        var(--__inline-padding) + var(--si-tree-view-icon-size) + var(--__icon-gap)
+      );
+    }
+  }
+}
+
+.si-tree-view-sticky-root-item {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--__root-row-height);
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-root-btn {
+  @include variables.si-typography('body-sbold');
+
+  display: flex;
+  align-items: center;
+  gap: var(--__icon-gap);
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: var(--__inline-padding);
+  border: 0;
+  background: transparent;
+  color: variables.$si-sys-color-text-primary;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--si-tree-view-item-hover-color);
+  }
+}
+
+.si-tree-view-sticky-root-icon {
+  flex: 0 0 auto;
+  font-size: var(--si-tree-view-icon-size);
+  color: variables.$si-sys-color-text-primary;
+}
+
+.si-tree-view-sticky-label {
+  display: block;
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  block-size: var(--__breadcrumb-row-height);
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-breadcrumb-first {
+  // Shrink first sub-ancestor down to the minimum width token before truncating the direct parent.
+  flex: 0 100 auto;
+  min-inline-size: min(#{variables.$si-sys-sizing-size-100}, 100%);
+}
+
+.si-tree-view-sticky-breadcrumb-ellipsis {
+  flex: 0 0 auto;
+}
+
+.si-tree-view-sticky-breadcrumb-current {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.si-tree-view-sticky-separator {
+  flex: 0 0 auto;
+  font-size: var(--si-tree-view-icon-size);
+  color: variables.$si-sys-color-text-secondary;
+}
+
+.si-tree-view-sticky-breadcrumb-btn,
+.si-tree-view-sticky-ellipsis-btn {
+  @include variables.si-typography('body-sm');
+
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: map.get(variables.$spacers-inline, 1);
+  border: 0;
+  background: transparent;
+  color: variables.$si-sys-color-text-accent;
+  cursor: pointer;
+
+  &:hover {
+    color: variables.$si-sys-color-text-accent-hover;
+    text-decoration: underline;
+  }
+}
+
+.si-tree-view-sticky-ellipsis-btn {
+  padding-inline: map.get(variables.$spacers-inline, 2);
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.si-tree-view-sticky-current-btn {
+  @include variables.si-typography('body-sm-sbold');
+
+  color: variables.$si-sys-color-text-accent;
+}

@@ -43,30 +43,41 @@
     }
   </div>
 }
-<div
-  #treeViewInner
-  cdkScrollable
-  class="si-tree-view focus-inside"
-  role="tree"
-  [attr.aria-multiselectable]="!singleSelectMode()"
-  [attr.aria-label]="ariaLabel() ? (ariaLabel() | translate) : undefined"
-  [attr.aria-labelledby]="ariaLabelledBy()"
-  [class.si-tree-horizontal-scroll]="horizontalScrolling()"
-  [class.si-tree-view-flat]="flatTree()"
-  [class.si-tree-expand-collapse]="!flatTree() && expandCollapseAll()"
->
-  @if (isVirtualized()) {
-    <div [class.w-100]="horizontalScrolling()" [style.height]="heightBefore"></div>
+<div class="si-tree-view-viewport">
+  @if (isStickyHeaderActive()) {
+    <si-tree-view-sticky-header
+      class="si-tree-view-sticky-header-overlay"
+      [scrollContainer]="treeViewInner"
+      [ariaLabel]="stickyAncestorsAriaLabel()"
+      (ancestorSelected)="onStickyAncestorSelected($event)"
+    />
   }
-  @if (itemsVirtualized) {
-    <div class="si-tree-view-root-ul">
-      <ng-content select="[cdkDropList], [siTreeViewItem]" />
-      @if (!treeItemContentTemplate()) {
-        <si-tree-view-item *siTreeViewItem="let index = index; let treeItem = treeItem" />
-      }
-    </div>
-  }
-  @if (isVirtualized()) {
-    <div [class.w-100]="horizontalScrolling()" [style.height]="heightAfter"></div>
-  }
+  <div
+    #treeViewInner
+    cdkScrollable
+    class="si-tree-view focus-inside"
+    role="tree"
+    [style.scroll-padding-top.px]="stickyHeaderHeight()"
+    [attr.aria-multiselectable]="!singleSelectMode()"
+    [attr.aria-label]="ariaLabel() ? (ariaLabel() | translate) : undefined"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+    [class.si-tree-horizontal-scroll]="horizontalScrolling()"
+    [class.si-tree-view-flat]="flatTree()"
+    [class.si-tree-expand-collapse]="!flatTree() && expandCollapseAll()"
+  >
+    @if (isVirtualized()) {
+      <div [class.w-100]="horizontalScrolling()" [style.height]="heightBefore"></div>
+    }
+    @if (itemsVirtualized) {
+      <div class="si-tree-view-root-ul">
+        <ng-content select="[cdkDropList], [siTreeViewItem]" />
+        @if (!treeItemContentTemplate()) {
+          <si-tree-view-item *siTreeViewItem="let index = index; let treeItem = treeItem" />
+        }
+      </div>
+    }
+    @if (isVirtualized()) {
+      <div [class.w-100]="horizontalScrolling()" [style.height]="heightAfter"></div>
+    }
+  </div>
 </div>
