@@ -30,6 +30,6 @@
 
 // When used inline as a button, only the text is disabled. The background stays as it is.
 :host(.btn.disabled) {
-  --btn-bg: #{si-sys-variables.$si-sys-color-background-1};
-  --btn-color: #{si-sys-variables.$si-sys-color-text-secondary};
+  --btn-bg-disabled: #{si-sys-variables.$si-sys-color-background-1};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-disabled};
 }

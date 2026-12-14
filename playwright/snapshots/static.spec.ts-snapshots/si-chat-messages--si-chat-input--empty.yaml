@@ -1,0 +1,8 @@
+- textbox "Chat input":
+  - /placeholder: Enter a command, question or topic…
+- group:
+  - button "Additional actions"
+  - button "Take photo"
+- button "Insert emoji"
+- button "Send Message" [disabled]
+- text: The content is AI generated. Always verify the information for accuracy.

@@ -11,9 +11,11 @@
   );
 }
 
-:host-context(.btn.disabled) {
-  :host {
-    color: all-variables.$si-sys-color-text-secondary;
+:host-context(.btn.disabled),
+:host-context(.form-control.disabled) {
+  .dropdown-caret {
+    color: all-variables.$si-sys-color-text-primary;
+    opacity: all-variables.$si-sys-color-effects-disable-opacity;
   }
 }
 

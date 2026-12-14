@@ -14,6 +14,13 @@ import { SelectOption } from '../si-select.types';
   selector: 'si-select-option',
   imports: [NgTemplateOutlet, SiIconComponent, SiTranslatePipe, SiSelectOptionTemplateDirective],
   templateUrl: './si-select-option.component.html',
+  styles: `
+    :host-context(.btn.disabled) .icon-stack,
+    :host-context(.form-control.disabled) .icon-stack {
+      color: var(--si-sys-color-text-primary);
+      opacity: var(--si-sys-color-effects-disable-opacity);
+    }
+  `,
   host: {
     class: 'd-flex align-items-center overflow-hidden'
   }
