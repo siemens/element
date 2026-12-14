@@ -57,6 +57,7 @@ class BrowserTooltipRef {
   private readonly injector = inject(Injector);
   private readonly scrollDispatcher = inject(ScrollDispatcher);
   private readonly destroy$ = new Subject<void>();
+  private readonly detached$ = new Subject<void>();
   private isFocused = false;
   private isHovered = false;
   private overlayRef?: OverlayRef;
@@ -100,7 +101,8 @@ class BrowserTooltipRef {
           // UX Guideline: tooltips on hover should be delayed by 500ms
           timer(500).pipe(
             takeUntil(fromEvent(nativeElement, 'mouseleave')),
-            takeUntil(fromEvent(nativeElement, 'focusout')) // user started using keyboard
+            takeUntil(fromEvent(nativeElement, 'focusout')), // user started using keyboard
+            takeUntil(this.detached$)
           )
         ),
         takeUntil(this.destroy$)
@@ -194,6 +196,15 @@ class BrowserTooltipRef {
           this.config.scrollStrategy?.() ?? this.config.overlay.scrollStrategies.reposition(),
         direction: isRTL() ? 'rtl' : 'ltr'
       });
+      this.overlayRef
+        .detachments()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(() => {
+          this.detached$.next();
+          this.isFocused = false;
+          this.isHovered = false;
+          this.positionSubscription?.unsubscribe();
+        });
     }
     return this.overlayRef;
   }
@@ -281,6 +292,7 @@ class BrowserTooltipRef {
   destroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.detached$.complete();
     this.canShowEffect?.destroy();
     this.placementEffect?.destroy();
     this.overlayRef?.dispose();
