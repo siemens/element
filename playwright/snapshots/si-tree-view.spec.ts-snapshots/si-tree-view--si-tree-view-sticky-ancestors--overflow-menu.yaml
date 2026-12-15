@@ -1,0 +1,30 @@
+- navigation "Ancestors of visible items":
+  - list:
+    - listitem:
+      - button "Campus North"
+    - listitem:
+      - button "Building A"
+    - listitem:
+      - button "Hidden ancestor levels" [expanded]: ...
+    - listitem:
+      - button /Room \d+/
+- tree "Campus locations":
+  - treeitem "Campus North" [expanded] [level=1]
+  - treeitem "Building A" [expanded] [level=2]
+  - treeitem /Floor \d+/ [expanded] [level=3]
+  - treeitem "Zone C" [expanded] [level=4]
+  - treeitem "East wing" [expanded] [level=5]
+  - treeitem /Room \d+/ [expanded] [level=6]
+  - treeitem "Temperature sensor" [level=7]
+  - treeitem "Humidity sensor" [level=7]
+  - treeitem "CO2 sensor" [level=7]
+  - treeitem /Room \d+/ [level=6]
+  - treeitem /Room \d+/ [level=6]
+  - treeitem "West wing" [level=5]
+  - treeitem /Floor \d+/ [level=3]
+  - treeitem "Building B" [level=2]
+  - treeitem "Campus South" [level=1]
+- menu "Hidden ancestor levels":
+  - menuitem /Floor \d+/
+  - menuitem "Zone C"
+  - menuitem "East wing"
