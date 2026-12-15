@@ -89,7 +89,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
    * The selected date range of the datepicker. Use for
    * initialization and for bidirectional binding.
    */
-  readonly dateRange = model<DateRange | undefined>();
+  readonly dateRange = model<DateRange | null>();
   /**
    * Role of this calendar when a date range is displayed across two calendars.
    *
@@ -368,7 +368,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
       // Only one calendar is used when no dateRangeRole is available.
       const dateRangeRole = this.dateRangeRole();
       if (!dateRangeRole) {
-        const previous: DateRange | undefined = changes.dateRange.previousValue;
+        const previous = changes.dateRange.previousValue;
         if (dateRange?.end && !isSameDate(dateRange.end, previous?.end)) {
           this.focusedDate.set(dateRange.end);
         }
