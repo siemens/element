@@ -344,13 +344,15 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
               const scrollElement = (targetElement.firstChild as HTMLElement) ?? targetElement;
               if (fits) {
                 scrollElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-              } else {
+              } else if (container) {
                 // scrollIntoView messes up with page scroll when body also has a scroll for { block : 'start' }
+                // The sticky ancestors header covers the scroll padding of the container.
                 const totalScrollTop =
-                  container?.scrollTop +
-                  first?.getBoundingClientRect().top -
-                  container?.getBoundingClientRect().top;
-                container?.scrollTo({ top: totalScrollTop, behavior: 'smooth' });
+                  container.scrollTop +
+                  first.getBoundingClientRect().top -
+                  container.getBoundingClientRect().top -
+                  (parseFloat(getComputedStyle(container).scrollPaddingTop) || 0);
+                container.scrollTo({ top: totalScrollTop, behavior: 'smooth' });
               }
             });
             observer.disconnect();
