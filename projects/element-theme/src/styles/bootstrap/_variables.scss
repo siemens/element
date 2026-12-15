@@ -471,6 +471,7 @@ $dropdown-link-color: si-sys-variables.$si-sys-color-text-primary !default;
 $dropdown-link-disabled-color: si-sys-variables.$si-sys-color-text-disabled !default;
 $dropdown-item-padding-y: map.get(spacers.$spacers-block, 2);
 $dropdown-item-padding-x: map.get(spacers.$spacers-inline, 5);
+$dropdown-item-min-height: calc($dropdown-line-height + 2 * $dropdown-item-padding-y);
 $dropdown-header-color: si-sys-variables.$si-sys-color-text-primary !default;
 
 // Cards
