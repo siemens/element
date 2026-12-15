@@ -1,3 +1,7 @@
+---
+description: A bar chart shows the differences or similarities between values across categories.
+---
+
 # Bar chart
 
 Shows the differences or similarities between values. Bar chart data answers the

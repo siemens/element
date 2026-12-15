@@ -1,3 +1,7 @@
+---
+description: AI chat provides a complete conversational interface for interacting with AI-powered features.
+---
+
 # AI chat
 
 The **AI chat** provides a complete AI chat interface that enables users to interact with AI-powered

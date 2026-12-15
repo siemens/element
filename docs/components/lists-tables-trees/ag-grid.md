@@ -1,3 +1,7 @@
+---
+description: AG Grid supports complex, enterprise-level data grids with spreadsheet-like interactions and custom cell logic.
+---
+
 # AG Grid
 
 **AG Grid** is intended for highly complex, enterprise-level data grid use cases.

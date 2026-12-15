@@ -1,3 +1,7 @@
+---
+description: A tooltip gives concise supplementary information when users hover or focus an element.
+---
+
 # Tooltip
 
 **Tooltips** provide concise supplementary information when users hover over or focus

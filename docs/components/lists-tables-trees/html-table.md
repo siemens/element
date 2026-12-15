@@ -1,3 +1,7 @@
+---
+description: HTML tables use the native table element to display simple, mostly static tabular data.
+---
+
 # HTML table
 
 **HTML tables** are based on the native HTML table element and are intended for simple, mostly static data.

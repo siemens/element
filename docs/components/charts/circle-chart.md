@@ -1,3 +1,7 @@
+---
+description: A circle chart, shown as a pie or donut, shows how much each part makes up the whole.
+---
+
 # Circle chart
 
 The **circle chart**, displayed as a pie or donut chart, shows how much each part of

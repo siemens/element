@@ -1,3 +1,7 @@
+---
+description: A progress chart shows progress towards a specific goal or metric.
+---
+
 # Progress chart
 
 **Progress charts** are a graphical representation of progress towards a

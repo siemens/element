@@ -181,3 +181,16 @@ def test_regeneration_removes_stale_reference_pages_but_keeps_authored_docs(site
   assert (tmp_path / 'docs/guide.md').read_text(encoding='utf-8') == (
     SITE_FIXTURE / 'docs/guide.md'
   ).read_text(encoding='utf-8')
+
+
+def test_renders_component_index_cards_and_exports_markdown(site):
+  html = (site / 'site/index.html').read_text(encoding='utf-8')
+  markdown = (site / 'site/index.md').read_text(encoding='utf-8')
+
+  assert 'component-card__image' in html
+  assert re.search(r'<a\b[^>]*class="?component-card__title"?[^>]*href="?guide/"?[^>]*>Widget guide</a>', html)
+  assert '## Widgets' in markdown
+  assert '[Widget guide](<guide/index.md>)' in markdown
+  assert 'Displays a widget with a heading.' in markdown
+  assert '<svg' not in markdown
+  assert '## API' not in markdown

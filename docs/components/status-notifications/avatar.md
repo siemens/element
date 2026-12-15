@@ -1,3 +1,7 @@
+---
+description: An avatar uses an image, icon or initials to represent an individual or an organization.
+---
+
 # Avatar
 
 Avatars use images, icons or initials to visually represent an individual or an organization.

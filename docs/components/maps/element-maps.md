@@ -1,3 +1,7 @@
+---
+description: Element Maps is a high-level Angular map component based on OpenLayers with clustering, markers and popovers.
+---
+
 # Element Maps
 
 **Element Maps** is Element's high-level Angular map component based on

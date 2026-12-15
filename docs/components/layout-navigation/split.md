@@ -1,3 +1,7 @@
+---
+description: A split divides the content area into sections with a draggable handlebar between them.
+---
+
 # Split
 
 The **split** component enables the division of the content area in two or more

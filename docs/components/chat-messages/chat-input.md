@@ -1,3 +1,7 @@
+---
+description: A chat input lets users compose and submit messages in AI-assisted or human-to-human conversations.
+---
+
 # Chat input
 
 The **chat input** is a text field for composing and submitting messages in conversational interfaces.

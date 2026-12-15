@@ -1,3 +1,7 @@
+---
+description: An empty state replaces content when no data is available, for example after filtering.
+---
+
 # Empty state
 
 Use the `si-empty-state` component in places where you would normally display

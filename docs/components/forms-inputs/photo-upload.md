@@ -1,3 +1,8 @@
+---
+description: A photo uploader lets users upload and manage an image used as avatar.
+image: photo-uploader.svg
+---
+
 # Photo uploader
 
 **Photo uploader** allows users to upload and manage an image used as avatar.

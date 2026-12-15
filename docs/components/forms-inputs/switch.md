@@ -1,3 +1,7 @@
+---
+description: A switch toggles a setting between two states and takes effect immediately.
+---
+
 # Switch
 
 The **switch** component allows to toggle settings between two states.

@@ -1,3 +1,7 @@
+---
+description: A pills input turns each entry, such as a tag or email address, into a distinct pill.
+---
+
 # Pills input
 
 **Pills input** allows users to enter multiple items, such as tags or email addresses, into a single input field.

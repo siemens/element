@@ -1,3 +1,7 @@
+---
+description: An accordion expands and collapses content sections in a vertically stacked layout.
+---
+
 # Accordion
 
 The **accordion** component allows users to expand and collapse content sections in a vertically stacked layout.

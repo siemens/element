@@ -1,0 +1,8 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="90" y="40" width="220" height="120" rx="2"/>
+  <path class="ill-line-hover" stroke-width="8" d="M96 130L304 104"/>
+  <path class="ill-line-hover" stroke-width="6" d="M150 46L170 154"/>
+  <polygon class="ill-accent" points="208,89 224,89 216,106"/>
+  <circle class="ill-accent" cx="216" cy="82" r="10"/>
+  <circle class="ill-panel-fill" cx="216" cy="82" r="4"/>
+</svg>

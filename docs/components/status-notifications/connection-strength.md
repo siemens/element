@@ -1,3 +1,7 @@
+---
+description: Connection strength shows the signal quality of a connection in a simple graphical way.
+---
+
 # Connection strength
 
 The **connection-strength**-component informs the user about the signal quality of a connection in a simplified and graphical way.

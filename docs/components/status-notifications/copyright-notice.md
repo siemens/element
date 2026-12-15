@@ -1,3 +1,7 @@
+---
+description: A copyright notice displays the company name with the start and last-updated year.
+---
+
 # Copyright notice
 
 **Copyright notice** is a component to display an application's copyright information,

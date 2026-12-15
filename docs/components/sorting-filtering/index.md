@@ -1,3 +1,7 @@
+---
+description: Search, filter and sort patterns help users find and refine information quickly.
+---
+
 # Overview
 
 **Filter, search and sort** are patterns that allow users to find and refine

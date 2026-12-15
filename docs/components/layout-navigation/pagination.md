@@ -1,3 +1,7 @@
+---
+description: Pagination splits content into several pages with controls to navigate between them.
+---
+
 # Pagination
 
 Pagination is used for splitting up content or data into several pages, with a control for navigating to the next or previous page.

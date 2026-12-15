@@ -1,3 +1,7 @@
+---
+description: Radio buttons let users select exactly one option from a list of mutually exclusive choices.
+---
+
 # Radio buttons
 
 **Radio buttons** are used when there is a list of two or more options that are

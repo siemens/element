@@ -1,3 +1,7 @@
+---
+description: An activity message represents a step or phase in an AI activity, showing progress and intermediate actions.
+---
+
 # Activity message
 
 > **Note:** The activity message component is currently experimental and may undergo changes in future releases.

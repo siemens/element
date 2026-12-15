@@ -1,3 +1,7 @@
+---
+description: A tree view displays hierarchical data with a wide range of configurable options.
+---
+
 # Tree view
 
 The tree component is used to display hierarchical data and supports a wide range of

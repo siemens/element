@@ -1,3 +1,7 @@
+---
+description: A checkbox lets users select zero, one or multiple items from a list of choices.
+---
+
 # Checkbox
 
 **Checkboxes** are used for multiple choices in a list, for filters etc. Users can

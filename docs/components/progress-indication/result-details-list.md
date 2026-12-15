@@ -1,3 +1,7 @@
+---
+description: A result details list shows the steps of a procedure and their current status.
+---
+
 # Result details list
 
 The **result details list** component allows to visualize a set of steps as part

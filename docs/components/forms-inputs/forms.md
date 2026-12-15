@@ -1,3 +1,7 @@
+---
+description: Forms create and structure input masks made up of multiple input controls.
+---
+
 # Forms
 
 Forms are components designed to create and structure input masks, consisting of

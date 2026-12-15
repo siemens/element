@@ -1,3 +1,7 @@
+---
+description: The titlebar of Electron applications, with back and forward navigation, zoom and custom actions.
+---
+
 # Electron titlebar
 
 This is a titlebar which is used in electron applications. The titlebar will be positioned above the primary navbar and provide forward/backward functionality as well as zoom and custom functions.

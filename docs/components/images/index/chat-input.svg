@@ -1,0 +1,6 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="90" y="65" width="220" height="70" rx="2"/>
+  <path class="ill-stroke" d="M105 115h12m-6-6v12"/>
+  <path class="ill-stroke" d="M265 112l4 4 4-4"/>
+  <path class="ill-accent" d="M281 108l14 7-14 7 3-7z"/>
+</svg>

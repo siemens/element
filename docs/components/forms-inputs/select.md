@@ -1,3 +1,7 @@
+---
+description: A select lets users choose options from a menu.
+---
+
 # Select
 
 **Select inputs** are fields that allow users

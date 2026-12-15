@@ -1,3 +1,7 @@
+---
+description: A carousel displays a set of related content in a horizontal row that users can cycle through.
+---
+
 # Carousel
 
 The **carousel** displays a set of related content in a horizontal row,

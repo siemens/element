@@ -1,3 +1,7 @@
+---
+description: Toasts are short, time-based notifications that slide in and out of a page.
+---
+
 # Toast notification
 
 Toasts are short, time based notifications that slide in and out of a page.

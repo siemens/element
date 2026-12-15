@@ -1,3 +1,7 @@
+---
+description: A list dashboard widget presents a compact, scannable overview of list items with quick access to details.
+---
+
 # List dashboard widget
 
 **List dashboard widget** provides a quick-glance overview of list items,

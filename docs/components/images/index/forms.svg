@@ -1,0 +1,7 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-hover" x="110" y="45.5" width="40" height="6"/>
+  <rect class="ill-panel" x="110" y="56" width="180" height="22" rx="2"/>
+  <rect class="ill-hover" x="110" y="89.5" width="50" height="6"/>
+  <rect class="ill-panel" x="110" y="100" width="180" height="22" rx="2"/>
+  <rect class="ill-accent" x="110" y="136" width="64" height="22" rx="2"/>
+</svg>

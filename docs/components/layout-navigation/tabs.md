@@ -1,3 +1,7 @@
+---
+description: Tabs separate information into logical sections of a single page.
+---
+
 # Tabs
 
 Tabs are used to separate information into logical sections in the context of a single page and to quickly navigate between them.

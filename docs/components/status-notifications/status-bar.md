@@ -1,3 +1,7 @@
+---
+description: A status bar conveys crucial, system-wide information with severity symbols.
+---
+
 # Status bar
 
 The **status bar** is used to convey crucial and system-wide information to

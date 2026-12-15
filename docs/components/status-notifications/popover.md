@@ -1,3 +1,7 @@
+---
+description: A popover is a temporary overlay that shows brief, contextual information.
+---
+
 # Popover
 
 A **popover** is a temporary overlay that displays above other content when users activate a trigger element.

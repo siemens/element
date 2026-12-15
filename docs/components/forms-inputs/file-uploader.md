@@ -1,3 +1,7 @@
+---
+description: A file uploader lets users upload one or more files and shows the upload progress.
+---
+
 # File uploader
 
 The **file uploader** component allows users to upload one or more files, such

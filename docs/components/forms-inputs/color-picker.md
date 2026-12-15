@@ -1,3 +1,7 @@
+---
+description: A color picker lets users select a color from a set of predefined swatches.
+---
+
 # Color picker
 
 The **color picker** is an input element for selecting a color from a set of predefined swatches.

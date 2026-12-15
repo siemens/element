@@ -1,3 +1,8 @@
+---
+description: A content action bar groups contextually related actions as buttons or dropdown menus.
+image: content-action-bar.svg
+---
+
 # Content action bar
 
 <!-- markdownlint-disable MD033 -->

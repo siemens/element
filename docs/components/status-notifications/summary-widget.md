@@ -1,3 +1,7 @@
+---
+description: A summary widget shows an optional icon, a value and a label in more detail.
+---
+
 # Summary widget
 
 **Summary widgets** are more detailed than summary chips and can include an optional icon (representing a category or state), a value, and a label.

@@ -1,3 +1,7 @@
+---
+description: A gauge chart shows one or more values as a position on a radial scale.
+---
+
 # Gauge chart
 
 **Gauge charts** are data visualization elements that represent one or more

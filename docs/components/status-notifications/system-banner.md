@@ -1,3 +1,7 @@
+---
+description: A system banner communicates system-wide updates at the top of the screen.
+---
+
 # System banner
 
 The **system banner** is a prominent message displayed at the top of the screen to communicate system-wide updates, status changes, or information about the environment.

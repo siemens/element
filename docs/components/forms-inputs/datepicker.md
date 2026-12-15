@@ -1,3 +1,7 @@
+---
+description: Date pickers and time pickers let users select and navigate through dates and times.
+---
+
 # Date & time
 
 **Date pickers** and **time pickers** allow users to select and navigate through

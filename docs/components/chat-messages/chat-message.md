@@ -1,3 +1,7 @@
+---
+description: A chat message displays an individual message exchanged between participants in a conversation.
+---
+
 # Chat message
 
 The **chat message** represents an individual message in a conversational interface.

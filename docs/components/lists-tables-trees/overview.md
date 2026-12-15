@@ -1,3 +1,8 @@
+---
+description: Tables organize structured information in rows and columns for scanning and comparing.
+image: table.svg
+---
+
 # Tables
 
 Tables are used to organize and display structured information in rows and columns,

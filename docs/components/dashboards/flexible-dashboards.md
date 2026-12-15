@@ -1,3 +1,7 @@
+---
+description: Flexible dashboards let users customize the content to their specific needs.
+---
+
 # Flexible dashboard
 
 **Flexible dashboards** are an extension of [static dashboards](./dashboard.md)

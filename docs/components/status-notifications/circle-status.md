@@ -1,3 +1,7 @@
+---
+description: A circle status shows a type icon with a status indicator overlay in tables and lists.
+---
+
 # Circle status
 
 _Circle status_ indicates states on a table or list.

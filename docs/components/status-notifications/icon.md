@@ -1,3 +1,7 @@
+---
+description: The icon component displays the Element icons.
+---
+
 # Icon
 
 Icon component for using the Element icons.

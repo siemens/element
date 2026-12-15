@@ -1,3 +1,7 @@
+---
+description: A link dashboard widget lists links for quick access to frequently used functions, pages or external resources.
+---
+
 # Link dashboard widget
 
 **Link dashboard widget** is a list of [links](../buttons-menus/links.md) that provides quick access

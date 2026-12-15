@@ -1,3 +1,7 @@
+---
+description: Micro charts are compact visuals that convey trends, comparisons and progress at a glance.
+---
+
 # Micro charts
 
 **Micro charts** are compact, visual elements designed to convey trends, comparisons, and progress at a glance.

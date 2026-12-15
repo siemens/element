@@ -1,3 +1,7 @@
+---
+description: Source chips let users inspect the origins and references behind generated or cited content.
+---
+
 # Source chips
 
 The **source chip** allows users to inspect the origins of generated or referenced content.

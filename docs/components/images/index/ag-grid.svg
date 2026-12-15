@@ -1,0 +1,19 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <rect class="ill-panel" x="90" y="48" width="220" height="104" rx="2"/>
+  <rect class="ill-hover" x="90" y="48" width="220" height="22"/>
+  <path class="ill-line-hover" stroke-width="1" d="M160 70v82m72-82v82M90 97h220M90 124h220"/>
+  <rect class="ill-panel-fill" x="101" y="55.5" width="42" height="6"/>
+  <rect class="ill-panel-fill" x="171" y="55.5" width="42" height="6"/>
+  <rect class="ill-panel-fill" x="243" y="55.5" width="42" height="6"/>
+  <rect class="ill-active" x="91" y="71" width="68" height="25"/>
+  <rect class="ill-accent" x="91" y="71" width="3" height="25"/>
+  <rect class="ill-hover" x="102" y="80.5" width="42" height="6"/>
+  <rect class="ill-hover" x="171" y="80.5" width="38" height="6"/>
+  <rect class="ill-hover" x="243" y="80.5" width="32" height="6"/>
+  <rect class="ill-hover" x="102" y="107.5" width="32" height="6"/>
+  <rect class="ill-hover" x="171" y="107.5" width="44" height="6"/>
+  <rect class="ill-hover" x="243" y="107.5" width="42" height="6"/>
+  <rect class="ill-hover" x="102" y="134.5" width="38" height="6"/>
+  <rect class="ill-hover" x="171" y="134.5" width="32" height="6"/>
+  <rect class="ill-hover" x="243" y="134.5" width="38" height="6"/>
+</svg>

@@ -1,3 +1,7 @@
+---
+description: The Markdown component renders formatted Markdown content using Element typography and spacing.
+---
+
 # Markdown
 
 The **Markdown** component displays formatted Markdown

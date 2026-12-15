@@ -1,3 +1,7 @@
+---
+description: Filtered search combines free text with structured search criteria.
+---
+
 # Filtered search
 
 **Filtered search** enables to search for free text in combination with structured

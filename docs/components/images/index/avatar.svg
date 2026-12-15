@@ -1,0 +1,7 @@
+<svg class="component-card__image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+  <circle class="ill-hover" cx="165" cy="100" r="30"/>
+  <circle class="ill-panel-fill" cx="165" cy="91" r="10"/>
+  <path class="ill-panel-fill" d="M145 120a20 14 0 0 1 40 0a30 30 0 0 1-40 0z"/>
+  <circle class="ill-text" cx="235" cy="100" r="30"/>
+  <text class="ill-panel-fill" x="235" y="108" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600">AB</text>
+</svg>

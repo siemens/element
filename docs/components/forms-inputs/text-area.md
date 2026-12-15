@@ -1,3 +1,7 @@
+---
+description: A text area lets users enter multiple lines of text within a field.
+---
+
 # Text area
 
 **Text areas** allow users to enter multiple lines of text within a field.

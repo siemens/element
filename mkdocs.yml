@@ -251,6 +251,7 @@ theme:
 extra_css:
   - '_src/dos-and-donts.css'
   - '_src/color-grid.css'
+  - '_src/component-cards.css'
   - '_src/version-selector.css'
 
 extra_javascript:
@@ -258,6 +259,7 @@ extra_javascript:
   - '//w3.siemens.com/ote/sinet/ote.js'
   - 'https://assets.adobedtm.com/5dfc7d97c6fb/f16b45bec907/launch-af252bb19983.min.js'
   - '_src/version-selector.js'
+  - '_src/component-cards.js'
   - path: !ENV [ LIVE_PREVIEW_JS, 'http://localhost:4200/main.js' ]
     type: module
     async: true
