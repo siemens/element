@@ -65,7 +65,7 @@ import {
     role: 'treeitem',
     '[attr.tabindex]':
       'treeItemContext.record.currentIndex === treeViewComponent.activeIndex ? 0 : -1',
-    '[class.si-tree-ellipsis]': 'treeViewComponent.horizontalScrolling()',
+    '[class.si-tree-ellipsis]': '!treeViewComponent.horizontalScrolling()',
     '[class.si-tree-view-top-level-item]':
       '!treeViewComponent.compactMode() && (treeViewComponent.flatTree() || (treeItem.level ?? 0) < 1)',
     '[attr.aria-haspopup]': 'isContextMenuButtonVisible()',

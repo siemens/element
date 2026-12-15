@@ -56,7 +56,7 @@
   [class.si-tree-expand-collapse]="!flatTree() && expandCollapseAll()"
 >
   @if (isVirtualized()) {
-    <div [class.w-100]="horizontalScrolling()" [style.height]="heightBefore"></div>
+    <div [style.height]="heightBefore"></div>
   }
   @if (itemsVirtualized) {
     <div class="si-tree-view-root-ul">
@@ -67,6 +67,6 @@
     </div>
   }
   @if (isVirtualized()) {
-    <div [class.w-100]="horizontalScrolling()" [style.height]="heightAfter"></div>
+    <div [style.height]="heightAfter"></div>
   }
 </div>
