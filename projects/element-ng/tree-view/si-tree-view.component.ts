@@ -46,6 +46,7 @@ import { SiTreeViewItemHeightService } from './si-tree-view-item-height.service'
 import { SiTreeViewItemTemplateDirective } from './si-tree-view-item-template.directive';
 import { SiTreeViewItemComponent } from './si-tree-view-item/si-tree-view-item.component';
 import { SiTreeViewItemDirective } from './si-tree-view-item/si-tree-view-item.directive';
+import { SiTreeViewStickyHeaderComponent } from './si-tree-view-sticky-header/si-tree-view-sticky-header.component';
 import { SiTreeViewVirtualizationService } from './si-tree-view-virtualization.service';
 import {
   CheckboxClickEventArgs,
@@ -108,6 +109,7 @@ const rootDefaults: TreeItem = {
   imports: [
     SiTranslatePipe,
     SiTreeViewItemComponent,
+    SiTreeViewStickyHeaderComponent,
     CdkScrollableModule,
     SiTreeViewItemDirective,
     SiIconComponent
@@ -349,6 +351,26 @@ export class SiTreeViewComponent
   readonly ariaLabelledBy = input<string>();
 
   /**
+   * Pins scrolled-past ancestors of the first visible item at the top of the tree viewport.
+   * Ignored when `flatTree` or `groupedList` is enabled.
+   *
+   * @defaultValue false
+   */
+  readonly stickyAncestors = input(false, { transform: booleanAttribute });
+
+  /**
+   * Aria label for the sticky ancestors navigation landmark.
+   *
+   * @defaultValue
+   * ```
+   * t(() => $localize`:@@SI_TREE_VIEW.STICKY_ANCESTORS:Ancestors of visible items`)
+   * ```
+   */
+  readonly stickyAncestorsAriaLabel = input(
+    t(() => $localize`:@@SI_TREE_VIEW.STICKY_ANCESTORS:Ancestors of visible items`)
+  );
+
+  /**
    * Triggered upon virtualization (or unvirtualization) of a tree item.
    */
   readonly itemsVirtualizedChanged = output<ItemsVirtualizedArgs>();
@@ -413,6 +435,10 @@ export class SiTreeViewComponent
   private readonly _items = signal(this.items());
 
   protected readonly svgIcons = addIcons({ elementExpandAll, elementCollapseAll });
+
+  protected readonly showStickyAncestors = computed(
+    () => this.stickyAncestors() && !this.flatTree() && !this.groupedList()
+  );
 
   private updateTreeItemDefaults(item: TreeItem): void {
     item.showCheckbox ??= this.enableCheckbox();
@@ -491,6 +517,16 @@ export class SiTreeViewComponent
   get activeIndex(): number | null {
     // This method is called before afterViewInit. Everywhere else keymanager can be expected to exist.
     return this.keyManager?.activeItemIndex;
+  }
+
+  /**
+   * @internal
+   * Makes the rendered item at the given index the active one of the keyboard navigation
+   * without moving the focus.
+   */
+  setActiveIndex(index: number): void {
+    this.keyManager.updateActiveItem(index);
+    this.cdRef.markForCheck();
   }
 
   /** Can be used for [cdkDropListData] when using cdk drag and drop. */
@@ -1111,8 +1147,8 @@ export class SiTreeViewComponent
     return undefined;
   }
 
-  protected readonly treeViewInnerElement =
-    viewChild.required<ElementRef<HTMLDivElement>>('treeViewInner');
+  /** @internal */
+  readonly treeViewInnerElement = viewChild.required<ElementRef<HTMLDivElement>>('treeViewInner');
 
   private onItemFolderClicked(eventArgs: FolderStateEventArgs): void {
     this.treeItemFolderClicked.emit(eventArgs);
@@ -1213,10 +1249,13 @@ export class SiTreeViewComponent
   }
 
   private onScrollIntoView(elementTreeItem: ElementRef): void {
+    const scroller = this.treeViewInnerElement().nativeElement;
     const clientRectNode = elementTreeItem.nativeElement.getBoundingClientRect();
-    const clientRect = this.element.nativeElement.getBoundingClientRect();
+    const clientRect = scroller.getBoundingClientRect();
+    // The sticky ancestors header covers the scroll padding of the scroll container.
+    const paddingTop = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
     if (
-      clientRectNode.top < clientRect.top ||
+      clientRectNode.top < clientRect.top + paddingTop ||
       clientRectNode.top + this.siTreeViewItemHeightService.itemHeight > clientRect.bottom
     ) {
       elementTreeItem.nativeElement.scrollIntoView();
