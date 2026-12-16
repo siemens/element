@@ -442,6 +442,11 @@ export class SiTreeViewComponent
   /** @internal */
   hasAnyChildren = true;
 
+  /** @internal */
+  markForCheck(): void {
+    this.cdRef.markForCheck();
+  }
+
   /**
    * Gets the height of the div above the virtualized rows.
    */
