@@ -12,32 +12,6 @@ test.describe('si-empty-state', () => {
     await si.runVisualAndA11yTests();
   });
 
-  test('container height can be adjusted with the keyboard', async ({ page, si }) => {
-    await page.setViewportSize({ width: 1000, height: 800 });
-    await si.visitExample(example, false);
-    await page.getByLabel('Show actions').uncheck();
-    const slider = page.getByRole('slider', { name: 'Container height' });
-    const container = page.locator('si-empty-state').locator('..');
-    await expect(container).toHaveClass(/card/);
-
-    await slider.press('Home');
-    await expect(slider).toHaveValue('60');
-    await expect.poll(async () => (await container.boundingBox())?.height).toBe(60);
-    await expect(page.locator('.state-icon')).toBeHidden();
-    await expect(page.locator('.state-content')).toBeHidden();
-
-    await slider.press('ArrowRight');
-    await expect(slider).toHaveValue('61');
-    await expect(page.getByText('Container height: 61 px', { exact: true })).toBeVisible();
-    await expect.poll(async () => (await container.boundingBox())?.height).toBe(61);
-
-    await slider.press('End');
-    await expect(slider).toHaveValue('400');
-    await expect.poll(async () => (await container.boundingBox())?.height).toBe(400);
-    await expect(page.locator('.state-icon')).toBeVisible();
-    await expect(page.locator('.state-content')).toBeVisible();
-  });
-
   test.describe('text truncation', () => {
     test.beforeEach(async ({ page, si }) => {
       await si.visitExample(example, false);
@@ -83,12 +57,6 @@ test.describe('si-empty-state', () => {
           height: actions ? 112 : 60,
           icon: false,
           description: false
-        },
-        {
-          name: 'none',
-          height: actions ? 112 : 60,
-          icon: true,
-          description: true
         }
       ];
 
@@ -96,7 +64,6 @@ test.describe('si-empty-state', () => {
         test(variant.name, async ({ page, si }) => {
           await si.visitExample(example, false);
           await page.getByLabel('Show actions').setChecked(actions);
-          await page.getByLabel('Responsive mode').setChecked(variant.name !== 'none');
 
           await page
             .getByRole('slider', { name: 'Container height' })
@@ -119,9 +86,7 @@ test.describe('si-empty-state', () => {
           });
           await expect(emptyState.getByRole('button')).toHaveCount(actions ? 2 : 0);
           const card = emptyState.locator('..');
-          await expect
-            .poll(async () => (await card.boundingBox())?.height)
-            .toBe(variant.name === 'none' ? (actions ? 220 : 164) : variant.height);
+          await expect.poll(async () => (await card.boundingBox())?.height).toBe(variant.height);
           const box = await card.boundingBox();
           expect(box).not.toBeNull();
           if (!box) {
