@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { Injectable } from '@angular/core';
+import { computed, Injectable, Signal } from '@angular/core';
 import { Observable, of } from 'rxjs';
 
 import { SiTranslateService, TranslationResult } from './si-translate.service';
@@ -79,5 +79,14 @@ export class SiNoTranslateService extends SiTranslateService {
     params?: Record<string, unknown>
   ): Observable<TranslationResult<T>> {
     return of(this.translate(keys, params));
+  }
+
+  override translateSignal<T extends string | string[]>(
+    keys: () => T,
+    params?: () => Record<string, unknown> | undefined
+  ): Signal<TranslationResult<T>> {
+    return computed(() => {
+      return this.translateSync(keys(), params?.());
+    });
   }
 }
