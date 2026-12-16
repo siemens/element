@@ -45,7 +45,13 @@ export class SiTreeViewItemDirective implements AfterViewInit, OnDestroy {
         this.differ = this.differs.find(value).create(this.parent.trackBy());
       }
     }
-    queueMicrotask(() => this.evaluateDiffer());
+    queueMicrotask(() => {
+      this.evaluateDiffer();
+      // The tree measures its items when it is checked. For the first items rendered here,
+      // this check is already over. Without another one, the item height stays unknown
+      // until the next interaction.
+      this.parent.markForCheck();
+    });
 
     this.subscription = this.parent.evaluateForTreeItemsDiffer.subscribe(_ =>
       this.evaluateDiffer()
