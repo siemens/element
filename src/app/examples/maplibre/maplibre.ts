@@ -24,7 +24,7 @@ import {
   SiStatusMarkerComponent
 } from '@siemens/element-ng/maplibre';
 import { LOG_EVENT } from '@siemens/live-preview';
-import type { MapLibreEvent } from 'maplibre-gl';
+import type { ErrorEvent, MapLibreEvent } from 'maplibre-gl';
 
 import { environment } from '../../../environments/environment';
 
