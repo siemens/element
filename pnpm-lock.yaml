@@ -299,8 +299,8 @@ importers:
         specifier: 4.0.39
         version: 4.0.39(ol@10.11.0)
       ol-mapbox-style:
-        specifier: 13.10.0
-        version: 13.10.0(ol@10.11.0)
+        specifier: 13.11.0
+        version: 13.11.0(ol@10.11.0)
       remark-directive:
         specifier: ^4.0.0
         version: 4.0.0(supports-color@8.1.1)
@@ -7083,8 +7083,8 @@ packages:
     peerDependencies:
       ol: '>= 5.3.0'
 
-  ol-mapbox-style@13.10.0:
-    resolution: {integrity: sha512-+6o1CcWQoP09bJRNCzWS9s5wsJf15m0lSI7hykPUGoiDfvP3kvnSNX9Ztd66DoTiBwSGXzbFCbvko5SP5mJlOw==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.10.0.tgz}
+  ol-mapbox-style@13.11.0:
+    resolution: {integrity: sha512-qOF31jtYzttDfymSQJp1deX0qP76D9SysKub3IC4WWdL+kUsWgiEKnXv/FlgC9pJYjom5agY4ul2e6pnfBq1ow==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.11.0.tgz}
     peerDependencies:
       ol: '*'
 
@@ -16007,7 +16007,7 @@ snapshots:
     dependencies:
       ol: 10.11.0
 
-  ol-mapbox-style@13.10.0(ol@10.11.0):
+  ol-mapbox-style@13.11.0(ol@10.11.0):
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 26.11.0
       mapbox-to-css-font: 3.3.0
