@@ -23,6 +23,7 @@ import {
   SiStatusMarkerComponent
 } from '@siemens/element-ng/maplibre';
 import { LOG_EVENT } from '@siemens/live-preview';
+import type { ErrorEvent } from 'maplibre-gl';
 
 import { environment } from '../../../environments/environment';
 import { mockPoints } from '../../mocks/points.mock';

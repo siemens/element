@@ -19,7 +19,7 @@ import {
 import { injectSiMapStyle, injectSiMapTranslations } from '@siemens/element-ng/maplibre';
 import { injectIsDarkTheme } from '@siemens/element-ng/theme';
 import { LOG_EVENT } from '@siemens/live-preview';
-import type { FilterSpecification } from 'maplibre-gl';
+import type { ErrorEvent, FilterSpecification } from 'maplibre-gl';
 
 import { environment } from '../../../environments/environment';
 
