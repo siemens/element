@@ -33,7 +33,7 @@ test.describe('si-action-card', () => {
     });
 
     const anotherCard = page.getByRole('button', {
-      name: 'Natural gas usage'
+      name: 'Caution accent'
     });
 
     await anotherCard.hover();

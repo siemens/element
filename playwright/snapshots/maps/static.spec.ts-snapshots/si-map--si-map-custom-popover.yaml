@@ -1,3 +1,13 @@
+- heading "Single Point" [level=1]
+- text: This is a custom popover component.
+- heading "zoomed in and showing popup with HTML description" [level=2]
+- table:
+  - rowgroup:
+    - columnheader "label"
+    - columnheader "value"
+  - row /This is extra prop \d+/:
+    - cell "This is extra prop"
+    - cell /\d+/
 - button ""
 - button ""
 - button ""
