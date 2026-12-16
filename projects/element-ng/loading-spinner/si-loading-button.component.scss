@@ -30,22 +30,31 @@ button.loading {
 
 .spinner-wrapper {
   --loading-spinner-size: 24px;
-  // A loading button looks disabled, so the spinner uses the disabled colors.
-  --loading-spinner-color: #{variables.$si-sys-color-text-on-disabled};
+  --loading-spinner-color: #{variables.$si-sys-color-text-on-accent};
   position: absolute;
   inset: 0;
 }
 
-:is(
-    .btn-secondary,
-    .btn-secondary-warning,
-    .btn-secondary-danger,
-    .btn-secondary-ghost,
-    .btn-tertiary,
-    .btn-tertiary-warning,
-    .btn-tertiary-danger,
-    .btn-tertiary-ghost
-  )
-  + .spinner-wrapper {
-  --loading-spinner-color: #{variables.$si-sys-color-text-secondary};
+:is(.btn-secondary, .btn-tertiary) + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-accent};
+}
+
+.btn-danger + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-on-danger};
+}
+
+.btn-warning + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-on-warning};
+}
+
+:is(.btn-ghost, .btn-secondary-ghost, .btn-tertiary-ghost) + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-primary};
+}
+
+:is(.btn-secondary-warning, .btn-tertiary-warning) + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-on-warning-secondary};
+}
+
+:is(.btn-secondary-danger, .btn-tertiary-danger) + .spinner-wrapper {
+  --loading-spinner-color: #{variables.$si-sys-color-text-on-danger-secondary};
 }
