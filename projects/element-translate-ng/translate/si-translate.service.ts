@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { inject, Injectable, DOCUMENT } from '@angular/core';
+import { DOCUMENT, inject, Injectable, Signal } from '@angular/core';
 import { NEVER, Observable } from 'rxjs';
 
 export type TranslationResult<T> = T extends string ? string : Record<string, string>;
@@ -117,6 +117,21 @@ export abstract class SiTranslateService {
     keys: T,
     params?: Record<string, unknown>
   ): TranslationResult<T>;
+
+  /**
+   * Translates the key(s) reactively and returns a Signal that updates whenever
+   * the key(s), parameters, or active language change.
+   *
+   * Does not require an injection context.
+   *
+   * @param keys - A getter function or Signal returning a single translation key or an array of keys.
+   * @param params - A getter function or Signal returning parameters to be replaced within the translation text.
+   * @returns A Signal with the translated key or an object with the translated keys.
+   */
+  abstract translateSignal<T extends string | string[]>(
+    keys: () => T,
+    params?: () => Record<string, unknown> | undefined
+  ): Signal<TranslationResult<T>>;
 
   /**
    * If supported by the underlying translation library, this method can be used to add a translation for a specific key.

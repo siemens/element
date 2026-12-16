@@ -115,6 +115,7 @@ private readonly translate = injectSiTranslateService();
 ```
 
 Import `injectSiTranslateService` from `@siemens/element-translate-ng/translate`.
+Use `translateSignal(key, params)` to get a reactive signal that updates when the `key`, `params`, or active language change. Both `key` and `params` accept signals or getter functions.
 Use `translateAsync(key, params)` for an observable that emits translated text and updates on language changes supported by the adapter.
 Use the async pipe or `takeUntilDestroyed()` to manage the subscription.
 
