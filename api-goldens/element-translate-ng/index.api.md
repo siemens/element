@@ -12,6 +12,7 @@ import { Observable } from 'rxjs';
 import { OnDestroy } from '@angular/core';
 import { PipeTransform } from '@angular/core';
 import { Provider } from '@angular/core';
+import { Signal } from '@angular/core';
 
 // @public (undocumented)
 export const getBrowserCultureLanguage: () => string | undefined;
@@ -48,7 +49,7 @@ export class SiTranslateNgxTModule {
 // @public
 export type TranslatableString = string & Translatable;
 
-// @public (undocumented)
+// @public
 export type TranslationResult<T> = T extends string ? string : Record<string, string>;
 
 // (No @packageDocumentation comment for this package)
