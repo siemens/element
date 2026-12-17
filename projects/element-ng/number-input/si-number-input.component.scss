@@ -28,3 +28,7 @@ input {
     margin: 0;
   }
 }
+
+.unit {
+  color: var(--si-input-secondary-color, #{all-variables.$si-sys-color-text-secondary});
+}

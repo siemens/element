@@ -1,3 +1,4 @@
+@use '../../variables/si-sys-variables';
 @use '../variables';
 
 @use 'sass:string';
@@ -58,6 +59,16 @@
   background-color: variables.$input-group-addon-bg;
   border: variables.$input-border-width solid variables.$input-group-addon-border-color;
   border-radius: variables.$input-border-radius;
+
+  .input-group:has(> :is(.form-control, .form-select):is(:disabled, .disabled)):not(
+      :has(> :is(.form-control, .form-select):not(:disabled, .disabled))
+    )
+    &,
+  fieldset:disabled & {
+    color: si-sys-variables.$si-sys-color-text-disabled;
+    border-color: si-sys-variables.$si-sys-color-border-disabled;
+    background-color: transparent;
+  }
 }
 
 // Rounded corners

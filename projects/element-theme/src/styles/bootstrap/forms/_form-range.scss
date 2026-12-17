@@ -37,7 +37,7 @@ $thumb-size: 1.5rem !default;
   cursor: pointer;
 
   &:disabled {
-    --si-range-thumb-color: #{si-sys-variables.$si-sys-color-text-disabled};
+    --si-range-thumb-color: #{si-sys-variables.$si-sys-color-border-disabled};
     cursor: default;
   }
 
