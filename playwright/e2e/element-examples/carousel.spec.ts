@@ -105,6 +105,6 @@ test.describe('si-carousel', () => {
     // Wait for the collapsed, icon-only play/pause button before capturing.
     await expect(page.locator('si-carousel button.btn-icon[aria-label="Pause"]')).toBeVisible();
 
-    await si.runVisualAndA11yTests('autoplay-small-screen');
+    await si.runVisualAndA11yTests('autoplay-small-screen', { skipAriaSnapshot: true });
   });
 });

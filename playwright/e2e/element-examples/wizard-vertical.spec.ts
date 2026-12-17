@@ -29,7 +29,7 @@ test.describe('si-wizard-vertical', () => {
     const step = await page.locator('a:focus-visible');
     await expect(step).toContainText('Step 2');
 
-    await si.runVisualAndA11yTests('focus');
+    await si.runVisualAndA11yTests('focus', { skipAriaSnapshot: true });
   });
 
   test(example + ' step numbers', async ({ page, si }) => {

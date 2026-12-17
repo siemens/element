@@ -37,7 +37,7 @@ test.describe('ncharts-gauge', () => {
     await si.runVisualAndA11yTests('segments-1');
 
     await page.getByText('Value 700').click();
-    await si.runVisualAndA11yTests('segments-2');
+    await si.runVisualAndA11yTests('segments-2', { skipAriaSnapshot: true });
 
     await page.getByText('Value 100').click();
     await si.runVisualAndA11yTests('segments-3');

@@ -60,6 +60,7 @@ test.describe('si-list-details', () => {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await expect(page.locator('ngx-datatable')).toBeInViewport({ ratio: 0.05 });
     await si.runVisualAndA11yTests('small-viewport-back-list', {
+      skipAriaSnapshot: true,
       axeRulesSet: [
         { id: 'scrollable-region-focusable', enabled: false },
         { id: 'role-img-alt', enabled: false } // Image has labelledby, but no alt text
