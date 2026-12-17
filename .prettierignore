@@ -27,6 +27,7 @@ projects/element-docs-zensical/tests/inputs
 # Intentionally ignored files
 .agents/skills/gh-stack
 .agents/skills/playwright-cli
+docs/_src/confetti.browser.min.js
 
 # Updated from outside
 src/assets/i18n/**/*.json
