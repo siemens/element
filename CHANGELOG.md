@@ -1,3 +1,39 @@
+# [51.11.0](https://github.com/siemens/element/compare/v51.10.0...v51.11.0) (2026-12-17)
+
+### Features
+
+* **badge:** add primary and secondary types ([ab57a3a](https://github.com/siemens/element/commit/ab57a3a307f60e4d1682900b9e84c8cc52c3b6e1))
+* **badges:** add small badge variant ([b854d6a](https://github.com/siemens/element/commit/b854d6aea723a30e50f8ee012d26ad01a888bacb))
+* **badges:** expose small badge size on component ([0068b47](https://github.com/siemens/element/commit/0068b4732e9c6c13da060862d96524c66e19e986))
+* **inline-notification:** align layout and typography with the updated design ([6ba509f](https://github.com/siemens/element/commit/6ba509fecd267d5f528513a3c08489201022282e))
+* **toolbar:** add toolbar styles ([88d9c89](https://github.com/siemens/element/commit/88d9c898ac9090e42d878dafdf7923f1cad287a2)), closes [#3262](https://github.com/siemens/element/issues/3262)
+* **typography:** generate typography utility classes from design tokens ([8064100](https://github.com/siemens/element/commit/806410091c68539597152b0446364a63294af258))
+* **typography:** mark typography utility classes as !important ([029b6e3](https://github.com/siemens/element/commit/029b6e33edec4e9f50353bdce9879011e5c0a3dd))
+
+### Bug Fixes
+
+* **badges:** use standard icon sizing classes ([e8602dc](https://github.com/siemens/element/commit/e8602dcc9d937711c9d659317576579ce5abb671))
+* **breadcrumb-router:** update breadcrumb when the URL has a fragment ([d36566e](https://github.com/siemens/element/commit/d36566e42f7191ba90e7bdd92cf78f48fc70e789))
+* **chat-messages:** align attachment list styling and layout with design tokens ([a8bac68](https://github.com/siemens/element/commit/a8bac68b4d8a588c453c8a862e5b63ee68fbaa4b))
+* **dropdown:** align header layout and typography ([7d9cd80](https://github.com/siemens/element/commit/7d9cd8081a7d41fbcdd849809c449217769f31a3))
+* **live-preview:** resolve standalone preview URLs from document location ([68cd926](https://github.com/siemens/element/commit/68cd9265278f7a60d90b33db473debf735967865)), closes [#3303](https://github.com/siemens/element/issues/3303)
+* **navbar-vertical:** show tooltips for truncated labels ([21127b3](https://github.com/siemens/element/commit/21127b339fb81783552c5f0bc195a59f590e6ee1)), closes [#3407](https://github.com/siemens/element/issues/3407)
+* **navbar-vertical:** use body-sbold and body typography tokens ([84f159b](https://github.com/siemens/element/commit/84f159b3005a3575645a40ed684ffa72e7086467))
+* **phone-number:** handle overlong numbers with shared country codes ([ee245a5](https://github.com/siemens/element/commit/ee245a52c78613a78aeb55c3cce09598c2af09d2))
+* **theme:** use correct typography token for code ([32d75cd](https://github.com/siemens/element/commit/32d75cd18853855df9549ff81373c9621e2cf094))
+* **tree-view:** allow horizontal scrolling for overflowing items ([36649dd](https://github.com/siemens/element/commit/36649ddd766e2bcc072c10087d3465c08c1598b7))
+* **tree-view:** allow scrolling a virtualized tree right after rendering ([fd9c0da](https://github.com/siemens/element/commit/fd9c0da80cef6d818667a038f1803dccee620eec))
+* **tree-view:** use si-body-sbold for selected tree item label ([a2f897b](https://github.com/siemens/element/commit/a2f897be4c376c49500bcc65610f47d1c585e1ab)), closes [#3461](https://github.com/siemens/element/issues/3461)
+* **typeahead:** emit original option when processing is disabled ([25861a3](https://github.com/siemens/element/commit/25861a3b9bbb09cca1f0c35afad5f5fffc54bafe))
+
+### Performance Improvements
+
+* **markdown:** allow overriding types w/o duplicated templates ([708037c](https://github.com/siemens/element/commit/708037c166b0ed8568037f8ec6d4951db873a637))
+
+### NOTES
+
+* **typography:** All `.si-*` font utility classes now declare their properties with `!important`.
+
 # [51.10.0](https://github.com/siemens/element/compare/v51.9.1...v51.10.0) (2026-12-10)
 
 ### Features
