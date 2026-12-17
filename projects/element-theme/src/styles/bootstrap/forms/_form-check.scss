@@ -130,6 +130,11 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
   border-radius: 50%;
   inset-inline-start: 0;
 
+  &:is(:disabled, [disabled], .disabled) {
+    border-color: si-sys-variables.$si-sys-color-border-disabled;
+    background-color: transparent;
+  }
+
   &::after {
     content: '';
     position: absolute;
@@ -160,9 +165,13 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
       background-color: si-sys-variables.$si-sys-color-border-accent-active;
     }
 
-    &[disabled] {
+    &:is(:disabled, [disabled], .disabled) {
       border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-text-disabled;
+      background-color: si-sys-variables.$si-sys-color-background-disabled;
+
+      &::after {
+        background-color: si-sys-variables.$si-sys-color-text-on-disabled;
+      }
     }
   }
 }
@@ -262,7 +271,7 @@ formly-field-radio {
       @extend %form-check-label;
     }
 
-    &[disabled] ~ label {
+    &:is(:disabled, [disabled], .disabled) ~ label {
       color: si-sys-variables.$si-sys-color-text-disabled;
     }
   }
