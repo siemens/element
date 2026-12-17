@@ -66,6 +66,11 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
   block-size: $form-check-size !important; // stylelint-disable-line declaration-no-important
   border-radius: si-sys-variables.$si-sys-sizing-border-radius-xs;
 
+  &:is(:disabled, [disabled], .disabled) {
+    border-color: si-sys-variables.$si-sys-color-border-disabled;
+    background-color: transparent;
+  }
+
   &::after {
     content: '';
     position: absolute;
@@ -97,9 +102,13 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
       opacity: 1;
     }
 
-    &[disabled] {
+    &:is(:disabled, [disabled], .disabled) {
       border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-text-disabled;
+      background-color: si-sys-variables.$si-sys-color-background-disabled;
+
+      &::after {
+        background-color: si-sys-variables.$si-sys-color-text-on-disabled;
+      }
     }
   }
 
@@ -172,7 +181,7 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
     @extend %form-check-label;
   }
 
-  &[disabled] ~ .form-check-label {
+  &:is(:disabled, [disabled], .disabled) ~ .form-check-label {
     color: si-sys-variables.$si-sys-color-text-disabled;
   }
 
@@ -238,7 +247,7 @@ formly-field-multicheckbox {
       @extend %form-check-label;
     }
 
-    &[disabled] ~ label {
+    &:is(:disabled, [disabled], .disabled) ~ label {
       color: si-sys-variables.$si-sys-color-text-disabled;
     }
   }

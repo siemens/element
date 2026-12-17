@@ -7,6 +7,8 @@
 - text: Disabled checked checkbox
 - checkbox "Indeterminate custom checkbox" [checked=mixed]
 - text: Indeterminate custom checkbox
+- checkbox "Disabled indeterminate checkbox" [checked=mixed] [disabled]
+- text: Disabled indeterminate checkbox
 - heading "Checkbox inline" [level=3]
 - checkbox "Check this custom checkbox"
 - text: Check this custom checkbox
