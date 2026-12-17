@@ -30,6 +30,10 @@
     .si-tree-view-li.si-tree-view-li-item {
       background-color: variables.$si-sys-color-background-3 !important; // stylelint-disable-line declaration-no-important
     }
+
+    .si-tree-view-item-indentation-line {
+      display: none;
+    }
   }
 }
 
@@ -79,6 +83,14 @@
   .si-tree-view-item-end-icons {
     background-color: var(--si-tree-view-background);
   }
+}
+
+.si-tree-view-item-indentation-line {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 0;
+  border-inline-start: 1px solid variables.$si-sys-color-border-3;
+  pointer-events: none;
 }
 
 %si-tree-view-item-all {
