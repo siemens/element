@@ -1,9 +1,0 @@
-- text: Date range
-- group "Date range":
-  - textbox "Start"
-  - text: ""
-  - textbox "End"
-  - button "Open calendar"
-- heading "Date range value" [level=4]
-- heading "Validation:" [level=4]
-- text: Date range is VALID

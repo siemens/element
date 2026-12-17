@@ -78,7 +78,8 @@ test.describe('datatable', () => {
 
     await expect.poll(() => column.evaluate(element => element.clientWidth)).toBe(60);
     await si.runVisualAndA11yTests('component-column-overflow', {
-      axeRulesSet: [{ id: 'aria-required-children', enabled: false }]
+      axeRulesSet: [{ id: 'aria-required-children', enabled: false }],
+      skipAriaSnapshot: true
     });
   });
 });

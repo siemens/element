@@ -38,12 +38,12 @@ test.describe('si-empty-state', () => {
         });
 
       await page.addStyleTag({ content: '.e2e-ignore { display: none; }' });
-      await si.runVisualAndA11yTests('text-wide');
+      await si.runVisualAndA11yTests('text-wide', { skipAriaSnapshot: true });
     });
 
     test('text wraps again when responsive mode is disabled', async ({ page, si }) => {
       await page.getByLabel('Responsive mode').uncheck();
-      await si.runVisualAndA11yTests('text-wrapped');
+      await si.runVisualAndA11yTests('text-wrapped', { skipAriaSnapshot: true });
     });
   });
 
@@ -98,7 +98,10 @@ test.describe('si-empty-state', () => {
           });
           await si.runVisualAndA11yTests(
             `${actions ? 'with-actions' : 'without-actions'}--${variant.name}`,
-            { fullPage: false }
+            {
+              fullPage: false,
+              skipAriaSnapshot: !actions && variant.name !== 'icon-and-content-hidden'
+            }
           );
         });
       }

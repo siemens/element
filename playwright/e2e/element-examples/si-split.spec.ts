@@ -14,7 +14,9 @@ test.describe('si-split', () => {
       const filtersPart = page.locator('si-split-part').filter({ hasText: 'Filters' });
       await filtersPart.getByRole('button', { name: 'Collapse', exact: true }).click();
       await expect(filtersPart.getByText('Split Part #1')).toBeHidden();
-      await si.runVisualAndA11yTests(`collapsed-${direction}`);
+      await si.runVisualAndA11yTests(`collapsed-${direction}`, {
+        skipAriaSnapshot: direction === 'rtl'
+      });
     });
   });
 
@@ -27,8 +29,8 @@ test.describe('si-split', () => {
     await page.mouse.down();
     await page.mouse.move(100, 0);
     await page.mouse.up();
-    await si.runVisualAndA11yTests('moved');
+    await si.runVisualAndA11yTests('moved', { skipAriaSnapshot: true });
     await page.getByText('Toggle details').click();
-    await si.runVisualAndA11yTests('expanded');
+    await si.runVisualAndA11yTests('expanded', { skipAriaSnapshot: true });
   });
 });

@@ -39,7 +39,7 @@ test.describe('Popover', () => {
     await page.getByRole('button', { name: 'Popover on top', exact: true }).press('Space');
     await expect(page.getByRole('dialog')).toBeVisible();
 
-    await si.runVisualAndA11yTests('focus on wrapper');
+    await si.runVisualAndA11yTests('focus on wrapper', { skipAriaSnapshot: true });
   });
 
   test('focus on first focusable', async ({ page, si }) => {
@@ -48,6 +48,6 @@ test.describe('Popover', () => {
     await page.getByRole('button', { name: 'Popover with template', exact: true }).press('Space');
     await expect(page.getByRole('dialog')).toBeVisible();
 
-    await si.runVisualAndA11yTests('focus on first focusable');
+    await si.runVisualAndA11yTests('focus on first focusable', { skipAriaSnapshot: true });
   });
 });

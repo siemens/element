@@ -27,7 +27,7 @@ test.describe('si-skeleton', () => {
     await page.evaluate(() => {
       document.documentElement.style.setProperty('--si-cy-skeleton-progress', '-50%');
     });
-    await si.runVisualAndA11yTests('state-75');
+    await si.runVisualAndA11yTests('state-75', { skipAriaSnapshot: true });
     // Reset the progress
     await page.evaluate(() => {
       document.documentElement.style.removeProperty('--si-cy-skeleton-progress');

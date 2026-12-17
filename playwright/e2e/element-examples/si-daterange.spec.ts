@@ -37,13 +37,13 @@ test.describe('si-datepicker', () => {
   test(example + ' input focus shows focus ring', async ({ page, si }) => {
     await si.visitExample(example);
     await page.locator('si-date-range input').first().focus();
-    await si.runVisualAndA11yTests('input-focus');
+    await si.runVisualAndA11yTests('input-focus', { skipAriaSnapshot: true });
   });
 
   test(example + ' calendar button focus hides focus ring', async ({ page, si }) => {
     await si.visitExample(example);
     await page.getByLabel('Open calendar').first().focus();
-    await si.runVisualAndA11yTests('button-focus');
+    await si.runVisualAndA11yTests('button-focus', { skipAriaSnapshot: true });
   });
 });
 
