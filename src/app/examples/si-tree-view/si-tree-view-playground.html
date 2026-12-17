@@ -17,6 +17,7 @@
       [enableContextMenuButton]="menuButton"
       [enableSelection]="selection"
       [folderStateStart]="folderStateStart"
+      [indentationLines]="indentationLines"
       [singleSelectMode]="singleSelectMode"
       [compactMode]="compactMode"
       [flatTree]="flatTree"
@@ -86,6 +87,9 @@
     </si-form-item>
     <si-form-item label="Folder state start">
       <input type="checkbox" class="form-check-input" [(ngModel)]="folderStateStart" />
+    </si-form-item>
+    <si-form-item label="Indentation lines">
+      <input type="checkbox" class="form-check-input" [(ngModel)]="indentationLines" />
     </si-form-item>
     <si-form-item label="Horizontal scrolling">
       <input type="checkbox" class="form-check-input" [(ngModel)]="horizontalScrolling" />
