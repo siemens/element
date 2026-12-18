@@ -13,7 +13,6 @@ $rpanel-collapsed-width: calc(
   all-variables.$si-icon-font-size + 2 *
     (map.get(all-variables.$spacers-inline, 4) + map.get(all-variables.$spacers-inline, 3))
 );
-$transition: opacity 0.15s linear;
 
 :host {
   --rpanel-collapsed-padding: 0;
@@ -34,7 +33,7 @@ $transition: opacity 0.15s linear;
 
   .modal-backdrop {
     opacity: 1;
-    transition: $transition;
+    transition: opacity all-variables.element-transition-duration(0.15s) linear;
     z-index: all-variables.$zindex-sidepanel;
 
     @starting-style {
@@ -43,7 +42,6 @@ $transition: opacity 0.15s linear;
 
     &.backdrop-leave {
       opacity: 0;
-      transition: $transition;
     }
   }
 
