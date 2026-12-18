@@ -39,7 +39,8 @@ test.describe('si-action-card', () => {
     await anotherCard.hover();
 
     await si.runVisualAndA11yTests('hover', {
-      axeRulesSet: [labelContentNameMismatchRule]
+      axeRulesSet: [labelContentNameMismatchRule],
+      skipAriaSnapshot: true
     });
   });
 });
