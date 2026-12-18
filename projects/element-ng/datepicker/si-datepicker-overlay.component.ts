@@ -116,7 +116,7 @@ export class SiDatepickerOverlayComponent implements OnChanges, OnInit, OnDestro
   /**
    * {@inheritDoc SiDatepickerComponent#dateRange}
    */
-  readonly dateRange = model<DateRange>();
+  readonly dateRange = model<DateRange | null>();
   /**
    * {@inheritDoc SiDatepickerComponent#rangeType}
    */
