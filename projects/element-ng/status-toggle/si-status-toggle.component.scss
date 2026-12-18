@@ -70,7 +70,7 @@
   cursor: pointer;
 
   &.animated {
-    transition: all 0.4s ease;
+    transition: inset-inline-start variables.element-transition-duration(0.4s) ease;
   }
 }
 
