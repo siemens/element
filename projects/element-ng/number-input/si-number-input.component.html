@@ -15,9 +15,7 @@
   (input)="modelChanged()"
 />
 @if (unit()) {
-  <span class="unit" [class.text-secondary]="!disabled()" [class.text-disabled]="disabled()">{{
-    unit()
-  }}</span>
+  <span class="unit">{{ unit() }}</span>
 }
 @if (showButtons()) {
   <div class="form-control-actions">

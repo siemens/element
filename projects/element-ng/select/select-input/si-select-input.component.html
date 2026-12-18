@@ -19,7 +19,7 @@
       />
     }
   } @empty {
-    <div class="text-secondary">{{ placeholder() | translate }}</div>
+    <div class="select-placeholder">{{ placeholder() | translate }}</div>
   }
   @if (selectionStrategy.allowMultiple) {
     <div #overflowItem="siAutoCollapsableListOverflowItem" siAutoCollapsableListOverflowItem>

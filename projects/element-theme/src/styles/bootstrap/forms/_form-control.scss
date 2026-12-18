@@ -10,7 +10,10 @@
 
 :is(.form-control, .form-select) {
   --border-color: #{si-sys-variables.$si-sys-color-border-2};
-  --si-textarea-mask: #{si-sys-variables.$si-sys-color-background-1};
+  --si-input-color: #{si-sys-variables.$si-sys-color-text-primary};
+  --si-input-secondary-color: #{si-sys-variables.$si-sys-color-text-secondary};
+  --si-input-placeholder-color: #{variables.$input-placeholder-color};
+  --si-input-bg: #{si-sys-variables.$si-sys-color-background-1};
   // Formula:
   // (1.25rem / 0px) (feedback icon size)
   // + (action-size / 0px) (action-offset includes a padding)
@@ -28,8 +31,8 @@
   font-size: variables.$input-font-size;
   font-weight: variables.$input-font-weight;
   line-height: variables.$input-line-height;
-  color: si-sys-variables.$si-sys-color-text-primary;
-  background-color: si-sys-variables.$si-sys-color-background-1;
+  color: var(--si-input-color);
+  background-color: var(--si-input-bg);
   background-clip: padding-box;
   border: variables.$input-border-width solid var(--border-color);
   border-radius: variables.$input-border-radius;
@@ -74,32 +77,32 @@
 
   &:is(:focus, :hover, :has(+ .form-control-actions:is(:hover, :focus-within))) {
     --border-color: #{si-sys-variables.$si-sys-color-border-1};
-    --si-textarea-mask: #{si-sys-variables.$si-sys-color-background-4};
-    background-color: si-sys-variables.$si-sys-color-background-4;
+    --si-input-bg: #{si-sys-variables.$si-sys-color-background-4};
   }
 
   &:is(.readonly, [readonly]) {
     &,
     &:is(:hover, :focus, :has(+ .form-control-actions:is(:hover, :focus-within))) {
       --border-color: #{si-sys-variables.$si-sys-color-border-4};
-      --si-textarea-mask: transparent;
-      background-color: transparent;
-      color: si-sys-variables.$si-sys-color-text-primary;
+      --si-input-bg: transparent;
+      --si-input-color: #{si-sys-variables.$si-sys-color-text-primary};
     }
   }
 
-  &:is(.disabled, :disabled) {
+  &:is(.disabled, :disabled),
+  fieldset:disabled & {
     &,
     &:is(:hover, :focus, :has(+ .form-control-actions:is(:hover, :focus-within))) {
-      --border-color: #{si-sys-variables.$si-sys-color-border-4};
-      --si-textarea-mask: transparent;
-      background-color: transparent;
-      color: si-sys-variables.$si-sys-color-text-disabled;
+      --border-color: #{si-sys-variables.$si-sys-color-border-disabled};
+      --si-input-bg: transparent;
+      --si-input-color: #{si-sys-variables.$si-sys-color-text-disabled};
+      --si-input-secondary-color: #{si-sys-variables.$si-sys-color-text-disabled};
+      --si-input-placeholder-color: #{variables.$input-placeholder-disabled-color};
     }
+  }
 
-    &::placeholder {
-      color: variables.$input-placeholder-disabled-color;
-    }
+  :is(input, textarea, select, button:not(.btn)) {
+    color: inherit;
   }
 
   &:is(:disabled, [readonly]) {
@@ -112,7 +115,7 @@
   }
 
   &::placeholder {
-    color: variables.$input-placeholder-color;
+    color: var(--si-input-placeholder-color);
     // Override Firefox's unusual default opacity; see https://github.com/twbs/bootstrap/pull/11526.
     opacity: 1;
   }
@@ -166,7 +169,7 @@ textarea.form-control {
   padding-inline-end: calc(var(--si-input-padding-inline-end) - 3px);
   line-height: variables.$input-line-height;
   box-shadow: 0 0 0 1px var(--border-color);
-  border: 3px solid var(--si-textarea-mask) !important; // stylelint-disable-line declaration-no-important
+  border: 3px solid var(--si-input-bg) !important; // stylelint-disable-line declaration-no-important
   outline-offset: 2px !important; // stylelint-disable-line declaration-no-important
 }
 

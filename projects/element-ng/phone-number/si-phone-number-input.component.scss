@@ -28,7 +28,7 @@
     background-color: all-variables.$si-sys-color-background-neutral;
   }
 
-  &.disabled {
+  &.disabled .fi {
     opacity: all-variables.$si-sys-color-effects-disable-opacity;
   }
 
@@ -47,15 +47,7 @@
     opacity: 1;
   }
 
-  &:disabled {
-    color: all-variables.$si-sys-color-text-disabled;
-
-    &::placeholder {
-      color: all-variables.$input-placeholder-disabled-color;
-    }
-  }
-
   &::placeholder {
-    color: all-variables.$si-sys-color-text-secondary;
+    color: var(--si-input-placeholder-color, #{all-variables.$si-sys-color-text-secondary});
   }
 }
