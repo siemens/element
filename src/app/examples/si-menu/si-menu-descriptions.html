@@ -1,0 +1,60 @@
+<div class="d-flex flex-wrap gap-6 align-items-start">
+  <div>
+    <div class="si-h5-bold mb-3">Declarative API</div>
+    <si-menu style="display: inline-block !important; max-inline-size: 300px">
+      <si-menu-item [icon]="icons.elementCopy">
+        Duplicate
+        <span siMenuItemDescription>Create a copy in the current folder</span>
+      </si-menu-item>
+      <si-menu-item [icon]="icons.elementExport" [cdkMenuTriggerFor]="exportTypes">
+        Export as
+        <span siMenuItemDescription>Download report in another format</span>
+      </si-menu-item>
+      <si-menu-item badge="3" badgeColor="info" [icon]="icons.elementChat">
+        Comments
+        <span siMenuItemDescription
+          >Review unread team discussions and resolve open review threads</span
+        >
+      </si-menu-item>
+      <si-menu-item [icon]="icons.elementRestore">Version history</si-menu-item>
+      <si-menu-divider />
+      <si-menu-item-checkbox [checked]="showArchived()" (triggered)="toggleArchived()">
+        Show archived
+        <span siMenuItemDescription>Include archived entries in the list</span>
+      </si-menu-item-checkbox>
+      <si-menu-divider />
+      <si-menu-header>View as</si-menu-header>
+      <si-menu-item-radio [checked]="view() === 'table'" (triggered)="view.set('table')">
+        Table
+        <span siMenuItemDescription>Compact rows with sortable columns</span>
+      </si-menu-item-radio>
+      <si-menu-item-radio [checked]="view() === 'cards'" (triggered)="view.set('cards')">
+        Cards
+        <span siMenuItemDescription>Visual overview with previews</span>
+      </si-menu-item-radio>
+      <si-menu-divider />
+      <si-menu-item disabled [icon]="icons.elementDelete">
+        Delete
+        <span siMenuItemDescription>Move permanently to trash</span>
+      </si-menu-item>
+    </si-menu>
+  </div>
+
+  <div>
+    <div class="si-h5-bold mb-3">Factory API</div>
+    <si-menu-factory class="d-block" style="max-inline-size: 300px" [items]="factoryItems()" />
+  </div>
+</div>
+
+<ng-template #exportTypes>
+  <si-menu>
+    <si-menu-item>
+      CSV
+      <span siMenuItemDescription>Spreadsheet-compatible</span>
+    </si-menu-item>
+    <si-menu-item>
+      PDF
+      <span siMenuItemDescription>Print-ready document</span>
+    </si-menu-item>
+  </si-menu>
+</ng-template>
