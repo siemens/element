@@ -144,4 +144,17 @@ describe('Service: Map', () => {
       }
     }
   });
+
+  it('should return fallback stroke style from getFeatureStyle when cluster has no sub-features', () => {
+    mapService.setTheme(undefined);
+    const emptyCluster = new Feature({
+      geometry: new Point([0, 0]),
+      features: []
+    });
+
+    const styles = mapService.getFeatureStyle(emptyCluster, true, []);
+
+    expect(styles).toHaveLength(1);
+    expect(styles[0].getStroke()).toBeDefined();
+  });
 });

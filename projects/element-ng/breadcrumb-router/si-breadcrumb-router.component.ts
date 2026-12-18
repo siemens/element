@@ -87,7 +87,10 @@ export class SiBreadcrumbRouterComponent implements OnInit, OnDestroy {
     const pathFromRoot: ActivatedRouteSnapshot[] = this.route.snapshot.pathFromRoot;
 
     // Find the child/leaf route that fits to the url
-    const route = this.findRouteWithUrl(pathFromRoot, this.currentCalcUrl()?.split('?')[0] ?? '');
+    const route = this.findRouteWithUrl(
+      pathFromRoot,
+      this.currentCalcUrl()?.split(/[?#]/)[0] ?? ''
+    );
 
     if (route) {
       // Workaround to fix a bug that the route is null, in some cases

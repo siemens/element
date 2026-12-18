@@ -245,6 +245,13 @@ describe('SiPhoneNumberInputComponent', () => {
     expect(component.country()).toBe('JE');
   });
 
+  it('should update the form control when a shared country code number is too long', async () => {
+    await userEvent.type(inputElement, '+1 201 555 01234');
+    await fixture.whenStable();
+    expect(component.form.controls.workPhone.value).toBe('+1 20155501234');
+    expect(component.form.controls.workPhone.errors).toEqual({ invalidPhoneNumberFormat: true });
+  });
+
   it('should not show error when the supportedCountries list change after country selection', async () => {
     // The country is pre initialized and we are changing the supported country list
     component.supportedCountries.set(null);

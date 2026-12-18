@@ -274,13 +274,28 @@ export class SiNumberInputComponent
   }
 
   private decrement(): void {
-    this.inputElement().nativeElement.stepDown();
+    if (this.step() === 'any') {
+      this.stepByOne(-1);
+    } else {
+      this.inputElement().nativeElement.stepDown();
+    }
     this.modelChanged();
   }
 
   private increment(): void {
-    this.inputElement().nativeElement.stepUp();
+    if (this.step() === 'any') {
+      this.stepByOne(1);
+    } else {
+      this.inputElement().nativeElement.stepUp();
+    }
     this.modelChanged();
+  }
+
+  // stepUp() and stepDown() throw an InvalidStateError for step="any".
+  private stepByOne(direction: 1 | -1): void {
+    const value = (this.internalValue ?? 0) + direction;
+    const clamped = Math.min(Math.max(value, this.min() ?? -Infinity), this.max() ?? Infinity);
+    this.inputElement().nativeElement.value = clamped.toString();
   }
 
   private writeValueToInput(value: number | null | undefined): void {

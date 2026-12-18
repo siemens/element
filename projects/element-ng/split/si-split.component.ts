@@ -87,7 +87,14 @@ export class SiSplitComponent {
     if (!this.initialized()) {
       return '';
     }
-    return this.parts()
+    const parts = this.parts();
+    const visibleFrSum = parts.reduce(
+      (sum, part) =>
+        !part.collapsedState() && part.unit() === 'fr' ? sum + (part.fractionalSize() ?? 0) : sum,
+      0
+    );
+    const frScale = visibleFrSum > 0 && visibleFrSum < 1 ? 1 / visibleFrSum : 1;
+    return parts
       .map(part =>
         part.collapsedState()
           ? part.collapseToMinSize()
@@ -95,11 +102,7 @@ export class SiSplitComponent {
             : 'min-content'
           : part.unit() === 'px'
             ? `minmax(${part.minSize()}px, ${part.expandedSize() ?? part.size()}px)`
-            : `minmax(${part.minSize()}px, ${
-                part.expandedSize() === undefined
-                  ? part.fractionalSize()! * this.fractionalSizeToExpandedSizeFactor()
-                  : part.fractionalSize()!
-              }fr)`
+            : `minmax(${part.minSize()}px, ${part.fractionalSize()! * frScale}fr)`
       )
       .join(' min-content ');
   });
@@ -133,19 +136,6 @@ export class SiSplitComponent {
   private readonly document = inject(DOCUMENT);
   private readonly uiStateService = inject(SI_UI_STATE_SERVICE, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
-  // Existing fr parts are measured in pixels after layout or dragging, so their fr weights become
-  // pixel-derived. A newly added fr part has not been measured yet and still has its configured
-  // weight. This factor converts that configured weight into the same scale until it is measured.
-  // It is the ratio of measured expanded sizes to configured weights of visible measured fr parts.
-  private readonly fractionalSizeToExpandedSizeFactor = computed(() => {
-    const measuredParts = this.parts().filter(
-      part => !part.collapsedState() && part.unit() === 'fr' && part.expandedSize() !== undefined
-    );
-    const configuredSizeSum = measuredParts.reduce((sum, part) => sum + part.size(), 0);
-    const expandedSizeSum = measuredParts.reduce((sum, part) => sum + part.expandedSize()!, 0);
-
-    return configuredSizeSum ? expandedSizeSum / configuredSizeSum : 1;
-  });
   private readonly initialized = signal(false);
 
   constructor() {
@@ -184,12 +174,24 @@ export class SiSplitComponent {
   }
 
   private refreshAllPartSizes(): void {
-    this.parts().forEach(part => {
-      part.refreshSizePx(this.orientation());
-      if (!part.collapsedState() && part.unit() === 'fr') {
-        part.fractionalSize.set(part.expandedSize()!);
-      }
-    });
+    this.parts().forEach(part => part.refreshSizePx(this.orientation()));
+  }
+
+  private getPxPerFr(): number {
+    const visibleFrParts = this.parts().filter(
+      part =>
+        !part.collapsedState() &&
+        part.unit() === 'fr' &&
+        (part.fractionalSize() ?? 0) > 0 &&
+        (part.expandedSize() ?? 0) > 0
+    );
+    const unclampedParts = visibleFrParts.filter(
+      part => part.expandedSize()! > part.minSize() + 0.5
+    );
+    const referenceParts = unclampedParts.length ? unclampedParts : visibleFrParts;
+    const frSum = referenceParts.reduce((sum, part) => sum + part.fractionalSize()!, 0);
+    const pxSum = referenceParts.reduce((sum, part) => sum + part.expandedSize()!, 0);
+    return frSum > 0 && pxSum > 0 ? pxSum / frSum : 1;
   }
 
   protected resizeStart(gutter: Gutter, event: Event): void {
@@ -198,6 +200,7 @@ export class SiSplitComponent {
     const afterPart = gutter.after.nextExpandedAfter();
     let beforeSize = gutter.before.expandedSize()!;
     let afterSize = afterPart.expandedSize()!;
+    const pxPerFr = this.getPxPerFr();
     let appliedDelta = 0;
     const rtl = isRTL();
     const startPosition = this.getPosition(event);
@@ -237,10 +240,10 @@ export class SiSplitComponent {
             gutter.before.expandedSize.set(beforeSize);
             afterPart.expandedSize.set(afterSize);
             if (gutter.before.unit() === 'fr') {
-              gutter.before.fractionalSize.set(beforeSize);
+              gutter.before.fractionalSize.set(beforeSize / pxPerFr);
             }
             if (afterPart.unit() === 'fr') {
-              afterPart.fractionalSize.set(afterSize);
+              afterPart.fractionalSize.set(afterSize / pxPerFr);
             }
             if (this.orientation() === 'vertical') {
               this.elementRef.nativeElement.style.setProperty(

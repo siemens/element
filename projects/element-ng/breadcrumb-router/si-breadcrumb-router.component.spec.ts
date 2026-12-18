@@ -160,4 +160,16 @@ describe('SiBreadcrumbRouterComponent', () => {
       routes[0].children![1].children![0].data?.title
     );
   });
+
+  it('should change on route change to a url with a fragment', async () => {
+    router.navigateByUrl('/home');
+    await fixture.whenStable();
+
+    router.navigate(['child', 'sub'], { fragment: 'top' });
+    await fixture.whenStable();
+
+    const items = element.querySelectorAll('.breadcrumb .item');
+    expect(items[1]).toHaveTextContent('Child');
+    expect(items[2]).toHaveTextContent('Sub');
+  });
 });

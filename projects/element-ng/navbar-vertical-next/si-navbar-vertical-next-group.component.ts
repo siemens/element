@@ -37,7 +37,7 @@ import { SI_NAVBAR_VERTICAL_NEXT } from './si-navbar-vertical-next.provider';
           >
             <si-icon class="flip-rtl" [icon]="icons.elementLeft2" />
           </button>
-          <span class="item-title text-truncate si-h5" [id]="flatGroupTitleId">
+          <span class="item-title text-truncate si-body-sbold" [id]="flatGroupTitleId">
             {{ triggerItem.label() | translate }}
           </span>
         </div>

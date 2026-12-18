@@ -1,7 +1,7 @@
 {
   "name": "@siemens/element-translate-ng",
   "description": "Element translation abstraction layer.",
-  "version": "51.8.0",
+  "version": "51.11.0",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -15,8 +15,7 @@
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/element-translate-ng"
+    "access": "public"
   },
   "peerDependencies": {
     "@angular/common": "22",

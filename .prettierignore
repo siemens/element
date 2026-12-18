@@ -20,9 +20,9 @@ docs/**/dynamic-forms.md
 **/schematics/**/files/**
 
 # Generated test snapshots and fixtures of the API docs tooling
-projects/angular-api-docs-extractor/**/__snapshots__
-projects/angular-api-docs-zensical/tests/goldens
-projects/angular-api-docs-zensical/tests/inputs
+projects/element-docs-extractor/**/__snapshots__
+projects/element-docs-zensical/tests/goldens
+projects/element-docs-zensical/tests/inputs
 
 # Intentionally ignored files
 .agents/skills/gh-stack

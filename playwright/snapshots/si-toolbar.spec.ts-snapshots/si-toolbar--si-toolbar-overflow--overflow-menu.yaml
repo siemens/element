@@ -1,0 +1,21 @@
+- text: Workspace width
+- slider "Workspace width": /\d+/
+- toolbar "Editor toolbar":
+  - group "Tools":
+    - button "Pen"
+    - button "Move"
+    - button "Line"
+    - button "Text"
+  - group "More actions":
+    - button "More actions" [expanded]
+- menu:
+  - menuitem "Undo"
+  - menuitem "Redo"
+  - menuitem "Align left"
+  - menuitem "Align vertical centers"
+  - menuitem "Align horizontal centers"
+  - menuitem "Align right"
+  - menuitem "Zoom in"
+  - menuitem "Zoom out"
+  - menuitem "Reset zoom"
+- tooltip "More actions"

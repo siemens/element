@@ -13,7 +13,7 @@ import { SI_NAVBAR_VERTICAL_NEXT } from './si-navbar-vertical-next.provider';
   imports: [SiNavbarVerticalNextDividerComponent],
   template: `
     @if (!navbar.collapsed() || navbar.chipMenuOpen()) {
-      <div class="title si-h5 text-secondary text-truncate p-5" animate.leave="title-leave">
+      <div class="title si-body-sbold text-secondary text-truncate p-5" animate.leave="title-leave">
         <ng-content />
       </div>
     } @else {

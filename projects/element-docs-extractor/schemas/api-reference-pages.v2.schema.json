@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API reference page catalog (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "referencePages"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "referencePages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pages", "navigation"],
+      "properties": {
+        "pages": { "type": "array", "items": { "$ref": "#/$defs/page" } },
+        "navigation": { "$ref": "#/$defs/navigation" }
+      }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "pattern": "\\.md$" },
+    "page": {
+      "type": "object",
+      "required": ["kind", "path", "title"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "title": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "required": ["sections"],
+          "properties": {
+            "kind": { "const": "entrypoint" },
+            "sections": { "$ref": "#/$defs/sections" }
+          }
+        },
+        {
+          "required": ["entries", "readme", "sections"],
+          "properties": {
+            "kind": { "const": "package" },
+            "entries": { "$ref": "#/$defs/entries" },
+            "readme": { "type": "string" },
+            "sections": { "$ref": "#/$defs/sections" }
+          }
+        },
+        {
+          "required": ["entries", "readme"],
+          "properties": {
+            "kind": { "const": "root" },
+            "entries": { "$ref": "#/$defs/entries" },
+            "readme": { "type": "string" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "title", "symbols"],
+        "properties": {
+          "category": { "enum": ["components", "directives", "injectables", "pipes", "types"] },
+          "title": { "type": "string" },
+          "symbols": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "label", "href"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "$ref": "#/$defs/path" },
+          "label": { "type": "string" },
+          "href": { "type": "string" }
+        }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1,
+        "additionalProperties": {
+          "oneOf": [{ "$ref": "#/$defs/path" }, { "$ref": "#/$defs/navigation" }]
+        }
+      }
+    }
+  }
+}

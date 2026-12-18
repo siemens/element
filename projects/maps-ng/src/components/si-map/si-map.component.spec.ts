@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { ComponentRef } from '@angular/core';
+import { ComponentRef, inputBinding, outputBinding } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -11,8 +11,10 @@ import Point from 'ol/geom/Point';
 import { Layer, Vector as VectorLayer } from 'ol/layer';
 import RenderFeature from 'ol/render/Feature';
 import { Cluster, Vector as VectorSource } from 'ol/source';
+import { Stroke, Style } from 'ol/style';
+import { userEvent } from 'vitest/browser';
 
-import { SiMapComponent, SiMapPopoverComponent, SiMapTooltipComponent } from '.';
+import { MapPoint, SiMapComponent, SiMapPopoverComponent, SiMapTooltipComponent } from '.';
 import { mockGeoJson } from '../../../../../src/app/mocks/geojson.mock';
 import { mockPoints, singlePoint } from '../../../../../src/app/mocks/points.mock';
 import { MapService } from './services/map.service';
@@ -297,5 +299,139 @@ describe('SiMapComponent', () => {
     component.showClusterTooltipContent(feat);
     expect(setOffsetSpy).toHaveBeenCalledWith([0, 20]);
     expect(setPositionSpy).toHaveBeenCalled();
+  });
+
+  describe('geoJson line selection with clustering', () => {
+    const mapSize = 200;
+    const center = mapSize / 2;
+    const redRgba = [255, 0, 0, 255];
+
+    const renderMap = (mapFixture: ComponentFixture<SiMapComponent>): void => {
+      mapFixture.componentInstance.map?.updateSize();
+      mapFixture.componentInstance.map?.renderSync();
+    };
+
+    const getGeoJsonPixel = (host: HTMLElement, x: number, y: number): number[] => {
+      const viewport = host.querySelector<HTMLElement>('.ol-viewport');
+      const canvas = host.querySelector<HTMLCanvasElement>('.vector-layer canvas');
+      expect(viewport).not.toBeNull();
+      expect(canvas).not.toBeNull();
+      const ctx = canvas!.getContext('2d')!;
+      const viewportRect = viewport!.getBoundingClientRect();
+      const canvasRect = canvas!.getBoundingClientRect();
+      const canvasX = Math.round(
+        ((viewportRect.left + x - canvasRect.left) / canvasRect.width) * canvas!.width
+      );
+      const canvasY = Math.round(
+        ((viewportRect.top + y - canvasRect.top) / canvasRect.height) * canvas!.height
+      );
+      return Array.from(ctx.getImageData(canvasX, canvasY, 1, 1).data);
+    };
+
+    const clickMapAt = async (
+      mapFixture: ComponentFixture<SiMapComponent>,
+      x: number,
+      y: number
+    ): Promise<void> => {
+      const host: HTMLElement = mapFixture.nativeElement;
+      const viewport = host.querySelector<HTMLElement>('.ol-viewport');
+      expect(viewport).not.toBeNull();
+      await userEvent.click(viewport!, { position: { x, y } });
+      renderMap(mapFixture);
+    };
+
+    const createMap = async (options: {
+      points: MapPoint[];
+      geoJson?: Record<string, unknown>;
+      styleFunction?: Style;
+      onPointsSelected: (points: MapPoint[]) => void;
+    }): Promise<{ fixture: ComponentFixture<SiMapComponent>; host: HTMLElement }> => {
+      const bindings = [
+        inputBinding('points', () => options.points),
+        inputBinding('cluster', () => true),
+        inputBinding('autoZoomClusterClick', () => true),
+        outputBinding('pointsSelected', options.onPointsSelected)
+      ];
+      if (options.geoJson) {
+        bindings.push(
+          inputBinding('geoJson', () => options.geoJson),
+          inputBinding('geoJsonProjection', () => 'EPSG:3857')
+        );
+      }
+      if (options.styleFunction) {
+        bindings.push(inputBinding('styleFunction', () => options.styleFunction));
+      }
+
+      const mapFixture = TestBed.createComponent(SiMapComponent, { bindings });
+      const host: HTMLElement = mapFixture.nativeElement;
+      host.style.blockSize = `${mapSize}px`;
+      host.style.inlineSize = `${mapSize}px`;
+      await mapFixture.whenStable();
+      renderMap(mapFixture);
+      return { fixture: mapFixture, host };
+    };
+
+    it('should keep geoJson lines visible and emit pointsSelected when clicked', async () => {
+      const onPointsSelected = vi.fn();
+      const { fixture: mapFixture, host } = await createMap({
+        points: [
+          { lat: 0, lon: -2, name: 'point-a', description: 'Point A' },
+          { lat: 0, lon: 2, name: 'point-b', description: 'Point B' }
+        ],
+        geoJson: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: { name: 'link-1' },
+              geometry: {
+                type: 'LineString',
+                coordinates: [
+                  [-2, 0],
+                  [2, 0]
+                ]
+              }
+            }
+          ]
+        },
+        styleFunction: new Style({ stroke: new Stroke({ color: '#ff0000', width: 6 }) }),
+        onPointsSelected
+      });
+
+      // Line is drawn through the center before clicking
+      expect(getGeoJsonPixel(host, center, center)).toEqual(redRgba);
+
+      // First click selects the line via pointsSelected without hiding it
+      await clickMapAt(mapFixture, center, center);
+      expect(onPointsSelected).toHaveBeenCalledWith([expect.objectContaining({ name: 'link-1' })]);
+      expect(getGeoJsonPixel(host, center, center)).toEqual(redRgba);
+
+      // Second click on the same line keeps it visible
+      await clickMapAt(mapFixture, center, center);
+      expect(getGeoJsonPixel(host, center, center)).toEqual(redRgba);
+    });
+
+    it('should still zoom into a clicked cluster on the points layer', async () => {
+      const onPointsSelected = vi.fn();
+      const { fixture: mapFixture } = await createMap({
+        points: [
+          { lat: 0, lon: -0.01, name: 'cluster-a', description: 'Cluster A' },
+          { lat: 0, lon: 0.01, name: 'cluster-b', description: 'Cluster B' }
+        ],
+        onPointsSelected
+      });
+
+      const initialZoom = mapFixture.componentInstance.map!.getView().getZoom()!;
+
+      await clickMapAt(mapFixture, center, center);
+
+      expect(onPointsSelected).toHaveBeenCalledWith(
+        expect.arrayContaining([
+          expect.objectContaining({ name: 'cluster-a' }),
+          expect.objectContaining({ name: 'cluster-b' })
+        ])
+      );
+      expect(mapFixture.componentInstance.map!.getView().getZoom()!).toBeGreaterThan(initialZoom);
+    });
   });
 });

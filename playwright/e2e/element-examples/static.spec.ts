@@ -4,7 +4,9 @@
  */
 import { expect, test } from '../../support/test-helpers';
 
-test('badges/badges', ({ si }) => si.static());
+test('badges/default', ({ si }) => si.static());
+test('badges/icon', ({ si }) => si.static());
+test('badges/notification', ({ si }) => si.static());
 test('buttons/buttons', ({ si }) => si.static());
 test('buttons/button-groups', ({ si }) => si.static());
 test('buttons/selection-buttons', ({ si }) => si.static());
@@ -56,10 +58,10 @@ test('si-card/si-card-multiple', ({ si }) => si.static());
 test('si-card/si-card-accent', ({ si }) => si.static());
 test('si-card/si-card', ({ si }) => si.static());
 test('si-dashboard/si-dashboard-card', ({ si }) => si.static());
-test('si-dashboard/si-list-widget-body', ({ si }) => si.static({ delay: 2000 }));
-test('si-dashboard/si-list-widget', ({ si }) => si.static({ delay: 2000 }));
-test('si-dashboard/si-timeline-widget', ({ si }) => si.static({ delay: 2000 }));
-test('si-dashboard/si-timeline-widget-body', ({ si }) => si.static({ delay: 2000 }));
+test('si-dashboard/si-list-widget-body', ({ si }) => si.static({ fastForward: 2000 }));
+test('si-dashboard/si-list-widget', ({ si }) => si.static({ fastForward: 2000 }));
+test('si-dashboard/si-timeline-widget', ({ si }) => si.static({ fastForward: 2000 }));
+test('si-dashboard/si-timeline-widget-body', ({ si }) => si.static({ fastForward: 2000 }));
 test('si-dashboard/si-timeline-widget-css', ({ si }) => si.static());
 test('si-dashboard/si-value-widget', ({ si }) => si.static());
 test('si-datepicker/si-timepicker', ({ si }) => si.static());
@@ -82,7 +84,8 @@ test('si-status-counter/si-status-counter', ({ si }) => si.static());
 test('si-info-page/si-info-page', ({ si }) => si.static());
 test('si-info-page/si-info-page-stacked-icon', ({ si }) => si.static());
 test('si-info-page/si-info-page-illustration', ({ si }) => si.static());
-test('si-inline-notification/si-inline-notification', ({ si }) => si.static());
+test('si-inline-notification/si-inline-notification', ({ si }) =>
+  si.static({ viewports: ['default', { name: 'narrow', width: 400, height: 600 }] }));
 test('si-landing-page/si-landing-page-custom', ({ si }) =>
   si.static({ viewports: [{ name: 'desktop', width: 1000, height: 794 }] }));
 test('si-landing-page/si-landing-page-change-password', ({ si }) =>

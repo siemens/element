@@ -4,9 +4,6 @@
 
 ```ts
 
-// @public (undocumented)
-export const NOTHING = "nothing";
-
 // (No @packageDocumentation comment for this package)
 
 ```

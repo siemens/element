@@ -1,7 +1,7 @@
 {
   "name": "@siemens/charts-ng",
   "description": "Element Charts library.",
-  "version": "51.8.0",
+  "version": "51.11.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,8 +14,7 @@
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/charts-ng"
+    "access": "public"
   },
   "type": "module",
   "peerDependencies": {

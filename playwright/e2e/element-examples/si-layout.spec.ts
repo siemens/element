@@ -48,10 +48,11 @@ test.describe('si-layouts', () => {
   const example = 'si-layouts/content-1-2-layout-fixed-height';
 
   test(example, async ({ page, si }) => {
+    await page.clock.install();
     await si.visitExample(example, false);
 
-    // this sucks, but need to wait for the rendering to settle (see simpl-charts)
-    await page.waitForTimeout(1000);
+    await si.settleCharts();
+    await expect(page.locator('datatable-body-row').first()).toBeVisible();
     await si.waitForAllAnimationsToComplete();
     // TODO: Make more stable and remove custom threshold
     await si.runVisualAndA11yTests(undefined, {
@@ -59,8 +60,7 @@ test.describe('si-layouts', () => {
     });
 
     await page.setViewportSize({ width: 1000, height: 1200 });
-    // this sucks, but need to wait for the rendering to settle (see simpl-charts)
-    await page.waitForTimeout(1000);
+    await si.settleCharts();
     await si.waitForAllAnimationsToComplete(3);
     // TODO: Make more stable and remove custom threshold
     await si.runVisualAndA11yTests('resized', {

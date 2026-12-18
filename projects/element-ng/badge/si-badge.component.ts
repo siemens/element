@@ -6,9 +6,12 @@ import { Component, input } from '@angular/core';
 import { type StatusType } from '@siemens/element-ng/common';
 import { SiIconComponent } from '@siemens/element-ng/icon';
 
+/** Available badge background variants. */
 export type BadgeType =
   | StatusType
   | 'default'
+  | 'primary'
+  | 'secondary'
   | 'inverse'
   | 'info-emphasis'
   | 'success-emphasis'
@@ -23,14 +26,15 @@ export type BadgeType =
   template: `
     @let ico = icon();
     @if (ico) {
-      <si-icon class="icon" [icon]="ico" />
+      <si-icon [class]="size() === 'small' ? 'icon-sm' : 'icon'" [icon]="ico" />
     }
     <span class="text-truncate"><ng-content /></span>
   `,
   host: {
     role: 'status',
     class: 'badge',
-    '[class]': '"bg-" + type()'
+    '[class]': '"bg-" + type()',
+    '[class.badge-sm]': 'size() === "small"'
   }
 })
 export class SiBadgeComponent {
@@ -44,4 +48,9 @@ export class SiBadgeComponent {
    * @defaultValue 'default'
    */
   readonly type = input<BadgeType>('default');
+  /**
+   * Badge size.
+   * @defaultValue 'regular'
+   */
+  readonly size = input<'regular' | 'small'>('regular');
 }

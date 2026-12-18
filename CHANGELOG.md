@@ -1,3 +1,106 @@
+# [51.11.0](https://github.com/siemens/element/compare/v51.10.0...v51.11.0) (2026-12-17)
+
+### Features
+
+* **badge:** add primary and secondary types ([ab57a3a](https://github.com/siemens/element/commit/ab57a3a307f60e4d1682900b9e84c8cc52c3b6e1))
+* **badges:** add small badge variant ([b854d6a](https://github.com/siemens/element/commit/b854d6aea723a30e50f8ee012d26ad01a888bacb))
+* **badges:** expose small badge size on component ([0068b47](https://github.com/siemens/element/commit/0068b4732e9c6c13da060862d96524c66e19e986))
+* **inline-notification:** align layout and typography with the updated design ([6ba509f](https://github.com/siemens/element/commit/6ba509fecd267d5f528513a3c08489201022282e))
+* **toolbar:** add toolbar styles ([88d9c89](https://github.com/siemens/element/commit/88d9c898ac9090e42d878dafdf7923f1cad287a2)), closes [#3262](https://github.com/siemens/element/issues/3262)
+* **typography:** generate typography utility classes from design tokens ([8064100](https://github.com/siemens/element/commit/806410091c68539597152b0446364a63294af258))
+* **typography:** mark typography utility classes as !important ([029b6e3](https://github.com/siemens/element/commit/029b6e33edec4e9f50353bdce9879011e5c0a3dd))
+
+### Bug Fixes
+
+* **badges:** use standard icon sizing classes ([e8602dc](https://github.com/siemens/element/commit/e8602dcc9d937711c9d659317576579ce5abb671))
+* **breadcrumb-router:** update breadcrumb when the URL has a fragment ([d36566e](https://github.com/siemens/element/commit/d36566e42f7191ba90e7bdd92cf78f48fc70e789))
+* **chat-messages:** align attachment list styling and layout with design tokens ([a8bac68](https://github.com/siemens/element/commit/a8bac68b4d8a588c453c8a862e5b63ee68fbaa4b))
+* **dropdown:** align header layout and typography ([7d9cd80](https://github.com/siemens/element/commit/7d9cd8081a7d41fbcdd849809c449217769f31a3))
+* **live-preview:** resolve standalone preview URLs from document location ([68cd926](https://github.com/siemens/element/commit/68cd9265278f7a60d90b33db473debf735967865)), closes [#3303](https://github.com/siemens/element/issues/3303)
+* **navbar-vertical:** show tooltips for truncated labels ([21127b3](https://github.com/siemens/element/commit/21127b339fb81783552c5f0bc195a59f590e6ee1)), closes [#3407](https://github.com/siemens/element/issues/3407)
+* **navbar-vertical:** use body-sbold and body typography tokens ([84f159b](https://github.com/siemens/element/commit/84f159b3005a3575645a40ed684ffa72e7086467))
+* **phone-number:** handle overlong numbers with shared country codes ([ee245a5](https://github.com/siemens/element/commit/ee245a52c78613a78aeb55c3cce09598c2af09d2))
+* **theme:** use correct typography token for code ([32d75cd](https://github.com/siemens/element/commit/32d75cd18853855df9549ff81373c9621e2cf094))
+* **tree-view:** allow horizontal scrolling for overflowing items ([36649dd](https://github.com/siemens/element/commit/36649ddd766e2bcc072c10087d3465c08c1598b7))
+* **tree-view:** allow scrolling a virtualized tree right after rendering ([fd9c0da](https://github.com/siemens/element/commit/fd9c0da80cef6d818667a038f1803dccee620eec))
+* **tree-view:** use si-body-sbold for selected tree item label ([a2f897b](https://github.com/siemens/element/commit/a2f897be4c376c49500bcc65610f47d1c585e1ab)), closes [#3461](https://github.com/siemens/element/issues/3461)
+* **typeahead:** emit original option when processing is disabled ([25861a3](https://github.com/siemens/element/commit/25861a3b9bbb09cca1f0c35afad5f5fffc54bafe))
+
+### Performance Improvements
+
+* **markdown:** allow overriding types w/o duplicated templates ([708037c](https://github.com/siemens/element/commit/708037c166b0ed8568037f8ec6d4951db873a637))
+
+### NOTES
+
+* **typography:** All `.si-*` font utility classes now declare their properties with `!important`.
+
+# [51.10.0](https://github.com/siemens/element/compare/v51.9.1...v51.10.0) (2026-12-10)
+
+### Features
+
+* **markdown:** add tooltips to code and table actions ([9cc913f](https://github.com/siemens/element/commit/9cc913ff514527ba784b1657ea432bca337f98ec))
+
+### Bug Fixes
+
+* **chat-messages:** reliably keep chat container scrolled to the bottom ([a50265e](https://github.com/siemens/element/commit/a50265ec6c931bb0683de86d2886028c7deaca49))
+* **number-input:** support step buttons when step is any ([1e1991c](https://github.com/siemens/element/commit/1e1991cf49e662eb62299f10b89a5a43ea9ecf7b))
+* **split:** preserve fractional sizes when parts are constrained by minSize ([47f70ec](https://github.com/siemens/element/commit/47f70ec2efcabb444e41e43c452f4290fd2156b0))
+
+# [51.9.1](https://github.com/siemens/element/compare/v51.8.0...v51.9.1) (2026-12-09)
+
+### Features
+
+* **application-header:** support wrapped launchpad labels ([41e2cbf](https://github.com/siemens/element/commit/41e2cbfdbcff38dd904249deb08c8dabf86d7512))
+* **chat-messages:** allow hiding the AI chat welcome screen ([7a2164c](https://github.com/siemens/element/commit/7a2164c971dc65670fb585cec6c1e85757754e01)), closes [#1210](https://github.com/siemens/element/issues/1210)
+* **chat-messages:** show tooltips for chat message actions ([218e8ca](https://github.com/siemens/element/commit/218e8cadb6f636c713f60b367945e7065faa3303))
+* **dashboards/widget-catalog:** support widget instance limits and badges ([345a20d](https://github.com/siemens/element/commit/345a20dcbb2cd40f47c0d2daef056356b3e56cee))
+* **dashboards:** add subHeading to widgets and enforce card input bindings ([282aeb6](https://github.com/siemens/element/commit/282aeb65587a3b5f21f6860fb9d807d0a81a1244))
+* **filtered-search:** add dedicated submit and clear button events ([b0e6c37](https://github.com/siemens/element/commit/b0e6c371962a01077c989c8d0ea86fe100b37a9e))
+* **flexible-dashboard:** add dashboard-level inline notification slot ([9dff7c9](https://github.com/siemens/element/commit/9dff7c9c7c1ff0b43426477306bcb562a2b36d75))
+* **utilities:** align text wrapping utilities with Bootstrap 6 ([2822ff7](https://github.com/siemens/element/commit/2822ff75f4bd4007d3122ac1f6be82b3a9cc0e9f))
+
+### Bug Fixes
+
+* **accordion:** prevent page scroll when toggling a panel with space ([50a151d](https://github.com/siemens/element/commit/50a151d779652d344abce9cdee4e301fcf1a8b14))
+* **action-modal:** use SVG cancel icon in confirmation dialog ([9b3b8ef](https://github.com/siemens/element/commit/9b3b8ef4248e4168866aca44752eddac61bd3932))
+* **charts/gauge:** update colors on theme switch ([8885bcb](https://github.com/siemens/element/commit/8885bcb7e326f0ca6f0462510620c529766a3ec8))
+* **chat-messages:** keep keyboard focus visible ([4ee030c](https://github.com/siemens/element/commit/4ee030c51011d6022b2c411711797c6957df0f54))
+* **dashboard:** render SVG icon in timeline widget menu button ([0b9ab33](https://github.com/siemens/element/commit/0b9ab33306d135e7e1a1c8797a0682cd130eda5c))
+* **file-uploader:** emit valid files once when dropping a directory ([d8b6c38](https://github.com/siemens/element/commit/d8b6c38fe3aba5421c86e22a5bdd104120607fb1))
+* **header-dropdown:** unsubscribe from trigger openChange on destroy ([df5d7af](https://github.com/siemens/element/commit/df5d7afa7fcae553c288f3d195aa2b39fa446334))
+* **maps:** exclude GeoJSON features from cluster selection ([ec0c20b](https://github.com/siemens/element/commit/ec0c20b32338fa82999f6ecf567a5e8dfe1371d3)), closes [#3356](https://github.com/siemens/element/issues/3356)
+* **maps:** update cluster chart border color on theme change ([0b5db96](https://github.com/siemens/element/commit/0b5db96b7155cf62b677a646142f47860236b5ed))
+* **navbar-vertical:** dispose group overlay and flyout resources on destroy ([e9c0900](https://github.com/siemens/element/commit/e9c0900479fdae92dbc2b8da899352b99dcab170))
+* **number-input:** keep step buttons enabled until the limit is reached ([f51f8d5](https://github.com/siemens/element/commit/f51f8d563d893745897f3fcd03c1398668ae1b38))
+* **pagination:** keep prev next navigation within page range ([a16e8a0](https://github.com/siemens/element/commit/a16e8a0306297f50cf938f16b1316f16803d90fc))
+* **password-strength:** detect all ascii punctuation as special characters ([44c4dfc](https://github.com/siemens/element/commit/44c4dfc19150f05a7844d0d043d10433a6c31f2f))
+* **search-bar:** cancel pending debounced input on clear ([22f812e](https://github.com/siemens/element/commit/22f812e104871ba02b22b12fd01b88e72389fbfa))
+* **status-bar:** expose clickable items as buttons and support space ([1524f83](https://github.com/siemens/element/commit/1524f831dcec33d4db5718769a2dbc8f5d0f1489))
+* **status-bar:** prevent error when leaving responsive mode ([3e97f14](https://github.com/siemens/element/commit/3e97f147917bd8dd241dd2bd3dd6e1ef84e24f1d))
+* **status-toggle:** ignore touch drag when disabled via form control ([3ad4758](https://github.com/siemens/element/commit/3ad4758205b86070f5664c5dd2a5ccb958369dbf))
+* **status-toggle:** support space to select an item ([977a28f](https://github.com/siemens/element/commit/977a28f9f573f1407fe916e4f983fa688b3da921))
+* **tabs:** support space home and end keys ([c1672ee](https://github.com/siemens/element/commit/c1672eeefc20a3d6b3d10418191ca9b64154e5c5))
+* **theme:** scale input heights with the root font size ([51693d8](https://github.com/siemens/element/commit/51693d82062063e441d1855196f683b1a2c728cd))
+* **threshold:** avoid floating point errors in step validation ([70f5197](https://github.com/siemens/element/commit/70f519746d12d4f526ce83260c325e5989382c49))
+* **timepicker:** switch meridian when stepping hours across noon/midnight ([7c30b71](https://github.com/siemens/element/commit/7c30b71ff0fc07d864d96c06b3682a5e5373c03b))
+* **tooltip:** close tooltip when trigger scrolls out of cdkScrollable ([441b6ae](https://github.com/siemens/element/commit/441b6ae74e9469826ed325d5c0e62a80d96a1eec))
+* **tree-view:** support space to select a tree item ([d81572a](https://github.com/siemens/element/commit/d81572ac8cc262c4fe8fa2252f044980f1089687))
+
+### NOTES
+
+* **slider:** `SiSliderComponent` now delegates value sanitization and stepping to the
+    native `<input type="range">`, which changes a few edge-case behaviors:
+
+    - Off-step programmatic values are visually snapped to the nearest valid step
+      (`min + k * step`) instead of rendering between steps until interaction.
+    - Steps are anchored to `min` (`min + k * step`) rather than multiples of `0`
+      (including `+/-` buttons), and the maximum reachable slider position is capped
+      at the highest `min + k * step <= max`.
+    - `pointerdown`, `mousedown`, and `touchstart` events now bubble out of
+      `<si-slider>` instead of being stopped on the host element.
+
+* **chat-messages:** The experimental AI chat now shows the welcome screen for omitted or undefined messages, just as it does for an empty array. Set hideWelcomeScreen to true to opt out.
+
 # [51.8.0](https://github.com/siemens/element/compare/v51.7.0...v51.8.0) (2026-11-19)
 
 

@@ -13,10 +13,19 @@ const browserAddress = process.env.PLAYWRIGHT_BROWSER_ADDRESS ?? localAddress;
 const onDifferentLocalAddress = browserAddress !== 'localhost';
 const isCI = !!process.env.CI;
 const workers = process.env.PW_WORKERS ? parseInt(process.env.PW_WORKERS, 10) : 4;
-const webServerCommand = 'npx http-server dist/element-examples -s -p 4200 -a 127.0.0.1';
-const dashboardsServerCommand = 'npx http-server dist/dashboards-demo -s -p 4201 -a 127.0.0.1';
-const dashboardsEsmServerCommand =
-  'npx http-server dist/dashboards-demo-esm -s -p 4204 -a 127.0.0.1';
+
+const createWebServer = (
+  distDir: string,
+  serverPort: string,
+  reuseExistingServer = !isCI
+): PlaywrightTestConfig['webServer'] =>
+  onDifferentLocalAddress
+    ? undefined
+    : {
+        command: `npx http-server ${distDir} -s -p ${serverPort} -a 127.0.0.1`,
+        url: `http://${localAddress}:${serverPort}`,
+        reuseExistingServer
+      };
 let isA11y =
   !!process.env.PLAYWRIGHT_isa11y && process.env.PLAYWRIGHT_isa11y.toLocaleLowerCase() !== 'false';
 let isVrt =
@@ -25,27 +34,6 @@ let isVrt =
 if (!isA11y && !isVrt) {
   isA11y = true;
   isVrt = true;
-}
-// List of all projects, which will be used to automatically start the web server if necessary.
-let projectsToRun = [
-  `element-examples/chromium/light`,
-  `element-examples/chromium/dark`,
-  `dashboards-demo/chromium/light`,
-  `dashboards-demo/chromium/dark`,
-  `dashboards-demo-esm/chromium/light`,
-  `dashboards-demo-esm/chromium/dark`
-];
-
-// Check if only one is run using the command-line arguments. Do not use for any other reason because this won't be set for runner subprocesses.
-const onlySelectProjects = process.argv.find(val => val.startsWith('--project='));
-if (onlySelectProjects) {
-  let projectsGlob = onlySelectProjects.split('=')[1];
-  if (projectsGlob.endsWith('/*')) {
-    projectsGlob = projectsGlob.replace(/(\/\*)+$/, '');
-    projectsToRun = projectsToRun.filter(project => project.startsWith(projectsGlob));
-  } else {
-    projectsToRun = [projectsGlob];
-  }
 }
 
 /* Use the same default viewport as cypress */
@@ -68,6 +56,15 @@ const chromeLaunchOptions = {
   ]
 };
 
+const defaultExpect: PlaywrightTestConfig['expect'] = {
+  /**
+   * Maximum time expect() should wait for the condition to be met.
+   * For example in `await expect(locator).toHaveText();`
+   */
+  timeout: 5000,
+  toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.05 }
+};
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -76,14 +73,7 @@ const config: PlaywrightTestConfig = {
   outputDir: './playwright/results/tests',
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,
-  expect: {
-    /**
-     * Maximum time expect() should wait for the condition to be met.
-     * For example in `await expect(locator).toHaveText();`
-     */
-    timeout: 5000,
-    toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.05 }
-  },
+  expect: defaultExpect,
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -146,14 +136,18 @@ const config: PlaywrightTestConfig = {
   /* Configure projects for major browsers, webkit is currently flaky */
   projects: [
     {
-      name: `element-examples/chromium/light`,
-      metadata: { livePreviewer: true, theme: 'light', isA11y, isVrt },
-      testDir: './playwright/e2e/element-examples'
-    },
-    {
-      name: `element-examples/chromium/dark`,
-      metadata: { livePreviewer: true, theme: 'dark', skipAriaSnapshot: true, isA11y, isVrt },
-      testDir: './playwright/e2e/element-examples'
+      name: `element-examples/chromium`,
+      metadata: { livePreviewer: true, themes: ['light', 'dark'], isA11y, isVrt },
+      expect: {
+        ...defaultExpect,
+        toHaveScreenshot: {
+          ...defaultExpect.toHaveScreenshot,
+          pathTemplate:
+            '{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}'
+        }
+      },
+      testDir: './playwright/e2e/element-examples',
+      webServer: createWebServer('dist/element-examples', port)
     },
     {
       name: `dashboards-demo/chromium/light`,
@@ -161,7 +155,8 @@ const config: PlaywrightTestConfig = {
       use: {
         baseURL: `http://${browserAddress}:${dashboardsPort}`
       },
-      testDir: './playwright/e2e/dashboards-demo'
+      testDir: './playwright/e2e/dashboards-demo',
+      webServer: createWebServer('dist/dashboards-demo', dashboardsPort)
     },
     {
       name: `dashboards-demo/chromium/dark`,
@@ -169,7 +164,8 @@ const config: PlaywrightTestConfig = {
       use: {
         baseURL: `http://${browserAddress}:${dashboardsPort}`
       },
-      testDir: './playwright/e2e/dashboards-demo'
+      testDir: './playwright/e2e/dashboards-demo',
+      webServer: createWebServer('dist/dashboards-demo', dashboardsPort, true)
     },
     {
       name: `dashboards-demo-esm/chromium/light`,
@@ -177,7 +173,8 @@ const config: PlaywrightTestConfig = {
       use: {
         baseURL: `http://${browserAddress}:${dashboardsEsmPort}`
       },
-      testDir: './playwright/e2e/dashboards-demo'
+      testDir: './playwright/e2e/dashboards-demo',
+      webServer: createWebServer('dist/dashboards-demo-esm', dashboardsEsmPort)
     },
     {
       name: `dashboards-demo-esm/chromium/dark`,
@@ -185,40 +182,10 @@ const config: PlaywrightTestConfig = {
       use: {
         baseURL: `http://${browserAddress}:${dashboardsEsmPort}`
       },
-      testDir: './playwright/e2e/dashboards-demo'
+      testDir: './playwright/e2e/dashboards-demo',
+      webServer: createWebServer('dist/dashboards-demo-esm', dashboardsEsmPort, true)
     }
-  ],
-  webServer: !onDifferentLocalAddress
-    ? [
-        ...(projectsToRun.find(project => project.startsWith('element-examples/chromium'))
-          ? [
-              {
-                command: webServerCommand,
-                url: `http://${localAddress}:${port}`,
-                reuseExistingServer: !isCI
-              }
-            ]
-          : []),
-        ...(projectsToRun.find(project => project.startsWith('dashboards-demo/chromium'))
-          ? [
-              {
-                command: dashboardsServerCommand,
-                url: `http://${localAddress}:${dashboardsPort}`,
-                reuseExistingServer: !isCI
-              }
-            ]
-          : []),
-        ...(projectsToRun.find(project => project.startsWith('dashboards-demo-esm/chromium'))
-          ? [
-              {
-                command: dashboardsEsmServerCommand,
-                url: `http://${localAddress}:${dashboardsEsmPort}`,
-                reuseExistingServer: !isCI
-              }
-            ]
-          : [])
-      ]
-    : undefined
+  ]
 };
 
 export default config;

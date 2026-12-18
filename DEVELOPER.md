@@ -26,10 +26,8 @@ pnpm install
 ## Building
 
 We use path mappings within the repository.
-For development builds, they typically point to the sources,
+For development builds and unit tests, they point to the sources,
 so building submodules is not necessary.
-
-**IMPORTANT**: Always build the translation layer. It is not consumed form the sources.
 
 To build modules use the available pnpm scripts:
 
@@ -51,8 +49,7 @@ for declaring and rendering translatable text, extracting keys, and testing tran
 
 ## Running the example application
 
-As for other builds, the translation layer must be built before running the application.
-Then you can run the example application with the corresponding pnpm script:
+Run the example application with the corresponding pnpm script:
 
 ```shell
 # Run the example application
@@ -166,7 +163,7 @@ pnpm run dashboards-demo:build-and-run-all:esm
 ./e2e-local.sh update <test-file-name>
 
 # To run specific static tests, use --grep and restrict to the static spec:
-./e2e-local.sh run --grep 'buttons/buttons|badges/badges'
+./e2e-local.sh run --grep 'buttons/buttons|badges/default'
 ```
 
 Available parameters for `e2e-local.sh`:
@@ -247,8 +244,8 @@ pnpm run docs:build
 ```
 
 Rerun `docs:generate-api` when library sources change. The preview does not re-extract APIs or regenerate reference pages.
-The script runs `angular-api-docs extract` with the root `api-docs.config.ts`, and then runs `uv run angular-api-docs-zensical generate-pages` with the settings under `extra.element_docs` in `mkdocs.yml`.
-To regenerate only the JSON artifacts, run `pnpm exec angular-api-docs extract`. If the JSON is already current and you only need to regenerate the reference pages, run `uv run angular-api-docs-zensical generate-pages`.
+The script runs `element-docs extract` with the root `api-docs.config.ts`, and then runs `uv run element-docs-zensical generate-pages` with the settings under `extra.element_docs` in `mkdocs.yml`.
+To regenerate only the JSON artifacts, run `pnpm exec element-docs extract`. If the JSON is already current and you only need to regenerate the reference pages, run `uv run element-docs-zensical generate-pages`.
 
 ### Checks
 

@@ -2,6 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
+import { NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, Component, inject, input, output, TemplateRef } from '@angular/core';
 import { elementStateClose, elementDocument } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
@@ -48,7 +49,7 @@ export interface Attachment {
  */
 @Component({
   selector: 'si-attachment-list',
-  imports: [SiIconComponent, SiTranslatePipe],
+  imports: [NgTemplateOutlet, SiIconComponent, SiTranslatePipe],
   templateUrl: './si-attachment-list.component.html',
   styleUrl: './si-attachment-list.component.scss'
 })

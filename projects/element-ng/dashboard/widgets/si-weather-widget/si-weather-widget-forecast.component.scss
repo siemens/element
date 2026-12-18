@@ -1,16 +1,11 @@
 @use 'sass:map';
 @use '@siemens/element-theme/src/styles/variables';
-@use '@siemens/element-theme/src/styles/variables/typography';
 
 // Body/body-lg typography for the forecast row range and the horizontal-layout
 // day range — matches the today min/max sizing.
 .si-weather-widget-forecast-range,
 .si-weather-widget-forecast.si-weather-widget-horizontal .si-weather-widget-forecast-day-range {
-  @include typography.si-font(
-    variables.$si-sys-typography-body-lg-font-size,
-    variables.$si-sys-typography-body-lg-line-height,
-    variables.$si-sys-typography-body-lg-font-weight
-  );
+  @include variables.si-typography('body-lg');
 }
 
 // Horizontal-day min/max wrapper. The forecast component owns its own copy of

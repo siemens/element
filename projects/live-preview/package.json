@@ -1,7 +1,7 @@
 {
   "name": "@siemens/live-preview",
   "description": "Element live preview for web",
-  "version": "51.8.0",
+  "version": "51.11.0",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -15,13 +15,12 @@
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/live-preview"
+    "access": "public"
   },
   "dependencies": {
     "@stackblitz/sdk": "^1.11.0",
     "codeflask": "^1.4.1",
-    "glob": "14.0.6",
+    "glob": "15.0.3",
     "prismjs": "^1.30.0",
     "qrcode-generator": "^2.0.0"
   },

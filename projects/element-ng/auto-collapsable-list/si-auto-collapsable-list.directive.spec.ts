@@ -5,6 +5,7 @@
 import { Component, signal, viewChildren } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { waitForResizeObserver } from '../resize-observer/testing/resize-observer.helper';
 import { SiAutoCollapsableListItemDirective } from './si-auto-collapsable-list-item.directive';
 import { SiAutoCollapsableListModule } from './si-auto-collapsable-list.module';
 
@@ -69,20 +70,6 @@ describe('SiAutoCollapsableListDirective', () => {
   const readVisibilityStates = (): string[] =>
     Array.from(hostElement.querySelectorAll<HTMLElement>('[siAutoCollapsableListItem]')).map(
       element => (element.classList.contains('visible') ? 'visible' : 'hidden')
-    );
-
-  // Each browser rendering frame runs in order:
-  //   requestAnimationFrame (rAF) callbacks → Style → Layout → ResizeObserver
-  // (see https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering)
-  //
-  // A single rAF resolves before the ResizeObserver step of its own frame,
-  // so its promise would settle too early. The nested (second) rAF is
-  // registered during the first rAF and therefore runs in the next frame —
-  // after the current frame has already completed Layout and delivered
-  // ResizeObserver notifications.
-  const waitForResizeObserver = (): Promise<void> =>
-    new Promise<void>(resolve =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
     );
 
   const detectSizeChange = async (opts?: {

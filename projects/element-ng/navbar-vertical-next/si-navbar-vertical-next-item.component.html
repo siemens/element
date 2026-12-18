@@ -2,7 +2,7 @@
 @if (icon) {
   <si-icon class="icon" [icon]="icon" />
 }
-<div class="item-title text-truncate si-h5">{{ label() }}</div>
+<div class="item-title text-truncate">{{ label() }}</div>
 @if (!navbar.textOnly() && formattedBadge()) {
   @let badgeColor = this.badgeColor();
   <span

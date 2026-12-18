@@ -34,10 +34,9 @@
   flex: 1 0 0; // note: this is important for scrolling
   min-block-size: 0;
 
-  &.si-tree-horizontal-scroll {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
+  &.si-tree-horizontal-scroll > .si-tree-view-root-ul {
+    min-inline-size: 100%;
+    inline-size: max-content;
   }
 }
 
@@ -45,7 +44,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  flex: 1 1 auto;
 }
 
 ::ng-deep {

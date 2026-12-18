@@ -459,8 +459,7 @@ $dropdown-padding-x: 0 !default;
 $dropdown-padding-y: map.get(spacers.$spacers-block, 4) !default;
 $dropdown-spacer: 0.125rem !default;
 $dropdown-font-size: $font-size-base !default;
-// this is to have room for icon and badges
-$dropdown-line-height: $badge-height;
+$dropdown-line-height: si-sys-variables.$si-sys-typography-body-line-height;
 $dropdown-color: $body-color !default;
 $dropdown-bg: si-sys-variables.$si-sys-color-background-3 !default;
 $dropdown-border-radius: si-sys-variables.$si-sys-sizing-border-radius-sm !default;
@@ -471,6 +470,7 @@ $dropdown-link-color: si-sys-variables.$si-sys-color-text-primary !default;
 $dropdown-link-disabled-color: si-sys-variables.$si-sys-color-text-disabled !default;
 $dropdown-item-padding-y: map.get(spacers.$spacers-block, 2);
 $dropdown-item-padding-x: map.get(spacers.$spacers-inline, 5);
+$dropdown-item-min-height: calc(1.5lh + 2 * $dropdown-item-padding-y);
 $dropdown-header-color: si-sys-variables.$si-sys-color-text-primary !default;
 
 // Cards
@@ -585,10 +585,12 @@ $modal-scale-transform: scale(1.02) !default;
 //
 // Define alert colors, border radius, and padding.
 
-$alert-padding-y: 10px !default;
+$alert-padding-y: calc(
+  map.get(spacers.$spacers-block, 2) + map.get(spacers.$spacers-block, 3)
+) !default;
 $alert-padding-x: map.get(spacers.$spacers-inline, 5) !default;
 $alert-margin-bottom: 0 !default;
-$alert-border-radius: 0 !default;
+$alert-border-radius: si-sys-variables.$si-sys-sizing-border-radius-sm !default;
 $alert-link-font-weight: $font-weight-bold !default;
 $alert-border-width: 0 !default;
 $alert-dismissible-padding-r: calc(
@@ -665,8 +667,8 @@ $breadcrumb-border-radius: 0 !default;
 
 // Code
 
-$code-font-size: si-sys-variables.$si-sys-typography-body-font-size !default;
-$code-line-height: si-sys-variables.$si-sys-typography-body-line-height !default;
+$code-font-size: si-sys-variables.$si-sys-typography-code-font-size !default;
+$code-line-height: si-sys-variables.$si-sys-typography-code-line-height !default;
 $code-color: si-sys-variables.$si-sys-color-text-primary !default;
 $code-background: si-sys-variables.$si-sys-color-background-active !default;
 $code-padding-y: map.get(spacers.$spacers-block, 1) !default;

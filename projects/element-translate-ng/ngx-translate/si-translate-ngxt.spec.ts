@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { Component, DOCUMENT, Injectable } from '@angular/core';
+import { Component, DOCUMENT, Injectable, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, RouterOutlet } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -140,6 +140,45 @@ describe('SiTranslateNgxT', () => {
       );
     });
 
+    it('should return fallback value immediately while loading and update translateSignal once loaded', () => {
+      service.setTranslation('KEY-LOADING', 'default-loading-value');
+      const translated = service.translateSignal(() => 'KEY-LOADING');
+
+      expect(translated()).toBe('default-loading-value');
+
+      translateLoader$.next({ 'KEY-LOADING': 'LOADED-VALUE' });
+      expect(translated()).toBe('LOADED-VALUE');
+    });
+
+    it('should return fallback value immediately while loading in the ngx-translate v17 signal fallback', () => {
+      const ngxService = TestBed.inject(TranslateService);
+      const missingTranslationHandler = TestBed.inject(MissingTranslationHandler);
+      const originalTranslate = ngxService.translate;
+      Object.defineProperty(ngxService, 'translate', {
+        value: undefined,
+        configurable: true,
+        writable: true
+      });
+      try {
+        const legacyService = TestBed.runInInjectionContext(
+          () => new SiTranslateNgxTService(ngxService, missingTranslationHandler)
+        );
+        legacyService.setTranslation('KEY-LOADING', 'default-loading-value');
+        const translated = legacyService.translateSignal(() => 'KEY-LOADING');
+
+        expect(translated()).toBe('default-loading-value');
+
+        translateLoader$.next({ 'KEY-LOADING': 'LOADED-VALUE' });
+        expect(translated()).toBe('LOADED-VALUE');
+      } finally {
+        Object.defineProperty(ngxService, 'translate', {
+          value: originalTranslate,
+          configurable: true,
+          writable: true
+        });
+      }
+    });
+
     it('should set translation and preserve it', () => {
       service.setTranslation('KEY-1', 'default-value');
       service.setTranslation('KEY-2', 'default-value');
@@ -212,6 +251,152 @@ describe('SiTranslateNgxT', () => {
 
       it('should translate sync no keys', () => {
         expect(service.translateSync([])).toEqual({});
+      });
+
+      it('should translate signal for single, multiple, and empty keys', () => {
+        const single = service.translateSignal(() => 'KEY-1');
+        const multiple = service.translateSignal(() => ['KEY-1', 'KEY-3']);
+        const emptyList = service.translateSignal(() => []);
+        const emptyKey = service.translateSignal(() => '');
+
+        expect(single()).toBe('VALUE-1');
+        expect(multiple()).toEqual({ 'KEY-1': 'VALUE-1', 'KEY-3': 'VALUE-3' });
+        expect(emptyList()).toEqual({});
+        expect(emptyKey()).toBe('');
+      });
+
+      it('should evaluate translateSignal key getter once', () => {
+        let keyEvaluations = 0;
+        const translated = service.translateSignal(() => {
+          keyEvaluations++;
+          return 'KEY-1';
+        });
+
+        expect(translated()).toBe('VALUE-1');
+        expect(keyEvaluations).toBe(1);
+      });
+
+      it('should reactively update translateSignal when params change', () => {
+        translateLoader$.next({
+          'KEY-1': 'Hello {{name}}'
+        });
+        const params = signal<Record<string, unknown>>({ name: 'World' });
+        const translated = service.translateSignal(() => 'KEY-1', params);
+
+        expect(translated()).toBe('Hello World');
+
+        params.set({ name: 'Element' });
+        expect(translated()).toBe('Hello Element');
+      });
+
+      it('should reactively update translateSignal when the key changes', () => {
+        translateLoader$.next({
+          'KEY-1': 'Hello {{name}}',
+          'KEY-2': 'Bye {{name}}'
+        });
+        const key = signal('KEY-1');
+        const translated = service.translateSignal(key, () => ({ name: 'World' }));
+
+        expect(translated()).toBe('Hello World');
+
+        key.set('KEY-2');
+        expect(translated()).toBe('Bye World');
+      });
+
+      it('should reactively update translateSignal when the language changes', () => {
+        translateLoader$.next({ 'KEY-1': 'Hello' });
+        const translated = service.translateSignal(() => 'KEY-1');
+
+        expect(translated()).toBe('Hello');
+
+        service.setCurrentLanguage('de');
+        translateLoader$.next({ 'KEY-1': 'Hallo' });
+
+        expect(translated()).toBe('Hallo');
+      });
+
+      it('should use synchronous signal fallback when ngx-translate v17 has no translate method', () => {
+        translateLoader$.next({
+          'KEY-1': 'Hello {{name}}',
+          'KEY-2': 'Bye {{name}}'
+        });
+        const ngxService = TestBed.inject(TranslateService);
+        const missingTranslationHandler = TestBed.inject(MissingTranslationHandler);
+        const originalTranslate = ngxService.translate;
+        Object.defineProperty(ngxService, 'translate', {
+          value: undefined,
+          configurable: true,
+          writable: true
+        });
+        try {
+          const legacyService = TestBed.runInInjectionContext(
+            () => new SiTranslateNgxTService(ngxService, missingTranslationHandler)
+          );
+          const staticTranslated = legacyService.translateSignal(
+            () => 'KEY-1',
+            () => ({ name: 'Static' })
+          );
+          const emptyKey = legacyService.translateSignal(() => '');
+          const emptyList = legacyService.translateSignal(() => []);
+          expect(staticTranslated()).toBe('Hello Static');
+          expect(emptyKey()).toBe('');
+          expect(emptyList()).toEqual({});
+
+          const key = signal('KEY-1');
+          const params = signal<Record<string, unknown>>({ name: 'World' });
+          const reactiveTranslated = legacyService.translateSignal(key, params);
+          expect(reactiveTranslated()).toBe('Hello World');
+
+          params.set({ name: 'Element' });
+          expect(reactiveTranslated()).toBe('Hello Element');
+
+          key.set('KEY-2');
+          expect(reactiveTranslated()).toBe('Bye Element');
+
+          legacyService.setCurrentLanguage('de');
+          translateLoader$.next({ 'KEY-2': 'Tschuess {{name}}' });
+          expect(reactiveTranslated()).toBe('Tschuess Element');
+        } finally {
+          Object.defineProperty(ngxService, 'translate', {
+            value: originalTranslate,
+            configurable: true,
+            writable: true
+          });
+        }
+      });
+
+      it('should update the ngx-translate v17 signal fallback when the fallback language changes', () => {
+        const ngxService = TestBed.inject(TranslateService);
+        ngxService.setTranslation('fallback-a', { 'KEY-FALLBACK': 'Fallback A' });
+        ngxService.setTranslation('fallback-b', { 'KEY-FALLBACK': 'Fallback B' });
+        const originalTranslate = ngxService.translate;
+        Object.defineProperty(ngxService, 'translate', {
+          value: undefined,
+          configurable: true,
+          writable: true
+        });
+        try {
+          const legacyService = TestBed.runInInjectionContext(
+            () => new SiTranslateNgxTService(ngxService, TestBed.inject(MissingTranslationHandler))
+          );
+          legacyService.setDefaultLanguage('fallback-a');
+          const translationChange = vi.fn();
+          legacyService.translationChange.subscribe(translationChange);
+          const translated = legacyService.translateSignal(() => 'KEY-FALLBACK');
+
+          expect(translated()).toBe('Fallback A');
+
+          legacyService.setDefaultLanguage('fallback-b');
+
+          expect(translated()).toBe('Fallback B');
+          expect(translationChange).not.toHaveBeenCalled();
+        } finally {
+          Object.defineProperty(ngxService, 'translate', {
+            value: originalTranslate,
+            configurable: true,
+            writable: true
+          });
+        }
       });
 
       it('should use correct language', async () => {

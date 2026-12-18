@@ -4,7 +4,7 @@
  */
 import { type StaticTestOptions, test } from '../../../support/test-helpers';
 
-const options: StaticTestOptions = { delay: 1000, skipAriaSnapshot: true };
+const options: StaticTestOptions = { settleCharts: true, skipAriaSnapshot: true };
 
 test('si-charts/cartesian/area-stacked', ({ si }) => si.static(options));
 test('si-charts/cartesian/area', ({ si }) => si.static(options));

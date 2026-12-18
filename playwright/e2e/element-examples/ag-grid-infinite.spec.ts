@@ -9,6 +9,7 @@ test.describe('ag-grid-infinite', () => {
   const example = 'ag-grid/ag-grid-infinite';
 
   test(example, async ({ page, si }) => {
+    await page.clock.install();
     await si.visitExample(example);
 
     // Wait for ag-grid to be fully rendered
@@ -23,8 +24,19 @@ test.describe('ag-grid-infinite', () => {
       axeRulesSet: [{ id: 'empty-table-header', enabled: false }]
     });
 
-    // Wait for skeleton loaders to disappear (data has loaded)
-    await expect(page.locator('.ag-skeleton-effect')).toHaveCount(0, { timeout: 10000 });
+    const waitForRowsLoaded = async (): Promise<void> => {
+      await expect
+        .poll(async () => {
+          if ((await page.locator('.ag-skeleton-effect').count()) > 0) {
+            await si.fastForward(5000);
+          }
+          return page.locator('.ag-skeleton-effect').count();
+        })
+        .toBe(0);
+    };
+
+    // Advance past the 5000ms simulated server delays until all visible/buffered blocks load
+    await waitForRowsLoaded();
 
     // Scroll to the bottom to trigger infinite loading
     const gridBody = page.locator('.ag-grid-viewport');
@@ -34,12 +46,12 @@ test.describe('ag-grid-infinite', () => {
       el.scrollTop = el.scrollHeight;
     });
 
-    // Wait for new rows to load: first verify row count increases, then verify loading completes
-    // Step 1: Wait for row count to increase (confirms new rows are being loaded)
-    await expect(page.locator('.ag-row')).not.toHaveCount(initialRowCount, { timeout: 10000 });
+    // Wait for ag-grid to request the next block, then advance past the 5000ms simulated delay
+    await expect(page.locator('.ag-skeleton-effect')).not.toHaveCount(0);
+    await waitForRowsLoaded();
 
-    // Step 2: Wait for skeleton loaders to disappear (confirms loading completed)
-    await expect(page.locator('.ag-skeleton-effect')).toHaveCount(0, { timeout: 10000 });
+    // Wait for new rows to load
+    await expect(page.locator('.ag-row')).not.toHaveCount(initialRowCount);
 
     await si.runVisualAndA11yTests('ag-grid-infinite-after-scroll', {
       axeRulesSet: [{ id: 'empty-table-header', enabled: false }]

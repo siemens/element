@@ -9,6 +9,7 @@ import {
   Component,
   ComponentRef,
   computed,
+  DestroyRef,
   Directive,
   effect,
   EmbeddedViewRef,
@@ -96,7 +97,7 @@ export class SiNavbarVerticalGroupTriggerDirective implements OnInit {
         { originX: 'end', originY: 'bottom', overlayX: 'start', overlayY: 'bottom' }
       ])
   });
-  private groupView!: EmbeddedViewRef<unknown>;
+  private groupView?: EmbeddedViewRef<unknown>;
   private flyoutAnchorComponentRef?: ComponentRef<SiNavbarFlyoutAnchorComponent>;
   private readonly templatePortal = computed(
     () =>
@@ -121,6 +122,19 @@ export class SiNavbarVerticalGroupTriggerDirective implements OnInit {
         }
       }
     });
+
+    inject(DestroyRef).onDestroy(() => {
+      this.flyoutOutsideClickSubscription?.unsubscribe();
+      this.flyoutOutsideClickSubscription = undefined;
+      this.flyoutAnchorComponentRef?.destroy();
+      this.flyoutAnchorComponentRef = undefined;
+      this.overlayRef.detach();
+      this.overlayRef.dispose();
+      if (this.groupView && !this.groupView.destroyed) {
+        this.groupView.destroy();
+      }
+      this.groupView = undefined;
+    });
   }
 
   ngOnInit(): void {
@@ -134,8 +148,9 @@ export class SiNavbarVerticalGroupTriggerDirective implements OnInit {
       this.active.set(false);
       this.flyoutAnchorComponentRef?.destroy();
       this.flyoutAnchorComponentRef = undefined;
-      this.attachInline();
       this.flyoutOutsideClickSubscription?.unsubscribe();
+      this.flyoutOutsideClickSubscription = undefined;
+      this.attachInline();
     }
   }
 
@@ -165,7 +180,7 @@ export class SiNavbarVerticalGroupTriggerDirective implements OnInit {
   }
 
   private attachFlyout(): void {
-    this.groupView.destroy();
+    this.groupView?.destroy();
     this.groupView = this.overlayRef.attach(this.templatePortal());
     this.flyoutAnchorComponentRef = this.viewContainer.createComponent(
       SiNavbarFlyoutAnchorComponent

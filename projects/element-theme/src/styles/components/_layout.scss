@@ -51,11 +51,7 @@
 .si-layout-title {
   grid-area: title;
   margin-block-end: 0;
-  @include variables.si-font(
-    variables.$si-sys-typography-h3-font-size,
-    variables.$si-sys-typography-h3-line-height,
-    variables.$si-sys-typography-h3-font-weight
-  );
+  @include variables.si-typography('h3');
 
   &.si-layout-top-element + .si-layout-subtitle {
     margin-inline: var(--si-layout-header-first-element-offset, 0)
@@ -68,11 +64,7 @@
   margin-block-start: map.get(variables.$spacers-block, 4);
   margin-block-end: 0;
   color: variables.$si-sys-color-text-secondary;
-  @include variables.si-font(
-    variables.$si-sys-typography-body-font-size,
-    variables.$si-sys-typography-body-line-height,
-    variables.$si-sys-typography-body-font-weight
-  );
+  @include variables.si-typography('body');
 }
 
 .si-layout-actions {
@@ -89,11 +81,7 @@
   }
 
   .si-layout-title {
-    @include variables.si-font(
-      variables.$si-sys-typography-h2-font-size,
-      variables.$si-sys-typography-h2-line-height,
-      variables.$si-sys-typography-h2-font-weight
-    );
+    @include variables.si-typography('h2');
   }
 }
 

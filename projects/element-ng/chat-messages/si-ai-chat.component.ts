@@ -97,12 +97,21 @@ interface ActivityInputPart {
 export class SiAiChatComponent implements SiChatInputParent {
   private readonly chatInput = contentChild<SiChatInputComponent>(SiChatInputComponent);
   private readonly chatContainer = viewChild<SiChatContainerComponent>(SiChatContainerComponent);
+  private hadMessages = false;
 
   constructor() {
     effect(() => {
       if (this.shouldShowWelcomeScreen()) {
         this.chatContainer()?.scrollToTop();
       }
+    });
+
+    effect(() => {
+      const hasMessages = this.displayMessages().length > 0;
+      if (hasMessages && !this.hadMessages && !this.noAutoScroll()) {
+        this.chatContainer()?.scrollToBottom();
+      }
+      this.hadMessages = hasMessages;
     });
   }
 
@@ -397,7 +406,9 @@ export class SiAiChatComponent implements SiChatInputParent {
   }
 
   public onInputSend(): void {
-    this.scrollToBottom();
+    if (!this.noAutoScroll()) {
+      this.scrollToBottom();
+    }
   }
 
   /**

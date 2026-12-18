@@ -4,6 +4,7 @@
 @use '../variables/focus';
 @use '../variables/si-sys-variables';
 @use '../variables/spacers';
+@use '../variables/typography';
 @use '../variables/utilities';
 
 @use 'sass:map';
@@ -211,9 +212,7 @@ $datatable-ghost-cell-strip-radius: 0 !default;
     background-color: $datatable-header-background-color;
     color: $datatable-header-color;
     block-size: $datatable-header-height;
-    font-size: si-sys-variables.$si-sys-typography-h5-font-size;
-    font-weight: si-sys-variables.$si-sys-typography-h5-font-weight;
-    line-height: si-sys-variables.$si-sys-typography-h5-line-height;
+    @include typography.si-typography('h5');
     user-select: none;
 
     .sort-btn {

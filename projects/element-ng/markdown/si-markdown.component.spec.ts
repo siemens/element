@@ -2,9 +2,24 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
+import { Component, computed, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type Link, type Node, type Parent } from 'mdast';
 
+import { SiMarkdownOptions } from './si-markdown-options';
 import { SiMarkdownComponent } from './si-markdown.component';
+import { SiMarkdownExtensionComponent } from './si-markdown.types';
+
+@Component({
+  selector: 'si-test-custom-link',
+  template: '<span class="custom-link">{{ url() }}</span>'
+})
+class CustomLinkComponent implements SiMarkdownExtensionComponent {
+  readonly node = input.required<Node>();
+  readonly parent = input.required<Parent>();
+  readonly options = input<any>();
+  protected readonly url = computed(() => (this.node() as Link).url);
+}
 
 describe('SiMarkdownComponent', () => {
   let fixture: ComponentFixture<SiMarkdownComponent>;
@@ -136,5 +151,21 @@ The reference can be used multiple times like here [foo]
     const unsafeImage = element.querySelector('.unsafe-html');
 
     expect(unsafeImage).not.toHaveAttribute('onerror');
+  });
+
+  it('replaces existing type handlers without duplicating templates', async () => {
+    const options = new SiMarkdownOptions().installExtension({
+      types: [{ type: 'link', component: CustomLinkComponent }]
+    });
+
+    expect(options.getTypeHandlers().filter(handler => handler.type === 'link')).toHaveLength(1);
+
+    fixture.componentRef.setInput('options', options);
+    fixture.componentRef.setInput('markdown', '[Example](https://example.com)');
+    await fixture.whenStable();
+    await expect.poll(() => element.querySelector('.custom-link')).toBeInTheDocument();
+
+    expect(element.querySelector('.custom-link')).toHaveTextContent('https://example.com');
+    expect(element.querySelector('si-markdown-link')).toBeNull();
   });
 });

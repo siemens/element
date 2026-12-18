@@ -1,0 +1,9 @@
+{# Linked from a package landing page. generate-pages writes the Markdown shell;
+   the API macros expand to placeholder tags filled when Zensical builds the site. -#}
+---
+search:
+  boost: 0.25
+---
+
+# {{ page.title }}
+{% include 'sections.md.jinja' -%}

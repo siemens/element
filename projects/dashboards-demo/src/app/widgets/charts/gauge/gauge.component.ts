@@ -11,10 +11,6 @@ import { Observable } from 'rxjs';
 
 import { DataService } from '../../../widgets/charts/data.service';
 
-export interface WidgetChartGaugeData {
-  value: number;
-}
-
 export type WidgetChartGaugeConfig = {
   minValue: number;
   maxValue: number;

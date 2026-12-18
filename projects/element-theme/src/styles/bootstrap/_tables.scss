@@ -1,5 +1,5 @@
 @use '../variables/spacers';
-@use '../variables/si-sys-variables';
+@use '../variables/typography';
 @use 'mixins/breakpoints';
 @use 'mixins/table-row';
 @use 'variables';
@@ -68,9 +68,7 @@
 
     th {
       vertical-align: baseline;
-      font-size: si-sys-variables.$si-sys-typography-h5-font-size;
-      font-weight: si-sys-variables.$si-sys-typography-h5-font-weight;
-      line-height: si-sys-variables.$si-sys-typography-h5-line-height;
+      @include typography.si-typography('h5');
     }
   }
 

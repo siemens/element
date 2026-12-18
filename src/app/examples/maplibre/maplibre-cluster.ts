@@ -29,6 +29,7 @@ import {
 } from '@siemens/element-ng/maplibre';
 import { LOG_EVENT } from '@siemens/live-preview';
 import { MapPoint } from '@siemens/maps-ng';
+import type { ErrorEvent } from 'maplibre-gl';
 
 import { environment } from '../../../environments/environment';
 import { mockPoints } from '../../mocks/points.mock';

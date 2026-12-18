@@ -24,6 +24,11 @@
   --si-sys-color-effects-shadow-30: var(--si-sys-color-effects-shadow-3);
   --si-sys-color-effects-shadow-40: var(--si-sys-color-effects-shadow-4);
 
+  // Support disabled tokens with themes that still define only the older tokens.
+  --si-sys-color-background-disabled: var(--si-sys-color-text-disabled);
+  --si-sys-color-border-disabled: var(--si-sys-color-text-disabled);
+  --si-sys-color-text-on-disabled: var(--si-sys-color-text-on-accent);
+
   // Support the system opacity token with themes that still define only the legacy token.
   --si-sys-color-effects-disable-opacity: #{semantic-tokens.$element-action-disabled-opacity};
 }

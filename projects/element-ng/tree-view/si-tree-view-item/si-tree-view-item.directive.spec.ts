@@ -194,4 +194,28 @@ describe('SiTreeViewItemDirective', () => {
       )
     ).toEqual(['0: Updated third', '1: Updated first', '2: New fourth']);
   });
+
+  it('should let the user scroll to the last item right after the initial rendering', async () => {
+    const initialItems: TreeItem[] = Array.from({ length: 300 }, (_, index) => ({
+      label: `Item ${index}`,
+      state: 'leaf'
+    }));
+    const virtualizedFixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', () => initialItems),
+        inputBinding('ariaLabel', () => 'Test tree')
+      ]
+    });
+    const tree: HTMLElement = virtualizedFixture.nativeElement;
+    tree.style.blockSize = '240px';
+    await virtualizedFixture.whenStable();
+
+    const scroller = tree.querySelector<HTMLElement>('.si-tree-view')!;
+    await expect
+      .poll(() => {
+        scroller.scrollTop = scroller.scrollHeight;
+        return renderedItems(tree).at(-1)?.textContent?.trim();
+      })
+      .toBe('Item 299');
+  });
 });

@@ -5,6 +5,8 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { type MockInstance } from 'vitest';
+import { Locator, page, userEvent } from 'vitest/browser';
 
 import { SiTimepickerComponent as TestComponent } from './index';
 
@@ -21,6 +23,7 @@ import { SiTimepickerComponent as TestComponent } from './index';
       [showMilliseconds]="showMilliseconds()"
       [showMeridian]="showMeridian()"
       (inputCompleted)="onInputCompleted()"
+      (meridianChange)="onMeridianChange($event)"
     />
   `
 })
@@ -35,6 +38,7 @@ class WrapperComponent {
   readonly min = signal<Date | undefined>(undefined);
   readonly max = signal<Date | undefined>(undefined);
   onInputCompleted = (): void => {};
+  onMeridianChange = (meridian: string): void => {};
 }
 
 describe('SiTimepickerComponent', () => {
@@ -378,6 +382,78 @@ describe('SiTimepickerComponent', () => {
       expect(hours.value).toBe('05');
       expect(minutes.value).toBe('23');
       expect(seconds.value).toBe('58');
+    });
+
+    const stepHours = async (
+      showMeridian: boolean,
+      from: string,
+      key: string
+    ): Promise<{
+      hoursInput: Locator;
+      periodSelect: Locator;
+      meridianChangeSpy: MockInstance<(meridian: string) => void>;
+    }> => {
+      component.showMeridian.set(showMeridian);
+      await fixture.whenStable();
+      component.time.setValue(new Date(`2021-01-12 ${from}`));
+      await fixture.whenStable();
+      const meridianChangeSpy = vi.spyOn(component, 'onMeridianChange');
+
+      const host = page.elementLocator(element);
+      const hoursInput = host.getByRole('textbox', { name: 'Hours' });
+      await userEvent.click(hoursInput);
+      await userEvent.keyboard(`{${key}}`);
+      await userEvent.tab();
+      await fixture.whenStable();
+
+      const periodSelect = host.getByRole('combobox', { name: 'Period' });
+      return { hoursInput, periodSelect, meridianChangeSpy };
+    };
+
+    it.for([
+      { from: '11:30', key: 'ArrowUp', to: '12:30', hours: '12', period: 'pm' },
+      { from: '12:30', key: 'ArrowDown', to: '11:30', hours: '11', period: 'am' },
+      { from: '23:30', key: 'ArrowUp', to: '00:30', hours: '12', period: 'am' },
+      { from: '00:30', key: 'ArrowDown', to: '23:30', hours: '11', period: 'pm' }
+    ])(
+      'should switch meridian when stepping $from + $key to $to',
+      async ({ from, key, to, hours, period }) => {
+        const { hoursInput, periodSelect, meridianChangeSpy } = await stepHours(true, from, key);
+
+        expect(component.time.value).toEqual(new Date(`2021-01-12 ${to}`));
+        await expect.element(hoursInput).toHaveValue(hours);
+        await expect.element(periodSelect).toHaveValue(period);
+        expect(meridianChangeSpy).toHaveBeenCalledExactlyOnceWith(period);
+      }
+    );
+
+    it.for([
+      { from: '12:30', key: 'ArrowUp', to: '13:30', hours: '01', period: 'pm' },
+      { from: '01:30', key: 'ArrowDown', to: '00:30', hours: '12', period: 'am' }
+    ])(
+      'should not switch meridian when stepping $from + $key to $to',
+      async ({ from, key, to, hours, period }) => {
+        const { hoursInput, periodSelect, meridianChangeSpy } = await stepHours(true, from, key);
+
+        expect(component.time.value).toEqual(new Date(`2021-01-12 ${to}`));
+        await expect.element(hoursInput).toHaveValue(hours);
+        await expect.element(periodSelect).toHaveValue(period);
+        expect(meridianChangeSpy).not.toHaveBeenCalled();
+      }
+    );
+
+    it.for([
+      { from: '11:30', key: 'ArrowUp', to: '12:30', hours: '12' },
+      { from: '12:30', key: 'ArrowDown', to: '11:30', hours: '11' },
+      { from: '23:30', key: 'ArrowUp', to: '00:30', hours: '00' },
+      { from: '00:30', key: 'ArrowDown', to: '23:30', hours: '23' }
+    ])('should step $from + $key to $to in 24-hour mode', async ({ from, key, to, hours }) => {
+      const { hoursInput, periodSelect, meridianChangeSpy } = await stepHours(false, from, key);
+
+      expect(component.time.value).toEqual(new Date(`2021-01-12 ${to}`));
+      await expect.element(hoursInput).toHaveValue(hours);
+      await expect.element(periodSelect).not.toBeInTheDocument();
+      expect(meridianChangeSpy).not.toHaveBeenCalled();
     });
 
     it('should not update time using up and down keys when readonly is set', () => {

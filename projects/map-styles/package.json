@@ -1,7 +1,7 @@
 {
   "name": "@siemens/map-styles",
   "description": "Element map styles library.",
-  "version": "51.8.0",
+  "version": "51.11.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,8 +12,7 @@
     "email": "info@siemens.com"
   },
   "publishConfig": {
-    "access": "public",
-    "directory": "../../dist/@siemens/map-styles"
+    "access": "public"
   },
   "homepage": "https://github.com/siemens/element",
   "bugs": "https://github.com/siemens/element/issues/new",

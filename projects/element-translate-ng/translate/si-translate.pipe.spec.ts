@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { ChangeDetectorRef, Component, inject, Injectable } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, Injectable, Signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { injectSiTranslateService, t } from '@siemens/element-translate-ng/translate';
 import { BehaviorSubject, Observable, of } from 'rxjs';
@@ -68,6 +68,13 @@ class SiAsyncTranslateService extends SiTranslateService {
   ): TranslationResult<T> {
     // "as any" due to Typescript not being able to handle type guards in combination with generics
     return 'test' as any;
+  }
+
+  override translateSignal<T extends string | string[]>(
+    keys: () => T,
+    params?: () => Record<string, unknown> | undefined
+  ): Signal<TranslationResult<T>> {
+    return computed(() => this.translateSync(keys(), params?.()));
   }
 }
 

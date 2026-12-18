@@ -22,8 +22,11 @@
     "paths": {
       "@siemens/element-ng": ["./projects/element-ng/public-api.ts"],
       "@siemens/element-ng/*": ["./projects/element-ng/*/index.ts"],
-      "@siemens/element-translate-ng": ["./dist/@siemens/element-translate-ng"],
-      "@siemens/element-translate-ng/*": ["./dist/@siemens/element-translate-ng/*"],
+      "@siemens/element-translate-ng": ["./projects/element-translate-ng/public-api.ts"],
+      "@siemens/element-translate-ng/localize-types": [
+        "./projects/element-translate-ng/localize-types/index.d.ts"
+      ],
+      "@siemens/element-translate-ng/*": ["./projects/element-translate-ng/*/index.ts"],
       "@siemens/live-preview": ["./projects/live-preview/public-api.ts"],
       "@siemens/live-preview/*": ["./projects/live-preview/*/index.ts"],
       "@siemens/charts-ng": ["./projects/charts-ng/public-api.ts"],

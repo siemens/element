@@ -140,11 +140,7 @@ a.card.action-card {
   margin-block-end: 0; // Removes the default margin-bottom of <hN>
   color: variables.$card-cap-color;
 
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-h5-font-size,
-    si-sys-variables.$si-sys-typography-h5-line-height,
-    si-sys-variables.$si-sys-typography-h5-font-weight
-  );
+  @include typography.si-typography('h5');
 
   + * .card-body, // for action cards, where we wrap the content
   + .card-body {

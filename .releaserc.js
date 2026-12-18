@@ -24,11 +24,19 @@ const pnpmPackageRoots = [
   'projects/map-styles',
   'dist/@siemens/map-styles',
   'projects/element-theme',
-  'projects/angular-api-docs-extractor',
+  'projects/element-docs-extractor',
   'projects/element-translate-cli',
   'projects/dashboards-demo',
   'projects/icon-viewer'
 ];
+
+const pnpmPublishWorkspacePackages = [
+  'dist/@siemens/*',
+  'projects/element-theme',
+  'projects/element-translate-cli'
+]
+  .map(pkg => `--workspace-packages '${pkg}'`)
+  .join(' ');
 
 export default {
   branches: [
@@ -59,9 +67,10 @@ export default {
     [
       '@semantic-release/exec',
       {
-        verifyConditionsCmd: 'pnpm publish --recursive --no-git-checks --dry-run',
-        publishCmd:
-          'pnpm publish --recursive --no-git-checks ${nextRelease.channel ? "--tag " + nextRelease.channel : ""}'
+        verifyConditionsCmd: `pnpm publish --recursive --no-git-checks --dry-run --force ${pnpmPublishWorkspacePackages}`,
+        prepareCmd:
+          'uv version --package siemens-element-docs-zensical ${nextRelease.version.replace("-rc.", "rc")} --no-sync',
+        publishCmd: `pnpm publish --recursive --no-git-checks ${pnpmPublishWorkspacePackages} \${nextRelease.channel ? "--tag " + nextRelease.channel : ""}`
       }
     ],
     ...(skipCommits
@@ -70,7 +79,13 @@ export default {
           [
             '@semantic-release/git',
             {
-              assets: ['CHANGELOG.md', 'package.json', 'projects/*/package.json'],
+              assets: [
+                'CHANGELOG.md',
+                'package.json',
+                'projects/*/package.json',
+                'projects/element-docs-zensical/pyproject.toml',
+                'uv.lock'
+              ],
               message: 'chore(release): ${nextRelease.version}'
             }
           ]

@@ -66,6 +66,42 @@ test.describe('si-tree-view', () => {
     await si.runVisualAndA11yTests('grouped-tree');
   });
 
+  test(example + ' horizontal scrolling', async ({ page, si }) => {
+    await si.visitExample(example);
+
+    await page
+      .locator('si-tree-view-item', { hasText: 'Company1' })
+      .locator('i.si-tree-view-item-toggle')
+      .click();
+    await page
+      .locator('si-tree-view-item', { hasText: 'Zug' })
+      .locator('i.si-tree-view-item-toggle')
+      .click();
+    await page
+      .locator('si-tree-view-item', { hasText: 'Data1' })
+      .locator('i.si-tree-view-item-toggle')
+      .click();
+    await expect(
+      page.locator('si-tree-view-item', {
+        hasText: '3rd Floor, testing long texts to check scrolling/overflow behavior'
+      })
+    ).toBeVisible();
+
+    await page.getByLabel('Horizontal scrolling').check();
+
+    const tree = page.locator('.si-tree-view');
+    await expect
+      .poll(() =>
+        tree.evaluate(el => {
+          el.scrollLeft = 80;
+          return el.scrollLeft;
+        })
+      )
+      .toBeGreaterThan(0);
+
+    await si.runVisualAndA11yTests('horizontal-scrolling', { skipAriaSnapshot: true });
+  });
+
   test('si-tree-view/si-tree-view-drag-drop-copy-from-list dragging', async ({ page, si }) => {
     await si.visitExample('si-tree-view/si-tree-view-drag-drop-copy-from-list');
 

@@ -1,4 +1,3 @@
-@use '../variables/si-sys-variables';
 @use '../variables/typography';
 @use '../selectors';
 @use './variables';
@@ -343,11 +342,7 @@ table {
 }
 
 caption {
-  @include typography.si-font(
-    si-sys-variables.$si-sys-typography-body-sm-font-size,
-    si-sys-variables.$si-sys-typography-body-sm-line-height,
-    si-sys-variables.$si-sys-typography-body-sm-font-weight
-  );
+  @include typography.si-typography('body-sm');
   padding-block: variables.$table-cell-padding-y;
   color: variables.$table-caption-color;
   text-align: start;

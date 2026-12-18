@@ -3,11 +3,10 @@
 @use '../variables';
 
 // used for @extend to work
-@use '../bootstrap/type';
 @use './skeleton';
 
 .si-value-widget-value {
-  @extend .si-display-lg-sbold;
+  @include variables.si-typography('display-lg-sbold');
   display: inline-block;
   min-block-size: calc(
     variables.$si-sys-typography-display-lg-sbold-font-size *
@@ -20,7 +19,7 @@
 * the line height.
 */
 .si-value-widget-value-skeleton {
-  @extend .si-display-lg-sbold;
+  @include variables.si-typography('display-lg-sbold');
   @extend .si-skeleton;
   display: inline-block;
   block-size: variables.$si-sys-typography-display-lg-sbold-font-size;
@@ -29,7 +28,7 @@
 }
 
 .si-value-widget-unit {
-  @extend .si-body-lg;
+  @include variables.si-typography('body-lg');
   display: inline-block;
   margin-inline-start: map.get(variables.$spacers-inline, 2);
 }

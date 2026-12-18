@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { defineConfig } from '@siemens/angular-api-docs-extractor';
+import { defineConfig } from '@siemens/element-docs-extractor';
 
 export default defineConfig({
   packages: [

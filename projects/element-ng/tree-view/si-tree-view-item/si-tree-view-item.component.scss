@@ -177,7 +177,6 @@
   > * {
     white-space: nowrap;
     margin-block: 0;
-    line-height: var(--si-tree-view-item-line-height);
 
     :host.si-tree-ellipsis & {
       overflow: hidden;
@@ -192,14 +191,15 @@
   grid-area: actions;
   grid-template-columns: subgrid;
   grid-template-areas: 'indicator menu toggle-end';
-  block-size: calc(
-    var(--si-tree-view-item-min-height) - 2 *
-      (variables.$si-sys-sizing-focus-ring-width + variables.$si-sys-sizing-focus-ring-offset)
-  );
+  align-self: stretch;
 
   &.si-tree-view-item-end-icons-sticky {
     position: sticky;
     inset-inline-end: 0;
+  }
+
+  :host:focus-visible & {
+    clip-path: inset(variables.$si-sys-sizing-focus-ring-width 0);
   }
 }
 

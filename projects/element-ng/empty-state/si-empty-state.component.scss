@@ -18,21 +18,13 @@
   .state-heading {
     margin-block: 0;
 
-    @include variables.si-font(
-      variables.$si-font-size-h3,
-      variables.$si-line-height-h3,
-      variables.$si-font-weight-h3
-    );
+    @include variables.si-typography('h3');
   }
 
   .state-content {
     margin-block: map.get(variables.$spacers-block, 4) 0;
 
-    @include variables.si-font(
-      variables.$si-font-size-body-paragraph,
-      variables.$si-line-height-body-paragraph,
-      variables.$si-font-weight-body-paragraph
-    );
+    @include variables.si-typography('body-paragraph');
   }
 
   .state-actions {
