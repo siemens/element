@@ -1,3 +1,9 @@
+## [51.11.1](https://github.com/siemens/element/compare/v51.11.0...v51.11.1) (2026-12-18)
+
+### Bug Fixes
+
+* **tooltip:** prevent sticky and stale-hover tooltips ([a4ba4c8](https://github.com/siemens/element/commit/a4ba4c8969905b2693c36353cc2e9e2f00ef3970))
+
 # [51.11.0](https://github.com/siemens/element/compare/v51.10.0...v51.11.0) (2026-12-17)
 
 ### Features
