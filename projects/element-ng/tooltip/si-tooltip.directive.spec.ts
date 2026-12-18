@@ -414,10 +414,23 @@ describe('SiTooltipDirective', () => {
 
       await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
 
+      vi.setTimerTickMode('manual');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(250);
       document.dispatchEvent(new Event('scroll', { bubbles: true }));
-      await vi.advanceTimersByTimeAsync(0);
+      vi.advanceTimersByTime(500);
       await fixture.whenStable();
 
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+
+      vi.setTimerTickMode('nextTimerAsync');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
+
+      button.dispatchEvent(new MouseEvent('mouseleave'));
+      await fixture.whenStable();
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
   });
