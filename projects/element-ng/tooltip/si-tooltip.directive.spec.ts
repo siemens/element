@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { defaultConnectedOverlayScrollStrategy } from '@siemens/element-ng/common';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import { SiTooltipModule } from './si-tooltip.module';
 import { SiTooltipService } from './si-tooltip.service';
@@ -44,21 +44,34 @@ describe('SiTooltipDirective', () => {
 
     @Component({
       imports: [SiTooltipModule],
-      template: `<button type="button" [siTooltip]="tooltipText()" [isDisabled]="isDisabled()">
-        Test
-      </button>`
+      template: `<fieldset [disabled]="fieldsetDisabled()">
+        <button type="button" [siTooltip]="tooltipText()" [isDisabled]="isDisabled()">
+          <span>Test</span>
+        </button>
+      </fieldset>`
     })
     class TestHostComponent {
       readonly isDisabled = signal(false);
+      readonly fieldsetDisabled = signal(false);
       readonly tooltipText = signal('test tooltip');
     }
+
+    const openHover = async (): Promise<void> => {
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(500);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip', { name: 'test tooltip' })).toBeInTheDocument();
+    };
 
     beforeEach(() => {
       fixture = TestBed.createComponent(TestHostComponent);
       component = fixture.componentInstance;
       button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
       button.style.pointerEvents = 'none';
-      vi.spyOn(button, 'matches').mockImplementation(selector => selector === ':focus-visible');
+      const matches = button.matches.bind(button);
+      vi.spyOn(button, 'matches').mockImplementation(
+        selector => selector === ':focus-visible' || matches(selector)
+      );
       fixture.detectChanges();
     });
 
@@ -77,10 +90,7 @@ describe('SiTooltipDirective', () => {
     });
 
     it('should hide a hover-visible tooltip on global Escape', async () => {
-      button.dispatchEvent(new MouseEvent('mouseenter'));
-      await vi.advanceTimersByTimeAsync(500);
-      await fixture.whenStable();
-      await expect.element(page.getByRole('tooltip', { name: 'test tooltip' })).toBeInTheDocument();
+      await openHover();
 
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       await fixture.whenStable();
@@ -181,32 +191,13 @@ describe('SiTooltipDirective', () => {
       await fixture.whenStable();
       await expect.element(page.getByRole('tooltip', { name: 'test tooltip' })).toBeInTheDocument();
 
-      button.dispatchEvent(new MouseEvent('mouseleave'));
+      document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
       await fixture.whenStable();
-      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
-    });
-
-    it('should cancel the pending hover tooltip on focusout', async () => {
-      vi.setTimerTickMode('manual');
-      button.dispatchEvent(new MouseEvent('mouseenter'));
-      vi.advanceTimersByTime(250);
-      await fixture.whenStable();
-      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
-
-      // focusout (e.g. user switched to keyboard navigation) must stop the
-      // pending hover timer so the tooltip never appears.
-      button.dispatchEvent(new Event('focusout'));
-      vi.advanceTimersByTime(500);
-      await fixture.whenStable();
-
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
 
     it('should hide a hover-visible tooltip on focusout', async () => {
-      button.dispatchEvent(new MouseEvent('mouseenter'));
-      await vi.advanceTimersByTimeAsync(500);
-      await fixture.whenStable();
-      await expect.element(page.getByRole('tooltip', { name: 'test tooltip' })).toBeInTheDocument();
+      await openHover();
 
       button.dispatchEvent(new Event('focusout'));
 
@@ -214,10 +205,7 @@ describe('SiTooltipDirective', () => {
     });
 
     it('should hide the tooltip on touchstart', async () => {
-      button.dispatchEvent(new MouseEvent('mouseenter'));
-      await vi.advanceTimersByTimeAsync(500);
-      await fixture.whenStable();
-      await expect.element(page.getByRole('tooltip', { name: 'test tooltip' })).toBeInTheDocument();
+      await openHover();
 
       button.dispatchEvent(new Event('touchstart'));
 
@@ -250,6 +238,91 @@ describe('SiTooltipDirective', () => {
       await fixture.whenStable();
 
       expect(repositionSpy).toHaveBeenCalled();
+    });
+
+    it('should close open hover tooltip on outside mouseover or document leave and stay open on child mouseover', async () => {
+      await openHover();
+
+      button.querySelector('span')!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).toBeInTheDocument();
+
+      const outside = fixture.nativeElement as HTMLElement;
+      outside.addEventListener('mouseover', e => e.stopPropagation(), { once: true });
+      outside.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+
+      await openHover();
+      document.dispatchEvent(new MouseEvent('mouseleave'));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should keep a focus tooltip open on outside mouseover when both focused and hovered', async () => {
+      button.dispatchEvent(new FocusEvent('focus'));
+      await openHover();
+
+      document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).toBeInTheDocument();
+    });
+
+    it.each([
+      ['focusout', () => button.dispatchEvent(new Event('focusout'))],
+      ['touchstart', () => button.dispatchEvent(new Event('touchstart'))],
+      ['disconnect', () => button.remove()],
+      [
+        'outside mouseover',
+        () => document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+      ],
+      ['document mouseleave', () => document.dispatchEvent(new MouseEvent('mouseleave'))]
+    ])('should cancel pending hover tooltip on %s', async (_, cancel) => {
+      vi.setTimerTickMode('manual');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(250);
+      cancel();
+      vi.advanceTimersByTime(500);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('should not show a pending tooltip while the document is hidden', async () => {
+      using hidden = vi.spyOn(document, 'hidden', 'get');
+      hidden.mockReturnValue(true);
+      vi.setTimerTickMode('manual');
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      vi.advanceTimersByTime(500);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it.each(['visibilitychange', 'blur'] as const)(
+      'should dismiss open tooltips on %s',
+      async trigger => {
+        await openHover();
+
+        if (trigger === 'visibilitychange') {
+          using hidden = vi.spyOn(document, 'hidden', 'get');
+          hidden.mockReturnValue(true);
+          document.dispatchEvent(new Event('visibilitychange'));
+        } else {
+          window.dispatchEvent(new Event('blur'));
+        }
+
+        await fixture.whenStable();
+        await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+      }
+    );
+
+    it('should not show pending hover tooltip if host becomes disabled via fieldset during delay', async () => {
+      button.dispatchEvent(new MouseEvent('mouseenter'));
+      await vi.advanceTimersByTimeAsync(250);
+      component.fieldsetDisabled.set(true);
+      await fixture.whenStable();
+      await vi.advanceTimersByTimeAsync(300);
+      await fixture.whenStable();
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
   });
 
@@ -411,16 +484,15 @@ describe('SiTooltipDirective', () => {
       button.dispatchEvent(new FocusEvent('focus'));
       await vi.advanceTimersByTimeAsync(0);
       await fixture.whenStable();
-
       await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
 
       vi.setTimerTickMode('manual');
       button.dispatchEvent(new MouseEvent('mouseenter'));
       vi.advanceTimersByTime(250);
+
       document.dispatchEvent(new Event('scroll', { bubbles: true }));
       vi.advanceTimersByTime(500);
       await fixture.whenStable();
-
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
 
       vi.setTimerTickMode('nextTimerAsync');
@@ -429,7 +501,7 @@ describe('SiTooltipDirective', () => {
       await fixture.whenStable();
       await expect.element(page.getByRole('tooltip', { name: 'test' })).toBeInTheDocument();
 
-      button.dispatchEvent(new MouseEvent('mouseleave'));
+      document.body.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
       await fixture.whenStable();
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
@@ -482,5 +554,38 @@ describe('SiTooltipDirective', () => {
 
       await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
     });
+  });
+});
+
+describe('SiTooltipDirective with a real pointer', () => {
+  @Component({
+    imports: [SiTooltipModule],
+    template: `
+      <div>
+        <button type="button" siTooltip="First tooltip">First</button>
+        <button type="button">Second</button>
+      </div>
+    `
+  })
+  class TestHostComponent {}
+
+  it('closes a tooltip when its trigger is reordered away from the pointer', async () => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    await fixture.whenStable();
+    const container = fixture.nativeElement.querySelector('div') as HTMLDivElement;
+    const first = container.querySelector('button')!;
+    const second = first.nextElementSibling!;
+
+    try {
+      await userEvent.hover(first);
+      await expect
+        .element(page.getByRole('tooltip', { name: 'First tooltip' }))
+        .toBeInTheDocument();
+
+      container.insertBefore(second, first);
+      await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
+    } finally {
+      await userEvent.unhover(second);
+    }
   });
 });

@@ -69,7 +69,7 @@ describe('SiTooltipOverflowDirective', () => {
     await vi.advanceTimersByTimeAsync(500);
     await fixture.whenStable();
 
-    element.dispatchEvent(new MouseEvent('mouseleave'));
+    document.dispatchEvent(new MouseEvent('mouseleave'));
     fixture.componentInstance.text.set('Updated overflowing tooltip text');
     await fixture.whenStable();
 
@@ -88,7 +88,7 @@ describe('SiTooltipOverflowDirective', () => {
     await vi.advanceTimersByTimeAsync(500);
     await fixture.whenStable();
 
-    element.dispatchEvent(new MouseEvent('mouseleave'));
+    document.dispatchEvent(new MouseEvent('mouseleave'));
     fixture.componentInstance.width.set(1_000);
     await vi.advanceTimersByTimeAsync(0);
     await fixture.whenStable();
