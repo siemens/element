@@ -19,6 +19,7 @@ nav:
     - Overview:                           'README.md'
     - Get started:                        'get-started/quickstart.md'
     - Build with AI:                      'get-started/element-mcp.md'
+    - Agent skill:                        'get-started/agent-skill.md'
     - Update guides:
         - Update to v51:                  'update-guides/update-v51.md'
         - Update to v49:                  'update-guides/update-v49.md'
@@ -325,7 +326,7 @@ plugins:
       sections:
         Instructions:
           - 'get-started/ai-instructions.md': 'Element-specific AI agent instructions, layout rules, and common pitfalls.'
-        Home: ['README.md', 'get-started/quickstart.md', 'get-started/element-mcp.md', 'update-guides/*.md', 'CHANGELOG.md']
+        Home: ['README.md', 'get-started/quickstart.md', 'get-started/element-mcp.md', 'get-started/agent-skill.md', 'update-guides/*.md', 'CHANGELOG.md']
         Fundamentals: ['fundamentals/*.md']
         Components: ['components/*.md']
         API reference: ['api/*.md']
