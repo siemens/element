@@ -1,0 +1,21 @@
+- text: Declarative API
+- menu:
+  - menuitem "Duplicate Create a copy in the current folder"
+  - menuitem "Export as Download report in another format"
+  - menuitem "Comments Review unread team discussions and resolve open review threads 3"
+  - menuitem "Version history"
+  - menuitemcheckbox "Show archived Include archived entries in the list" [checked]
+  - text: View as
+  - menuitemradio "Table Compact rows with sortable columns" [checked]
+  - menuitemradio "Cards Visual overview with previews"
+  - menuitem "Delete Move permanently to trash" [disabled]
+- text: Factory API
+- menu:
+  - menuitem "Duplicate Create a copy in the current folder"
+  - menuitem "Export as Download report in another format" [expanded]
+  - menuitem "Comments Review unread team discussions and resolve open review threads 3"
+  - menuitemcheckbox "Show archived Include archived entries in the list" [checked]
+  - menuitem "Delete Move permanently to trash" [disabled]
+- menu:
+  - menuitem "CSV Spreadsheet-compatible"
+  - menuitem "PDF Print-ready document"

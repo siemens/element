@@ -16,6 +16,9 @@
             [cdkMenuTriggerFor]="submenu"
             [cdkMenuTriggerData]="{ $implicit: item.children }"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </si-menu-item>
           <ng-template #submenu>
             <si-menu-factory [items]="item.children" [actionParam]="actionParam()" />
@@ -31,6 +34,9 @@
             [iconBadgeDot]="item.iconBadge"
             (triggered)="runAction(item)"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </si-menu-item>
         }
         @case ('router-link') {
@@ -52,6 +58,9 @@
             [skipLocationChange]="item.extras?.skipLocationChange"
             [replaceUrl]="item.extras?.replaceUrl"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </a>
         }
         @case ('link') {
@@ -66,6 +75,9 @@
             [href]="item.href"
             [target]="item.target"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </a>
         }
         @case ('radio-group') {
@@ -86,6 +98,9 @@
             [checked]="item.checked"
             (triggered)="runAction(item)"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </si-menu-item-radio>
         }
         @case ('checkbox') {
@@ -99,6 +114,9 @@
             [checked]="item.checked"
             (triggered)="runAction(item)"
             >{{ item.label | translate }}
+            @if (item.description) {
+              <span siMenuItemDescription>{{ item.description | translate }}</span>
+            }
           </si-menu-item-checkbox>
         }
         @case ('header') {
