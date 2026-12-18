@@ -11,6 +11,14 @@
   );
 }
 
+:host-context(.btn.disabled),
+:host-context(.form-control.disabled) {
+  .dropdown-caret {
+    color: all-variables.$si-sys-color-text-primary;
+    opacity: all-variables.$si-sys-color-effects-disable-opacity;
+  }
+}
+
 :host-context(.form-control) {
   :host {
     padding-block: calc(map.get(all-variables.$spacers-block, 2) - 1px);
