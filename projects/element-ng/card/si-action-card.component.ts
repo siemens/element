@@ -31,7 +31,6 @@ import { SiCardHeaderComponent } from './si-card-header.component';
   selector: 'button[si-action-card], a[si-action-card]',
   imports: [SiCardHeaderComponent, SiTranslatePipe],
   templateUrl: './si-action-card.component.html',
-  styleUrl: './si-card.component.scss',
   host: {
     class: 'action-card',
     '[attr.aria-pressed]': 'selectable() ? (selected() ? "true" : "false") : undefined',

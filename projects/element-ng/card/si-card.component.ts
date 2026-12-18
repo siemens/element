@@ -14,8 +14,7 @@ import { SiCardHeaderComponent } from './si-card-header.component';
 @Component({
   selector: 'si-card',
   imports: [SiCardHeaderComponent, SiTranslatePipe],
-  templateUrl: './si-card.component.html',
-  styleUrl: './si-card.component.scss'
+  templateUrl: './si-card.component.html'
 })
 export class SiCardComponent extends SiCardBaseDirective {
   /**
