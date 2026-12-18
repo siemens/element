@@ -12,6 +12,7 @@ Commit messages drive the changelog, so getting the format right is mandatory.
 ## Golden rules
 
 - One logical change per commit. Keep the working tree clean.
+- Never commit secrets, credentials, API keys, or registry auth tokens (e.g., `_authToken` in `.npmrc`, `MAPTILER_KEY`, `.env*`, private keys). Store registry auth tokens in user-level `~/.npmrc` and inspect `git diff --cached` before committing or pushing.
 - When addressing review feedback, fold corrections into the commit that
   introduced the affected change. Do not leave separate review-fix commits
   unless the user explicitly requests them.
