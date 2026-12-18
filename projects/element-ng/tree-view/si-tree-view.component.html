@@ -58,6 +58,7 @@
   [class.si-tree-view-flat]="flatTree()"
   [class.si-tree-view-sticky-ancestors]="showStickyAncestors()"
   [class.si-tree-expand-collapse]="!flatTree() && expandCollapseAll()"
+  (keydown)="handleKeydown($event)"
 >
   @if (isVirtualized()) {
     <div [style.height]="heightBefore"></div>

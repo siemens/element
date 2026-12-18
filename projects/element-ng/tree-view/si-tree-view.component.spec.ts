@@ -1769,6 +1769,19 @@ describe('SiTreeViewComponent stickyAncestors', () => {
     await expect.element(nav).not.toBeInTheDocument();
   });
 
+  it('should keep ArrowDown on the overflow trigger in the ancestor menu', async () => {
+    const treeFixture = await createTree();
+    const nav = page.elementLocator(treeFixture.nativeElement).getByRole('navigation');
+    await scrollToRow(treeFixture, 'Sensor 3');
+    const trigger = nav.getByRole('button', { name: 'Hidden ancestor levels' });
+    trigger.element().focus();
+    await userEvent.keyboard('{ArrowDown}');
+
+    await expect.element(page.getByRole('menuitem', { name: 'Floor 02' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(trigger).toHaveFocus();
+  });
+
   it('should scroll to, focus, and select an ancestor clicked in the header or overflow menu', async () => {
     const clicked: TreeItem[] = [];
     const selected: TreeItem[][] = [];
