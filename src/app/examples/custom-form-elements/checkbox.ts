@@ -11,9 +11,11 @@ import { AfterViewInit, Component, ElementRef, viewChild } from '@angular/core';
 })
 export class SampleComponent implements AfterViewInit {
   readonly indeterminate = viewChild.required<ElementRef>('indeterminate');
+  readonly disabledIndeterminate = viewChild.required<ElementRef>('disabledIndeterminate');
   validation = false;
 
   ngAfterViewInit(): void {
     this.indeterminate().nativeElement.indeterminate = true;
+    this.disabledIndeterminate().nativeElement.indeterminate = true;
   }
 }
