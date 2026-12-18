@@ -35,6 +35,7 @@ export interface ApiDocsConfig {
   defaultValues?: { unwrapWrapperFunctionTypes?: readonly string[] };
   links?: {
     sourceBase?: string | null;
+    figmaBase?: string | null;
     documentationUrls?: Readonly<Record<string, string>>;
     resolvers?: readonly ExternalUrlResolver[];
   };
@@ -50,6 +51,7 @@ export interface ResolvedApiDocsConfig {
   readonly defaultValues: { readonly unwrapWrapperFunctionTypes: readonly string[] };
   readonly links: {
     readonly sourceBase: string | null;
+    readonly figmaBase: string | null;
     readonly documentationUrls: Readonly<Record<string, string>>;
     readonly resolvers: readonly ExternalUrlResolver[];
   };
@@ -78,6 +80,12 @@ export function resolveConfig(config: ApiDocsConfig, configFile?: string): Resol
   )
     throw new Error('Reference categories must be an ordered subset of the built-in categories.');
   const sourceBase = config.links?.sourceBase ?? null;
+  let figmaBase = config.links?.figmaBase ?? null;
+  if (figmaBase) {
+    let end = figmaBase.length;
+    while (end > 0 && figmaBase.charCodeAt(end - 1) === 47) end--;
+    figmaBase = figmaBase.slice(0, end);
+  }
   return {
     root,
     packages: config.packages.map(directory => path.resolve(root, directory)),
@@ -93,6 +101,7 @@ export function resolveConfig(config: ApiDocsConfig, configFile?: string): Resol
     },
     links: {
       sourceBase: sourceBase && !sourceBase.endsWith('/') ? `${sourceBase}/` : sourceBase,
+      figmaBase,
       documentationUrls: { ...config.links?.documentationUrls },
       resolvers: [...(config.links?.resolvers ?? [])]
     }
