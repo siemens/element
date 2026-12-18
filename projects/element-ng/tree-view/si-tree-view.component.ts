@@ -128,8 +128,7 @@ const rootDefaults: TreeItem = {
     '(document:keyup.shift)': 'onKeyUpShift()',
     '(document:keyup.control)': 'onKeyUpCtrl()',
     '(document:keyup.meta)': 'onKeyUpMeta()',
-    '(document:mouseleave)': 'onMouseLeave()',
-    '(keydown)': 'handleKeydown($event)'
+    '(document:mouseleave)': 'onMouseLeave()'
   }
 })
 export class SiTreeViewComponent
