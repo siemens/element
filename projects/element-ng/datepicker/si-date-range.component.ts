@@ -327,7 +327,8 @@ export class SiDateRangeComponent
   protected onInputChanged(dateRange: DateRange): void {
     this.updateValue(dateRange);
 
-    this.onChange(this.value());
+    // Emit `null` for an empty range, as `undefined` is not supported by Angular signal forms.
+    this.onChange(this.value() ?? null);
     this.onValidatorChange();
     this.siDatepickerRangeChange.emit(this.value());
   }
@@ -355,7 +356,7 @@ export class SiDateRangeComponent
 
   private onRangeChanged(range?: DateRange): void {
     this.updateValue(range);
-    this.onChange(range);
+    this.onChange(range ?? null);
     this.siDatepickerRangeChange.emit(range);
     this.validateChildren();
 
