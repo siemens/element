@@ -21,6 +21,8 @@ import { SiTabBaseDirective } from './si-tab-base.directive';
  *   </si-tab>
  * </si-tabset>
  * ```
+ *
+ * @figmaMainComponentId 52006:74212
  */
 @Component({
   selector: 'si-tab',

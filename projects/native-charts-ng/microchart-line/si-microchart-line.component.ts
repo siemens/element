@@ -16,6 +16,9 @@ export interface MicrochartLineSeries {
   colorToken: string;
 }
 
+/**
+ * @figmaMainComponentId 21455:48896
+ */
 @Component({
   selector: 'si-microchart-line',
   templateUrl: './si-microchart-line.component.html'

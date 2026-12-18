@@ -46,7 +46,7 @@ export class SiIconLegacyComponent {
 export class SiIconModule {
 }
 
-// @public (undocumented)
+// @public
 export class SiStatusIconComponent {
     readonly status: _angular_core.InputSignal<EntityStatusType>;
 }

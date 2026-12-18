@@ -16,6 +16,9 @@ import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
 import { SiTooltipService } from './si-tooltip.service';
 
+/**
+ * @figmaMainComponentId 59:4094
+ */
 @Directive({
   selector: '[siTooltip]',
   providers: [SiTooltipService],

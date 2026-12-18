@@ -5,6 +5,9 @@
 import { CdkMenu, CdkTargetMenuAim } from '@angular/cdk/menu';
 import { Directive } from '@angular/core';
 
+/**
+ * @figmaMainComponentId 51928:87231
+ */
 @Directive({
   // violating eslint rule, to a have clean API
   // eslint-disable-next-line @angular-eslint/directive-selector

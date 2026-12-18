@@ -26,6 +26,9 @@ import { Subject, takeUntil } from 'rxjs';
 
 import { PopoverComponent } from './si-popover.component';
 
+/**
+ * @figmaMainComponentId 59:4152
+ */
 @Directive({
   selector: '[siPopover]',
   host: {

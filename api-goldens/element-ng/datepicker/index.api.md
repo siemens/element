@@ -325,7 +325,7 @@ export class SiDateInputDirective implements ControlValueAccessor, OnChanges, Va
     writeValue(value?: Date | string | null): void;
 }
 
-// @public (undocumented)
+// @public
 export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
     constructor();
     readonly calendarWeekLabel: _angular_core.InputSignal<TranslatableString>;
@@ -344,7 +344,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
     readonly timepickerLabel: _angular_core.InputSignal<string | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiDatepickerDirective extends SiDateInputDirective implements AfterViewInit {
     readonly autoClose: _angular_core.InputSignalWithTransform<boolean, unknown>;
 }
@@ -379,7 +379,7 @@ export class SiDatepickerOverlayDirective implements OnDestroy {
     readonly siDatepickerClose: _angular_core.OutputEmitterRef<CloseCause>;
 }
 
-// @public (undocumented)
+// @public
 export class SiDateRangeComponent implements ControlValueAccessor, Validator, AfterViewInit, OnChanges, SiFormItemControl {
     readonly ariaLabelCalendarButton: _angular_core.InputSignal<TranslatableString>;
     readonly autoClose: _angular_core.InputSignalWithTransform<boolean, unknown>;
@@ -412,7 +412,7 @@ export class SiDateRangeComponent implements ControlValueAccessor, Validator, Af
     writeValue(dateRange: DateRange): void;
 }
 
-// @public (undocumented)
+// @public
 export class SiTimepickerComponent implements ControlValueAccessor, Validator, SiFormItemControl {
     constructor();
     readonly disabledInput: _angular_core.InputSignal<boolean>;

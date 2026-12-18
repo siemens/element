@@ -24,6 +24,9 @@ import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { Subscription, timer } from 'rxjs';
 
+/**
+ * @figmaMainComponentId 59:4461
+ */
 @Component({
   selector: 'si-slider',
   imports: [SiIconComponent, SiTranslatePipe],

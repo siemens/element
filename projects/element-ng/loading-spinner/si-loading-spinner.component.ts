@@ -5,6 +5,9 @@
 import { booleanAttribute, Component, input } from '@angular/core';
 import { SiTranslatePipe, t, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 123:19743
+ */
 @Component({
   selector: 'si-loading-spinner',
   imports: [SiTranslatePipe],

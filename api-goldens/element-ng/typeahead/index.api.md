@@ -28,7 +28,7 @@ export interface MatchSegment {
     uniqueMatches: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiTypeaheadDirective implements OnChanges, OnDestroy {
     constructor();
     readonly siTypeahead: _angular_core.InputSignal<Typeahead>;

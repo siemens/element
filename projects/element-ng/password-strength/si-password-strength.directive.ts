@@ -50,6 +50,9 @@ interface StrengthCheck {
   strength: number;
 }
 
+/**
+ * @figmaMainComponentId 59:6184
+ */
 @Directive({
   selector: '[siPasswordStrength]',
   providers: [{ provide: NG_VALIDATORS, useExisting: SiPasswordStrengthDirective, multi: true }],

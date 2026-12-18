@@ -9,6 +9,9 @@ import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 
 import { SiMenuItemBase } from './si-menu-item-base.directive';
 
+/**
+ * @figmaMainComponentId 30:10267
+ */
 @Component({
   selector: 'si-menu-item-radio',
   imports: [SiIconComponent],

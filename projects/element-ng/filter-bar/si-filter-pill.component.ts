@@ -10,6 +10,9 @@ import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 
 import { Filter } from './filter';
 
+/**
+ * @figmaMainComponentId 78:5066
+ */
 @Component({
   selector: 'si-filter-pill',
   imports: [NgTemplateOutlet, SiIconComponent, SiTranslatePipe],

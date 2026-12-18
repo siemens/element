@@ -9,6 +9,8 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
 /**
  * The system banner component displays a message with specific status as background.
  * Use this component for displaying system level messages on top of the page.
+ *
+ * @figmaMainComponentId 12844:41027
  */
 @Component({
   selector: 'si-system-banner',

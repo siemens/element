@@ -14,7 +14,7 @@ import { TemplateRef } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 import { Type } from '@angular/core';
 
-// @public (undocumented)
+// @public
 export class SiTooltipDirective {
     constructor();
     readonly isDisabled: i0.InputSignalWithTransform<boolean, unknown>;

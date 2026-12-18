@@ -21,6 +21,10 @@ import { addIcons, SiIconComponent, STATUS_ICON_CONFIG } from '@siemens/element-
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 import { Observable, Subscription } from 'rxjs';
 
+/**
+ * @figmaMainComponentId 59:2236 Default
+ * @figmaMainComponentId 52164:69131 Small
+ */
 @Component({
   selector: 'si-circle-status',
   imports: [SiIconComponent, SiTranslatePipe],

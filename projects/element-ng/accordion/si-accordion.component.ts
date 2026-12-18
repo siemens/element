@@ -23,6 +23,9 @@ import { SiCollapsiblePanelComponent } from './si-collapsible-panel.component';
 
 const PANEL_MIN_HEIGHT = 100;
 
+/**
+ * @figmaMainComponentId 52034:32689
+ */
 @Component({
   selector: 'si-accordion',
   template: '<div><ng-content /></div>',

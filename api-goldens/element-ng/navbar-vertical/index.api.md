@@ -81,7 +81,7 @@ export interface NavbarVerticalItemRouterLink extends NavbarVerticalItemBase {
 // @public
 export type NavbarVerticalSubItem = NavbarVerticalItemRouterLink | NavbarVerticalItemLink | NavbarVerticalItemAction;
 
-// @public (undocumented)
+// @public
 export class SiNavbarVerticalComponent implements OnChanges, OnInit, SiNavbarVerticalLayout {
     constructor();
     collapse(): void;

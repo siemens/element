@@ -23,6 +23,9 @@ import { GaugeChartSeries } from './si-chart-gauge.interface';
 
 echarts.use([GaugeChart]);
 
+/**
+ * @figmaMainComponentId 180:99291
+ */
 @Component({
   selector: 'si-chart-gauge',
   imports: [SiCustomLegendComponent, SiChartLoadingSpinnerComponent],

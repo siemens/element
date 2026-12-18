@@ -78,7 +78,7 @@ export class SiSidePanelActionsComponent {
 export class SiSidePanelBackButtonComponent {
 }
 
-// @public (undocumented)
+// @public
 export class SiSidePanelComponent implements OnInit, OnDestroy, OnChanges {
     constructor();
     readonly breakpoints: _angular_core.InputSignal<Breakpoints | undefined>;

@@ -20,6 +20,9 @@ import { SiMenuItemComponent } from './si-menu-item.component';
 import { MenuItem, MenuItemAction, MenuItemCheckbox, MenuItemRadio } from './si-menu-model';
 import { SiMenuDirective } from './si-menu.directive';
 
+/**
+ * @figmaMainComponentId 51928:87231
+ */
 @Component({
   selector: 'si-menu-factory',
   imports: [

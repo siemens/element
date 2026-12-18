@@ -79,7 +79,7 @@ type SiCandlestickSeriesOption = CandlestickSeriesOption & SiSeriesOption;
 export { SiCandlestickSeriesOption }
 export { SiCandlestickSeriesOption as SimplCandlestickSeriesOption }
 
-// @public (undocumented)
+// @public
 export class SiChartCartesianComponent extends SiChartBaseComponent implements OnChanges {
     addData(index: number, data: CartesianChartData): void;
     addDataMulti(series: SeriesUpdate<CartesianChartData>[]): void;

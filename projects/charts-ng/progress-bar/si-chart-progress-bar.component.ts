@@ -20,6 +20,9 @@ import { ProgressBarChartSeries, ProgressBarValueUpdate } from './si-chart-progr
 
 echarts.use([BarChart, GridComponent, LegacyGridContainLabel]);
 
+/**
+ * @figmaMainComponentId 2139:37121
+ */
 @Component({
   selector: 'si-chart-progress-bar',
   imports: [SiCustomLegendComponent, SiChartLoadingSpinnerComponent],

@@ -30,6 +30,9 @@ import { BehaviorSubject, Subject, Subscription } from 'rxjs';
 
 const DEFAULT_LIST_WIDTH_PERCENT = 32;
 
+/**
+ * @figmaMainComponentId 52106:112364
+ */
 @Component({
   selector: 'si-list-details',
   imports: [NgTemplateOutlet, SiSplitComponent, SiSplitPartComponent],

@@ -36,7 +36,7 @@ export class SiDetailsPaneHeaderComponent {
     readonly title: _angular_core.InputSignal<TranslatableString | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiListDetailsComponent implements OnInit, OnChanges, OnDestroy {
     readonly detailsActive: _angular_core.ModelSignal<boolean>;
     readonly disableResizing: _angular_core.InputSignalWithTransform<boolean, unknown>;
