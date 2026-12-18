@@ -46,6 +46,7 @@ export class SiMenuHarness extends ComponentHarness {
 export class SiMenuItemHarness extends ComponentHarness {
   static hostSelector = 'si-menu-item-radio, si-menu-item-checkbox, si-menu-item, [si-menu-item]';
   private readonly text = this.locatorForOptional('span.item-title');
+  private readonly description = this.locatorForOptional('span.item-description');
   private readonly icon = this.locatorForOptional('si-icon div');
   private readonly badge = this.locatorForOptional('span.badge');
   private readonly children = this.locatorForOptional('.item-end .submenu');
@@ -100,6 +101,11 @@ export class SiMenuItemHarness extends ComponentHarness {
 
   async getText(): Promise<string> {
     return (await this.text())?.text() ?? '';
+  }
+
+  async getDescription(): Promise<string | null> {
+    const text = await (await this.description())?.text();
+    return text?.length ? text : null;
   }
 
   async getSubmenu(): Promise<SiMenuHarness> {
