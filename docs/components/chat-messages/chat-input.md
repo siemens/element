@@ -68,7 +68,24 @@ They help users continue the conversation without having to formulate the next m
 - Selecting a prompt inserts its text into the input field so the user can review or edit before sending.
 - The prompt list is cleared when the user sends a message.
 
+### Voice input
+
+Voice input lets users dictate messages using an optional button next to the send button.
+
+- Click the button to start or stop dictation.
+- Recognized text is inserted into the input field for review before sending.
+
 ## Code ---
+
+### Usage
+
+```ts
+import { SiChatInputComponent } from '@siemens/element-ng/chat-messages';
+
+@Component({
+  imports: [SiChatInputComponent, ...]
+})
+```
 
 <si-docs-component example="si-chat-messages/si-chat-input"></si-docs-component>
 
@@ -87,6 +104,26 @@ Clear the list (set to `[]`) on send and repopulate it after each AI response.
 />
 ```
 
+### Voice input
+
+```ts
+import { SiVoiceInputComponent } from '@siemens/element-ng/voice-input';
+```
+
+Place `si-voice-input` in the `siChatInputEnd` slot.
+It uses the browser's
+[`SpeechRecognition`](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) or
+[`webkitSpeechRecognition`](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)
+API with the browser's default language (override with `lang`), or a custom provider via
+`SI_VOICE_INPUT_RECOGNITION`. Use `SiVoiceInputDirective` directly on a custom button when you need
+full control over the trigger markup.
+
+<si-docs-component example="si-chat-messages/si-chat-voice-input" height="360"></si-docs-component>
+
 [[ api('SiChatInputComponent') ]]
+
+[[ api('SiVoiceInputComponent') ]]
+
+[[ api('SiVoiceInputDirective') ]]
 
 [[ api_types() ]]

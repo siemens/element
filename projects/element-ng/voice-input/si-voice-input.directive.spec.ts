@@ -1,0 +1,265 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import { Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Locator, page, userEvent } from 'vitest/browser';
+
+import {
+  SI_VOICE_INPUT_RECOGNITION,
+  SiVoiceInputDirective,
+  VoiceInputRecognition,
+  VoiceInputResultEvent
+} from './si-voice-input.directive';
+
+class RecognitionMock implements VoiceInputRecognition {
+  continuous = false;
+  interimResults = false;
+  lang = '';
+  onend: (() => void) | null = null;
+  onresult: ((event: VoiceInputResultEvent) => void) | null = null;
+  onerror: ((event: { error: string }) => void) | null = null;
+  start = vi.fn();
+  stop = vi.fn();
+  abort = vi.fn();
+}
+
+@Component({
+  imports: [SiVoiceInputDirective],
+  template: `<button
+    type="button"
+    siVoiceInput
+    continuous
+    [disabled]="disabled()"
+    [lang]="lang()"
+    [(value)]="value"
+    (listeningChange)="changes($event)"
+    (completed)="completions($event)"
+    (errorOccurred)="errors($event)"
+    >Dictate</button
+  >`
+})
+class TestHostComponent {
+  readonly value = signal('Existing draft');
+  readonly disabled = signal(false);
+  readonly lang = signal('');
+  readonly changes = vi.fn();
+  readonly completions = vi.fn();
+  readonly errors = vi.fn();
+}
+
+describe('SiVoiceInputDirective', () => {
+  let recognition: RecognitionMock;
+  beforeEach(() => {
+    recognition = new RecognitionMock();
+    TestBed.configureTestingModule({
+      providers: [{ provide: SI_VOICE_INPUT_RECOGNITION, useValue: () => recognition }]
+    });
+  });
+
+  const setup = async (): Promise<{
+    fixture: ComponentFixture<TestHostComponent>;
+    button: Locator;
+    voiceInput: SiVoiceInputDirective;
+    host: TestHostComponent;
+  }> => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    await fixture.whenStable();
+    const button = page.elementLocator(fixture.nativeElement).getByRole('button');
+    const voiceInput: SiVoiceInputDirective = fixture.debugElement
+      .query(By.directive(SiVoiceInputDirective))
+      .injector.get(SiVoiceInputDirective);
+    return { fixture, button, voiceInput, host: fixture.componentInstance };
+  };
+
+  it('reflects whether recognition is active', async () => {
+    const { fixture, button } = await setup();
+    await userEvent.click(button);
+    await fixture.whenStable();
+    await expect.element(button).toHaveAttribute('aria-pressed', 'true');
+    recognition.onend?.();
+    await fixture.whenStable();
+    await expect.element(button).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('configures the provider for continuous interim results in the requested language', async () => {
+    const { fixture, button, host } = await setup();
+    host.lang.set('de-DE');
+    await fixture.whenStable();
+    await userEvent.click(button);
+    expect(recognition).toMatchObject({ continuous: true, interimResults: true, lang: 'de-DE' });
+  });
+
+  it('replaces interim results and retains the final transcript', async () => {
+    const { fixture, button, host } = await setup();
+    await userEvent.click(button);
+    recognition.onresult?.({ results: [{ isFinal: false, 0: { transcript: 'Hello' } }] });
+    recognition.onresult?.({ results: [{ isFinal: false, 0: { transcript: 'Hello world' } }] });
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft Hello world');
+    await userEvent.click(button);
+    recognition.onresult?.({ results: [{ isFinal: true, 0: { transcript: 'Hello world.' } }] });
+    recognition.onend?.();
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft Hello world.');
+  });
+
+  it('stays active after stopping until the provider ends the attempt', async () => {
+    const { button, host } = await setup();
+    await userEvent.click(button);
+    expect(host.changes).toHaveBeenCalledWith(true);
+    recognition.onresult?.({ results: [{ isFinal: true, 0: { transcript: 'Hello' } }] });
+    await userEvent.click(button);
+    expect(recognition.stop).toHaveBeenCalledOnce();
+    expect(host.changes).not.toHaveBeenCalledWith(false);
+    recognition.onend?.();
+    expect(host.changes).toHaveBeenLastCalledWith(false);
+    expect(host.completions).toHaveBeenCalledExactlyOnceWith('Hello');
+  });
+
+  it('keeps recognized text on error, skips completed, and allows retry after denial', async () => {
+    const { fixture, button, host } = await setup();
+    await userEvent.click(button);
+    recognition.onresult?.({ results: [{ isFinal: false, 0: { transcript: 'Draft addition' } }] });
+    recognition.onerror?.({ error: 'not-allowed' });
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft Draft addition');
+    expect(host.errors).toHaveBeenCalledWith('not-allowed');
+    expect(host.completions).not.toHaveBeenCalled();
+
+    await userEvent.click(button);
+    expect(recognition.start).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not start the provider if a consumer cancels during the startup notification', async () => {
+    const { button, voiceInput, host } = await setup();
+    host.changes.mockImplementation((listening: boolean) => listening && voiceInput.cancel());
+
+    await userEvent.click(button);
+
+    expect(recognition.start).not.toHaveBeenCalled();
+    expect(host.changes.mock.calls).toEqual([[true], [false]]);
+    expect(host.completions).not.toHaveBeenCalled();
+  });
+
+  it('ignores duplicate stop calls while waiting for the provider to end', async () => {
+    const { button } = await setup();
+    await userEvent.click(button);
+    await userEvent.click(button);
+    await userEvent.click(button);
+    expect(recognition.stop).toHaveBeenCalledOnce();
+  });
+
+  it('finishes without starting the provider if a consumer stops during the startup notification', async () => {
+    const { button, voiceInput, host } = await setup();
+    host.changes.mockImplementation((listening: boolean) => listening && voiceInput.stop());
+
+    await userEvent.click(button);
+
+    expect(recognition.start).not.toHaveBeenCalled();
+    expect(host.changes.mock.calls).toEqual([[true], [false]]);
+    expect(host.completions).toHaveBeenCalledExactlyOnceWith('');
+  });
+
+  it('ignores stale callbacks after cancellation', async () => {
+    const { fixture, button, host } = await setup();
+    await userEvent.click(button);
+    const lateResult = recognition.onresult;
+    const lateError = recognition.onerror;
+    await userEvent.keyboard('{Escape}');
+    expect(host.completions).not.toHaveBeenCalled();
+    host.value.set('Edited after cancel');
+    lateResult?.({ results: [{ isFinal: true, 0: { transcript: 'stale' } }] });
+    lateError?.({ error: 'not-allowed' });
+    await fixture.whenStable();
+    expect(host.value()).toBe('Edited after cancel');
+    expect(host.errors).not.toHaveBeenCalled();
+    expect(recognition.abort).toHaveBeenCalledOnce();
+  });
+
+  it('aborts recognition when disabled or destroyed', async () => {
+    const { fixture, button, host } = await setup();
+    await userEvent.click(button);
+    host.disabled.set(true);
+    await fixture.whenStable();
+    await expect.element(button).toBeDisabled();
+    expect(recognition.abort).toHaveBeenCalledOnce();
+    host.disabled.set(false);
+    await fixture.whenStable();
+    await userEvent.click(button);
+    fixture.destroy();
+    expect(recognition.abort).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores old callbacks even if an adapter is reused for another attempt', async () => {
+    const { fixture, button, voiceInput, host } = await setup();
+    await userEvent.click(button);
+    const lateResult = recognition.onresult;
+    voiceInput.cancel();
+    await fixture.whenStable();
+    await userEvent.click(button);
+    lateResult?.({ results: [{ isFinal: true, 0: { transcript: 'Old attempt' } }] });
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft');
+  });
+
+  it('reports unsupported recognition without requesting permission', async () => {
+    TestBed.overrideProvider(SI_VOICE_INPUT_RECOGNITION, { useFactory: () => undefined });
+    const { button, voiceInput, host } = await setup();
+    await expect.element(button).toBeDisabled();
+    voiceInput.start();
+    expect(host.errors).toHaveBeenCalledWith('unsupported');
+    expect(recognition.start).not.toHaveBeenCalled();
+  });
+
+  it('normalizes unrecognized provider errors to unknown', async () => {
+    const { fixture, button, host } = await setup();
+    await userEvent.click(button);
+    recognition.onerror?.({ error: 'vendor-specific-error' });
+    await fixture.whenStable();
+    expect(host.errors).toHaveBeenCalledWith('unknown');
+  });
+
+  it('joins final and interim segments without duplicating the saved draft', async () => {
+    const { fixture, button, voiceInput, host } = await setup();
+    await userEvent.click(button);
+    recognition.onresult?.({
+      results: [
+        { isFinal: true, 0: { transcript: ' Hello ' } },
+        { isFinal: false, 0: { transcript: ' world ' } }
+      ]
+    });
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft Hello world');
+    voiceInput.cancel();
+    await fixture.whenStable();
+    expect(host.value()).toBe('Existing draft');
+    expect(host.completions).not.toHaveBeenCalled();
+  });
+
+  it.each(['completed', 'empty', 'cancelled', 'error'] as const)(
+    'emits completed only on normal recognition end (%s)',
+    async outcome => {
+      const { fixture, button, voiceInput, host } = await setup();
+      await userEvent.click(button);
+      if (outcome !== 'empty') {
+        recognition.onresult?.({ results: [{ isFinal: true, 0: { transcript: 'Hello' } }] });
+      }
+
+      if (outcome === 'completed' || outcome === 'empty') {
+        recognition.onend?.();
+      } else if (outcome === 'cancelled') {
+        voiceInput.cancel();
+      } else {
+        recognition.onerror?.({ error: 'network' });
+      }
+      await fixture.whenStable();
+
+      const expectedCalls =
+        outcome === 'completed' ? [['Hello']] : outcome === 'empty' ? [['']] : [];
+      expect(host.completions.mock.calls).toEqual(expectedCalls);
+    }
+  );
+});
