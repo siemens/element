@@ -230,6 +230,7 @@ export class SampleComponent {
   singleSelectMode = true;
   focus = true;
   folderStateStart = true;
+  indentationLines = false;
   horizontalScrolling = false;
   classTreeSm = false;
   classTreeXs = false;

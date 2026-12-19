@@ -16,6 +16,33 @@ test.describe('si-tree-view', () => {
     await si.runVisualAndA11yTests('base-tree');
   });
 
+  test(example + ' indentation lines', async ({ page, si }) => {
+    await si.visitExample(example);
+
+    await page.getByLabel('Indentation lines').check();
+    await page
+      .getByRole('treeitem', { name: 'Company1' })
+      .locator('.si-tree-view-item-toggle')
+      .click();
+    await page
+      .getByRole('treeitem', { name: 'Milano' })
+      .locator('.si-tree-view-item-toggle')
+      .click();
+    await page.locator('.si-tree-view-item-object-data').getByText('4th Floor').click();
+    await expect(
+      page
+        .getByRole('treeitem', { name: '4th Floor' })
+        .locator('.si-tree-view-item-indentation-line')
+    ).toHaveCount(1);
+    await expect(
+      page.getByRole('treeitem', { name: 'Chicago' }).locator('.si-tree-view-item-indentation-line')
+    ).toHaveCount(0);
+
+    await si.runVisualAndA11yTests('indentation-lines', {
+      skipAriaSnapshot: true
+    });
+  });
+
   test(example + ' base tree with data field 2', async ({ page, si }) => {
     await si.visitExample(example);
 
