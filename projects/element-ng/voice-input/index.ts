@@ -4,3 +4,5 @@
  */
 export * from './si-voice-input.component';
 export * from './si-voice-input.directive';
+export * from './si-voice-microphone-level.directive';
+export * from './si-voice-waveform.component';
