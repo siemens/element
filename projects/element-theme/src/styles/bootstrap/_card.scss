@@ -110,6 +110,10 @@
     background-color: transparent;
     box-shadow: inset 0 0 0 1px si-sys-variables.$si-sys-color-border-4;
   }
+
+  &.card-horizontal {
+    flex-direction: row;
+  }
 }
 
 button.card {
@@ -225,6 +229,35 @@ a.card.action-card {
 .card-img,
 .card-img-bottom {
   @extend %card-inner-radius-bottom;
+}
+
+.card-content-split {
+  flex: 0 0 50%;
+
+  &.card-img-top {
+    block-size: 50%;
+    inline-size: auto;
+    object-fit: var(--si-card-img-object-fit, scale-down);
+    object-position: var(--si-card-img-object-position, center top);
+  }
+
+  &.card-img-start {
+    block-size: auto;
+    inline-size: 50%;
+    object-fit: var(--si-card-img-object-fit, scale-down);
+    object-position: var(--si-card-img-object-position, left center);
+  }
+}
+
+.card-content {
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-inline-size: 0; // See https://github.com/twbs/bootstrap/pull/22740#issuecomment-305868106
+  word-wrap: break-word;
+  border-radius: inherit;
 }
 
 .card-group {
