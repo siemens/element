@@ -147,6 +147,15 @@ export class SiTreeViewComponent
    */
   readonly childrenIndentation = input<number>(DEFAULT_CHILDREN_INDENTATION);
   /**
+   * Show a vertical indentation guide line for the active group of the most recently selected
+   * tree item, centered under its parent's expand/collapse arrow (or under the selected item's
+   * own arrow when it is an expanded folder with children). Requires `enableSelection` and has
+   * no effect when `flatTree` or `groupedList` is enabled, or when `folderStateStart` is `false`.
+   *
+   * @defaultValue false
+   */
+  readonly indentationLines = input(false, { transform: booleanAttribute });
+  /**
    * Enable horizontal scrolling. When disabled (the default), an ellipsis is used for overflowing text
    *
    * @defaultValue false
@@ -386,6 +395,7 @@ export class SiTreeViewComponent
   private updateTreeItemHeightRequired = true; // must be set to true so the height is initially calculated once at least
   private updateGroupItemHeightRequired = true; // must be set to true so the height is initially calculated once at least
   private selectedTreeItems: TreeItem[] = [];
+  private selectionHistory: TreeItem[] = [];
   private manuallySelectedTreeItems = false;
   private latestFolderChanged?: TreeItem;
   private breadCrumbTreeItems: TreeItem[] = [];
@@ -393,6 +403,10 @@ export class SiTreeViewComponent
   private _multiSelectionActive = false;
   private domChangeObserver?: MutationObserver;
   private scroll$!: Observable<Event>;
+  private readonly _treeStateVersion = signal(0);
+
+  /** @internal */
+  readonly treeStateVersion = this._treeStateVersion.asReadonly();
 
   private element = inject(ElementRef);
   private siTreeViewService = inject(SiTreeViewService);
@@ -427,6 +441,51 @@ export class SiTreeViewComponent
       ...DEFAULT_TREE_ICON_SET,
       ...this.icons()
     };
+  });
+
+  /**
+   * @internal
+   * The ancestor TreeItem whose expanded subtree currently shows the vertical indentation guide.
+   */
+  readonly activeIndentationLineParent = computed<TreeItem | undefined>(() => {
+    this.treeStateVersion();
+    if (
+      !this.indentationLines() ||
+      !this.enableSelection() ||
+      this.flatTree() ||
+      this.groupedList() ||
+      !this.folderStateStart()
+    ) {
+      return undefined;
+    }
+    let selected: TreeItem | undefined;
+    for (let i = this.selectionHistory.length - 1; i >= 0; i--) {
+      const candidate = this.selectionHistory[i];
+      if (candidate.selected && candidate.parent?.children?.includes(candidate)) {
+        selected = candidate;
+        break;
+      }
+    }
+    if (!selected) {
+      return undefined;
+    }
+    if (selected.state === 'expanded' && selected.children?.length) {
+      return selected;
+    }
+    return selected.parent && selected.parent.level !== ROOT_LEVEL ? selected.parent : undefined;
+  });
+
+  /**
+   * @internal
+   * Inline-start offset for the active vertical indentation guide line.
+   */
+  readonly indentationLineStart = computed<string | undefined>(() => {
+    const activeParent = this.activeIndentationLineParent();
+    if (!activeParent) {
+      return undefined;
+    }
+    const parentIndentation = (activeParent.level ?? 0) * this.childrenIndentation();
+    return `calc(var(--si-tree-view-padding-base-horizontal) + ${parentIndentation}px + (var(--si-tree-view-icon-size) - 1px) / 2)`;
   });
 
   /** @internal */
@@ -982,10 +1041,19 @@ export class SiTreeViewComponent
 
       if (event.target.selected && !this.singleSelectMode()) {
         this.selectedTreeItems.push(event.target);
+        const historyIdx = this.selectionHistory.indexOf(event.target);
+        if (historyIdx !== -1) {
+          this.selectionHistory.splice(historyIdx, 1);
+        }
+        this.selectionHistory.push(event.target);
       } else {
         const idx: number = this.selectedTreeItems.indexOf(event.target);
         if (idx !== -1) {
           this.selectedTreeItems.splice(idx, 1);
+        }
+        const historyIdx = this.selectionHistory.indexOf(event.target);
+        if (historyIdx !== -1) {
+          this.selectionHistory.splice(historyIdx, 1);
         }
       }
     } else if (event.mouseEvent.shiftKey && !this.singleSelectMode()) {
@@ -1022,6 +1090,12 @@ export class SiTreeViewComponent
       if (selectedItems) {
         this.selectedTreeItems.push(...selectedItems);
       }
+      this.selectionHistory = this.selectedTreeItems.filter(
+        item => item.selectable && item.selected && item !== event.target
+      );
+      if (event.target.selected) {
+        this.selectionHistory.push(event.target);
+      }
     } else {
       this.multiSelectionStart = event.target;
       for (const element of this._items()) {
@@ -1029,7 +1103,10 @@ export class SiTreeViewComponent
       }
       event.target.selected = true;
       this.selectedTreeItems = [event.target];
+      this.selectionHistory = [event.target];
     }
+
+    this._treeStateVersion.update(v => v + 1);
 
     for (const element of this._items()) {
       resetActive(element);
@@ -1232,6 +1309,7 @@ export class SiTreeViewComponent
     } else {
       this.updateVirtualizedItemList();
     }
+    this._treeStateVersion.update(v => v + 1);
     this.evaluateForTreeItemsDiffer.next();
   }
 
@@ -1343,13 +1421,17 @@ export class SiTreeViewComponent
 
   private treeItemsUpdated(): void {
     this.selectedTreeItems = [];
+    this.selectionHistory = [];
     const items = this.items();
     this._items.set(items);
     this.virtualRoot = { ...rootDefaults, children: items };
     setTreeItemDefaults(this.virtualRoot, item => this.updateTreeItemDefaults(item));
-    initializeTreeItemsRecursive(items, this.virtualRoot, item =>
-      this.updateTreeItemDefaults(item)
-    );
+    initializeTreeItemsRecursive(items, this.virtualRoot, item => {
+      this.updateTreeItemDefaults(item);
+      if (item.selected && item.selectable) {
+        this.selectionHistory.push(item);
+      }
+    });
     this.fillFlattenedTree(items, true);
     this.latestFolderChanged = items[0];
   }
@@ -1371,7 +1453,9 @@ export class SiTreeViewComponent
       selectRecursive(element, false);
     }
     this.selectedTreeItems = [];
+    this.selectionHistory = [];
     if (!items) {
+      this._treeStateVersion.update(v => v + 1);
       this.siTreeViewService.triggerMarkForCheck.next();
       return;
     }
@@ -1379,6 +1463,8 @@ export class SiTreeViewComponent
     if (!isMultipleTreeItems) {
       items.selected = true;
       this.selectedTreeItems.push(items);
+      this.selectionHistory.push(items);
+      this._treeStateVersion.update(v => v + 1);
       this.setFlatTreeSelectedFolder(items.parent);
 
       if (this.isVirtualized()) {
@@ -1403,7 +1489,9 @@ export class SiTreeViewComponent
           }
           item.selected = true;
           this.selectedTreeItems.push(item);
+          this.selectionHistory.push(item);
         }
+        this._treeStateVersion.update(v => v + 1);
         this.cdRef.markForCheck();
         this.siTreeViewService.triggerMarkForCheck.next();
       };
