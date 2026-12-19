@@ -43,6 +43,7 @@ import {
       [continuous]="continuous()"
       [disabled]="disabled()"
       [lang]="lang()"
+      [mode]="mode()"
       [startLabel]="startLabel()"
       [stopLabel]="stopLabel()"
       [siTooltip]="voiceInput.label()"
@@ -69,26 +70,20 @@ export class SiVoiceInputComponent {
   readonly value = model('');
   /** Disables the button and cancels any active recognition. @defaultValue false */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Interaction mode: click to toggle or hold for push-to-talk. @defaultValue 'toggle' */
+  readonly mode = input<'toggle' | 'push-to-talk'>('toggle');
   /** Keeps recognizing after an utterance ends. @defaultValue false */
   readonly continuous = input(false, { transform: booleanAttribute });
   /** BCP 47 recognition language; empty uses the browser default. @defaultValue '' */
   readonly lang = input('');
   /**
-   * Accessible label and tooltip while idle.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`)
-   * ```
+   * Accessible label and tooltip while idle. Defaults to `"Start dictation"` in toggle mode and
+   * `"Hold to dictate"` in push-to-talk mode.
    */
   readonly startLabel = input<TranslatableString>();
   /**
-   * Accessible label and tooltip while listening.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`)
-   * ```
+   * Accessible label and tooltip while listening. Defaults to `"Stop dictation"` in toggle mode
+   * and `"Release to stop"` in push-to-talk mode.
    */
   readonly stopLabel = input<TranslatableString>();
   /**

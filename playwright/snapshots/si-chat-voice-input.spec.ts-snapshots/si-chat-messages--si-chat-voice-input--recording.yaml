@@ -8,6 +8,10 @@
 - button "Send" [disabled]
 - text: The content is AI generated. Always verify the information for accuracy.
 - heading "Control panel" [level=3]
+- text: Voice input mode
+- combobox "Voice input mode" [disabled]:
+  - option "Toggle" [selected]
+  - option "Push-to-talk"
 - text: Recognition language
 - combobox "Recognition language" [disabled]:
   - option "Browser default" [selected]

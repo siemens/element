@@ -34,6 +34,7 @@ class RecognitionMock implements VoiceInputRecognition {
     continuous
     [disabled]="disabled()"
     [lang]="lang()"
+    [mode]="mode()"
     [(value)]="value"
     (listeningChange)="changes($event)"
     (completed)="completions($event)"
@@ -45,6 +46,7 @@ class TestHostComponent {
   readonly value = signal('Existing draft');
   readonly disabled = signal(false);
   readonly lang = signal('');
+  readonly mode = signal<'toggle' | 'push-to-talk'>('toggle');
   readonly changes = vi.fn();
   readonly completions = vi.fn();
   readonly errors = vi.fn();
@@ -260,6 +262,83 @@ describe('SiVoiceInputDirective', () => {
       const expectedCalls =
         outcome === 'completed' ? [['Hello']] : outcome === 'empty' ? [['']] : [];
       expect(host.completions.mock.calls).toEqual(expectedCalls);
+    }
+  );
+
+  it('starts and stops push-to-talk with pointer capture', async () => {
+    const { fixture, button, host } = await setup();
+    host.mode.set('push-to-talk');
+    await fixture.whenStable();
+    const buttonEl = button.element() as HTMLButtonElement;
+    using capture = vi.spyOn(buttonEl, 'setPointerCapture');
+
+    buttonEl.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1 }));
+    await fixture.whenStable();
+    await expect.element(button).not.toHaveAttribute('aria-pressed');
+    buttonEl.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 2 }));
+    buttonEl.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 2 }));
+    expect(recognition.stop).not.toHaveBeenCalled();
+    expect(capture).toHaveBeenCalledExactlyOnceWith(1);
+
+    buttonEl.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 1 }));
+    buttonEl.dispatchEvent(new PointerEvent('lostpointercapture', { pointerId: 1 }));
+    buttonEl.dispatchEvent(new MouseEvent('click', { detail: 1 }));
+    expect(recognition.start).toHaveBeenCalledOnce();
+    expect(recognition.stop).toHaveBeenCalledOnce();
+    expect(recognition.abort).not.toHaveBeenCalled();
+    recognition.onend?.();
+    await fixture.whenStable();
+  });
+
+  it('stops push-to-talk on keyboard release', async () => {
+    const { fixture, button, host } = await setup();
+    host.mode.set('push-to-talk');
+    await fixture.whenStable();
+    const buttonEl = button.element() as HTMLButtonElement;
+
+    buttonEl.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    buttonEl.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true }));
+    expect(recognition.stop).toHaveBeenCalledOnce();
+    recognition.onend?.();
+    await fixture.whenStable();
+    expect(host.changes.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it('only stops a keyboard hold when the initiating key is released', async () => {
+    const { fixture, button, host } = await setup();
+    host.mode.set('push-to-talk');
+    await fixture.whenStable();
+    const buttonEl = button.element() as HTMLButtonElement;
+
+    buttonEl.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    buttonEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    buttonEl.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter' }));
+    expect(recognition.stop).not.toHaveBeenCalled();
+
+    buttonEl.dispatchEvent(new KeyboardEvent('keyup', { key: ' ' }));
+    expect(recognition.stop).toHaveBeenCalledOnce();
+  });
+
+  it.each(['pointercancel', 'lostpointercapture'])(
+    'cancels without emitting completed when a hold is interrupted by %s',
+    async event => {
+      const { fixture, button, host } = await setup();
+      host.mode.set('push-to-talk');
+      await fixture.whenStable();
+      const buttonEl = button.element() as HTMLButtonElement;
+
+      buttonEl.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1 }));
+      recognition.onresult?.({ results: [{ isFinal: true, 0: { transcript: 'Hello' } }] });
+      expect(host.value()).toBe('Existing draft Hello');
+      const lateEnd = recognition.onend;
+
+      buttonEl.dispatchEvent(new PointerEvent(event, { pointerId: 1 }));
+      lateEnd?.();
+      await fixture.whenStable();
+
+      expect(recognition.abort).toHaveBeenCalledOnce();
+      expect(host.completions).not.toHaveBeenCalled();
+      expect(host.value()).toBe('Existing draft');
     }
   );
 });
