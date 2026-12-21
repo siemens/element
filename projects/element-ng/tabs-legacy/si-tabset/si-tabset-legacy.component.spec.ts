@@ -159,7 +159,7 @@ describe('SiTabset', () => {
     expect(component.selectedTabIndex).toEqual(2);
   });
 
-  it('should should emit selectedTabIndexChange event', async () => {
+  it('should emit selectedTabIndexChange event', async () => {
     vi.spyOn(component.selectedTabIndexChange, 'emit');
     testComponent.tabs = ['1', '2', '3'];
     fixture.detectChanges();

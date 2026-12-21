@@ -196,7 +196,7 @@ describe('SiPhoneNumberInputComponent', () => {
     expect(component.form.controls.workPhone.value).toEqual('+91 1234 567 890');
   });
 
-  it('should show invalid state when when manually entering a valid country code and invalid phone number in the input', async () => {
+  it('should show invalid state when manually entering a valid country code and invalid phone number in the input', async () => {
     await userEvent.type(inputElement, '+9101');
     await userEvent.tab();
 

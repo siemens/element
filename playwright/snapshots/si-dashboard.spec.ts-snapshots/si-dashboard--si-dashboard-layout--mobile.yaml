@@ -42,6 +42,6 @@
     - menuitem "Expand"
   - text: Daily requirements at work Contributions
   - button "Show actions"
-  - text: /\d+ bits Valuable bits commited to main\./
+  - text: /\d+ bits Valuable bits committed to main\./
   - link "Do something":
     - /url: ""

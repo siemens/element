@@ -217,7 +217,7 @@ describe('SiDatepickerComponent', () => {
     });
   });
 
-  it('should handel date range selection', async () => {
+  it('should handle date range selection', async () => {
     datePicker.dateRange.set({
       start: undefined,
       end: undefined

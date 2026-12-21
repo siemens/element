@@ -272,7 +272,7 @@ describe('SiThemeService', () => {
       await expect(firstValueFrom(service.deleteTheme(theme.name))).rejects.toBe('no network');
     });
 
-    it('setActiveTheme with element should call deactive theme on storage', async () => {
+    it('setActiveTheme with element should call deactivate theme on storage', async () => {
       store.deactivateTheme.mockImplementation(() => of(true));
       setupTestBed(false, store);
       const result = await firstValueFrom(service.setActiveTheme(ELEMENT_THEME_NAME));
