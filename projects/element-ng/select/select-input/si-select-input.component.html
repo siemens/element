@@ -19,7 +19,7 @@
       />
     }
   } @empty {
-    <div class="text-secondary">{{ placeholder() | translate }}</div>
+    <div [class.text-secondary]="!select.disabled()">{{ placeholder() | translate }}</div>
   }
   @if (selectionStrategy.allowMultiple) {
     <div #overflowItem="siAutoCollapsableListOverflowItem" siAutoCollapsableListOverflowItem>
@@ -30,7 +30,7 @@
 <div class="form-control-actions">
   <si-icon
     class="dropdown-caret icon flip-rtl ps-0 m-0"
-    [class.text-disabled]="select.readonly()"
+    [class.text-disabled]="select.readonly() && !select.disabled()"
     [icon]="icons.elementDown2"
   />
 </div>

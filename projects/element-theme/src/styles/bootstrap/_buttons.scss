@@ -40,7 +40,10 @@ button {
   &:is(:disabled, .disabled),
   fieldset:disabled & {
     pointer-events: none;
-    opacity: si-sys-variables.$si-sys-color-effects-disable-opacity;
+    color: var(--btn-color-disabled, var(--btn-color, inherit));
+    background-color: var(--btn-bg-disabled, var(--btn-bg, transparent));
+    border-color: var(--btn-border-color-disabled, var(--btn-border-color, transparent));
+    opacity: var(--btn-opacity-disabled, #{si-sys-variables.$si-sys-color-effects-disable-opacity});
   }
 
   // If the case of a link looking like a button <a class="btn btn-primary" href="#" target="_blank">Go Back</a>,
@@ -74,38 +77,50 @@ button {
 
 .btn-primary {
   --btn-bg: #{si-sys-variables.$si-sys-color-background-accent};
+  --btn-bg-disabled: #{si-sys-variables.$si-sys-color-background-disabled};
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-accent-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-accent-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-on-accent};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-on-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-on-accent};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-on-accent};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-danger {
   --btn-bg: #{si-sys-variables.$si-sys-color-background-danger};
+  --btn-bg-disabled: #{si-sys-variables.$si-sys-color-background-disabled};
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-danger-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-danger-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-on-danger};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-on-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-on-danger};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-on-danger};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-warning {
   --btn-bg: #{si-sys-variables.$si-sys-color-background-warning};
+  --btn-bg-disabled: #{si-sys-variables.$si-sys-color-background-disabled};
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-warning-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-warning-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-on-warning};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-on-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-on-warning};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-on-warning};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-ghost {
   --btn-bg: #{si-sys-variables.$si-sys-color-background-1};
+  --btn-bg-disabled: #{si-sys-variables.$si-sys-color-background-disabled};
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-primary};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-on-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-primary};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-primary};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-secondary,
@@ -116,12 +131,15 @@ button {
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-accent-secondary-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-accent-secondary-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-on-accent-secondary};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-on-accent-secondary-hover};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-on-accent-secondary-active};
   --btn-border-width: 1px;
   --btn-border-color: #{si-sys-variables.$si-sys-color-border-accent};
+  --btn-border-color-disabled: #{si-sys-variables.$si-sys-color-border-disabled};
   --btn-border-color-hover: #{si-sys-variables.$si-sys-color-border-accent-hover};
   --btn-border-color-active: #{si-sys-variables.$si-sys-color-border-accent-active};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-tertiary,
@@ -132,8 +150,10 @@ button {
   --btn-bg-hover: #{si-sys-variables.$si-sys-color-background-accent-secondary-hover};
   --btn-bg-active: #{si-sys-variables.$si-sys-color-background-accent-secondary-active};
   --btn-color: #{si-sys-variables.$si-sys-color-text-on-accent-secondary};
+  --btn-color-disabled: #{si-sys-variables.$si-sys-color-text-disabled};
   --btn-color-hover: #{si-sys-variables.$si-sys-color-text-on-accent-secondary-hover};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-on-accent-secondary-active};
+  --btn-opacity-disabled: 1;
 }
 
 .btn-secondary-warning,
@@ -174,20 +194,17 @@ button {
 
 .btn-link {
   --btn-color: #{bootstrap-variables.$btn-link-color};
+  --btn-color-disabled: #{bootstrap-variables.$btn-link-disabled-color};
   --btn-color-hover: #{bootstrap-variables.$btn-link-hover-color};
   --btn-color-active: #{si-sys-variables.$si-sys-color-text-accent-active};
   --btn-font-weight: #{si-sys-variables.$si-sys-typography-body-font-weight};
+  --btn-opacity-disabled: 1;
   justify-content: flex-start;
   text-decoration: bootstrap-variables.$link-decoration;
   padding: 0;
 
   &:is(:hover, :active) {
     text-decoration: bootstrap-variables.$link-hover-decoration;
-  }
-
-  &:is(:disabled, .disabled) {
-    --btn-color: #{bootstrap-variables.$btn-link-disabled-color};
-    opacity: 1;
   }
 }
 
@@ -255,12 +272,15 @@ button {
   --btn-bg-hover: #{bootstrap-variables.$input-bg};
   --btn-bg-active: #{bootstrap-variables.$input-bg};
   --btn-color: #{bootstrap-variables.$input-color};
+  --btn-color-disabled: #{bootstrap-variables.$input-disabled-color};
   --btn-color-hover: #{bootstrap-variables.$input-color};
   --btn-color-active: #{bootstrap-variables.$input-color};
   --btn-border-width: #{bootstrap-variables.$input-border-width};
   --btn-border-color: #{bootstrap-variables.$input-border-color};
+  --btn-border-color-disabled: #{bootstrap-variables.$input-disabled-border-color};
   --btn-border-color-hover: #{bootstrap-variables.$input-focus-border-color};
   --btn-border-color-active: #{bootstrap-variables.$input-focus-border-color};
+  --btn-opacity-disabled: 1;
 
   @include typography.si-font(
     bootstrap-variables.$input-font-size,
@@ -271,12 +291,6 @@ button {
   padding-inline: bootstrap-variables.$input-padding-x;
   border-radius: bootstrap-variables.$input-border-radius;
   justify-content: flex-start;
-
-  &:is(:disabled, .disabled) {
-    --btn-border-color: #{bootstrap-variables.$input-disabled-border-color};
-    --btn-color: #{bootstrap-variables.$input-disabled-color};
-    opacity: unset;
-  }
 
   &:focus {
     --btn-border-color: #{bootstrap-variables.$input-focus-border-color};

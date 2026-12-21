@@ -138,6 +138,13 @@ test('si-chat-messages/si-user-message', ({ si }) => si.static());
 test('si-chat-messages/si-chat-message', ({ si }) => si.static());
 test('si-chat-messages/si-attachment-list', ({ si }) => si.static());
 test('si-chat-messages/si-chat-input', ({ si }) => si.static());
+test('si-chat-messages/si-chat-input empty', async ({ page, si }) => {
+  await si.visitExample('si-chat-messages/si-chat-input');
+  await page.getByRole('button', { name: 'Remove project-spec.pdf' }).click();
+  await page.getByRole('button', { name: 'Remove mockup.png' }).click();
+  await expect(page.getByRole('button', { name: 'Send Message' })).toBeDisabled();
+  await si.runVisualAndA11yTests('empty');
+});
 test('si-chat-messages/si-activity-message', ({ si }) => si.static());
 // FIXME: test is unstable
 test.skip('si-chat-messages/si-chat-container', ({ si }) => si.static());
