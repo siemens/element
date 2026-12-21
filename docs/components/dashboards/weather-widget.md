@@ -8,7 +8,7 @@ and, optionally, a short-term forecast for a single location.
 The weather dashboard widget displays current temperature and sky conditions, with an optional short-term forecast and additional meteorological parameters like humidity or wind speed.
 
 The widget supports different layouts, and both the
-forecast days and the number of additional meteological parameters can be configured according to the use case.
+forecast days and the number of additional meteorological parameters can be configured according to the use case.
 
 ![Weather dashboard widget](images/weather-widget.png)
 

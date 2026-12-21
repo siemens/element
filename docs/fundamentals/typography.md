@@ -93,7 +93,7 @@ the `h2` style is used instead for visual balance.
 In this pattern, the `h1` tag is assigned to the application name in the [application header](../components/layout-navigation/application-header.md).
 This preserves both visual hierarchy and correct semantic structure for assistive technologies.
 
-![Headings accessibility semantics](images/typography-accesibility.png)
+![Headings accessibility semantics](images/typography-accessibility.png)
 
 #### Links
 

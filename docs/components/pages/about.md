@@ -4,7 +4,7 @@
 
 <!-- markdownlint-disable MD033-->
 <h2 style="display: none">About:</h2>
-<!-- markdownlint-emable MD033-->
+<!-- markdownlint-enable MD033-->
 
 The About Page provides detailed information about the product.
 

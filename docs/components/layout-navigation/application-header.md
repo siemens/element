@@ -343,7 +343,7 @@ Do this by duplicating the item and hiding it either in expanded or collapsed.
 
 In the following example, the FAQ button should be shown before the `Help` button in expanded mode.
 But in the collapsed mode, it should be shown inside the collapsible actions.
-Therefor, the FAQ button is duplicated and each version has the required bootstrap utilities applied.
+Therefore, the FAQ button is duplicated and each version has the required bootstrap utilities applied.
 
 ```html
 <si-application-header>

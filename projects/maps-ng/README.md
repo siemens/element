@@ -97,7 +97,7 @@ a key for your SI BP product.
 ### Testing
 
 Do **not** load map data (tiles) from maptiler in automated tests, to reduce the number of
-payed requests to a minimum. E.g. during testing, you want to test your functions and not the
+paid requests to a minimum. E.g. during testing, you want to test your functions and not the
 tile data provided by maptiler.
 
 - **Unit tests:** Do simply **not** provide an API key during

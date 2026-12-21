@@ -200,7 +200,7 @@ Update the `styles.scss` to include the Siemens brand assets:
   )
 );
 
-// Create the an Element theme based on the Siemens brand tokens.
+// Create an Element theme based on the Siemens brand tokens.
 @use '@siemens/element-theme/src/styles/themes';
 @include themes.make-theme(brand-light.$tokens, 'siemens-brand');
 @include themes.make-theme(brand-dark.$tokens, 'siemens-brand', true);
