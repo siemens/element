@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: MIT
  */
 import { Component, input } from '@angular/core';
-import { SiResponsiveContainerDirective } from '@siemens/element-ng/resize-observer';
 
 /**
  * Base declarative chat message component that provides the layout structure for chat messages.
@@ -41,8 +40,7 @@ import { SiResponsiveContainerDirective } from '@siemens/element-ng/resize-obser
   styleUrl: './si-chat-message.component.scss',
   host: {
     class: 'd-block'
-  },
-  hostDirectives: [SiResponsiveContainerDirective]
+  }
 })
 export class SiChatMessageComponent {
   /**

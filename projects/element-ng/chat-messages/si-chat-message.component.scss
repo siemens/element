@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '@siemens/element-theme/src/styles/variables';
+@use '@siemens/element-theme/src/styles/bootstrap/variables' as bootstrap;
 
 $chat-message-bubble-bg: var(--chat-message-bubble-bg, variables.$si-sys-color-background-1);
 $chat-message-bubble-padding: var(
@@ -9,6 +10,7 @@ $chat-message-bubble-padding: var(
 
 :host {
   display: block;
+  container-type: inline-size;
   --loading-spinner-size: 1.5em;
 }
 
@@ -98,7 +100,7 @@ $chat-message-bubble-padding: var(
   }
 }
 
-:host-context(.si-container-md, .si-container-lg, .si-container-xl, .si-container-xxl) {
+@container (width >= #{map.get(bootstrap.$grid-breakpoints, 'md')}) {
   .chat-message-container {
     flex-direction: row;
 
@@ -116,7 +118,7 @@ $chat-message-bubble-padding: var(
   }
 }
 
-:host-context(.si-container-xs, .si-container-sm) {
+@container (width < #{map.get(bootstrap.$grid-breakpoints, 'md')}) {
   .chat-message-container {
     flex-direction: column;
   }
