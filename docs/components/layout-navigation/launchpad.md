@@ -76,7 +76,7 @@ For screen sizes <768px (sm and xs), the layout switches to a vertical list.
 
 ## Code ---
 
-The launchpad (`si-launchpad-factory`) ist part of the [application header](application-header.md).
+The launchpad (`si-launchpad-factory`) is part of the [application header](application-header.md).
 
 Wrap it inside a `ng-template` and provide the template to the `si-application-header` component.
 

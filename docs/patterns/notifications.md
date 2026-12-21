@@ -58,14 +58,14 @@ The popover is accessed through the application header, providing quick,
 non-intrusive access to recent notifications without disrupting the workflow.
 Users can select a [notification item](./../components/status-notifications/notification-item.md) to be redirected to the relevant page, task, or item.
 
-![Notifications popopver](images/notifications-popover.png)
+![Notifications popover](images/notifications-popover.png)
 
 > 1. Global actions (optional), 2. Search (optional), 3. [Notification item](./../components/status-notifications/notification-item.md), 4. Footer (optional)
 
 The popover supports various actions. The footer and header are reserved for global actions.
 Additionally, it can include a search function for quick filtering.
 
-![Notifications popopver variants](images/notifications-popover-variants.png)
+![Notifications popover variants](images/notifications-popover-variants.png)
 
 - Allow users to manage notification preferences through a settings link.
 - If applicable, include a “Show all” option to access a full-page view for older notifications.

@@ -242,7 +242,7 @@ export class MyOptionSource implements SelectOptionSource<MyValue> {
   optionsEqual?(optionA: MyValue, optionB: MyValue): boolean {
     // By default si-select checks values on equality by reference.
     // If you use objects as values override this method so that equal values are recognized as such.
-    // For primitiv values like strings this method should be omitted.
+    // For primitive values like strings this method should be omitted.
   }
 }
 ```

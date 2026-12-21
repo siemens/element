@@ -29,7 +29,7 @@ select zero, one, or multiple number of items.
 Users can trigger the interaction by clicking the checkbox input or the
 accompanying label.
 
-![Checkbox dtates](images/checkbox-states.png)
+![Checkbox states](images/checkbox-states.png)
 
 ### Labels
 

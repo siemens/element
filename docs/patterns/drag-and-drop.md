@@ -122,7 +122,7 @@ for users who cannot use a mouse or touch screen. Consider implementing
 keyboard-navigable context menus offering options like 'Move up', 'Move down',
 or 'Assign to', mirroring drag-and-drop interaction capabilities.
 
-![Drag and drop - accesibility](images/drag-and-drop-accesible.png)
+![Drag and drop - accessibility](images/drag-and-drop-accessible.png)
 
 Alternatively, implement these interactions using keyboard shortcuts, such as
 `ALT+Arrow` keys. To assist screen reader users, provide descriptions of these

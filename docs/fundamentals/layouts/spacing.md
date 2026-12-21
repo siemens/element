@@ -135,7 +135,7 @@ Where size is one of:
 ### Sass variables
 
 All spacing values can also be accessed via SASS within the `$spacers` map.
-Use the accessor function `map.get($spacers, SIZE)` where `SIZE` is on of the
+Use the accessor function `map.get($spacers, SIZE)` where `SIZE` is one of the
 above defined spacing options.
 
 ```scss

@@ -36,7 +36,7 @@ The photo uploader has different states based on the upload status:
 
 Additionally, a dialog can be enabled to allow users to crop the image if necessary.
 
-![Photo upload dialog elements](images/photo-upload-dialog-elemets.png)
+![Photo upload dialog elements](images/photo-upload-dialog-elements.png)
 
 > 1. Title, 2. Description, 3.Image, 4.Crop mask, 5. Change image button, 6.Cancel and Apply button
 

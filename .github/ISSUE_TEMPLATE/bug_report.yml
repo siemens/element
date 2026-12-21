@@ -20,7 +20,7 @@ body:
     id: affected-component
     attributes:
       label: Affected component
-      description: The component in which the the bug occurs.
+      description: The component in which the bug occurs.
       placeholder: <si-component-name>
 
   - type: textarea

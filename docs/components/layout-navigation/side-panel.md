@@ -85,7 +85,7 @@ _scroll-mode_, the panel pushes the main content area away.
 The extended side panel can be used as a responsive container when additional
 space is required beyond standard panel widths.
 
-![Side panelextended](images/side-panel-extended.png)
+![Side panel extended](images/side-panel-extended.png)
 
 The extended side panel can remain alongside the main content, **overlay** it,
 or be used to **navigate** to a dedicated page.

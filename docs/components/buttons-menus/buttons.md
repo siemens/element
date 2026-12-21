@@ -33,7 +33,7 @@ This distinction ensures correct semantics, accessibility, and behavior.
 While visually similar to a tertiary button, button links work well in tight layouts or inline with text,
 where a regular button would be too bulky.
 
-![Button link comparisson](images/button-link.png)
+![Button link comparison](images/button-link.png)
 
 ### Best practices
 

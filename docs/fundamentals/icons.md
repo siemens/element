@@ -106,7 +106,7 @@ A list of icons can be found in the [icon overview](../icons.md).
 
 !!! info "Content Security Policy considerations"
 
-    Element embedds icons as `data:image/svg+xml` URLs.
+    Element embeds icons as `data:image/svg+xml` URLs.
     Thus you need to allow the `data:` scheme ONLY for `img-src` in addition to the [Angular recommended values](https://angular.dev/best-practices/security#content-security-policy).
     ```http
       Content-Security-Policy: <...>; img-src 'self' data:;

@@ -31,7 +31,7 @@ They can be **read-only** or **support interactions**.
 
 ### Anatomy
 
-**List items** are flexible building blocks that can support differentcontent types.
+**List items** are flexible building blocks that can support different content types.
 The following example shows the most common layout.
 
 ![List item anatomy](images/list-item-anatomy.png)

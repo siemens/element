@@ -8,7 +8,7 @@ and content on a page.
 Content layouts should be used as starting points and adapted as needed to meet
 unique requirements. The layouts resides in the `content` area of the [page anatomy](anatomy.md).
 
-![Layout decision tree](images/layout-desicion-tree.png)
+![Layout decision tree](images/layout-decision-tree.png)
 
 ### Content area behavior
 

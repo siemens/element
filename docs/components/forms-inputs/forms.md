@@ -90,7 +90,7 @@ We support all Angular form implementations. Choose the Element component depend
 - Template driven forms (`ngModel`) --> `si-form-item`
 
 Both `si-form-field` and `si-form-item` have a very similar interface and interact the same way with other Element components.
-In the following only `si-form-field` is shown, but `si-form-item` is always usuable the same way.
+In the following only `si-form-field` is shown, but `si-form-item` is always usable the same way.
 
 The `si-form-field` component
 is a wrapper around a form control element that renders the associated label.
@@ -150,7 +150,7 @@ export const appConfig: ApplicationConfig = {
     provideFormValidationErrorMapper({
       maxlength: 'MY.CUSTOM.ERROR.MESSAGE.KEY', // when using ngx-translate one has access to the validation result as parameters (requiredLength and actualLength in this case)
       minlength: ({ requiredLength }) =>
-        `This field must be at least ${requriredLength} characters long`,
+        `This field must be at least ${requiredLength} characters long`,
       myCustomError: ({ myCustomErrorResult }) => `My custom error message: ${myCustomErrorResult}`
     })
   ]
@@ -167,7 +167,7 @@ import {SiFormModule} from '@siemens/element-ng/form';
     SiFormModule.withConfiguration({
       validationErrorMapper: {
         maxlength: 'MY.CUSTOM.ERROR.MESSAGE.KEY', // when using ngx-translate one has access to the validation result as parameters (requiredLength and actualLength in this case)
-        minlength: ({ requiredLength }) => `This field must be at least ${requriredLength} characters long`,
+        minlength: ({ requiredLength }) => `This field must be at least ${requiredLength} characters long`,
         myCustomError: ({ myCustomErrorResult }) => `My custom error message: ${myCustomErrorResult}`,
       },
     })
