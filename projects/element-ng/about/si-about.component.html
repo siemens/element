@@ -72,12 +72,18 @@
       </div>
 
       <div class="h-100">
-        @if (licenseInfo().text) {
+        @if (licenseInfo().text?.trim()) {
           <pre class="border-0 border-bottom my-0 px-6 py-4">{{ licenseInfo().text }}</pre>
         }
 
         @if (sanitizedUrl()) {
           <iframe class="w-100 h-100" [src]="sanitizedUrl()" [title]="licenseInfo().title"></iframe>
+        }
+
+        @if (!licenseInfo().text?.trim() && !sanitizedUrl() && !licenseInfo().api) {
+          <p class="license-api-empty text-secondary px-6 py-5 my-0">
+            {{ noLicensesText | translate }}
+          </p>
         }
 
         @if (licenseInfo().api) {
@@ -123,16 +129,30 @@
                             @if (file.state === 'loading') {
                               <ng-container [ngTemplateOutlet]="licenseTextSkeletonTemplate" />
                             } @else if (file.state === 'loaded') {
-                              <pre class="license-api-file-content px-6 py-6 my-0 border-0">{{
-                                file.content
-                              }}</pre>
+                              @if (file.content?.trim()) {
+                                <pre class="license-api-file-content px-6 py-6 my-0 border-0">{{
+                                  file.content
+                                }}</pre>
+                              } @else {
+                                <p class="license-api-empty text-secondary px-6 py-6 my-0">
+                                  {{ noLicenseText | translate }}
+                                </p>
+                              }
                             }
                           </div>
                         </si-collapsible-panel>
+                      } @empty {
+                        <p class="license-api-empty text-secondary px-6 py-5 my-0">
+                          {{ noLicensesText | translate }}
+                        </p>
                       }
                     }
                   </div>
                 </si-collapsible-panel>
+              } @empty {
+                <p class="license-api-empty text-secondary px-6 py-5 my-0">
+                  {{ noLicensesText | translate }}
+                </p>
               }
             }
           </div>
