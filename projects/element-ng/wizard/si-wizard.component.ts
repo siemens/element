@@ -420,7 +420,7 @@ export class SiWizardComponent {
           return;
         }
 
-        // A little abuse, we only use the focus trap to focus the first tabable element.
+        // A little abuse, we only use the focus trap to focus the first tabbable element.
         const focusTrap = this.focusTrapFactory.create(stepElement);
         try {
           const focused = await focusTrap.focusFirstTabbableElementWhenReady();

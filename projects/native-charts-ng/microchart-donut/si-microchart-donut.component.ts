@@ -55,7 +55,7 @@ export class SiMicrochartDonutComponent {
   protected readonly dim = computed(() => {
     // Keeping the viewbox width and height only enough to fit the donut.
     // The radius is calculated from center of the donut to the mid point of the arc.
-    // Hence half the arc thicknes on both side needs to be added (equals full arc thickness)
+    // Hence half the arc thickness on both side needs to be added (equals full arc thickness)
     // The buffer space is added because the svg donut gets cropped on certain Os + browser configuration.
     const radius = this.radius();
     const arcThickness = this.arcThickness();

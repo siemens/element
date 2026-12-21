@@ -511,7 +511,7 @@ export const getWeekEndDate = (current: Date, weekStartDay: WeekStart = 'monday'
 /**
  * Get the beginning of the month.
  * @param current - a date object from where the first date in a month is derived.
- * @returns a new date object which starts a the first.
+ * @returns a new date object which starts at the first.
  */
 export const getFirstDateInMonth = (current: Date): Date =>
   new Date(current.getFullYear(), current.getMonth(), 1);
@@ -527,7 +527,7 @@ export const getLastDateInMonth = (current: Date): Date =>
 /**
  * Get the beginning of the year.
  * @param current - a date object from where the first date in a year is derived.
- * @returns a new date object which starts a the first.
+ * @returns a new date object which starts at the first.
  */
 export const getFirstDateInYear = (current: Date): Date => new Date(current.getFullYear(), 0, 1);
 

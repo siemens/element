@@ -604,7 +604,7 @@ export class SiChartBaseComponent implements AfterViewInit, OnChanges, OnInit, O
     this.applyTheme();
     this.chart.setTheme(this.activeTheme);
 
-    // Since color palette is set thorugh options, it needs to be set again.
+    // Since color palette is set through options, it needs to be set again.
     this.themeChanged();
     this.applyPalette();
     this.applyStyles();

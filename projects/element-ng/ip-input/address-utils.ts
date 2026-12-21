@@ -63,7 +63,7 @@ const recursiveSplitIpV4 = (
         }
         input = `.${char}${input}`;
       }
-      // In case the cursor position is at the the position of the exceeded digit it is necessary
+      // In case the cursor position is at the position of the exceeded digit it is necessary
       // to move the cursor one position forward since a separator will be added before the digit
       if (index === options.pos) {
         cursorDelta = 1;

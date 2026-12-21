@@ -33,7 +33,7 @@ export class SiListPaneComponent {
         setTimeout(() => {
           const currentlyFocused = this.document.activeElement;
           previouslyFocusedElement?.focus();
-          // If there was no previously focused element or if it couldn't be focused anymore, fall back to the focusing the list.
+          // If there was no previously focused element or if it couldn't be focused anymore, fall back to focusing the list.
           if (currentlyFocused === this.document.activeElement) {
             this.element?.nativeElement?.focus();
           }

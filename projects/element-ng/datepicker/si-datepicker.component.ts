@@ -167,7 +167,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
    * Optional input to control the minimum month the datepicker can show and the user can navigate.
    * The `minMonth` can be larger than the `minDate` This option enables the usage of multiple
    * datepickers next to each other while the more left calendar always
-   * shows a earlier month the the more right one.
+   * shows an earlier month than the more right one.
    * @internal
    */
   readonly minMonth = input<Date>();
@@ -175,7 +175,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
    * Optional input to control the maximum month the datepicker can show and the user can navigate.
    * The `maxMonth` can be smaller than the `maxDate` This option enables the usage of multiple
    * datepickers next to each other while the more left calendar always
-   * shows a earlier month the the more right one.
+   * shows an earlier month than the more right one.
    * @internal
    */
   readonly maxMonth = input<Date>();
@@ -294,7 +294,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
   private readonly yearSelection = viewChild(SiYearSelectionComponent);
 
   /**
-   * The cell which which has the mouse hover.
+   * The cell which has the mouse hover.
    * @internal
    */
   readonly activeHover = model<Cell>();

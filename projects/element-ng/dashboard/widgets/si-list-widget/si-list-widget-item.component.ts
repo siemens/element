@@ -11,7 +11,7 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
 import { SiWidgetBaseDirective } from '../si-widget-base.directive';
 
 /**
- * Interface for objects to configure the the list widget.
+ * Interface for objects to configure the list widget.
  */
 export interface SiListWidgetItem {
   /** Label is either a translatable string or a link. */
