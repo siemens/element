@@ -274,7 +274,7 @@ export class SiThresholdComponent implements OnChanges {
         const prev = this.thresholdSteps()[i - 1];
         const next = this.thresholdSteps()[i + 1];
 
-        // valid: withing min/max, each step is lower than next step with step size between
+        // valid: within min/max, each step is lower than next step with step size between
         step.valid =
           step.value != null &&
           step.value >= this.minValue() &&

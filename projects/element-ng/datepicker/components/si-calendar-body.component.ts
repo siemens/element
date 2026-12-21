@@ -182,10 +182,10 @@ export class SiCalendarBodyComponent {
    * @defaultValue true
    */
   readonly previewRange = input(true, { transform: booleanAttribute });
-  /** The cell which which has the mouse hover. */
+  /** The cell which has the mouse hover. */
   readonly activeHover = model<Cell>();
   /**
-   * Compare date functions which are necessary to compare a the dates according the current view.
+   * Compare date functions which are necessary to compare the dates according the current view.
    *
    * @defaultValue new DayCompareAdapter()
    */

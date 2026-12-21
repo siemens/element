@@ -1214,7 +1214,7 @@ export class SiMapComponent implements AfterViewInit, OnChanges, OnDestroy, Afte
       mapPoints: features.map(f => f.getProperties() as MapPointMetaData),
       map: this.map
     });
-    // Remember the selected cluster to avoid showing the a tooltip for cluster which has an open popover.
+    // Remember the selected cluster to avoid showing a tooltip for cluster which has an open popover.
     this.selectedCluster = cluster;
   }
 }

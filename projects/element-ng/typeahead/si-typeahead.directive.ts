@@ -125,7 +125,7 @@ export class SiTypeaheadDirective implements OnChanges, OnDestroy {
 
   /**
    * If {@link typeaheadScrollable} is `true`, defines the number of additional pixels
-   * to be added the the bottom of the typeahead to show users that it is scrollable.
+   * to be added to the bottom of the typeahead to show users that it is scrollable.
    *
    * @defaultValue 13
    */
@@ -223,7 +223,7 @@ export class SiTypeaheadDirective implements OnChanges, OnDestroy {
   );
 
   /**
-   * If set, the typeahead will at minium have the width of the connected input field.
+   * If set, the typeahead will at minimum have the width of the connected input field.
    *
    * @defaultValue false
    */

@@ -90,7 +90,7 @@ export class SiNavbarPrimaryComponent implements OnChanges, HeaderWithDropdowns 
    * Submenu items can be divided into groups by separators. A separator is
    * an item with only '-' set as `title`.
    *
-   * Alternatively, you can can create a custom content by putting your html
+   * Alternatively, you can create a custom content by putting your html
    * code between the <si-navbar-primary> tags. In this case you don't need this
    * property (will be ignored if you set anyway).
    */

@@ -37,18 +37,18 @@ export class SiDatepickerComponentHarness extends ComponentHarness {
 
   /**
    * Goes to the previous page of the current view.
-   * - Withing the day view, this goes to the previous month
-   * - Withing the month view, this goes to the previous year
-   * - Withing the year view, this goes to the previous 20 years
+   * - Within the day view, this goes to the previous month
+   * - Within the month view, this goes to the previous year
+   * - Within the year view, this goes to the previous 20 years
    */
   async previous(): Promise<void> {
     return (await this.locatorFor('.previous-button')()).click();
   }
   /**
    * Goes to the next page of the current view.
-   * - Withing the day view, this goes to the next month
-   * - Withing the month view, this goes to the next year
-   * - Withing the year view, this goes to the next 20 years
+   * - Within the day view, this goes to the next month
+   * - Within the month view, this goes to the next year
+   * - Within the year view, this goes to the next 20 years
    */
   async next(): Promise<void> {
     return (await this.locatorFor('.next-button')()).click();

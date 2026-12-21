@@ -32,12 +32,12 @@ import { SourceReference } from './si-source-chip.model';
 })
 export class SiSourceChipComponent {
   /**
-   * Wether to show the glob icon.
+   * Whether to show the globe icon.
    * @defaultValue false
    */
   readonly showIcon = input(false, { transform: booleanAttribute });
   /**
-   * Wether to show a 'sources' label
+   * Whether to show a 'sources' label
    * @defaultValue false
    */
   readonly showLabel = input(false, { transform: booleanAttribute });
