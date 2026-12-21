@@ -95,10 +95,21 @@
           </div>
           <div
             class="license-api-section"
-            [attr.aria-busy]="licenseIndexState() === 'loading' || null"
+            [attr.aria-busy]="
+              licenseIndexState() === 'loading' || licenseIndexState() === 'retrying' || null
+            "
           >
             @if (licenseIndexState() === 'loading') {
               <ng-container [ngTemplateOutlet]="licenseListSkeletonTemplate" />
+            } @else if (licenseIndexState() === 'error' || licenseIndexState() === 'retrying') {
+              <ng-container
+                [ngTemplateOutlet]="licenseErrorTemplate"
+                [ngTemplateOutletContext]="{
+                  message: loadErrorText,
+                  retrying: licenseIndexState() === 'retrying',
+                  retry: retryLicenseIndex
+                }"
+              />
             } @else if (licenseIndexState() === 'loaded') {
               @for (api of licenseApi(); track $index) {
                 <si-collapsible-panel
@@ -109,10 +120,20 @@
                 >
                   <div
                     class="license-api-panel-content"
-                    [attr.aria-busy]="api.state === 'loading' || null"
+                    [attr.aria-busy]="api.state === 'loading' || api.state === 'retrying' || null"
                   >
                     @if (api.state === 'loading') {
                       <ng-container [ngTemplateOutlet]="licenseFileListSkeletonTemplate" />
+                    } @else if (api.state === 'error' || api.state === 'retrying') {
+                      <ng-container
+                        [ngTemplateOutlet]="licenseErrorTemplate"
+                        [ngTemplateOutletContext]="{
+                          message: loadErrorText,
+                          retrying: api.state === 'retrying',
+                          retry: retryCategoryFiles,
+                          item: api
+                        }"
+                      />
                     } @else if (api.state === 'loaded') {
                       @for (file of api.files; track $index) {
                         <si-collapsible-panel
@@ -124,10 +145,22 @@
                         >
                           <div
                             class="license-api-panel-content"
-                            [attr.aria-busy]="file.state === 'loading' || null"
+                            [attr.aria-busy]="
+                              file.state === 'loading' || file.state === 'retrying' || null
+                            "
                           >
                             @if (file.state === 'loading') {
                               <ng-container [ngTemplateOutlet]="licenseTextSkeletonTemplate" />
+                            } @else if (file.state === 'error' || file.state === 'retrying') {
+                              <ng-container
+                                [ngTemplateOutlet]="licenseErrorTemplate"
+                                [ngTemplateOutletContext]="{
+                                  message: loadTextErrorText,
+                                  retrying: file.state === 'retrying',
+                                  retry: retryFileContent,
+                                  item: file
+                                }"
+                              />
                             } @else if (file.state === 'loaded') {
                               @if (file.content?.trim()) {
                                 <pre class="license-api-file-content px-6 py-6 my-0 border-0">{{
@@ -150,7 +183,10 @@
                   </div>
                 </si-collapsible-panel>
               } @empty {
-                <p class="license-api-empty text-secondary px-6 py-5 my-0">
+                <p
+                  class="license-api-empty text-secondary px-6 py-5 my-0 focus-inside"
+                  tabindex="-1"
+                >
                   {{ noLicensesText | translate }}
                 </p>
               }
@@ -197,5 +233,35 @@
     <span class="si-skeleton w-100"></span>
     <span class="si-skeleton w-100"></span>
     <span class="si-skeleton w-75"></span>
+  </div>
+</ng-template>
+
+<ng-template
+  #licenseErrorTemplate
+  let-message="message"
+  let-retrying="retrying"
+  let-retry="retry"
+  let-item="item"
+>
+  <div
+    class="license-api-error d-flex align-items-center justify-content-between flex-wrap gap-4 px-6 py-4"
+  >
+    <div class="d-flex align-items-center gap-3 flex-grow-1">
+      @if (retrying) {
+        <span class="si-skeleton w-50" aria-hidden="true"></span>
+      } @else {
+        <si-status-icon class="icon flex-shrink-0" status="danger" aria-hidden="true" />
+        <span role="alert">{{ message | translate }}</span>
+      }
+    </div>
+    <button
+      type="button"
+      class="btn btn-tertiary ms-auto flex-shrink-0"
+      [class.disabled]="retrying"
+      [attr.aria-disabled]="retrying || null"
+      (click)="retry(item, $event)"
+    >
+      {{ retryText | translate }}
+    </button>
   </div>
 </ng-template>
