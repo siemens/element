@@ -63,6 +63,66 @@ describe('SiTourService', () => {
     component.tourService.complete();
   });
 
+  it('should stay usable and closable when beforeNextPromise fails', async () => {
+    // the rejection is still reported to the app, ignore it here
+    const ignoreRejection = (event: PromiseRejectionEvent): void => event.preventDefault();
+    window.addEventListener('unhandledrejection', ignoreRejection);
+    component.tourService.addSteps([
+      { title: 'Step 1', beforeNextPromise: async () => Promise.reject(new Error('failed')) },
+      { title: 'Step 2' }
+    ]);
+    component.tourService.start();
+    const title = (): Element | null => document.querySelector('#__si-tour-step-title');
+    const next = (): HTMLButtonElement | null =>
+      document.querySelector('si-tour button.btn-primary');
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 1'));
+
+    next()!.click();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    await fixture.whenStable();
+    expect(title()).toHaveTextContent('Step 1');
+    expect(next()).toBeEnabled();
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await vi.waitFor(() => expect(document.querySelector('si-tour')).toBeNull());
+
+    await new Promise(resolve => setTimeout(resolve));
+    window.removeEventListener('unhandledrejection', ignoreRejection);
+  });
+
+  it('should stay on the current step when beforeShowPromise fails', async () => {
+    // the rejection is still reported to the app, ignore it here
+    const ignoreRejection = (event: PromiseRejectionEvent): void => event.preventDefault();
+    window.addEventListener('unhandledrejection', ignoreRejection);
+    let attempts = 0;
+    component.tourService.addSteps([
+      { title: 'Step 1' },
+      {
+        title: 'Step 2',
+        beforeShowPromise: async () =>
+          ++attempts === 1 ? Promise.reject(new Error('failed')) : undefined
+      }
+    ]);
+    component.tourService.start();
+    const title = (): Element | null => document.querySelector('#__si-tour-step-title');
+    const next = (): HTMLButtonElement | null =>
+      document.querySelector('si-tour button.btn-primary');
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 1'));
+
+    next()!.click();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    await fixture.whenStable();
+    expect(title()).toHaveTextContent('Step 1');
+    expect(next()).toBeEnabled();
+
+    next()!.click();
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 2'));
+
+    component.tourService.complete();
+    await new Promise(resolve => setTimeout(resolve));
+    window.removeEventListener('unhandledrejection', ignoreRejection);
+  });
+
   it.each([
     { imgObjectFit: undefined, imgClass: undefined },
     { imgObjectFit: 'cover', imgClass: 'background-0' }
