@@ -60,7 +60,7 @@ const getHljsLang = async (
     class: 'd-block'
   }
 })
-export class SiMarkdownHightlightJsComponent implements SiMarkdownHighlighterComponent {
+export class SiMarkdownHighlightJsComponent implements SiMarkdownHighlighterComponent {
   private readonly sanitizer = inject(DomSanitizer);
   readonly code = input.required<string>();
   readonly language = input.required<string>();

@@ -41,7 +41,7 @@ import { Component, signal } from '@angular/core';
 import { makeSiMarkdownOptions, SiMarkdownComponent } from '@siemens/element-ng/markdown';
 import { siMarkdownMathKaTeX } from '@siemens/element-ng/markdown/extensions/katex';
 import { siMarkdownMermaid } from '@siemens/element-ng/markdown/extensions/mermaid';
-import { siMarkdownHighlightJs } from '@siemens/element-ng/markdown/hightlighter/highlightjs';
+import { siMarkdownHighlightJs } from '@siemens/element-ng/markdown/highlighter/highlightjs';
 import remarkGemoji from 'remark-gemoji';
 
 @Component({
@@ -85,7 +85,7 @@ module. Return `undefined` for languages your application does not support.
 import {
   siMarkdownHighlightJs,
   type HighlightJSLanguageImport
-} from '@siemens/element-ng/markdown/hightlighter/highlightjs';
+} from '@siemens/element-ng/markdown/highlighter/highlightjs';
 
 const highlightJsLanguageLoader = async (language: string): HighlightJSLanguageImport => {
   switch (language) {
