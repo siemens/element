@@ -56,7 +56,7 @@ export class SampleComponent {
 
   zoom100(): void {
     // this.zoomLevelCurrent = this.zoomLevel100;
-    this.logEvent('successfully reseted the zoom');
+    this.logEvent('successfully reset the zoom');
   }
 
   items: MenuItem[] = [

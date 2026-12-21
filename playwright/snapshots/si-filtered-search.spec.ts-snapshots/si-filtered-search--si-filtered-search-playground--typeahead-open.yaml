@@ -30,7 +30,7 @@
 - spinbutton "Max options (0 means unlimited)": /\d+/
 - text: Search criteria input
 - textbox "Search criteria input":
-  - /placeholder: "Enter and assign search criteria as JSON e.g. { \"criterias\": [], \"value\": \"test\" }"
+  - /placeholder: "Enter and assign search criteria as JSON e.g. { \"criteria\": [], \"value\": \"test\" }"
   - text: "{ \"criteria\": [{\"name\":\"location\", \"value\":\"Munich\"}], \"value\": \"\" }"
 - listbox "Suggestions":
   - option "Lünen"

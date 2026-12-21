@@ -136,7 +136,7 @@ describe('SiContentActionBarComponent', () => {
       ).toBe(true);
     });
 
-    it('should show primary action icon in in menu', async () => {
+    it('should show primary action icon in menu', async () => {
       primaryActions.set([
         { type: 'action', label: 'primaryItem', icon: 'element-user', action: () => {} }
       ]);

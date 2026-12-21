@@ -51,7 +51,7 @@ test.describe('navbar vertical', () => {
     await expect(tooltip).toBeVisible();
     await expect(userManagement).toBeFocused();
 
-    // This check the tooltip is not visible whe using the mouse
+    // This check the tooltip is not visible when using the mouse
     await userManagement.click();
     await group.hover();
     await expect(tooltip).not.toBeVisible();

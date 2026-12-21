@@ -297,7 +297,7 @@ describe('SiDateRangeComponent within form', () => {
     await fixture.whenStable();
   });
 
-  it('should not preview range when when start and end date are set by form-control', async () => {
+  it('should not preview range when start and end date are set by form-control', async () => {
     const control = component.form.controls.dateRange;
     control.valueChanges.subscribe(value => {
       const { start, end } = value;

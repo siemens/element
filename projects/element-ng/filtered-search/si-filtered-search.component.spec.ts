@@ -2177,7 +2177,7 @@ describe('SiFilteredSearchComponent', () => {
         }
       ]);
       component.searchCriteria.set({
-        criteria: [{ name: 'country', value: 'Switzerland_Overrride' }],
+        criteria: [{ name: 'country', value: 'Switzerland_Override' }],
         value: 'Max'
       });
       vi.spyOn(component, 'doSearch');
@@ -2189,7 +2189,7 @@ describe('SiFilteredSearchComponent', () => {
       await tick();
 
       expect(component.doSearch).toHaveBeenCalledWith({
-        criteria: expect.arrayContaining([{ name: 'country', value: 'Switzerland_Overrride' }]),
+        criteria: expect.arrayContaining([{ name: 'country', value: 'Switzerland_Override' }]),
         value: ''
       });
     });

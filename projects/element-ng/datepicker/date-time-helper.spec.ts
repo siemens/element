@@ -88,7 +88,7 @@ describe('date time helper', () => {
       expect(actual.getFullYear()).toBe(year);
     });
 
-    it('negativ one should switch to previous year', () => {
+    it('negative one should switch to previous year', () => {
       const input = new Date(Date.UTC(year, 0, 1));
       const actual = addDays(input, -1);
       expect(actual).not.toEqual(input);
@@ -97,7 +97,7 @@ describe('date time helper', () => {
       expect(actual.getFullYear()).toBe(year - 1);
     });
 
-    it('negativ seven should switch to previous month', () => {
+    it('negative seven should switch to previous month', () => {
       const input = new Date(Date.UTC(year, 1, 1));
       const actual = addDays(input, -7);
       expect(actual).not.toEqual(input);
@@ -106,7 +106,7 @@ describe('date time helper', () => {
       expect(actual.getFullYear()).toBe(year);
     });
 
-    it('negativ seven should switch to previous year', () => {
+    it('negative seven should switch to previous year', () => {
       const input = new Date(Date.UTC(year, 0, 5));
       const actual = addDays(input, -7);
       expect(actual).not.toEqual(input);

@@ -19,7 +19,7 @@ export class SampleComponent {
   model = {
     readonly: false,
     noAdd: false,
-    norRmove: false,
+    noRemove: false,
     arr: [
       {
         first: 'Joe',
