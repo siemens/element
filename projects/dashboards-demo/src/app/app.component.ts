@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: MIT
  */
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -14,7 +13,7 @@ import {
   SiHeaderLogoDirective
 } from '@siemens/element-ng/application-header';
 import { NavbarVerticalItem, SiNavbarVerticalComponent } from '@siemens/element-ng/navbar-vertical';
-import { SiThemeService, ThemeType } from '@siemens/element-ng/theme';
+import { injectIsDarkTheme, SiThemeService } from '@siemens/element-ng/theme';
 
 @Component({
   selector: 'app-root',
@@ -40,7 +39,7 @@ export class AppComponent implements OnInit {
   ];
 
   collapsed = false;
-  theme: ThemeType = 'light';
+  protected readonly isDark = injectIsDarkTheme();
   readonly currentLang = signal('en');
 
   private translate = inject(TranslateService);
@@ -49,15 +48,11 @@ export class AppComponent implements OnInit {
 
   constructor() {
     this.route.queryParams.subscribe(params => {
-      this.theme = params.theme;
       this.themeService.applyThemeType(params.theme);
     });
     if (navigator.webdriver) {
       this.collapsed = true;
     }
-    this.themeService.resolvedColorScheme$.pipe(takeUntilDestroyed()).subscribe(theme => {
-      this.theme = theme;
-    });
   }
 
   ngOnInit(): void {
@@ -69,13 +64,7 @@ export class AppComponent implements OnInit {
   }
 
   toggleDark(): void {
-    if (this.theme === 'light') {
-      this.theme = 'dark';
-      this.themeService.applyThemeType(this.theme);
-    } else {
-      this.theme = 'light';
-      this.themeService.applyThemeType(this.theme);
-    }
+    this.themeService.applyThemeType(this.isDark() ? 'light' : 'dark');
   }
 
   switchLanguage(): void {

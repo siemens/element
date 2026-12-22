@@ -251,7 +251,7 @@ class SiTestHelpers {
               await this.showHideIgnores(this.page, true);
             }
 
-            if (!options?.skipAriaSnapshot && !this.testInfo.project.metadata.skipAriaSnapshot) {
+            if (!options?.skipAriaSnapshot) {
               await expect(this.page.locator('body')).toMatchAriaSnapshot({
                 name: testName + '.yaml'
               });
