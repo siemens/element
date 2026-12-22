@@ -28,7 +28,10 @@ def site(tmp_path_factory):
     'root': str(EXTRACTOR / 'fixtures'),
     'packages': ['library'],
     'output': {'dir': str(site / 'prepared')},
-    'links': {'sourceBase': 'https://github.com/example/library/blob/main/'},
+    'links': {
+      'sourceBase': 'https://github.com/example/library/blob/main/',
+      'figmaBase': 'https://www.figma.com/design/FILEKEY/Element-Web-Components',
+    },
   }
   (site / 'api-docs.config.mjs').write_text(f'export default {json.dumps(config)};\n', encoding='utf-8')
 
@@ -140,6 +143,27 @@ def test_standalone_type_page_uses_h3_and_keeps_api_links_relative(site):
   assert '#### ExtendedWidgetMap' not in markdown
   assert '[Source]' not in markdown
   assert 'https://docs.example/' not in markdown
+
+
+def test_symbol_card_header_renders_figma_links_next_to_source(site):
+  reference = (site / f'site/{WIDGET_PAGE}/index.html').read_text(encoding='utf-8')
+  match = re.search(
+    r'<div\b[^>]*class="?api-symbol-actions"?[^>]*>(.*?)</div>',
+    reference,
+    re.S,
+  )
+  assert match is not None
+  actions = match.group(1)
+
+  assert re.search(
+    r'<a\b[^>]*class="?api-member-source"?[^>]*href="?https://www\.figma\.com/design/FILEKEY/Element-Web-Components\?node-id=123-456"?[^>]*>Figma \(Default\)</a\s*>',
+    actions,
+  )
+  assert re.search(
+    r'<a\b[^>]*class="?api-member-source"?[^>]*href="?https://www\.figma\.com/design/FILEKEY/Element-Web-Components\?node-id=789-012"?[^>]*>Figma \(Compact\)</a\s*>',
+    actions,
+  )
+  assert re.search(r'<a\b[^>]*class="?api-member-source"?[^>]*>Source</a\s*>', actions)
 
 
 def test_symbol_card_header_renders_extends_and_implements_clauses(site):

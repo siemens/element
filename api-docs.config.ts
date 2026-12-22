@@ -24,6 +24,7 @@ export default defineConfig({
   defaultValues: { unwrapWrapperFunctionTypes: ['TranslatableString'] },
   links: {
     sourceBase: 'https://github.com/siemens/element/blob/main/',
+    figmaBase: 'https://www.figma.com/design/E8NUMB3xmi1AJaHNlkGTZk/Element-Web-Components',
     documentationUrls: {
       RouterLink: 'https://angular.dev/api/router/RouterLink',
       KeyValueDiffer: 'https://angular.dev/api/core/KeyValueDiffer',

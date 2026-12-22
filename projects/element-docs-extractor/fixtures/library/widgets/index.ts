@@ -88,6 +88,9 @@ export class WidgetHostDirective {
  * ```html
  * <fixture-widget heading="Hello" />
  * ```
+ *
+ * @figmaMainComponentId 123:456 Default
+ * @figmaMainComponentId 789:012 Compact
  */
 @Component({
   selector: 'fixture-widget',
