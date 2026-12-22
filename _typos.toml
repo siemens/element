@@ -1,0 +1,41 @@
+# Configuration for https://github.com/crate-ci/typos
+
+[files]
+# Also check `.github` and other hidden folders.
+ignore-hidden = false
+extend-exclude = [
+  ".git/",
+  # Generated files
+  "CHANGELOG.md",
+  "api-goldens/",
+  "playwright/snapshots/",
+  # Non-English translations
+  "**/i18n/**/de.json",
+  "**/i18n/**/el.json",
+  "**/i18n/**/fr.json",
+]
+
+[default]
+extend-ignore-re = [
+  # Public API of `SiAutoCollapsableList`, renaming it is a breaking change
+  "(?i)collapsable",
+  # TODO: remove once https://github.com/siemens/element/pull/3532 is merged
+  "SiMarkdownHightlightJsComponent",
+  # Intentionally wrong or partial words
+  "- equipments",
+  "New optio\\b",
+  "'Fo'",
+]
+
+[default.extend-words]
+# Lorem ipsum
+facilisi = "facilisi"
+nam = "nam"
+ridiculus = "ridiculus"
+varius = "varius"
+# npm package
+cpy = "cpy"
+# Variable names and sample data
+ser = "ser"
+ths = "ths"
+tyo = "tyo"
