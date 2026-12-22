@@ -2,7 +2,6 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import AxeBuilder from '@axe-core/playwright';
 import {
   test as baseTest,
   type ElementHandle,
@@ -11,7 +10,9 @@ import {
   type TestInfo,
   Locator
 } from '@playwright/test';
-import axe from 'axe-core';
+import type { AxeResults, RunOptions } from 'axe-core';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
 import { expectNoA11yViolations } from '../reporters/playwright-axe-reporter';
 
@@ -44,6 +45,14 @@ export const expect = baseExpect.extend({
 });
 
 const SI_EXAMPLE_NAME_ID = 'siExampleName';
+
+const AXE_SOURCE = readFileSync(
+  createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+  'utf8'
+);
+
+// Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
+const AXE_EXCLUDE = '.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo';
 
 export const VIEWPORTS = [
   { name: 'default', width: 0, height: 0 }, // Default, 0 will skip resizing and use the default value
@@ -350,22 +359,34 @@ class SiTestHelpers {
         .filter(item => typeof item === 'object' && item?.enabled === false)
         .map(item => (typeof item === 'object' ? item.id : item))
     ];
-    let axeResults: axe.AxeResults;
-    if (rules.length) {
-      axeResults = (await new AxeBuilder({ page: this.page })
-        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
-        .withRules(rules)
-        .disableRules(disabledRules)
-        .analyze()) as axe.AxeResults;
-    } else {
-      axeResults = (await new AxeBuilder({ page: this.page })
-        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
-        .disableRules(disabledRules)
-        .analyze()) as axe.AxeResults;
+    const violations = await this.runAxe({
+      // Skips the expensive node serialization for passed and incomplete rules.
+      resultTypes: ['violations'],
+      rules: Object.fromEntries(disabledRules.map(id => [id, { enabled: false }])),
+      ...(rules.length ? { runOnly: { type: 'rule', values: rules } } : {})
+    });
+    await expectNoA11yViolations(this.testInfo, violations, testName);
+  }
+
+  /**
+   * Runs axe directly in the page instead of using `@axe-core/playwright`. The latter re-injects
+   * the axe source and opens an additional blank page for every single run, which takes
+   * considerably longer than the actual checks.
+   */
+  private async runAxe(options: RunOptions): Promise<AxeResults['violations']> {
+    // axe needs to be present in all frames to include their content.
+    for (const frame of this.page.frames()) {
+      if (!(await frame.evaluate(() => 'axe' in window))) {
+        await frame.evaluate(AXE_SOURCE);
+      }
     }
-    await expectNoA11yViolations(this.testInfo, axeResults.violations, testName);
+    return this.page.evaluate(
+      async ({ exclude, runOptions }) => {
+        const { axe } = window as unknown as { axe: typeof import('axe-core') };
+        return (await axe.run({ exclude }, runOptions)).violations;
+      },
+      { exclude: [AXE_EXCLUDE], runOptions: options }
+    );
   }
 
   public async waitForAllAnimationsToComplete(threshold = 0): Promise<void> {
