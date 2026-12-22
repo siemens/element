@@ -1,6 +1,6 @@
 # Common texts
 
-This folder contains commonly used translateable texts which are not part of any Element component.
+This folder contains commonly used translatable texts which are not part of any Element component.
 These texts are used in our examples but unlike the texts in the `src/assets/i18n/` folder, they are
 reusable and distributed via our Siemens-internal language packs.
 
