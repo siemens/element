@@ -168,14 +168,16 @@ class SiTestHelpers {
         await this.page.goto(newHash);
         await hoverFix(this.page);
 
-        await this.page.evaluate(() => document.fonts.ready);
-
         if (livePreviewer) {
           await expect(
             this.page.locator(`si-live-preview-renderer[data-example*="${name}"]`)
           ).toBeVisible();
           await expect(this.page.locator('.live-preview-done')).toBeVisible();
         }
+
+        // Fonts are only requested once used, so this must happen after the example was rendered.
+        // Otherwise, the size below may be measured with the fallback font.
+        await this.page.evaluate(() => document.fonts.ready);
 
         if (autoScaleViewport) {
           const height = await this.page.evaluate(() => document.body.scrollHeight);
