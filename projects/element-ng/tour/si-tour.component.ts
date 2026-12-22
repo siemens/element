@@ -25,6 +25,9 @@ import { Subscription } from 'rxjs';
 
 import { PositionChange, SI_TOUR_TOKEN, TourAction, TourStepInternal } from './si-tour-token.model';
 
+/**
+ * @figmaMainComponentId 384:35005
+ */
 @Component({
   selector: 'si-tour',
   imports: [A11yModule, SiIconComponent, SiTranslatePipe],

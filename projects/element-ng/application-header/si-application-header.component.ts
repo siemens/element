@@ -31,7 +31,11 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { of, Subject } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
-/** Root component for the application header. */
+/**
+ * Root component for the application header.
+ *
+ * @figmaMainComponentId 15510:43923
+ */
 @Component({
   selector: 'si-application-header',
   imports: [SiTranslatePipe, A11yModule, NgTemplateOutlet, SiIconComponent],

@@ -39,6 +39,8 @@ import { SiFormValidationErrorService } from '../si-form-validation-error.servic
  *   >More information about the name</button>
  * </si-form-field>
  * ```
+ *
+ * @figmaMainComponentId 51970:115147
  */
 @Component({
   selector: 'si-form-field',

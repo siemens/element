@@ -89,7 +89,7 @@ export class SiSelectComboboxValueComponent {
     readonly stackedIconColor: _angular_core.InputSignal<string | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiSelectComponent<T> implements SiFormItemControl {
     readonly ariaLabel: _angular_core.InputSignal<string | null>;
     close(): void;

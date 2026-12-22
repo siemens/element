@@ -214,7 +214,7 @@ export class SiTreeViewComponent implements OnInit, OnChanges, OnDestroy, AfterV
     readonly treeItemsSelected: _angular_core.OutputEmitterRef<TreeItem<any>[]>;
 }
 
-// @public (undocumented)
+// @public
 export class SiTreeViewItemComponent implements OnInit, AfterViewInit, FocusableOption, DoCheck {
     constructor();
     focus(): void;

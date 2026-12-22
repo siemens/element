@@ -46,6 +46,9 @@ import { PhoneNumber, PhoneNumberFormat, PhoneNumberUtil } from 'google-libphone
 import { SiPhoneNumberInputSelectDirective } from './si-phone-number-input-select.directive';
 import { CountryInfo, PhoneDetails } from './si-phone-number-input.models';
 
+/**
+ * @figmaMainComponentId 170:31817
+ */
 @Component({
   selector: 'si-phone-number-input',
   imports: [

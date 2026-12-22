@@ -5,6 +5,9 @@
 import { booleanAttribute, Component, computed, input, numberAttribute } from '@angular/core';
 import { SiIconComponent } from '@siemens/element-ng/icon';
 
+/**
+ * @figmaMainComponentId 8:1910
+ */
 @Component({
   selector: 'si-status-counter',
   imports: [SiIconComponent],

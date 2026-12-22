@@ -12,6 +12,8 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
  * Collapsible activity message for displaying progress and intermediate steps in a chat.
  *
  * @experimental
+ *
+ * @figmaMainComponentId 55359:20119
  */
 @Component({
   selector: 'si-activity-message',

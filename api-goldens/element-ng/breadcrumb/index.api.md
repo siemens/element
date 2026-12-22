@@ -25,7 +25,7 @@ export interface EnumeratedBreadcrumbItem extends BreadcrumbItem {
     shortenedTitle?: string;
 }
 
-// @public (undocumented)
+// @public
 export class SiBreadcrumbComponent implements OnChanges, OnDestroy {
     readonly ariaLabel: i0.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     readonly items: i0.InputSignal<BreadcrumbItem[]>;

@@ -30,6 +30,8 @@ export interface AddrInputEvent {
 
 /**
  * Base directive for ip address input fields.
+ *
+ * @figmaMainComponentId 20239:46715
  */
 @Directive({
   selector: 'input[siIpInput]',

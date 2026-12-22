@@ -24,6 +24,9 @@ import {
   SiPillsInputValueHandlerTrigger
 } from './si-pills-input-value-handler';
 
+/**
+ * @figmaMainComponentId 85:11882
+ */
 @Component({
   selector: 'si-pills-input',
   imports: [SiInputPillComponent, SiTranslatePipe],

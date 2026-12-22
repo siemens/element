@@ -56,6 +56,9 @@ import { SiDatepickerOverlayComponent } from './si-datepicker-overlay.component'
 import { CloseCause, SiDatepickerOverlayDirective } from './si-datepicker-overlay.directive';
 import { DatepickerInputConfig, DateRange } from './si-datepicker.model';
 
+/**
+ * @figmaMainComponentId 2080:36343
+ */
 @Component({
   selector: 'si-date-range',
   imports: [FormsModule, SiDateInputDirective, SiIconComponent, SiTranslatePipe, A11yModule],

@@ -7,7 +7,7 @@
 import * as i0 from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiEmptyStateComponent {
     readonly content: i0.InputSignal<TranslatableString | undefined>;
     readonly heading: i0.InputSignal<TranslatableString>;

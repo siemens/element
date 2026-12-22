@@ -11,6 +11,10 @@ import { SiAvatarBackgroundColorDirective } from './si-avatar-background-color.d
 
 export type AvatarSize = 'tiny' | 'xsmall' | 'small' | 'regular' | 'large' | 'xlarge';
 
+/**
+ * @figmaMainComponentId 8:3383 Default
+ * @figmaMainComponentId 8:3142 Status
+ */
 @Component({
   selector: 'si-avatar',
   imports: [SiIconComponent],

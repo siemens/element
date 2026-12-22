@@ -15,6 +15,9 @@ export interface MicrochartProgressSeries {
   colorToken: string;
 }
 
+/**
+ * @figmaMainComponentId 21455:48896
+ */
 @Component({
   selector: 'si-microchart-progress',
   templateUrl: './si-microchart-progress.component.html',

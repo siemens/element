@@ -21,7 +21,7 @@ export interface ResultDetailStep {
 // @public
 export type ResultDetailStepState = 'passed' | 'failed' | 'running' | 'not-supported' | 'not-started';
 
-// @public (undocumented)
+// @public
 export class SiResultDetailsListComponent {
     readonly orientation: i0.InputSignal<"horizontal" | "vertical">;
     readonly steps: i0.InputSignal<ResultDetailStep[]>;

@@ -10,7 +10,7 @@ import { OnInit } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiMainDetailContainerComponent implements OnInit, OnChanges {
     readonly containerClass: _angular_core.InputSignal<string>;
     readonly detailContainerClass: _angular_core.InputSignal<string>;

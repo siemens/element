@@ -22,6 +22,8 @@ import { SiPopoverDirective } from '@siemens/element-ng/popover';
  *   How to solve the problem?
  * </button>
  * ```
+ *
+ * @figmaMainComponentId 23657:59368
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector

@@ -65,6 +65,9 @@ interface Config {
 const dateWithTime = (base: Date, time: Date): Date =>
   createDate(base, time.getHours(), time.getMinutes(), time.getSeconds(), time.getMilliseconds());
 
+/**
+ * @figmaMainComponentId 3466:48348
+ */
 @Component({
   selector: 'si-timepicker',
   imports: [A11yModule, NgTemplateOutlet, ReactiveFormsModule, SiTranslatePipe],

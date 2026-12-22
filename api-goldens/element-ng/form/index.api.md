@@ -66,7 +66,7 @@ export class SiFormFieldsetComponent {
     readonly required: _angular_core.InputSignalWithTransform<boolean, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export class SiFormItemComponent implements AfterContentInit, AfterContentChecked, OnChanges, OnInit, OnDestroy, SiFormFieldsetControl {
     readonly disableErrorPrinting: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly formErrorMapper: _angular_core.InputSignal<SiFormValidationErrorMapper | undefined>;

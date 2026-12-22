@@ -55,6 +55,9 @@ export class PresetMatchFilterPipe implements PipeTransform {
   }
 }
 
+/**
+ * @figmaMainComponentId 2010:32225
+ */
 @Component({
   selector: 'si-date-range-filter',
   imports: [

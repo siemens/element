@@ -19,6 +19,9 @@ import { filter, takeUntil } from 'rxjs/operators';
 
 import { SI_BREADCRUMB_RESOLVER_SERVICE } from './si-breadcrumb-router.model';
 
+/**
+ * @figmaMainComponentId 56:3563
+ */
 @Component({
   selector: 'si-breadcrumb-router',
   imports: [SiBreadcrumbComponent],

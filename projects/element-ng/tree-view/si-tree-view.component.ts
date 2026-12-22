@@ -102,6 +102,8 @@ const rootDefaults: TreeItem = {
  * Choose a value in the area of 50 virtualized items, dependent on the screen size. Check at runtime if appropriate!
  * Grouped List support: The component does also support grouped lists.
  * See the test client implementation of this package for all functionality.
+ *
+ * @figmaMainComponentId 52139:32413
  */
 @Component({
   selector: 'si-tree-view',

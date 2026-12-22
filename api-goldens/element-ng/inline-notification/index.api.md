@@ -8,7 +8,7 @@ import * as _angular_core from '@angular/core';
 import { NavigationExtras } from '@angular/router';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiInlineNotificationComponent {
     readonly action: _angular_core.InputSignal<Link | undefined>;
     readonly embedded: _angular_core.InputSignalWithTransform<boolean, unknown>;

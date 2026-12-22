@@ -13,6 +13,9 @@ import { take } from 'rxjs';
 
 import { DeleteConfirmationDialogResult } from '../si-action-dialog.types';
 
+/**
+ * @figmaMainComponentId 51994:63309
+ */
 @Component({
   selector: 'si-delete-confirmation-dialog',
   imports: [AsyncPipe, SiIconComponent, SiTranslatePipe, SiLoadingButtonComponent],
