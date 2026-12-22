@@ -72,6 +72,7 @@ const hoverFix = async (page: Page): Promise<void> => page.mouse.move(-10, -10);
 class SiTestHelpers {
   private disableAnimationsTag: ElementHandle<Node> | undefined;
   private showHideTag: ElementHandle<Node> | undefined;
+  private activeTheme: string | undefined;
 
   constructor(
     private page: Page,
@@ -166,6 +167,7 @@ class SiTestHelpers {
           ? `#/viewer/viewer${urlParamsString}`
           : `#/${name}${urlParamsString}`;
         await this.page.goto(newHash);
+        this.activeTheme = theme;
         await hoverFix(this.page);
 
         if (livePreviewer) {
@@ -223,10 +225,8 @@ class SiTestHelpers {
             try {
               await this.waitForAllAnimationsToComplete();
               await this.showHideIgnores(this.page, false, options?.snapshotDelay);
-              for (let i = 0; i < themeLoop.length; i++) {
-                const theme = themeLoop[i];
-                if (i > 0) {
-                  await this.switchTheme(theme);
+              for (const theme of themeLoop) {
+                if (await this.switchTheme(theme)) {
                   await this.waitForAllAnimationsToComplete();
                 }
                 const screenshotName = isMultiTheme
@@ -244,9 +244,6 @@ class SiTestHelpers {
                   await capture();
                 }
               }
-              if (isMultiTheme) {
-                await this.switchTheme(themeLoop[0]);
-              }
             } finally {
               await this.showHideIgnores(this.page, true);
             }
@@ -259,11 +256,9 @@ class SiTestHelpers {
           }
 
           if (this.testInfo.project.metadata.isA11y) {
-            for (let i = 0; i < themeLoop.length; i++) {
-              const theme = themeLoop[i];
-              if (i > 0) {
-                await this.switchTheme(theme);
-              }
+            // Start with the theme that is still active from the screenshots to avoid extra switches.
+            for (const theme of [...themeLoop].reverse()) {
+              await this.switchTheme(theme);
               const check = async (): Promise<void> => {
                 await this.runA11yCheck(testName, options?.axeRulesSet);
               };
@@ -273,10 +268,8 @@ class SiTestHelpers {
                 await check();
               }
             }
-            if (isMultiTheme) {
-              await this.switchTheme(themeLoop[0]);
-            }
           }
+          await this.switchTheme(themeLoop[0]);
         } finally {
           await this.enableDisableAnimations(this.page, true);
         }
@@ -296,7 +289,11 @@ class SiTestHelpers {
     return theme ? [theme] : [];
   }
 
-  private async switchTheme(theme: string): Promise<void> {
+  /** Switches the theme in place. Resolves to `false` if the theme is already active. */
+  private async switchTheme(theme: string): Promise<boolean> {
+    if (!theme || theme === this.activeTheme) {
+      return false;
+    }
     await this.page.evaluate(async nextTheme => {
       const dark = nextTheme === 'dark';
       document.documentElement.classList.toggle('app--dark', dark);
@@ -322,6 +319,8 @@ class SiTestHelpers {
         setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())), 0)
       );
     }, theme);
+    this.activeTheme = theme;
+    return true;
   }
 
   private async runA11yCheck(
