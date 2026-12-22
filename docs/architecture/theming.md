@@ -46,8 +46,15 @@ and follow these few steps:
 - In the application's SCSS, make sure to use the semantic tokens everywhere,
   i.e. use `$element-ui-4` for border colors instead of `$element-gray-200`.
 
-- In some cases using the `$element-ui-*` tokens will fail, e.g. for things
-  like `background-color: rgba($element-ui-4, 0.5)`.
+- Sass color functions can't modify semantic tokens, as they resolve to CSS
+  custom properties at runtime. For example, `rgba($element-ui-4, 0.5)` results
+  in invalid CSS. Use
+  [`color-mix()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix)
+  to apply opacity instead:
+
+```scss
+background-color: color-mix(in srgb, $element-ui-4 50%, transparent);
+```
 
 ## Custom themes
 
