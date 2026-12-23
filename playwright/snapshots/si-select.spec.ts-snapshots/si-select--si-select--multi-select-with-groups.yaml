@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter"
 - text: With filter
+- button "Deselect all"
 - listbox "Multi-select with groups":
   - group "Group 1":
     - text: ""
