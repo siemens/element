@@ -72,6 +72,10 @@ pnpm run lint:ng
 pnpm run lint:scss
 ```
 
+CI checks for spelling mistakes using [typos](https://github.com/crate-ci/typos).
+To run it locally, install it and run `typos` in the repository root. Add false
+positives to `_typos.toml`.
+
 ## Third-party agent skills
 
 Third-party agent skills are managed through [skills.sh](https://skills.sh/).
