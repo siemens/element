@@ -9,6 +9,7 @@
   <si-voice-input
     siChatInputEnd
     continuous
+    [waveform]="config().waveform"
     [lang]="config().language"
     [(value)]="value"
     (listeningChange)="onListeningChange($event)"
@@ -27,6 +28,13 @@
         <option value="en-US">English (United States)</option>
         <option value="de-DE">German (Germany)</option>
         <option value="fr-FR">French (France)</option>
+      </select>
+    </si-form-field>
+    <si-form-field class="mt-4" label="Waveform">
+      <select class="form-select" [formField]="configForm.waveform">
+        <option value="none">None</option>
+        <option value="simulated">Simulated</option>
+        <option value="microphone">Microphone</option>
       </select>
     </si-form-field>
   </div>

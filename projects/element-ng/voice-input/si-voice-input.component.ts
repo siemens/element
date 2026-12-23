@@ -9,20 +9,32 @@ import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
 import { SiVoiceInputDirective } from './si-voice-input.directive';
-import { VoiceInputError } from './si-voice-input.model';
+import { VoiceInputError, VoiceInputWaveformMode } from './si-voice-input.model';
+import { SiVoiceMicrophoneLevelDirective } from './si-voice-microphone-level.directive';
+import { SiVoiceWaveformComponent } from './si-voice-waveform.component';
 
 /**
  * Standardized voice input button built on top of `SiVoiceInputDirective`.
  * Provides Element button styling, microphone/stop icons, tooltip, accessible labels,
- * and a live status announcement while recording.
+ * an optional recording waveform, and a live status announcement while recording.
  * Browser recognition may transmit audio to the browser vendor's service.
  *
  * @experimental
  */
 @Component({
   selector: 'si-voice-input',
-  imports: [SiIconComponent, SiTooltipDirective, SiTranslatePipe, SiVoiceInputDirective],
+  imports: [
+    SiIconComponent,
+    SiTooltipDirective,
+    SiTranslatePipe,
+    SiVoiceInputDirective,
+    SiVoiceMicrophoneLevelDirective,
+    SiVoiceWaveformComponent
+  ],
   template: `
+    @if (waveform() !== 'none' && voiceInput.listening()) {
+      <si-voice-waveform [siVoiceMicrophoneLevel]="waveform() === 'microphone'" />
+    }
     <button
       #voiceInput="siVoiceInput"
       type="button"
@@ -61,6 +73,15 @@ export class SiVoiceInputComponent {
   readonly continuous = input(false, { transform: booleanAttribute });
   /** BCP 47 recognition language; empty uses the browser default. @defaultValue '' */
   readonly lang = input('');
+  /**
+   * Displays an animated voice waveform before the button while actively recording.
+   * Use `'simulated'` for simulated activity, or `'microphone'` to drive it from live microphone
+   * volume via the Web Audio API (opt-in because it opens a separate `getUserMedia` stream that
+   * requires raw microphone permission and may conflict with speech recognition on some devices;
+   * falls back to simulated activity if unavailable).
+   * @defaultValue 'none'
+   */
+  readonly waveform = input<VoiceInputWaveformMode>('none');
   /**
    * Accessible label and tooltip while idle.
    *

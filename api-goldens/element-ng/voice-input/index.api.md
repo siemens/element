@@ -22,6 +22,7 @@ export class SiVoiceInputComponent {
     stop(): void;
     readonly stopLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     readonly value: _angular_core.ModelSignal<string>;
+    readonly waveform: _angular_core.InputSignal<VoiceInputWaveformMode>;
 }
 
 // @public
@@ -51,6 +52,17 @@ export class SiVoiceInputProvider {
 }
 
 // @public
+export class SiVoiceMicrophoneLevelDirective {
+    constructor();
+    readonly enabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+}
+
+// @public
+export class SiVoiceWaveformComponent {
+    constructor();
+}
+
+// @public
 export type VoiceInputError = SpeechRecognitionErrorCode | 'unknown';
 
 // @public
@@ -77,6 +89,9 @@ export interface VoiceInputResultEvent {
         };
     }>;
 }
+
+// @public
+export type VoiceInputWaveformMode = 'none' | 'simulated' | 'microphone';
 
 // (No @packageDocumentation comment for this package)
 

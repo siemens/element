@@ -3,12 +3,14 @@
  * SPDX-License-Identifier: MIT
  */
 /**
- * @returns Returns whether animations are disabled via the CSS var. This is either set by
- * an application on low-end devices or in case the device is configured for reduced motion
- * (i.e. `@media (prefers-reduced-motion)` matches)
+ * Checks whether animations are disabled via the Element CSS custom property
+ * (set by an application on low-end devices or when `prefers-reduced-motion` matches).
+ *
+ * @param element - Element whose computed animation setting is checked. Defaults to the document root.
+ * @returns Whether animations are disabled.
  */
-export const areAnimationsDisabled = (): boolean => {
-  const style = getComputedStyle(document.documentElement);
+export const areAnimationsDisabled = (element: Element = document.documentElement): boolean => {
+  const style = getComputedStyle(element);
   const flag = style.getPropertyValue('--element-animations-enabled');
   return parseInt(flag, 10) === 0;
 };
