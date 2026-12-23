@@ -5,9 +5,18 @@
 - button "Start dictation"
 - status
 - button "Send" [disabled]
-- text: The content is AI generated. Always verify the information for accuracy. Control panel Recognition language
+- text: The content is AI generated. Always verify the information for accuracy. Control panel Voice input mode
+- combobox "Voice input mode":
+  - option "Toggle" [selected]
+  - option "Push-to-talk"
+- text: Recognition language
 - combobox "Recognition language":
   - option "Browser default" [selected]
   - option "English (United States)"
   - option "German (Germany)"
   - option "French (France)"
+- text: Waveform
+- combobox "Waveform":
+  - option "None"
+  - option "Simulated" [selected]
+  - option "Microphone"
