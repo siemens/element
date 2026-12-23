@@ -16,7 +16,7 @@
       <button
         type="button"
         si-header-action-item
-        [icon]="theme === 'dark' ? 'element-sun' : 'element-economy'"
+        [icon]="isDark() ? 'element-sun' : 'element-economy'"
         (click)="toggleDark()"
         >Toggle theme</button
       >

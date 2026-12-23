@@ -356,9 +356,6 @@ importers:
       '@angular/localize':
         specifier: 22.0.8
         version: 22.0.8(@angular/compiler-cli@22.0.8(@angular/compiler@22.0.8)(supports-color@8.1.1)(typescript@6.0.3))(@angular/compiler@22.0.8)(supports-color@8.1.1)
-      '@axe-core/playwright':
-        specifier: 4.14.1
-        version: 4.14.1(playwright-core@1.66.0)
       '@commitlint/cli':
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
@@ -437,6 +434,9 @@ importers:
       angular-eslint:
         specifier: 22.8.0
         version: 22.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript-eslint@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       axe-html-reporter:
         specifier: 2.2.11
         version: 2.2.11(axe-core@4.14.1)
@@ -1010,12 +1010,6 @@ packages:
 
   '@antfu/install-pkg@2.1.0':
     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==, tarball: https://registry.npmjs.org/@antfu/install-pkg/-/install-pkg-2.1.0.tgz}
-
-  '@axe-core/playwright@4.14.1':
-    resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==, tarball: https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.14.1.tgz}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      playwright-core: '>= 1.0.0'
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==, tarball: https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.7.tgz}
@@ -9536,11 +9530,6 @@ snapshots:
     dependencies:
       package-manager-detector: 1.10.0
       tinyexec: 1.4.0
-
-  '@axe-core/playwright@4.14.1(playwright-core@1.66.0)':
-    dependencies:
-      axe-core: 4.14.1
-      playwright-core: 1.66.0
 
   '@babel/code-frame@7.29.7':
     dependencies:

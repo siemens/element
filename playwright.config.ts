@@ -14,17 +14,13 @@ const onDifferentLocalAddress = browserAddress !== 'localhost';
 const isCI = !!process.env.CI;
 const workers = process.env.PW_WORKERS ? parseInt(process.env.PW_WORKERS, 10) : 4;
 
-const createWebServer = (
-  distDir: string,
-  serverPort: string,
-  reuseExistingServer = !isCI
-): PlaywrightTestConfig['webServer'] =>
+const createWebServer = (distDir: string, serverPort: string): PlaywrightTestConfig['webServer'] =>
   onDifferentLocalAddress
     ? undefined
     : {
         command: `npx http-server ${distDir} -s -p ${serverPort} -a 127.0.0.1`,
         url: `http://${localAddress}:${serverPort}`,
-        reuseExistingServer
+        reuseExistingServer: !isCI
       };
 let isA11y =
   !!process.env.PLAYWRIGHT_isa11y && process.env.PLAYWRIGHT_isa11y.toLocaleLowerCase() !== 'false';
@@ -63,6 +59,15 @@ const defaultExpect: PlaywrightTestConfig['expect'] = {
    */
   timeout: 5000,
   toHaveScreenshot: { maxDiffPixels: 0, threshold: 0.05 }
+};
+
+/** The theme is part of the snapshot name, as a single test captures all themes. */
+const multiThemeExpect: PlaywrightTestConfig['expect'] = {
+  ...defaultExpect,
+  toHaveScreenshot: {
+    ...defaultExpect.toHaveScreenshot,
+    pathTemplate: '{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}'
+  }
 };
 
 /**
@@ -138,20 +143,14 @@ const config: PlaywrightTestConfig = {
     {
       name: `element-examples/chromium`,
       metadata: { livePreviewer: true, themes: ['light', 'dark'], isA11y, isVrt },
-      expect: {
-        ...defaultExpect,
-        toHaveScreenshot: {
-          ...defaultExpect.toHaveScreenshot,
-          pathTemplate:
-            '{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}'
-        }
-      },
+      expect: multiThemeExpect,
       testDir: './playwright/e2e/element-examples',
       webServer: createWebServer('dist/element-examples', port)
     },
     {
-      name: `dashboards-demo/chromium/light`,
-      metadata: { theme: 'light', isA11y, isVrt, isESM: false },
+      name: `dashboards-demo/chromium`,
+      metadata: { themes: ['light', 'dark'], isA11y, isVrt, isESM: false },
+      expect: multiThemeExpect,
       use: {
         baseURL: `http://${browserAddress}:${dashboardsPort}`
       },
@@ -159,31 +158,14 @@ const config: PlaywrightTestConfig = {
       webServer: createWebServer('dist/dashboards-demo', dashboardsPort)
     },
     {
-      name: `dashboards-demo/chromium/dark`,
-      metadata: { theme: 'dark', skipAriaSnapshot: true, isA11y, isVrt, isESM: false },
-      use: {
-        baseURL: `http://${browserAddress}:${dashboardsPort}`
-      },
-      testDir: './playwright/e2e/dashboards-demo',
-      webServer: createWebServer('dist/dashboards-demo', dashboardsPort, true)
-    },
-    {
-      name: `dashboards-demo-esm/chromium/light`,
-      metadata: { theme: 'light', isA11y, isVrt, isESM: true },
+      name: `dashboards-demo-esm/chromium`,
+      metadata: { themes: ['light', 'dark'], isA11y, isVrt, isESM: true },
+      expect: multiThemeExpect,
       use: {
         baseURL: `http://${browserAddress}:${dashboardsEsmPort}`
       },
       testDir: './playwright/e2e/dashboards-demo',
       webServer: createWebServer('dist/dashboards-demo-esm', dashboardsEsmPort)
-    },
-    {
-      name: `dashboards-demo-esm/chromium/dark`,
-      metadata: { theme: 'dark', skipAriaSnapshot: true, isA11y, isVrt, isESM: true },
-      use: {
-        baseURL: `http://${browserAddress}:${dashboardsEsmPort}`
-      },
-      testDir: './playwright/e2e/dashboards-demo',
-      webServer: createWebServer('dist/dashboards-demo-esm', dashboardsEsmPort, true)
     }
   ]
 };
