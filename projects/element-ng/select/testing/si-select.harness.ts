@@ -54,7 +54,9 @@ export class SiSelectHarness extends ComponentHarness {
   }
 
   async getPlaceholder(): Promise<string | undefined> {
-    return this.locatorForOptional('.text-secondary')().then(placeholder => placeholder?.text());
+    return this.locatorForOptional('.select-placeholder')().then(placeholder =>
+      placeholder?.text()
+    );
   }
 
   async open(trigger?: 'click' | 'enter' | 'space'): Promise<void> {
