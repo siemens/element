@@ -34,6 +34,7 @@ export class SiTourService {
   private currentStepIndex = -1;
   private currentStep?: TourStep;
   private active = false;
+  private centered = false;
   private tourToken: TourToken = {
     currentStep: new Subject(),
     blocked: signal(false),
@@ -183,6 +184,7 @@ export class SiTourService {
   }
 
   private centerOverlay(): void {
+    this.centered = true;
     this.positionChangeSub?.unsubscribe();
     this.createOrUpdateOverlays();
 
@@ -196,6 +198,7 @@ export class SiTourService {
   }
 
   private attachOverlay(anchor: ElementRef<HTMLElement>): void {
+    this.centered = false;
     this.createOrUpdateOverlays();
 
     const positionStrategy = this.overlayRef!.getConfig().positionStrategy;
@@ -291,6 +294,9 @@ export class SiTourService {
             if (!this.isElementVisible(anchorElement?.nativeElement)) {
               // repositions to center if anchor disappears
               this.centerOverlay();
+            } else if (this.centered) {
+              // the anchor is visible again after the overlay was centered
+              this.attachOverlay(anchorElement);
             } else {
               this.overlayRef?.updatePosition();
             }
