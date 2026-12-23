@@ -43,6 +43,7 @@ import {
   boxClicked,
   doFolderStateChange,
   removeUndefinedState,
+  ROOT_LEVEL,
   setActive
 } from '../si-tree-view.utils';
 
@@ -109,7 +110,26 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
   private savedElement: ElementRef | undefined;
   private indentLevel = this.treeItem.level ?? 0;
   private nextSiblingElement!: HTMLElement;
+  private readonly currentItem = signal<TreeItem>(this.treeItem);
   protected readonly menuTrigger = viewChild(CdkMenuTrigger);
+
+  protected readonly indentationLineStart = this.treeViewComponent.indentationLineStart;
+
+  protected readonly showIndentationLine = computed(() => {
+    this.treeViewComponent.treeStateVersion();
+    const activeParent = this.treeViewComponent.activeIndentationLineParent();
+    if (!activeParent) {
+      return false;
+    }
+    let current = this.currentItem().parent;
+    while (current && current.level !== ROOT_LEVEL) {
+      if (current === activeParent) {
+        return true;
+      }
+      current = current.parent;
+    }
+    return false;
+  });
 
   @HostBinding('attr.aria-level')
   protected get ariaLevel(): number {
@@ -163,6 +183,9 @@ export class SiTreeViewItemComponent implements OnInit, AfterViewInit, Focusable
   }
 
   ngDoCheck(): void {
+    if (this.currentItem() !== this.treeItem) {
+      this.currentItem.set(this.treeItem);
+    }
     if (this.treeItem.parent?.children && this.ariaPosinset) {
       if (this.treeItem.parent.children[this.ariaPosinset - 1] !== this.treeItem) {
         this.ariaPosinset = this.treeItem.parent.children.indexOf(this.treeItem) + 1;
