@@ -2,6 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
+import { Overlay } from '@angular/cdk/overlay';
 import { Component, inject } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -59,6 +60,44 @@ describe('SiTourService', () => {
     expect(next).toHaveTextContent('Next');
     const skip = tour?.querySelector<HTMLButtonElement>('button.btn-tertiary');
     expect(skip).toHaveTextContent('Skip tour');
+
+    component.tourService.complete();
+  });
+
+  it('should attach to the anchor again after it was hidden', async () => {
+    const anchor = document.querySelector<HTMLElement>('.h-10')!;
+    component.tourService.addSteps([{ title: 'Anchored', attachTo: { element: anchor } }]);
+    component.tourService.start();
+    const arrow = (): Element | null => document.querySelector('si-tour .popover-arrow');
+    const dialogTop = (): number =>
+      document.querySelector('si-tour .tour-content')!.getBoundingClientRect().top;
+    await vi.waitFor(() => expect(arrow()).not.toBeNull());
+    const attachedTop = dialogTop();
+
+    anchor.style.display = 'none';
+    await vi.waitFor(() => expect(arrow()).toBeNull());
+    expect(dialogTop()).not.toBeCloseTo(attachedTop, 0);
+
+    anchor.style.display = '';
+    await vi.waitFor(() => expect(arrow()).not.toBeNull());
+    expect(dialogTop()).toBeCloseTo(attachedTop, 0);
+
+    component.tourService.complete();
+  });
+
+  it('should only update the position when the anchor is resized', async () => {
+    const anchor = document.querySelector<HTMLElement>('.h-10')!;
+    component.tourService.addSteps([{ title: 'Anchored', attachTo: { element: anchor } }]);
+    component.tourService.start();
+    const dialogTop = (): number =>
+      document.querySelector('si-tour .tour-content')!.getBoundingClientRect().top;
+    await vi.waitFor(() => expect(document.querySelector('si-tour .popover-arrow')).not.toBeNull());
+    const initialTop = dialogTop();
+    const createPositionStrategy = vi.spyOn(TestBed.inject(Overlay), 'position');
+
+    anchor.style.setProperty('height', '100px', 'important');
+    await vi.waitFor(() => expect(dialogTop()).toBeGreaterThan(initialTop + 10));
+    expect(createPositionStrategy).not.toHaveBeenCalled();
 
     component.tourService.complete();
   });
