@@ -634,6 +634,7 @@ export const themeElement: {
         simpl: {
             colorPalettes: {
                 default: string[];
+                phasor: string[];
             };
             dataZoom: {
                 options: {
@@ -1038,6 +1039,7 @@ export const themeSupport: {
             simpl: {
                 colorPalettes: {
                     default: string[];
+                    phasor: string[];
                 };
                 dataZoom: {
                     options: {
