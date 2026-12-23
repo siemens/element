@@ -162,6 +162,20 @@ describe('SiAboutComponent', () => {
     expect(links).not.toContain('More information about stuff');
   });
 
+  it('should show empty state when no license text, iframe, or api is provided', async () => {
+    const root = page.elementLocator(element);
+    licenseInfo.set({ title: 'License' });
+    await fixture.whenStable();
+
+    await expect.element(root.getByText('No licenses available.')).toBeVisible();
+
+    licenseInfo.set({ title: 'License', text: '   ' });
+    await fixture.whenStable();
+
+    await expect.element(root.getByText('No licenses available.')).toBeVisible();
+    expect(element.querySelector('pre')).not.toBeInTheDocument();
+  });
+
   describe('logoAlt', () => {
     it('should use custom logoAlt with appName interpolated', async () => {
       appName.set('The');
@@ -309,8 +323,20 @@ describe('SiAboutComponent', () => {
       await expect.element(root.getByRole('button', { name: 'Module 1' })).toBeVisible();
     });
 
+    it('should announce empty state when license index returns no items', async () => {
+      const root = page.elementLocator(element);
+      const section = page.elementLocator(element.querySelector('.license-api-section')!);
+
+      httpMock.expectOne('/licenses.json').flush([]);
+      await fixture.whenStable();
+
+      await expect.element(section.getByText('No licenses available.')).toBeVisible();
+      await expect.element(root.getByRole('status')).toHaveTextContent('No licenses available.');
+    });
+
     it('should fetch empty inline content with valid href while caching empty HTTP responses', async () => {
       const root = page.elementLocator(element);
+      const section = page.elementLocator(element.querySelector('.license-api-section')!);
 
       httpMock.expectOne('/licenses.json').flush([
         {
@@ -343,6 +369,11 @@ describe('SiAboutComponent', () => {
 
       httpMock.expectOne('/component2.txt').flush('');
       await fixture.whenStable();
+
+      await expect.element(section.getByText('No license text available.')).toBeVisible();
+      await expect
+        .element(root.getByRole('status'))
+        .toHaveTextContent('No license text available.');
 
       await userEvent.click(component2Button);
       await fixture.whenStable();
@@ -385,6 +416,26 @@ describe('SiAboutComponent', () => {
       await expect.element(root.getByRole('button', { name: 'Component 1' })).toBeVisible();
     });
 
+    it('should show empty state when component list returns no items', async () => {
+      const root = page.elementLocator(element);
+      const section = page.elementLocator(element.querySelector('.license-api-section')!);
+
+      httpMock.expectOne('/licenses.json').flush([
+        { name: 'Module 1', href: '/module1.json' },
+        { name: 'Module 2', href: '/module2.json' }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module 1' }));
+      await fixture.whenStable();
+
+      httpMock.expectOne('/module1.json').flush([]);
+      await fixture.whenStable();
+
+      await expect.element(section.getByText('No licenses available.')).toBeVisible();
+      await expect.element(root.getByRole('status')).toHaveTextContent('No licenses available.');
+    });
+
     it('should show loading state and status announcement while license text loads', async () => {
       const root = page.elementLocator(element);
 
@@ -419,6 +470,41 @@ describe('SiAboutComponent', () => {
       ).not.toHaveAttribute('aria-busy');
       await expect.element(root.getByRole('status')).toHaveTextContent('');
       await expect.element(root.getByText('MIT License')).toBeVisible();
+    });
+
+    it('should show empty state for whitespace-only license text without re-fetching on toggle', async () => {
+      const root = page.elementLocator(element);
+      const section = page.elementLocator(element.querySelector('.license-api-section')!);
+
+      httpMock.expectOne('/licenses.json').flush([
+        {
+          name: 'Module',
+          href: '/module.json',
+          files: [{ name: 'Component 1', href: '/component1.txt' }]
+        }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module' }));
+      await fixture.whenStable();
+
+      const componentButton = root.getByRole('button', { name: 'Component 1' });
+      await userEvent.click(componentButton);
+      await fixture.whenStable();
+
+      httpMock.expectOne('/component1.txt').flush('   \n');
+      await fixture.whenStable();
+
+      await expect.element(section.getByText('No license text available.')).toBeVisible();
+      await expect
+        .element(root.getByRole('status'))
+        .toHaveTextContent('No license text available.');
+
+      await userEvent.click(componentButton);
+      await fixture.whenStable();
+      await userEvent.click(componentButton);
+      await fixture.whenStable();
+      httpMock.expectNone('/component1.txt');
     });
   });
 });

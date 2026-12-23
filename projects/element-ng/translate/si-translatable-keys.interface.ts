@@ -6,6 +6,8 @@ export interface SiTranslatableKeys {
   'SI_ABOUT.LOADING_LICENSES'?: string;
   'SI_ABOUT.LOADING_LICENSE_TEXT'?: string;
   'SI_ABOUT.LOGO_ALT'?: string;
+  'SI_ABOUT.NO_LICENSES'?: string;
+  'SI_ABOUT.NO_LICENSE_TEXT'?: string;
   'SI_AI_CHAT_CONTAINER.INPUT_ARGUMENTS'?: string;
   'SI_AI_CHAT_CONTAINER.OUTPUT'?: string;
   'SI_AI_CHAT_CONTAINER.REASONING'?: string;
