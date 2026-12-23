@@ -205,6 +205,8 @@ export class SiTreeViewComponent implements OnInit, OnChanges, OnDestroy, AfterV
     readonly selectedItem: _angular_core.InputSignal<TreeItem<any> | TreeItem<any>[] | undefined>;
     showTreeItem(item: TreeItem): void;
     readonly singleSelectMode: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly stickyAncestors: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly stickyAncestorsAriaLabel: _angular_core.InputSignal<TranslatableString>;
     readonly templates: Signal<readonly SiTreeViewItemTemplateDirective[]>;
     readonly trackBy: _angular_core.InputSignal<TrackByFunction<TreeItem<any>>>;
     readonly treeItemCheckboxClicked: _angular_core.OutputEmitterRef<CheckboxClickEventArgs>;
