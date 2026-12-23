@@ -48,7 +48,7 @@ export class SampleComponent {
   readonly = false;
   disabled = false;
   withFilter = false;
-  value = 'fair';
+  value?: string = 'fair';
   formControl = new FormControl('good');
   multiValue = ['good', 'fair'];
   groupedMultiValue = ['Value 1.1', 'Value 2.2'];
@@ -135,7 +135,7 @@ export class SampleComponent {
   ];
 
   // The si-select will always use the provided options. So we only need the id, as it used in drinksEqualCheckFn
-  drinkValue = { id: 'Beer 2' };
+  drinkValue?: { id: string } = { id: 'Beer 2' };
 
   actionsOptions: SelectItem<string>[] = [
     { type: 'option', value: 'value-1', label: 'Value 1' },
@@ -176,6 +176,15 @@ export class SampleComponent {
       this.actionsFormControl.enable();
       this.formControl.enable();
     }
+  }
+
+  deselectAll(): void {
+    this.value = undefined;
+    this.formControl.setValue(null);
+    this.multiValue = [];
+    this.groupedMultiValue = [];
+    this.drinkValue = undefined;
+    this.actionsFormControl.setValue([]);
   }
 
   containActionOption(searchText: string): boolean {

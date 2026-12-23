@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter" [checked]
 - text: With filter
+- button "Deselect all"
 - combobox "FormControl" [expanded]
 - listbox "FormControl":
   - option "Bad"

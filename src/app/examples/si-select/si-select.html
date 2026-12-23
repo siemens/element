@@ -5,6 +5,7 @@
   <si-select
     labelledby="inline"
     class="btn btn-ghost"
+    placeholder="Select an option"
     [options]="optionsList"
     [disabled]="disabled"
     [readonly]="readonly"
@@ -19,6 +20,7 @@
   <si-select
     labelledby="form-control"
     class="form-control"
+    placeholder="Select an option"
     [options]="optionsList"
     [readonly]="readonly"
     [hasFilter]="withFilter"
@@ -49,7 +51,7 @@
     labelledby="multi-select-with-groups"
     multi
     class="form-control"
-    placeholder="Select on option"
+    placeholder="Select an option"
     [options]="groupedOptions"
     [disabled]="disabled"
     [readonly]="readonly"
@@ -64,6 +66,7 @@
   <si-select
     labelledby="custom-template"
     class="form-control"
+    placeholder="Select an option"
     [options]="drinksOptions"
     [disabled]="disabled"
     [readonly]="readonly"
@@ -155,5 +158,6 @@
         </label>
       </div>
     </div>
+    <button type="button" class="btn btn-secondary" (click)="deselectAll()">Deselect all</button>
   </div>
 </div>
