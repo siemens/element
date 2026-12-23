@@ -1,3 +1,15 @@
+# [51.12.0](https://github.com/siemens/element/compare/v51.11.1...v51.12.0) (2026-12-23)
+
+### Features
+
+* **voice-input:** add optional voice waveform and microphone level directive ([5a06292](https://github.com/siemens/element/commit/5a062923acba90c95c4aeee5c67cb74733282e37))
+* **voice-input:** add voice input component, directive, and chat end slot ([752799f](https://github.com/siemens/element/commit/752799fbe7267918730139c1a70594dddb61a2ef))
+
+### Bug Fixes
+
+* **a11y:** respect reduced-motion in side-panel and status-toggle ([a97ffa1](https://github.com/siemens/element/commit/a97ffa1518336ad870fd49cb557c63c8f29b51b1))
+* **markdown:** vertically center the callout header content ([65d916f](https://github.com/siemens/element/commit/65d916f4f6e66f959faeececef4c7270a7a798fe)), closes [#3533](https://github.com/siemens/element/issues/3533)
+
 ## [51.11.1](https://github.com/siemens/element/compare/v51.11.0...v51.11.1) (2026-12-18)
 
 ### Bug Fixes
