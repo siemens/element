@@ -100,6 +100,17 @@ export const themeElement = {
         getProp(style, '--si-sys-color-data-categorical-10'),
         getProp(style, '--si-sys-color-data-categorical-14'),
         getProp(style, '--si-sys-color-data-categorical-15')
+      ],
+      // Spaced order for thin overlapping lines, e.g. phasor diagrams.
+      phasor: [
+        getProp(style, '--si-sys-color-data-categorical-1'),
+        getProp(style, '--si-sys-color-data-categorical-5'),
+        getProp(style, '--si-sys-color-data-categorical-7'),
+        getProp(style, '--si-sys-color-data-categorical-14'),
+        getProp(style, '--si-sys-color-data-categorical-3'),
+        getProp(style, '--si-sys-color-data-categorical-12'),
+        getProp(style, '--si-sys-color-data-categorical-13'),
+        getProp(style, '--si-sys-color-data-categorical-16')
       ]
     };
 
