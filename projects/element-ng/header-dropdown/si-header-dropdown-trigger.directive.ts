@@ -5,7 +5,6 @@
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
-  ChangeDetectionStrategy,
   Component,
   ComponentRef,
   computed,
@@ -31,7 +30,6 @@ import { SI_HEADER_WITH_DROPDOWNS } from './si-header.model';
 
 @Component({
   template: '',
-  changeDetection: ChangeDetectionStrategy.Eager,
   host: { '[attr.aria-owns]': 'ariaOwns()' }
 })
 class SiHeaderAnchorComponent {
