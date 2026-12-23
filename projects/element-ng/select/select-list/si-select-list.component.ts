@@ -4,7 +4,7 @@
  */
 import { CdkListbox, CdkOption, ListboxValueChangeEvent } from '@angular/cdk/listbox';
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnInit, viewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 
 import { SiSelectOptionRowComponent } from '../select-option/si-select-option-row.component';
@@ -25,18 +25,7 @@ import { SiSelectListBase } from './si-select-list.base';
   ],
   templateUrl: './si-select-list.component.html'
 })
-export class SiSelectListComponent<T> extends SiSelectListBase<T> implements OnInit {
-  private readonly listbox = viewChild.required<CdkListbox, ElementRef<HTMLUListElement>>(
-    CdkListbox,
-    {
-      read: ElementRef
-    }
-  );
-
-  ngOnInit(): void {
-    setTimeout(() => this.listbox().nativeElement.focus());
-  }
-
+export class SiSelectListComponent<T> extends SiSelectListBase<T> {
   protected listBoxValueChange(changeEvent: ListboxValueChangeEvent<T>): void {
     this.selectionStrategy.updateFromUser(changeEvent.value.slice());
   }
