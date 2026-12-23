@@ -54,6 +54,8 @@
 - text: Expand on click (toggle expand/collapse on click)
 - checkbox "Show expand/collapse all buttons"
 - text: Show expand/collapse all buttons
+- checkbox "Sticky ancestors"
+- text: Sticky ancestors
 - checkbox "Folder state start" [checked]
 - text: Folder state start
 - checkbox "Horizontal scrolling"
@@ -64,6 +66,6 @@
 - text: Apply class .tree-sm (32px row height)
 - checkbox "Apply class .tree-xs (24px row height)"
 - text: Apply class .tree-xs (24px row height) Number of leaf items
-- spinbutton "Number of leaf items"
+- spinbutton "Number of leaf items": /\d+/
 - text: Number of folder items
-- spinbutton "Number of folder items"
+- spinbutton "Number of folder items": "2"
