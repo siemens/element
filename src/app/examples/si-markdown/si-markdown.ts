@@ -17,7 +17,7 @@ import { siMarkdownTabsetDirective } from '@siemens/element-ng/markdown/directiv
 import { siMarkdownCitations } from '@siemens/element-ng/markdown/extensions/citations';
 import { siMarkdownMathKaTeX } from '@siemens/element-ng/markdown/extensions/katex';
 import { siMarkdownMermaid } from '@siemens/element-ng/markdown/extensions/mermaid';
-import { siMarkdownHighlightJs } from '@siemens/element-ng/markdown/hightlighter/highlightjs';
+import { siMarkdownHighlightJs } from '@siemens/element-ng/markdown/highlighter/highlightjs';
 import { SiNumberInputComponent } from '@siemens/element-ng/number-input';
 import { LOG_EVENT } from '@siemens/live-preview';
 import remarkGemoji from 'remark-gemoji';
