@@ -24,11 +24,8 @@ $si-switch-knob-size: calc(#{$si-switch-size} - 2 * #{$si-switch-slider-margin})
     margin-inline-start: calc(-1 * $si-switch-inline-spacing);
     inline-size: $si-switch-inline-size !important; // stylelint-disable-line declaration-no-important
     block-size: #{$si-switch-size} !important; // stylelint-disable-line declaration-no-important
-    background-color: variables.$si-sys-color-background-1;
     transition: $si-switch-transition-length;
-    border: 1px solid variables.$si-sys-color-border-2;
     border-radius: #{$si-switch-size};
-    appearance: none;
 
     &::before {
       position: absolute;
@@ -46,32 +43,6 @@ $si-switch-knob-size: calc(#{$si-switch-size} - 2 * #{$si-switch-slider-margin})
       display: none;
     }
 
-    &:hover {
-      background-color: variables.$si-sys-color-background-hover;
-    }
-
-    &:is(:checked, .checked, :indeterminate) {
-      background-color: variables.$si-sys-color-background-accent;
-
-      &:hover {
-        background-color: variables.$si-sys-color-background-accent-hover;
-      }
-
-      &:active {
-        background-color: variables.$si-sys-color-background-accent-active;
-      }
-
-      &:is(:disabled, .disabled) {
-        background-color: variables.$si-sys-color-background-accent;
-        border-color: variables.$si-sys-color-border-accent;
-      }
-    }
-
-    &:is(:disabled, .disabled) {
-      cursor: default;
-      opacity: 0.5;
-    }
-
     &:is(:checked, .checked)::before {
       inset-inline-start: calc(#{$si-switch-slider-margin} + #{$si-switch-size} - 1px);
       background-color: $si-switch-slider-on-color;
@@ -80,6 +51,18 @@ $si-switch-knob-size: calc(#{$si-switch-size} - 2 * #{$si-switch-slider-margin})
     &:indeterminate::before {
       inset-inline-start: calc(#{$si-switch-slider-margin} + #{$si-switch-size} / 2 - 1px);
       background-color: $si-switch-slider-on-color;
+    }
+
+    &:is(:disabled, [disabled], .disabled) {
+      cursor: default;
+
+      &::before {
+        background-color: variables.$si-sys-color-text-disabled;
+      }
+
+      &:is(:checked, .checked, :indeterminate)::before {
+        background-color: variables.$si-sys-color-text-on-disabled;
+      }
     }
   }
 }
