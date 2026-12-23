@@ -5,7 +5,7 @@
 ```ts
 
 import * as _angular_core from '@angular/core';
-import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
+import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
 // @public
 export class SiVoiceInputComponent {
@@ -16,11 +16,12 @@ export class SiVoiceInputComponent {
     readonly errorOccurred: _angular_core.OutputEmitterRef<VoiceInputError>;
     readonly lang: _angular_core.InputSignal<string>;
     readonly listeningChange: _angular_core.OutputEmitterRef<boolean>;
-    readonly listeningLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly listeningLabel: _angular_core.InputSignal<TranslatableString>;
+    readonly mode: _angular_core.InputSignal<VoiceInputMode>;
     start(): void;
-    readonly startLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly startLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     stop(): void;
-    readonly stopLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly stopLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     readonly value: _angular_core.ModelSignal<string>;
     readonly waveform: _angular_core.InputSignal<VoiceInputWaveformMode>;
 }
@@ -37,10 +38,11 @@ export class SiVoiceInputDirective {
     readonly lang: _angular_core.InputSignal<string>;
     readonly listening: _angular_core.Signal<boolean>;
     readonly listeningChange: _angular_core.OutputRef<boolean>;
+    readonly mode: _angular_core.InputSignal<VoiceInputMode>;
     start(): void;
-    readonly startLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly startLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     stop(): void;
-    readonly stopLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly stopLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     readonly supported: boolean;
     readonly value: _angular_core.ModelSignal<string>;
 }
@@ -64,6 +66,9 @@ export class SiVoiceWaveformComponent {
 
 // @public
 export type VoiceInputError = SpeechRecognitionErrorCode | 'unknown';
+
+// @public
+export type VoiceInputMode = 'toggle' | 'push-to-talk';
 
 // @public
 export interface VoiceInputRecognition {

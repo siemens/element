@@ -6,10 +6,10 @@ import { booleanAttribute, Component, input, model, output, viewChild } from '@a
 import { elementStopFilled, elementVoice } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTooltipDirective } from '@siemens/element-ng/tooltip';
-import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
+import { SiTranslatePipe, TranslatableString, t } from '@siemens/element-translate-ng/translate';
 
 import { SiVoiceInputDirective } from './si-voice-input.directive';
-import { VoiceInputError, VoiceInputWaveformMode } from './si-voice-input.model';
+import { VoiceInputError, VoiceInputMode, VoiceInputWaveformMode } from './si-voice-input.model';
 import { SiVoiceMicrophoneLevelDirective } from './si-voice-microphone-level.directive';
 import { SiVoiceWaveformComponent } from './si-voice-waveform.component';
 
@@ -43,6 +43,7 @@ import { SiVoiceWaveformComponent } from './si-voice-waveform.component';
       [continuous]="continuous()"
       [disabled]="disabled()"
       [lang]="lang()"
+      [mode]="mode()"
       [startLabel]="startLabel()"
       [stopLabel]="stopLabel()"
       [siTooltip]="voiceInput.label()"
@@ -69,6 +70,8 @@ export class SiVoiceInputComponent {
   readonly value = model('');
   /** Disables the button and cancels any active recognition. @defaultValue false */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Interaction mode: click to toggle or hold for push-to-talk. @defaultValue 'toggle' */
+  readonly mode = input<VoiceInputMode>('toggle');
   /** Keeps recognizing after an utterance ends. @defaultValue false */
   readonly continuous = input(false, { transform: booleanAttribute });
   /** BCP 47 recognition language; empty uses the browser default. @defaultValue '' */
@@ -83,23 +86,15 @@ export class SiVoiceInputComponent {
    */
   readonly waveform = input<VoiceInputWaveformMode>('none');
   /**
-   * Accessible label and tooltip while idle.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`)
-   * ```
+   * Accessible label and tooltip while idle. Defaults to `"Start dictation"` in toggle mode and
+   * `"Hold to dictate"` in push-to-talk mode.
    */
-  readonly startLabel = input(t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`));
+  readonly startLabel = input<TranslatableString>();
   /**
-   * Accessible label and tooltip while listening.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`)
-   * ```
+   * Accessible label and tooltip while listening. Defaults to `"Stop dictation"` in toggle mode
+   * and `"Release to stop"` in push-to-talk mode.
    */
-  readonly stopLabel = input(t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`));
+  readonly stopLabel = input<TranslatableString>();
   /**
    * Screen-reader live status text announced while listening.
    *

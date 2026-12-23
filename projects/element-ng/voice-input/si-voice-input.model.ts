@@ -10,6 +10,14 @@
 export type VoiceInputError = SpeechRecognitionErrorCode | 'unknown';
 
 /**
+ * Interaction mode for `SiVoiceInputDirective` and `SiVoiceInputComponent`:
+ * - `'toggle'`: click to start and stop dictation.
+ * - `'push-to-talk'`: hold the pointer or key (`Space`/`Enter`) to dictate and release to stop.
+ * @experimental
+ */
+export type VoiceInputMode = 'toggle' | 'push-to-talk';
+
+/**
  * Waveform display mode for `SiVoiceInputComponent`:
  * - `'none'`: no waveform.
  * - `'simulated'`: animated waveform using simulated activity.

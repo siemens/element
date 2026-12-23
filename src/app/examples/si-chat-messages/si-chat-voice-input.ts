@@ -9,6 +9,7 @@ import { SiFormFieldComponent } from '@siemens/element-ng/form';
 import {
   SiVoiceInputComponent,
   VoiceInputError,
+  VoiceInputMode,
   VoiceInputWaveformMode
 } from '@siemens/element-ng/voice-input';
 import { LOG_EVENT } from '@siemens/live-preview';
@@ -25,11 +26,17 @@ export class SampleComponent {
   readonly listening = signal(false);
   readonly error = signal<string | undefined>(undefined);
 
-  readonly config = signal<{ language: string; waveform: VoiceInputWaveformMode }>({
+  readonly config = signal<{
+    mode: VoiceInputMode;
+    language: string;
+    waveform: VoiceInputWaveformMode;
+  }>({
+    mode: 'toggle',
     language: '',
     waveform: 'simulated'
   });
   readonly configForm = form(this.config, path => {
+    disabled(path.mode, { when: () => this.listening() });
     disabled(path.language, { when: () => this.listening() });
     disabled(path.waveform, { when: () => this.listening() });
   });

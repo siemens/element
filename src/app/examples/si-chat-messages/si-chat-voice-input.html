@@ -11,6 +11,7 @@
     continuous
     [waveform]="config().waveform"
     [lang]="config().language"
+    [mode]="config().mode"
     [(value)]="value"
     (listeningChange)="onListeningChange($event)"
     (errorOccurred)="onVoiceInputError($event)"
@@ -22,7 +23,13 @@
 <div class="e2e-ignore card mt-6">
   <div class="card-header">Control panel</div>
   <div class="card-body">
-    <si-form-field label="Recognition language">
+    <si-form-field label="Voice input mode">
+      <select class="form-select" [formField]="configForm.mode">
+        <option value="toggle">Toggle</option>
+        <option value="push-to-talk">Push-to-talk</option>
+      </select>
+    </si-form-field>
+    <si-form-field class="mt-4" label="Recognition language">
       <select class="form-select" [formField]="configForm.language">
         <option value="">Browser default</option>
         <option value="en-US">English (United States)</option>

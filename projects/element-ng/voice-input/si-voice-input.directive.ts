@@ -7,6 +7,7 @@ import {
   DestroyRef,
   Directive,
   effect,
+  ElementRef,
   inject,
   input,
   model,
@@ -15,10 +16,14 @@ import {
   untracked
 } from '@angular/core';
 import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
-import { injectSiTranslateService, t } from '@siemens/element-translate-ng/translate';
+import {
+  injectSiTranslateService,
+  TranslatableString,
+  t
+} from '@siemens/element-translate-ng/translate';
 import { distinctUntilChanged, skip } from 'rxjs';
 
-import { VoiceInputError, VoiceInputRecognition } from './si-voice-input.model';
+import { VoiceInputError, VoiceInputMode, VoiceInputRecognition } from './si-voice-input.model';
 import { SiVoiceInputProvider } from './si-voice-input.provider';
 
 /**
@@ -30,55 +35,75 @@ import { SiVoiceInputProvider } from './si-voice-input.provider';
   selector: 'button[siVoiceInput]',
   host: {
     '[disabled]': 'disabled() || !supported',
-    '[attr.aria-pressed]': 'listening()',
+    '[attr.aria-pressed]': "mode() === 'toggle' ? listening() : null",
     '[attr.aria-label]': 'label()',
-    '(click)': 'onClick()'
+    '(click)': 'onClick()',
+    '(pointerdown)': 'onPointerDown($event)',
+    '(pointerup)': 'onPointerUp($event)',
+    '(pointercancel)': 'onPointerCancel($event)',
+    '(lostpointercapture)': 'onPointerCancel($event)',
+    '(keydown)': 'onKeyDown($event)',
+    '(keydown.escape)': 'onEscape($event)',
+    '(keyup)': 'onKeyUp($event)',
+    '(blur)': 'onBlur()'
   },
   exportAs: 'siVoiceInput'
 })
 export class SiVoiceInputDirective {
   private readonly provider = inject(SiVoiceInputProvider);
+  private readonly element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   private readonly translate = injectSiTranslateService();
+  private readonly defaultStartLabel = t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`);
+  private readonly defaultStopLabel = t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`);
+  private readonly defaultHoldLabel = t(() => $localize`:@@SI_VOICE_INPUT.HOLD:Hold to dictate`);
+  private readonly defaultReleaseLabel = t(
+    () => $localize`:@@SI_VOICE_INPUT.RELEASE:Release to stop`
+  );
   private readonly _listening = signal(false);
   private recognition?: VoiceInputRecognition;
+  private stopping = false;
   private savedDraft = '';
   private attemptTranscript = '';
+  private hold?: { key: string } | { pointerId: number };
 
   /** Draft text updated with partial and final transcripts. @defaultValue '' */
   readonly value = model('');
   /** Disables the button and cancels any active recognition. @defaultValue false */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Interaction mode: click to toggle or hold for push-to-talk. @defaultValue 'toggle' */
+  readonly mode = input<VoiceInputMode>('toggle');
   /** Keeps recognizing after an utterance ends. @defaultValue false */
   readonly continuous = input(false, { transform: booleanAttribute });
   /** BCP 47 recognition language; empty uses the browser default. @defaultValue '' */
   readonly lang = input('');
   /**
-   * Accessible label while idle.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`)
-   * ```
+   * Accessible label while idle. Defaults to `"Start dictation"` in toggle mode and
+   * `"Hold to dictate"` in push-to-talk mode.
    */
-  readonly startLabel = input(t(() => $localize`:@@SI_VOICE_INPUT.START:Start dictation`));
+  readonly startLabel = input<TranslatableString>();
   /**
-   * Accessible label while listening.
-   *
-   * @defaultValue
-   * ```
-   * t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`)
-   * ```
+   * Accessible label while listening. Defaults to `"Stop dictation"` in toggle mode and
+   * `"Release to stop"` in push-to-talk mode.
    */
-  readonly stopLabel = input(t(() => $localize`:@@SI_VOICE_INPUT.STOP:Stop dictation`));
+  readonly stopLabel = input<TranslatableString>();
   /** Whether a recognition adapter is available in the current environment. */
   readonly supported = this.provider.supported;
   /** Whether recognition is active, including startup and finalization. */
   readonly listening = this._listening.asReadonly();
   /** Translated accessible label for the current state. */
-  readonly label = this.translate.translateSignal(() =>
-    this.listening() ? this.stopLabel() : this.startLabel()
-  );
+  readonly label = this.translate.translateSignal(() => {
+    if (this.listening()) {
+      return (
+        this.stopLabel() ??
+        (this.mode() === 'push-to-talk' ? this.defaultReleaseLabel : this.defaultStopLabel)
+      );
+    }
+    return (
+      this.startLabel() ??
+      (this.mode() === 'push-to-talk' ? this.defaultHoldLabel : this.defaultStartLabel)
+    );
+  });
   /** Emitted when recognition starts (`true`) or ends (`false`). */
   readonly listeningChange = outputFromObservable(
     toObservable(this._listening).pipe(distinctUntilChanged(), skip(1))
@@ -95,12 +120,20 @@ export class SiVoiceInputDirective {
         untracked(() => this.cancel());
       }
     });
+    effect(() => {
+      this.mode();
+      untracked(() => this.cancel());
+    });
   }
 
-  /** Starts a recognition session. */
+  /** Starts a recognition session. Ignored if already active or disabled. */
   start(): void {
+    if (this.disabled() || this.listening()) {
+      return;
+    }
     this.savedDraft = this.value();
     this.attemptTranscript = '';
+    this.stopping = false;
     this._listening.set(true);
     try {
       const recognition = this.provider.create()!;
@@ -142,6 +175,11 @@ export class SiVoiceInputDirective {
 
   /** Stops recognition and retains final transcripts once the provider finishes. */
   stop(): void {
+    if (!this.listening() || this.stopping) {
+      return;
+    }
+    this.stopping = true;
+    this.hold = undefined;
     this.endRecognition(this.recognition, 'stop');
   }
 
@@ -156,10 +194,88 @@ export class SiVoiceInputDirective {
   }
 
   protected onClick(): void {
+    if (this.mode() === 'push-to-talk') {
+      return;
+    }
     if (this.listening()) {
       this.stop();
     } else {
       this.start();
+    }
+  }
+
+  protected onPointerDown(event: PointerEvent): void {
+    if (
+      this.mode() !== 'push-to-talk' ||
+      event.button !== 0 ||
+      this.disabled() ||
+      !this.supported ||
+      this.listening()
+    ) {
+      return;
+    }
+    if (typeof this.element.setPointerCapture === 'function') {
+      try {
+        this.element.setPointerCapture(event.pointerId);
+      } catch {
+        // Synthetic or already-released pointers cannot be captured.
+      }
+    }
+    this.hold = { pointerId: event.pointerId };
+    this.start();
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    if (
+      event.button === 0 &&
+      this.hold &&
+      'pointerId' in this.hold &&
+      this.hold.pointerId === event.pointerId
+    ) {
+      this.hold = undefined;
+      this.stop();
+    }
+  }
+
+  protected onPointerCancel(event: PointerEvent): void {
+    if (this.hold && 'pointerId' in this.hold && this.hold.pointerId === event.pointerId) {
+      this.cancel();
+    }
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (this.mode() === 'push-to-talk' && (event.key === ' ' || event.key === 'Enter')) {
+      event.preventDefault();
+      if (!event.repeat && !this.disabled() && this.supported && !this.listening()) {
+        this.hold = { key: event.code || event.key };
+        this.start();
+      }
+    }
+  }
+
+  protected onEscape(event: Event): void {
+    if (this.listening()) {
+      event.preventDefault();
+      this.cancel();
+    }
+  }
+
+  protected onKeyUp(event: KeyboardEvent): void {
+    if (
+      (event.key === ' ' || event.key === 'Enter') &&
+      this.hold &&
+      'key' in this.hold &&
+      this.hold.key === (event.code || event.key)
+    ) {
+      event.preventDefault();
+      this.hold = undefined;
+      this.stop();
+    }
+  }
+
+  protected onBlur(): void {
+    if (this.hold) {
+      this.cancel();
     }
   }
 
@@ -184,6 +300,8 @@ export class SiVoiceInputDirective {
   }
 
   private finish(completedTranscript?: string): void {
+    this.stopping = false;
+    this.hold = undefined;
     this._listening.set(false);
     if (completedTranscript !== undefined) {
       this.completed.emit(completedTranscript);

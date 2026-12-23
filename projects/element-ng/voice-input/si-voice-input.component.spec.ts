@@ -8,6 +8,7 @@ import { page, userEvent } from 'vitest/browser';
 
 import { SiVoiceInputComponent } from './si-voice-input.component';
 import {
+  VoiceInputMode,
   VoiceInputRecognition,
   VoiceInputResultEvent,
   VoiceInputWaveformMode
@@ -101,6 +102,31 @@ describe('SiVoiceInputComponent', () => {
     await fixture.whenStable();
     expect(recognition.abort).toHaveBeenCalledOnce();
     expect(value()).toBe('Draft');
+  });
+
+  it('uses hold/release labels and forwards push-to-talk mode', async () => {
+    const mode = signal<VoiceInputMode>('push-to-talk');
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [inputBinding('mode', mode)]
+    });
+    await fixture.whenStable();
+
+    const host = page.elementLocator(fixture.nativeElement);
+    const holdButton = host.getByRole('button', { name: 'Hold to dictate', exact: true });
+    await expect.element(holdButton).toBeInTheDocument();
+
+    const buttonEl: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    buttonEl.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1 }));
+    await fixture.whenStable();
+
+    await expect
+      .element(host.getByRole('button', { name: 'Release to stop', exact: true }))
+      .not.toHaveAttribute('aria-pressed');
+
+    buttonEl.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 1 }));
+    recognition.onend?.();
+    await fixture.whenStable();
+    expect(recognition.stop).toHaveBeenCalledOnce();
   });
 
   it('disables the button when unsupported', async () => {
