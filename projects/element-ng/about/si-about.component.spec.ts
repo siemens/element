@@ -7,6 +7,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { inputBinding, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Link } from '@siemens/element-ng/link';
+import { page, userEvent } from 'vitest/browser';
 
 import { LicenseInfo } from './si-about-data.model';
 import { SiAboutComponent } from './si-about.component';
@@ -284,6 +285,140 @@ describe('SiAboutComponent', () => {
 
       httpMock.expectNone('/component1.txt');
       expect(element.querySelector('.license-api-file-content')).toHaveTextContent('License');
+    });
+
+    it('should show loading skeleton with aria-busy and status announcement while license index loads', async () => {
+      const root = page.elementLocator(element);
+      const section = element.querySelector<HTMLElement>('.license-api-section')!;
+      const status = root.getByRole('status');
+
+      expect(section).toHaveAttribute('aria-busy', 'true');
+      expect(section.querySelectorAll('.si-skeleton').length).toBeGreaterThan(0);
+      expect(status.element().closest('[aria-busy="true"]')).toBeNull();
+      await expect.element(status).toHaveTextContent('Loading licenses…');
+
+      httpMock.expectOne('/licenses.json').flush([
+        { name: 'Module 1', href: '/module1.json' },
+        { name: 'Module 2', href: '/module2.json' }
+      ]);
+      await fixture.whenStable();
+
+      expect(section).not.toHaveAttribute('aria-busy');
+      expect(section.querySelectorAll('.si-skeleton')).toHaveLength(0);
+      await expect.element(status).toHaveTextContent('');
+      await expect.element(root.getByRole('button', { name: 'Module 1' })).toBeVisible();
+    });
+
+    it('should fetch empty inline content with valid href while caching empty HTTP responses', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([
+        {
+          name: 'Module',
+          href: '/module.json',
+          files: [
+            { name: 'Component 1', href: '/component1.txt', content: '' },
+            { name: 'Component 2', href: '/component2.txt', content: '' }
+          ]
+        }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module' }));
+      await fixture.whenStable();
+
+      // Empty inline content with valid href still triggers fetch
+      await userEvent.click(root.getByRole('button', { name: 'Component 1' }));
+      await fixture.whenStable();
+
+      httpMock.expectOne('/component1.txt').flush('Apache 2.0 License');
+      await fixture.whenStable();
+
+      await expect.element(root.getByText('Apache 2.0 License')).toBeVisible();
+
+      // Empty HTTP response is cached and not re-fetched on subsequent toggle
+      const component2Button = root.getByRole('button', { name: 'Component 2' });
+      await userEvent.click(component2Button);
+      await fixture.whenStable();
+
+      httpMock.expectOne('/component2.txt').flush('');
+      await fixture.whenStable();
+
+      await userEvent.click(component2Button);
+      await fixture.whenStable();
+      await userEvent.click(component2Button);
+      await fixture.whenStable();
+      httpMock.expectNone('/component2.txt');
+    });
+
+    it('should show loading state for component list without duplicate requests on toggle', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([
+        { name: 'Module 1', href: '/module1.json' },
+        { name: 'Module 2', href: '/module2.json' }
+      ]);
+      await fixture.whenStable();
+
+      const moduleButton = root.getByRole('button', { name: 'Module 1' });
+      await userEvent.click(moduleButton);
+      await fixture.whenStable();
+
+      const req = httpMock.expectOne('/module1.json');
+      const region = element.querySelector<HTMLElement>('.license-api .license-api-panel-content')!;
+      expect(region).toHaveAttribute('aria-busy', 'true');
+      expect(region.querySelectorAll('.si-skeleton').length).toBeGreaterThan(0);
+
+      // Collapse and re-expand while request is still in-flight
+      await userEvent.click(moduleButton);
+      await fixture.whenStable();
+      await userEvent.click(moduleButton);
+      await fixture.whenStable();
+      httpMock.expectNone('/module1.json');
+
+      req.flush([{ name: 'Component 1', href: '/component1.txt' }]);
+      await fixture.whenStable();
+
+      expect(
+        element.querySelector<HTMLElement>('.license-api .license-api-panel-content')
+      ).not.toHaveAttribute('aria-busy');
+      await expect.element(root.getByRole('button', { name: 'Component 1' })).toBeVisible();
+    });
+
+    it('should show loading state and status announcement while license text loads', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([
+        {
+          name: 'Module',
+          href: '/module.json',
+          files: [{ name: 'Component 1', href: '/component1.txt' }]
+        }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module' }));
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Component 1' }));
+      await fixture.whenStable();
+
+      const fileReq = httpMock.expectOne('/component1.txt');
+      const fileContentRegion = element.querySelector<HTMLElement>(
+        '.license-api-file .license-api-panel-content'
+      )!;
+      expect(fileContentRegion).toHaveAttribute('aria-busy', 'true');
+      expect(fileContentRegion.querySelectorAll('.si-skeleton').length).toBeGreaterThan(0);
+      await expect.element(root.getByRole('status')).toHaveTextContent('Loading license text…');
+
+      fileReq.flush('MIT License');
+      await fixture.whenStable();
+
+      expect(
+        element.querySelector<HTMLElement>('.license-api-file .license-api-panel-content')
+      ).not.toHaveAttribute('aria-busy');
+      await expect.element(root.getByRole('status')).toHaveTextContent('');
+      await expect.element(root.getByText('MIT License')).toBeVisible();
     });
   });
 });
