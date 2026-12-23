@@ -6,7 +6,11 @@ import { Component, inject, signal } from '@angular/core';
 import { disabled, form, FormField } from '@angular/forms/signals';
 import { ChatInputAttachment, SiChatInputComponent } from '@siemens/element-ng/chat-messages';
 import { SiFormFieldComponent } from '@siemens/element-ng/form';
-import { SiVoiceInputComponent, VoiceInputError } from '@siemens/element-ng/voice-input';
+import {
+  SiVoiceInputComponent,
+  VoiceInputError,
+  VoiceInputWaveformMode
+} from '@siemens/element-ng/voice-input';
 import { LOG_EVENT } from '@siemens/live-preview';
 
 @Component({
@@ -21,9 +25,13 @@ export class SampleComponent {
   readonly listening = signal(false);
   readonly error = signal<string | undefined>(undefined);
 
-  readonly config = signal({ language: '' });
+  readonly config = signal<{ language: string; waveform: VoiceInputWaveformMode }>({
+    language: '',
+    waveform: 'simulated'
+  });
   readonly configForm = form(this.config, path => {
     disabled(path.language, { when: () => this.listening() });
+    disabled(path.waveform, { when: () => this.listening() });
   });
 
   onListeningChange(listening: boolean): void {

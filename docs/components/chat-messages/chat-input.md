@@ -74,6 +74,7 @@ Voice input lets users dictate messages using an optional button next to the sen
 
 - Click the button to start or stop dictation.
 - Recognized text is inserted into the input field for review before sending.
+- An optional waveform indicates active recording.
 
 ## Code ---
 
@@ -118,7 +119,12 @@ API with the browser's default language (override with `lang`), or a custom prov
 `SiVoiceInputProvider`. Use `SiVoiceInputDirective` directly on a custom button when you need
 full control over the trigger markup.
 
-<si-docs-component example="si-chat-messages/si-chat-voice-input" height="360"></si-docs-component>
+Set `waveform` to show activity while recording. Prefer `'simulated'`; `'microphone'` opens a second
+audio stream that may conflict with speech recognition on some devices. Place the component in an
+end-aligned container so the button does not move when the waveform appears. For custom triggers,
+combine `SiVoiceInputDirective` with `SiVoiceWaveformComponent`.
+
+<si-docs-component example="si-chat-messages/si-chat-voice-input" height="400"></si-docs-component>
 
 [[ api('SiChatInputComponent') ]]
 
@@ -127,5 +133,9 @@ full control over the trigger markup.
 [[ api('SiVoiceInputDirective') ]]
 
 [[ api('SiVoiceInputProvider') ]]
+
+[[ api('SiVoiceWaveformComponent') ]]
+
+[[ api('SiVoiceMicrophoneLevelDirective') ]]
 
 [[ api_types() ]]

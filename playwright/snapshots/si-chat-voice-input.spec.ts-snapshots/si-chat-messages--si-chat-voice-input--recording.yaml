@@ -1,6 +1,6 @@
 - textbox "Chat input" [disabled]:
   - /placeholder: Enter a command, question or topic…
-  - text: Show the energy consumption for the last seven days.
+  - text: Show energy consumption
 - group:
   - button "Attach file" [disabled]
 - button "Stop dictation" [pressed]
@@ -12,3 +12,8 @@
   - option "English (United States)"
   - option "German (Germany)"
   - option "French (France)"
+- text: Waveform
+- combobox "Waveform" [disabled]:
+  - option "None"
+  - option "Simulated"
+  - option "Microphone" [selected]

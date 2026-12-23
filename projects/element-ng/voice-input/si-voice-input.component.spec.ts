@@ -7,7 +7,11 @@ import { TestBed } from '@angular/core/testing';
 import { page, userEvent } from 'vitest/browser';
 
 import { SiVoiceInputComponent } from './si-voice-input.component';
-import { VoiceInputRecognition, VoiceInputResultEvent } from './si-voice-input.model';
+import {
+  VoiceInputRecognition,
+  VoiceInputResultEvent,
+  VoiceInputWaveformMode
+} from './si-voice-input.model';
 import { SiVoiceInputProvider } from './si-voice-input.provider';
 
 class RecognitionMock implements VoiceInputRecognition {
@@ -108,5 +112,46 @@ describe('SiVoiceInputComponent', () => {
 
     const host = page.elementLocator(fixture.nativeElement);
     await expect.element(host.getByRole('button', { name: 'Start dictation' })).toBeDisabled();
+  });
+
+  it('renders the waveform while listening only when enabled and hides it when ended', async () => {
+    const waveform = signal<VoiceInputWaveformMode>('none');
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [inputBinding('waveform', waveform)]
+    });
+    await fixture.whenStable();
+
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('si-voice-waveform')).toBeNull();
+
+    waveform.set('simulated');
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('si-voice-waveform')).not.toBeNull();
+
+    fixture.componentInstance.stop();
+    recognition.onend?.();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('si-voice-waveform')).toBeNull();
+  });
+
+  it('requests microphone metering only in microphone mode', async () => {
+    using getUserMedia = vi
+      .spyOn(navigator.mediaDevices, 'getUserMedia')
+      .mockRejectedValue(new Error('denied'));
+
+    const waveform = signal<VoiceInputWaveformMode>('simulated');
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [inputBinding('waveform', waveform)]
+    });
+    await fixture.whenStable();
+
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    expect(getUserMedia).not.toHaveBeenCalled();
+
+    waveform.set('microphone');
+    await fixture.whenStable();
+    expect(getUserMedia).toHaveBeenCalledExactlyOnceWith({ audio: true });
   });
 });

@@ -9,6 +9,15 @@
  */
 export type VoiceInputError = SpeechRecognitionErrorCode | 'unknown';
 
+/**
+ * Waveform display mode for `SiVoiceInputComponent`:
+ * - `'none'`: no waveform.
+ * - `'simulated'`: animated waveform using simulated activity.
+ * - `'microphone'`: drives the waveform from live microphone volume via the Web Audio API.
+ * @experimental
+ */
+export type VoiceInputWaveformMode = 'none' | 'simulated' | 'microphone';
+
 /** A Web Speech API recognition result event. @experimental */
 export interface VoiceInputResultEvent {
   /** Results for the current recognition session, including interim results. */

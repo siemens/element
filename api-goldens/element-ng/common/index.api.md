@@ -27,8 +27,8 @@ export type AccentLineType = StatusType | 'caution' | 'primary' | 'inactive';
 // @public @deprecated (undocumented)
 export type Align = 'start' | 'center' | 'end';
 
-// @public (undocumented)
-export const areAnimationsDisabled: () => boolean;
+// @public
+export const areAnimationsDisabled: (element?: Element) => boolean;
 
 // @public @deprecated (undocumented)
 export const AXIS_X: {
