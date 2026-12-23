@@ -13,6 +13,11 @@
   <span class="item-title">
     <ng-content />
   </span>
+  @if (!isInBar) {
+    <span class="item-description">
+      <ng-content select="[siMenuItemDescription]" />
+    </span>
+  }
   <div class="item-end ms-2 d-flex me-n3 gap-1">
     @if (badge()) {
       <span class="mx-0 badge" [class]="`bg-${badgeColor()}`">{{ badge() }}</span>
