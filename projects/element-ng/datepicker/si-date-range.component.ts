@@ -185,7 +185,7 @@ export class SiDateRangeComponent
    */
   readonly autoClose = input(false, { transform: booleanAttribute });
   /** Emits on the date range value changes. */
-  readonly siDatepickerRangeChange = output<DateRange | undefined>();
+  readonly siDatepickerRangeChange = output<DateRange | null>();
   /**
    * Emits an event to notify about disabling the time from the range picker.
    * When time is disable, we construct a pure date objects in UTC 00:00:00 time.
@@ -210,8 +210,10 @@ export class SiDateRangeComponent
   /**
    * Set the date-range object displayed in the control.
    * The input can be used if the control is used outside Angular forms.
+   *
+   * @defaultValue null
    */
-  readonly value = model<DateRange>();
+  readonly value = model<DateRange | null>(null);
 
   /**
    * This ID will be bound to the `aria-describedby` attribute of the date-range.
@@ -281,9 +283,9 @@ export class SiDateRangeComponent
     });
   }
 
-  writeValue(dateRange: DateRange): void {
+  writeValue(dateRange: DateRange | null): void {
     this.updateValue(dateRange);
-    this.overlayToggle.setInputs({ dateRange });
+    this.overlayToggle.setInputs({ dateRange: this.value() });
   }
 
   registerOnChange(fn: any): void {
@@ -353,10 +355,10 @@ export class SiDateRangeComponent
     });
   }
 
-  private onRangeChanged(range?: DateRange): void {
+  private onRangeChanged(range?: DateRange | null): void {
     this.updateValue(range);
-    this.onChange(range);
-    this.siDatepickerRangeChange.emit(range);
+    this.onChange(this.value());
+    this.siDatepickerRangeChange.emit(this.value());
     this.validateChildren();
 
     if (this.autoClose() && this.value()?.start && this.value()?.end) {
@@ -427,10 +429,10 @@ export class SiDateRangeComponent
     }
   }
 
-  private updateValue(value?: DateRange): void {
+  private updateValue(value?: DateRange | null): void {
     // this allows angular's built in required validator to work correctly
     if (!value?.start && !value?.end) {
-      this.value.set(undefined);
+      this.value.set(null);
     } else {
       this.value.set(value);
     }

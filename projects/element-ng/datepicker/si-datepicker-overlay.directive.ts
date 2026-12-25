@@ -36,7 +36,7 @@ export enum CloseCause {
 export type DatepickerInput = {
   config: DatepickerConfig;
   date: Date;
-  dateRange: DateRange;
+  dateRange: DateRange | null;
   rangeType: 'START' | 'END';
   time12h: boolean;
   showTime: true;

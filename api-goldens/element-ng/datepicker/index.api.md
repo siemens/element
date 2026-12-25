@@ -128,7 +128,7 @@ export interface DatepickerConfig {
 export type DatepickerInput = {
     config: DatepickerConfig;
     date: Date;
-    dateRange: DateRange;
+    dateRange: DateRange | null;
     rangeType: 'START' | 'END';
     time12h: boolean;
     showTime: true;
@@ -331,7 +331,7 @@ export class SiDatepickerComponent implements OnInit, OnChanges, AfterViewInit {
     readonly calendarWeekLabel: _angular_core.InputSignal<TranslatableString>;
     readonly config: _angular_core.ModelSignal<DatepickerConfig>;
     readonly date: _angular_core.ModelSignal<Date | undefined>;
-    readonly dateRange: _angular_core.ModelSignal<DateRange | undefined>;
+    readonly dateRange: _angular_core.ModelSignal<DateRange | null | undefined>;
     readonly disabledTime: _angular_core.ModelSignal<boolean>;
     focusActiveCell(): void;
     readonly focusedDate: _angular_core.ModelSignal<Date | undefined>;
@@ -357,7 +357,7 @@ export class SiDatepickerModule {
 export class SiDatepickerOverlayComponent implements OnChanges, OnInit, OnDestroy {
     readonly config: _angular_core.InputSignal<DatepickerConfig>;
     readonly date: _angular_core.ModelSignal<Date | undefined>;
-    readonly dateRange: _angular_core.ModelSignal<DateRange | undefined>;
+    readonly dateRange: _angular_core.ModelSignal<DateRange | null | undefined>;
     readonly disabledTimeChange: _angular_core.OutputEmitterRef<boolean>;
     focusActiveCell(): void;
     readonly initialFocus: _angular_core.InputSignalWithTransform<boolean, unknown>;
@@ -402,14 +402,14 @@ export class SiDateRangeComponent implements ControlValueAccessor, Validator, Af
     // (undocumented)
     setDisabledState(isDisabled: boolean): void;
     readonly siDatepickerConfig: _angular_core.ModelSignal<DatepickerInputConfig>;
-    readonly siDatepickerRangeChange: _angular_core.OutputEmitterRef<DateRange | undefined>;
+    readonly siDatepickerRangeChange: _angular_core.OutputEmitterRef<DateRange | null>;
     readonly startDatePlaceholder: _angular_core.InputSignal<TranslatableString>;
     readonly startTimeLabel: _angular_core.InputSignal<TranslatableString>;
     // (undocumented)
     validate(c: AbstractControl): ValidationErrors | null;
-    readonly value: _angular_core.ModelSignal<DateRange | undefined>;
+    readonly value: _angular_core.ModelSignal<DateRange | null>;
     // (undocumented)
-    writeValue(dateRange: DateRange): void;
+    writeValue(dateRange: DateRange | null): void;
 }
 
 // @public (undocumented)

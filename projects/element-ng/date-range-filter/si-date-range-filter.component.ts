@@ -504,7 +504,7 @@ export class SiDateRangeFilterComponent implements OnChanges {
     this.range.update(old => ({ ...old, ...newRange }));
   }
 
-  protected updateFromDateRange(dateRange?: DateRange): void {
+  protected updateFromDateRange(dateRange?: DateRange | null): void {
     if (dateRange) {
       this.dateRange.set(dateRange);
     }

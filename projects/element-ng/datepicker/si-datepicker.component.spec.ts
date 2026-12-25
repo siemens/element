@@ -31,7 +31,7 @@ class TestHostComponent {
   readonly date = signal<Date | undefined>(new Date());
   readonly dateRange = signal<DateRange | undefined>(undefined);
   changedDate?: Date;
-  rangeChanged(event: DateRange | undefined): void {}
+  rangeChanged(event: DateRange | null | undefined): void {}
 }
 
 describe('SiDatepickerComponent', () => {

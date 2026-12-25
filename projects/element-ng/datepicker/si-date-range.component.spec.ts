@@ -39,7 +39,7 @@ class WrapperComponent {
   dateRange = new FormControl<DateRange | null>(null);
   readonly siDateRangeComponent = viewChild.required(SiDateRangeComponent);
   readonly autoClose = signal(false);
-  rangeChanged(event: DateRange | undefined): void {}
+  rangeChanged(event: DateRange | null): void {}
 }
 
 describe('SiDateRangeComponent', () => {
@@ -214,6 +214,20 @@ describe('SiDateRangeComponent', () => {
     expect(dateRange.start).toEqual(new Date(2023, 4, 1));
   });
 
+  it('should emit null when the date range is cleared via input', async () => {
+    using spy = vi.spyOn(fixture.componentInstance, 'rangeChanged');
+
+    enterValue(startInput(element), '01-03-2023');
+    startInput(element).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    enterValue(startInput(element), '');
+    startInput(element).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(component.value()).toBeNull();
+    expect(spy).toHaveBeenLastCalledWith(null);
+  });
+
   it('should show meridian when time format is 12h', async () => {
     component.siDatepickerConfig.set({
       enableDateRange: true,
@@ -253,7 +267,7 @@ class FormWrapperComponent {
   />`
 })
 class SignalFormWrapperComponent {
-  readonly model = signal<{ dateRange: DateRange }>({
+  readonly model = signal<{ dateRange: DateRange | null }>({
     dateRange: { start: undefined, end: undefined }
   });
   readonly form = form(this.model);
@@ -271,6 +285,20 @@ describe('SiDateRangeComponent with a signal form field', () => {
     expect(fixture.componentInstance.form.dateRange().errors()).toEqual([
       expect.objectContaining({ kind: 'invalidStartDateFormat' })
     ]);
+  });
+
+  it('should emit null when the date range is cleared', async () => {
+    const fixture = TestBed.createComponent(SignalFormWrapperComponent);
+    await fixture.whenStable();
+
+    enterValue(startInput(fixture.nativeElement), '01-03-2023');
+    startInput(fixture.nativeElement).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    enterValue(startInput(fixture.nativeElement), '');
+    startInput(fixture.nativeElement).dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.model().dateRange).toBeNull();
   });
 });
 
