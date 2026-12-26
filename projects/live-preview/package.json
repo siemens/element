@@ -20,14 +20,14 @@
   "dependencies": {
     "@stackblitz/sdk": "^1.11.0",
     "codeflask": "^1.4.1",
-    "glob": "15.0.3",
+    "glob": "15.0.10",
     "prismjs": "^1.30.0",
     "qrcode-generator": "^2.0.0"
   },
   "devDependencies": {
     "@types/babel__standalone": "7.1.9",
     "@types/codeflask": "1.4.6",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0"
   },
   "peerDependencies": {
