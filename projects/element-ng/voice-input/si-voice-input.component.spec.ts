@@ -135,6 +135,29 @@ describe('SiVoiceInputComponent', () => {
     expect(fixture.nativeElement.querySelector('si-voice-waveform')).toBeNull();
   });
 
+  it('waits for the recorder stream without requesting another microphone', async () => {
+    using getUserMedia = vi
+      .spyOn(navigator.mediaDevices, 'getUserMedia')
+      .mockRejectedValue(new Error());
+    using source = vi.spyOn(AudioContext.prototype, 'createMediaStreamSource');
+    const stream = signal<MediaStream | null>(null);
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [
+        inputBinding('waveform', () => 'microphone'),
+        inputBinding('microphoneStream', stream)
+      ]
+    });
+    await fixture.whenStable();
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    expect(source).not.toHaveBeenCalled();
+
+    stream.set(new MediaStream());
+    await fixture.whenStable();
+    expect(source).toHaveBeenCalledExactlyOnceWith(stream());
+    expect(getUserMedia).not.toHaveBeenCalled();
+  });
+
   it('requests microphone metering only in microphone mode', async () => {
     using getUserMedia = vi
       .spyOn(navigator.mediaDevices, 'getUserMedia')

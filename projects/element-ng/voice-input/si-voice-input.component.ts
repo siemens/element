@@ -33,7 +33,10 @@ import { SiVoiceWaveformComponent } from './si-voice-waveform.component';
   ],
   template: `
     @if (waveform() !== 'none' && voiceInput.listening()) {
-      <si-voice-waveform [siVoiceMicrophoneLevel]="waveform() === 'microphone'" />
+      <si-voice-waveform
+        [siVoiceMicrophoneLevel]="waveform() === 'microphone'"
+        [microphoneStream]="microphoneStream()"
+      />
     }
     <button
       #voiceInput="siVoiceInput"
@@ -76,12 +79,17 @@ export class SiVoiceInputComponent {
   /**
    * Displays an animated voice waveform before the button while actively recording.
    * Use `'simulated'` for simulated activity, or `'microphone'` to drive it from live microphone
-   * volume via the Web Audio API (opt-in because it opens a separate `getUserMedia` stream that
-   * requires raw microphone permission and may conflict with speech recognition on some devices;
-   * falls back to simulated activity if unavailable).
+   * volume via the Web Audio API. Falls back to simulated activity if unavailable.
    * @defaultValue 'none'
    */
   readonly waveform = input<VoiceInputWaveformMode>('none');
+  /**
+   * Caller-owned stream for the `'microphone'` waveform only. Does not affect speech recognition.
+   * Pass `null` to simulate activity while waiting for a stream. Omit or pass `undefined` to
+   * request a separate stream via `getUserMedia`, which may conflict with speech recognition
+   * on some devices.
+   */
+  readonly microphoneStream = input<MediaStream | null>();
   /**
    * Accessible label and tooltip while idle.
    *

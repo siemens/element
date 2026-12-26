@@ -11,6 +11,7 @@ import { SiVoiceMicrophoneLevelDirective } from './si-voice-microphone-level.dir
 import { SiVoiceWaveformComponent } from './si-voice-waveform.component';
 
 interface MockAudioEnv {
+  createMediaStreamSource: ReturnType<typeof vi.fn>;
   getUserMedia: ReturnType<typeof vi.spyOn>;
   stopTrack: ReturnType<typeof vi.fn>;
   close: ReturnType<typeof vi.fn>;
@@ -31,6 +32,7 @@ const installMockAudio = (overrides?: {
     .mockImplementation(overrides?.getUserMedia ?? (() => Promise.resolve(mockStream)));
   const resume = vi.fn(overrides?.resume ?? (() => Promise.resolve()));
   const close = vi.fn(() => Promise.resolve());
+  const createMediaStreamSource = vi.fn(() => ({ connect: vi.fn() }));
 
   class MockAudioContext {
     createAnalyser(): AnalyserNode {
@@ -42,10 +44,7 @@ const installMockAudio = (overrides?: {
       } as unknown as AnalyserNode;
     }
 
-    createMediaStreamSource(): MediaStreamAudioSourceNode {
-      return { connect: vi.fn() } as unknown as MediaStreamAudioSourceNode;
-    }
-
+    createMediaStreamSource = createMediaStreamSource;
     resume = resume;
     close = close;
   }
@@ -53,6 +52,7 @@ const installMockAudio = (overrides?: {
   vi.stubGlobal('AudioContext', MockAudioContext);
 
   return {
+    createMediaStreamSource,
     getUserMedia,
     stopTrack,
     close,
@@ -64,10 +64,14 @@ const installMockAudio = (overrides?: {
 
 @Component({
   imports: [SiVoiceWaveformComponent, SiVoiceMicrophoneLevelDirective],
-  template: `<si-voice-waveform [siVoiceMicrophoneLevel]="enabled()" />`
+  template: `<si-voice-waveform
+    [siVoiceMicrophoneLevel]="enabled()"
+    [microphoneStream]="stream()"
+  />`
 })
 class WaveformMeterHostComponent {
   readonly enabled = signal(false);
+  readonly stream = signal<MediaStream | null | undefined>(undefined);
 }
 
 describe('SiVoiceMicrophoneLevelDirective', () => {
@@ -118,6 +122,70 @@ describe('SiVoiceMicrophoneLevelDirective', () => {
     await vi.advanceTimersByTimeAsync(60);
     await fixture.whenStable();
     expect(lastBar(waveformEl)).not.toHaveClass('silent');
+  });
+
+  it('meters replacement streams and closes only its own audio contexts', async () => {
+    const { fixture, host, waveformEl, env } = await setup();
+    const stop = vi.fn();
+    const makeStream = (): MediaStream =>
+      ({ getTracks: () => [{ stop }] }) as unknown as MediaStream;
+    const first = makeStream();
+    const second = makeStream();
+    host.stream.set(first);
+    host.enabled.set(true);
+    await fixture.whenStable();
+
+    host.stream.set(second);
+    await fixture.whenStable();
+    expect(env.createMediaStreamSource.mock.calls[0][0]).toBe(first);
+    expect(env.createMediaStreamSource.mock.calls[1][0]).toBe(second);
+    expect(env.close).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(60);
+    await fixture.whenStable();
+    expect(lastBar(waveformEl)).toHaveClass('silent');
+
+    fixture.destroy();
+    expect(env.close).toHaveBeenCalledTimes(2);
+    expect(env.getUserMedia).not.toHaveBeenCalled();
+    expect(stop).not.toHaveBeenCalled();
+  });
+
+  it('stops a late microphone request without interrupting the supplied stream', async () => {
+    const pending = Promise.withResolvers<MediaStream>();
+    const { fixture, host, waveformEl, env } = await setup({ getUserMedia: () => pending.promise });
+    host.enabled.set(true);
+    await fixture.whenStable();
+
+    const stream = new MediaStream();
+    host.stream.set(stream);
+    await fixture.whenStable();
+    const stop = vi.fn();
+    pending.resolve({ getTracks: () => [{ stop }] } as unknown as MediaStream);
+    await vi.advanceTimersByTimeAsync(60);
+    await fixture.whenStable();
+    expect(stop).toHaveBeenCalledOnce();
+    expect(env.createMediaStreamSource).toHaveBeenCalledExactlyOnceWith(stream);
+    expect(lastBar(waveformEl)).toHaveClass('silent');
+
+    host.stream.set(null);
+    await fixture.whenStable();
+    expect(env.close).toHaveBeenCalledOnce();
+    expect(env.getUserMedia).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(60);
+    await fixture.whenStable();
+    expect(lastBar(waveformEl)).not.toHaveClass('silent');
+  });
+
+  it('leaves caller tracks running when metering fails', async () => {
+    const { fixture, host, env } = await setup({ resume: () => Promise.reject(new Error()) });
+    const stop = vi.fn();
+    host.stream.set({ getTracks: () => [{ stop }] } as unknown as MediaStream);
+    host.enabled.set(true);
+    await fixture.whenStable();
+
+    expect(env.close).toHaveBeenCalledOnce();
+    expect(env.getUserMedia).not.toHaveBeenCalled();
+    expect(stop).not.toHaveBeenCalled();
   });
 
   it('releases microphone tracks and audio context when disabled or destroyed', async () => {
