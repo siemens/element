@@ -17,6 +17,7 @@ export class SiVoiceInputComponent {
     readonly lang: _angular_core.InputSignal<string>;
     readonly listeningChange: _angular_core.OutputEmitterRef<boolean>;
     readonly listeningLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
+    readonly microphoneStream: _angular_core.InputSignal<MediaStream | null | undefined>;
     start(): void;
     readonly startLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     stop(): void;
@@ -55,6 +56,7 @@ export class SiVoiceInputProvider {
 export class SiVoiceMicrophoneLevelDirective {
     constructor();
     readonly enabled: _angular_core.InputSignalWithTransform<boolean, unknown>;
+    readonly microphoneStream: _angular_core.InputSignal<MediaStream | null | undefined>;
 }
 
 // @public

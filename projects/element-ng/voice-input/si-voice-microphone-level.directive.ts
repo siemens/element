@@ -15,7 +15,7 @@ const NOISE_FLOOR = 0.02;
  * Opt-in directive for `si-voice-waveform` that measures live microphone volume via the
  * Web Audio API while the waveform is rendered.
  *
- * Opt-in because `SpeechRecognition` does not expose audio levels, so metering opens a separate
+ * `SpeechRecognition` does not expose audio levels, so by default metering opens a separate
  * `getUserMedia({ audio: true })` stream that requires raw microphone permission and may conflict
  * with speech recognition on some devices. Falls back to simulated waveform activity when
  * microphone access is denied or unavailable.
@@ -35,6 +35,11 @@ export class SiVoiceMicrophoneLevelDirective {
    * @defaultValue true
    */
   readonly enabled = input(true, { alias: 'siVoiceMicrophoneLevel', transform: booleanAttribute });
+  /**
+   * Stream to meter without stopping its tracks. Pass `null` to simulate activity while waiting
+   * for a stream. Omit or pass `undefined` to request and manage a microphone stream automatically.
+   */
+  readonly microphoneStream = input<MediaStream | null>();
 
   constructor() {
     afterRenderEffect(onCleanup => {
@@ -42,8 +47,13 @@ export class SiVoiceMicrophoneLevelDirective {
         return;
       }
 
+      const stream = this.microphoneStream();
+      if (stream === null) {
+        return;
+      }
+
       const abort = new AbortController();
-      void this.start(abort.signal);
+      void this.start(abort.signal, stream);
       onCleanup(() => {
         abort.abort();
         this.waveform.setLevelSource(undefined);
@@ -51,29 +61,36 @@ export class SiVoiceMicrophoneLevelDirective {
     });
   }
 
-  private async start(signal: AbortSignal): Promise<void> {
+  private async start(signal: AbortSignal, providedStream?: MediaStream): Promise<void> {
     const view = this.document.defaultView;
-    const mediaDevices = view?.navigator.mediaDevices;
     const audioContextCtor = view?.AudioContext;
-    if (!mediaDevices?.getUserMedia || !audioContextCtor) {
+    if (!audioContextCtor) {
       return;
     }
 
-    let stream: MediaStream | undefined;
+    let ownedStream: MediaStream | undefined;
     let context: AudioContext | undefined;
 
     const cleanup = (): void => {
-      stream?.getTracks().forEach(track => track.stop());
+      ownedStream?.getTracks().forEach(track => track.stop());
       void context?.close().catch(() => undefined);
-      stream = undefined;
+      ownedStream = undefined;
       context = undefined;
     };
 
     signal.addEventListener('abort', cleanup, { once: true });
 
     try {
-      stream = await mediaDevices.getUserMedia({ audio: true });
-      signal.throwIfAborted();
+      let stream = providedStream;
+      if (!stream) {
+        const mediaDevices = view.navigator.mediaDevices;
+        if (!mediaDevices?.getUserMedia) {
+          return;
+        }
+        ownedStream = await mediaDevices.getUserMedia({ audio: true });
+        signal.throwIfAborted();
+        stream = ownedStream;
+      }
 
       context = new audioContextCtor();
       const analyser = context.createAnalyser();
