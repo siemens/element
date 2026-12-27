@@ -38,6 +38,8 @@ function installVoiceMocks(page: Page): Promise<void> {
     }
 
     class SimulatedAudioContext {
+      readonly state = 'running';
+
       createAnalyser(): AnalyserNode {
         return {
           fftSize: 256,
@@ -65,7 +67,10 @@ function installVoiceMocks(page: Page): Promise<void> {
     Object.defineProperty(navigator, 'mediaDevices', {
       configurable: true,
       value: {
-        getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop: () => undefined }] })
+        getUserMedia: async () => {
+          const track = { readyState: 'live', enabled: true, muted: false, stop: () => undefined };
+          return { getTracks: () => [track], getAudioTracks: () => [track] };
+        }
       }
     });
   }, sampleEvent);

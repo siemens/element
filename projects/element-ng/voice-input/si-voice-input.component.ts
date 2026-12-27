@@ -79,13 +79,13 @@ export class SiVoiceInputComponent {
   /**
    * Displays an animated voice waveform before the button while actively recording.
    * Use `'simulated'` for simulated activity, or `'microphone'` to drive it from live microphone
-   * volume via the Web Audio API. Falls back to simulated activity if unavailable.
+   * volume via the Web Audio API. The microphone waveform stays flat without a measurement.
    * @defaultValue 'none'
    */
   readonly waveform = input<VoiceInputWaveformMode>('none');
   /**
    * Caller-owned stream for the `'microphone'` waveform only. Does not affect speech recognition.
-   * Pass `null` to simulate activity while waiting for a stream. Omit or pass `undefined` to
+   * Pass `null` to keep the waveform flat while waiting for a stream. Omit or pass `undefined` to
    * request a separate stream via `getUserMedia`, which may conflict with speech recognition
    * on some devices.
    */

@@ -17,8 +17,7 @@ const NOISE_FLOOR = 0.02;
  *
  * `SpeechRecognition` does not expose audio levels, so by default metering opens a separate
  * `getUserMedia({ audio: true })` stream that requires raw microphone permission and may conflict
- * with speech recognition on some devices. Falls back to simulated waveform activity when
- * microphone access is denied or unavailable.
+ * with speech recognition on some devices. The waveform stays flat without a measurement.
  *
  * @experimental
  */
@@ -36,7 +35,7 @@ export class SiVoiceMicrophoneLevelDirective {
    */
   readonly enabled = input(true, { alias: 'siVoiceMicrophoneLevel', transform: booleanAttribute });
   /**
-   * Stream to meter without stopping its tracks. Pass `null` to simulate activity while waiting
+   * Stream to meter without stopping its tracks. Pass `null` to keep the waveform flat while waiting
    * for a stream. Omit or pass `undefined` to request and manage a microphone stream automatically.
    */
   readonly microphoneStream = input<MediaStream | null>();
@@ -44,9 +43,11 @@ export class SiVoiceMicrophoneLevelDirective {
   constructor() {
     afterRenderEffect(onCleanup => {
       if (!this.enabled()) {
+        this.waveform.setLevelSource();
         return;
       }
 
+      this.waveform.setLevelSource(() => null);
       const stream = this.microphoneStream();
       if (stream === null) {
         return;
@@ -54,10 +55,7 @@ export class SiVoiceMicrophoneLevelDirective {
 
       const abort = new AbortController();
       void this.start(abort.signal, stream);
-      onCleanup(() => {
-        abort.abort();
-        this.waveform.setLevelSource(undefined);
-      });
+      onCleanup(() => abort.abort());
     });
   }
 
@@ -92,6 +90,13 @@ export class SiVoiceMicrophoneLevelDirective {
         stream = ownedStream;
       }
 
+      // MediaStreamAudioSourceNode selects the first audio track in code unit order by ID.
+      const [track] = stream.getAudioTracks().sort((a, b) => (a.id < b.id ? -1 : 1));
+      if (!track || track.readyState === 'ended') {
+        cleanup();
+        return;
+      }
+
       context = new audioContextCtor();
       const analyser = context.createAnalyser();
       analyser.fftSize = FFT_SIZE;
@@ -99,7 +104,29 @@ export class SiVoiceMicrophoneLevelDirective {
       await context.resume();
       signal.throwIfAborted();
 
-      this.waveform.setLevelSource(() => this.sample(analyser));
+      const stopMetering = (): null => {
+        cleanup();
+        this.waveform.setLevelSource(() => null);
+        return null;
+      };
+      this.waveform.setLevelSource(() => {
+        if (
+          track.readyState === 'ended' ||
+          !stream.getAudioTracks().includes(track) ||
+          context?.state === 'closed'
+        ) {
+          return stopMetering();
+        }
+        // A suspended analyser repeats its last samples. A muted track can recover.
+        if (context?.state !== 'running' || !track.enabled || track.muted) {
+          return null;
+        }
+        try {
+          return this.sample(analyser);
+        } catch {
+          return stopMetering();
+        }
+      });
     } catch {
       cleanup();
     }

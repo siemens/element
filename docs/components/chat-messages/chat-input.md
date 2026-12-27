@@ -124,6 +124,10 @@ opens a second stream that may conflict with speech recognition on some devices.
 end-aligned container so the button does not move when the waveform appears. For custom triggers,
 combine `SiVoiceInputDirective` with `SiVoiceWaveformComponent`.
 
+The microphone waveform shows only measured levels. It stays flat during silence, while waiting
+for permission, or when capture or Web Audio metering is unavailable. Speech recognition can
+continue independently, so a flat waveform alone cannot tell you whether recording has stopped.
+
 If a custom `SiVoiceInputProvider` records audio with `MediaRecorder`, share the recorder's stream
 with the waveform. Bind `null` while permission is pending to avoid a second microphone request:
 
@@ -133,7 +137,8 @@ with the waveform. Bind `null` while permission is pending to avoid a second mic
 
 Here `recorder` is a signal holding the current `MediaRecorder`. Reset it to `null` when recognition
 ends so the next session does not reuse a stopped stream. The application is responsible for
-stopping the stream's tracks.
+stopping the stream's tracks. If the microphone disconnects and its track ends, bind a new stream
+to resume metering.
 
 <si-docs-component example="si-chat-messages/si-chat-voice-input" height="400"></si-docs-component>
 
