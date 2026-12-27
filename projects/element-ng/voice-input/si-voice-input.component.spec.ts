@@ -4,6 +4,7 @@
  */
 import { inputBinding, outputBinding, signal, twoWayBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { onTestFinished } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import { SiVoiceInputComponent } from './si-voice-input.component';
@@ -152,7 +153,13 @@ describe('SiVoiceInputComponent', () => {
     await fixture.whenStable();
     expect(source).not.toHaveBeenCalled();
 
-    stream.set(new MediaStream());
+    const host = page.elementLocator(fixture.nativeElement);
+    await expect.element(host.getByRole('status')).toHaveTextContent('Listening…');
+    await expect.element(host.getByRole('button', { name: 'Stop dictation' })).toBeEnabled();
+
+    const context = new AudioContext();
+    onTestFinished(() => context.close());
+    stream.set(context.createMediaStreamDestination().stream);
     await fixture.whenStable();
     expect(source).toHaveBeenCalledExactlyOnceWith(stream());
     expect(getUserMedia).not.toHaveBeenCalled();
