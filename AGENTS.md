@@ -60,6 +60,7 @@ test design, assertions, async stabilization, and the repository's test commands
 ## Documentation
 
 - Document all public symbols (components, directives, services, inputs, outputs, and exported types) with clear TSDoc comments.
+- Link public components and directives that correspond to a main component in the Element Web Components Figma library using the `@figmaMainComponentId <node-id> [label]` TSDoc tag. Repeat the tag with a short 1–2 word label when a component maps to multiple Figma components (e.g., `@figmaMainComponentId 51992:55721 Default` and `@figmaMainComponentId 51992:57830 Image`). Omit the tag if no Figma main component exists yet; do not invent IDs.
 - Component documentation pages automatically generate API tables from TSDoc via `[[ api(...) ]]` and `[[ api_types() ]]`.
 - Do NOT add prose paragraphs or subsections in `docs/` merely to describe or restate a new component/directive input, output, or public member that is already explained by its TSDoc comment and listed in the generated API table.
 - Only add or update prose in `docs/` when there is helpful context beyond the API table — such as non-obvious behavior, interactions across multiple APIs, content projection or composition patterns, UX/usage guidance, or important caveats.

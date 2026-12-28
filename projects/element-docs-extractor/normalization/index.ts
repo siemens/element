@@ -8,7 +8,7 @@ import type { ApiPresentation, PresentationView } from './model.ts';
 import { memberId, referenceMembers } from './context.ts';
 import type { ReferenceMode } from './reference-plan.ts';
 import { createPresentationContext } from './resolver.ts';
-import { sourceUrl } from './routing.ts';
+import { figmaLinks, sourceUrl } from './routing.ts';
 import { prepareExplicitPublicApi, prepareView } from './views.ts';
 
 /** Normalize compiler/source semantics into portable data; never serialize HTML. */
@@ -20,31 +20,35 @@ export function prepareApiPresentation(
 ): ApiPresentation {
   const context = createPresentationContext(documentation, config);
   const { result, entries, byId } = context;
-  result.symbols = entries.map(entry => ({
-    id: entry.id,
-    name: entry.name,
-    packageName: entry.packageName,
-    importPath: entry.importPath,
-    importStatement:
-      entry.related || entry.documentationOnly
-        ? null
-        : `import${entry.typeOnlyExport || ['interface', 'type_alias'].includes(entry.kind) ? ' type' : ''} { ${entry.name} } from '${entry.importPath.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}';`,
-    kind: entry.kind,
-    referencePath: referencePaths[entry.id] ?? null,
-    referenceMode: referenceModes[entry.id] ?? null,
-    sourceUrl: sourceUrl(config.links.sourceBase, entry.source),
-    metadata: [
-      ...(entry.selector ? [{ label: 'Selector', value: entry.selector }] : []),
-      ...(entry.exportAs?.length
-        ? [{ label: 'Exported as', value: entry.exportAs.join(', ') }]
-        : []),
-      ...(entry.providedInRoot ? [{ label: 'Provided in', value: 'root' }] : []),
-      ...(entry.aliasOf ? [{ label: 'Alias of', value: entry.aliasOf }] : [])
-    ],
-    api: prepareView(context, entry, 'api'),
-    explicitPublicApi: prepareExplicitPublicApi(context, entry),
-    type: prepareView(context, entry, 'type')
-  }));
+  result.symbols = entries.map(entry => {
+    const figma = figmaLinks(config.links.figmaBase, entry.jsdocTags);
+    return {
+      id: entry.id,
+      name: entry.name,
+      packageName: entry.packageName,
+      importPath: entry.importPath,
+      importStatement:
+        entry.related || entry.documentationOnly
+          ? null
+          : `import${entry.typeOnlyExport || ['interface', 'type_alias'].includes(entry.kind) ? ' type' : ''} { ${entry.name} } from '${entry.importPath.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}';`,
+      kind: entry.kind,
+      referencePath: referencePaths[entry.id] ?? null,
+      referenceMode: referenceModes[entry.id] ?? null,
+      sourceUrl: sourceUrl(config.links.sourceBase, entry.source),
+      ...(figma.length ? { figmaLinks: figma } : {}),
+      metadata: [
+        ...(entry.selector ? [{ label: 'Selector', value: entry.selector }] : []),
+        ...(entry.exportAs?.length
+          ? [{ label: 'Exported as', value: entry.exportAs.join(', ') }]
+          : []),
+        ...(entry.providedInRoot ? [{ label: 'Provided in', value: 'root' }] : []),
+        ...(entry.aliasOf ? [{ label: 'Alias of', value: entry.aliasOf }] : [])
+      ],
+      api: prepareView(context, entry, 'api'),
+      explicitPublicApi: prepareExplicitPublicApi(context, entry),
+      type: prepareView(context, entry, 'type')
+    };
+  });
   // Snapshot direct edges before replacing views with their ordered TYPE closure.
   const typeEdges = new Map(result.symbols.map(symbol => [symbol.id, symbol.type.relatedTypeIds]));
   // Referenced Angular declarations have their own API pages. Do not expand their

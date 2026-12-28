@@ -15,7 +15,7 @@ export class SiActionCardComponent extends SiCardBaseDirective {
     readonly selected: _angular_core.ModelSignal<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export class SiCardComponent extends SiCardBaseDirective {
     readonly actionBarTitle: _angular_core.InputSignal<TranslatableString>;
     readonly actionBarViewType: _angular_core.InputSignal<ViewType>;
