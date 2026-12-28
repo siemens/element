@@ -12,6 +12,8 @@ button {
 }
 
 button.loading {
+  pointer-events: none;
+
   .button-wrapper,
   &::before {
     // Need to hide the content. Using `visibility: hidden` doesn't work for a11y reasons.
