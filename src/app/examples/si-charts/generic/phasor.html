@@ -1,0 +1,62 @@
+<div class="card p-8">
+  <h2 class="si-body-lg-sbold mb-2">Generator oscillation modes</h2>
+  <p class="si-body-sm text-secondary mb-0">Illustrative simulation data</p>
+
+  <p class="d-flex align-items-baseline gap-4 mt-6 mb-0">
+    <span class="si-body-sbold">Mode 3</span>
+    <span class="si-body-sm text-secondary">f = 0.64 Hz</span>
+  </p>
+
+  <si-chart
+    #chart
+    class="mt-6"
+    style="height: 320px"
+    palette="phasor"
+    [options]="chartOptions()"
+    (siResizeObserver)="chart.resize()"
+  />
+
+  <table class="table mb-0">
+    <thead>
+      <tr>
+        <th scope="col">Generator</th>
+        <th scope="col">Magnitude (p.u.)</th>
+        <th scope="col">Phase (deg)</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (phasor of phasorForm; track $index) {
+        @let name = phasor.name().value();
+        <tr>
+          <th scope="row" class="align-middle">
+            <span
+              class="d-inline-block rounded-circle me-2"
+              style="width: 10px; height: 10px"
+              aria-hidden="true"
+              [style.background-color]="colorTokens[$index]"
+            ></span>
+            {{ name }}
+          </th>
+          <td>
+            <input
+              class="form-control"
+              type="number"
+              step="0.01"
+              [attr.aria-label]="name + ' magnitude in p.u.'"
+              [formField]="phasor.magnitude"
+            />
+          </td>
+          <td>
+            <input
+              class="form-control"
+              type="number"
+              step="1"
+              [attr.aria-label]="name + ' phase in degrees'"
+              [formField]="phasor.phase"
+            />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
