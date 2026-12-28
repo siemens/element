@@ -6,6 +6,7 @@ import { CdkScrollableModule } from '@angular/cdk/scrolling';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterContentInit,
+  booleanAttribute,
   Component,
   effect,
   ElementRef,
@@ -72,9 +73,7 @@ export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
    * Disables automatic scrolling to the bottom when new content is added.
    * @defaultValue false
    */
-  readonly noAutoScroll = input(false, {
-    transform: (value: boolean | string) => value === '' || value === true
-  });
+  readonly noAutoScroll = input(false, { transform: booleanAttribute });
 
   constructor() {
     effect(() => {

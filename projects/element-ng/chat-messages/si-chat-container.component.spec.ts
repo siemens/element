@@ -46,7 +46,7 @@ interface TestMessage {
 })
 class ScrollTestHostComponent {
   readonly containerWidth = signal(400);
-  readonly noAutoScroll = signal(false);
+  readonly noAutoScroll = signal<boolean | string>(false);
   readonly messages = signal<TestMessage[]>([
     { id: 1, text: 'Message 1' },
     { id: 2, text: 'Message 2' },
@@ -394,6 +394,16 @@ describe('SiChatContainerComponent', () => {
       host.noAutoScroll.set(false);
       await waitFrames();
       expect(distanceFromBottom()).toBeLessThanOrEqual(5);
+    });
+
+    it('should not auto-scroll when noAutoScroll is set to the string "true"', async () => {
+      host.noAutoScroll.set('true');
+      await waitFrames();
+
+      host.messages.update(list => [...list, { id: 6, text: 'Message 6', height: 200 }]);
+      await waitFrames();
+
+      expect(distanceFromBottom()).toBeGreaterThan(5);
     });
   });
 });
