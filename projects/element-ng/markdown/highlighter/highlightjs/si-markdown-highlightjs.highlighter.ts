@@ -5,7 +5,7 @@
 
 import { type SiMarkdownHighlighter } from '@siemens/element-ng/markdown';
 
-import { SiMarkdownHightlightJsComponent } from './si-markdown-highlightjs.component';
+import { SiMarkdownHighlightJsComponent } from './si-markdown-highlightjs.component';
 import { SiMarkdownHighlightJsOptions } from './si-markdown-highlightjs.types';
 
 /**
@@ -17,7 +17,7 @@ export const siMarkdownHighlightJs = (
   options?: SiMarkdownHighlightJsOptions
 ): SiMarkdownHighlighter => {
   return {
-    component: SiMarkdownHightlightJsComponent,
+    component: SiMarkdownHighlightJsComponent,
     options
   };
 };

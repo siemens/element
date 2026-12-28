@@ -8,7 +8,7 @@ import { SiMarkdownOptions } from '../../si-markdown-options';
 import { SiMarkdownComponent } from '../../si-markdown.component';
 import { siMarkdownHighlightJs } from './si-markdown-highlightjs.highlighter';
 
-describe('SiMarkdownHightlightJsComponent', () => {
+describe('SiMarkdownHighlightJsComponent', () => {
   let fixture: ComponentFixture<SiMarkdownComponent>;
   let element: HTMLElement;
 
