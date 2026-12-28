@@ -35,6 +35,9 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 import { SiContentActionBarToggleComponent } from './si-content-action-bar-toggle.component';
 import { ContentActionBarMainItem, ViewType } from './si-content-action-bar.model';
 
+/**
+ * @figmaMainComponentId 51948:94858
+ */
 @Component({
   selector: 'si-content-action-bar',
   imports: [

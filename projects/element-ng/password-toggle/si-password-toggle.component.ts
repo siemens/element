@@ -15,6 +15,9 @@ import { elementHide, elementShow } from '@siemens/element-icons';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 51948:109492
+ */
 @Component({
   selector: 'si-password-toggle',
   imports: [SiIconComponent, SiTranslatePipe],

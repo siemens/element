@@ -16,7 +16,7 @@ export type ContentActionBarMainItem = (MenuItemAction | MenuItemCheckbox | Menu
     iconOnly?: boolean;
 };
 
-// @public (undocumented)
+// @public
 export class SiContentActionBarComponent implements AfterViewInit {
     readonly actionParam: _angular_core.InputSignal<any>;
     readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;

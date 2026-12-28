@@ -30,6 +30,8 @@ import { SiChatMessageComponent } from './si-chat-message.component';
  * @see {@link SiChatContainerComponent} for the chat container to use this within
  *
  * @experimental
+ *
+ * @figmaMainComponentId 20647:65693
  */
 @Component({
   selector: 'si-user-message',

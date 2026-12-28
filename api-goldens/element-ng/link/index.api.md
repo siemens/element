@@ -43,7 +43,7 @@ export class SiLinkActionService {
     emit(link: Link, param: any): void;
 }
 
-// @public (undocumented)
+// @public
 export class SiLinkDirective implements DoCheck, OnChanges, OnDestroy {
     readonly actionParam: _angular_core.InputSignal<any>;
     // (undocumented)

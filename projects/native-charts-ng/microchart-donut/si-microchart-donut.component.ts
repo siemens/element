@@ -27,6 +27,9 @@ interface InternalSeries {
   colorVar: string;
 }
 
+/**
+ * @figmaMainComponentId 21455:48896
+ */
 @Component({
   selector: 'si-microchart-donut',
   templateUrl: './si-microchart-donut.component.html',

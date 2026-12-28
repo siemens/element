@@ -25,6 +25,9 @@ import {
 
 import { ModalRef } from './modalref';
 
+/**
+ * @figmaMainComponentId 51994:63027
+ */
 @Component({
   selector: 'si-modal',
   imports: [A11yModule],

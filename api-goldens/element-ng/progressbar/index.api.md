@@ -10,7 +10,7 @@ import { TranslatableString } from '@siemens/element-translate-ng/translate';
 // @public (undocumented)
 export type ProgressbarHeight = 'small' | 'normal';
 
-// @public (undocumented)
+// @public
 export class SiProgressbarComponent {
     readonly ariaLabel: _angular_core.InputSignal<TranslatableString>;
     readonly heading: _angular_core.InputSignal<TranslatableString | undefined>;

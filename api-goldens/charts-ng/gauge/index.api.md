@@ -36,7 +36,7 @@ export interface GaugeChartSeries {
     min: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartGaugeComponent extends SiChartBaseComponent implements OnChanges {
     readonly axisNumberOfDecimals: _angular_core.InputSignal<number>;
     readonly colors: _angular_core.InputSignal<string[] | undefined>;

@@ -16,6 +16,9 @@ import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 
 import { ResultDetailStep } from './si-result-details-list.datamodel';
 
+/**
+ * @figmaMainComponentId 60823:3570
+ */
 @Component({
   selector: 'si-result-details-list',
   imports: [SiLoadingSpinnerComponent, SiIconComponent, SiTranslatePipe],

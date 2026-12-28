@@ -42,7 +42,7 @@ export interface ProgressBarValueUpdate {
     valueIndex: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartProgressBarComponent extends SiChartBaseComponent {
     changeMultiValues(updateValues: ProgressBarValueUpdate[]): void;
     changeSingleValue(valueIndex: number, value: number): void;

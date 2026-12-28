@@ -25,6 +25,9 @@ interface SeriesInternal {
   colorToken: string;
 }
 
+/**
+ * @figmaMainComponentId 21455:48896
+ */
 @Component({
   selector: 'si-microchart-bar',
   templateUrl: './si-microchart-bar.component.html'

@@ -6,6 +6,9 @@ import { booleanAttribute, Component, input } from '@angular/core';
 import { SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 8:7382
+ */
 @Component({
   selector: 'si-empty-state',
   imports: [SiIconComponent, SiTranslatePipe],

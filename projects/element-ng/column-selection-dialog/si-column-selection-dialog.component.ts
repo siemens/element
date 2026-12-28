@@ -43,6 +43,9 @@ const dragConfig = {
   zIndex: 10000
 };
 
+/**
+ * @figmaMainComponentId 12523:39412
+ */
 @Component({
   selector: 'si-column-selection-dialog',
   imports: [

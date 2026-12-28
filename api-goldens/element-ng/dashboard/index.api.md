@@ -19,7 +19,7 @@ import { SimpleChanges } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 import { TranslatableString as TranslatableString_2 } from '@siemens/element-translate-ng/translate-types';
 
-// @public (undocumented)
+// @public
 export class SiDashboardCardComponent extends SiCardComponent implements OnDestroy {
     constructor();
     // (undocumented)
@@ -120,7 +120,7 @@ export class SiTimelineWidgetBodyComponent extends SiWidgetBaseDirective<SiTimel
     readonly showDescription: _angular_core.InputSignal<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export class SiTimelineWidgetComponent extends SiWidgetBaseDirective<SiTimelineWidgetItem[]> implements OnChanges {
     readonly accentLine: _angular_core.InputSignal<AccentLineType | undefined>;
     readonly heading: _angular_core.InputSignal<TranslatableString | undefined>;

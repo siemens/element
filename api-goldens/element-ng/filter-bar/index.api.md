@@ -20,7 +20,7 @@ export interface Filter {
 // @public @deprecated (undocumented)
 export type FilterStatusType = 'default' | 'success' | 'info' | 'warning' | 'danger' | 'inactive';
 
-// @public (undocumented)
+// @public
 export class SiFilterBarComponent {
     readonly allowReset: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly collapsedFiltersDescription: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
@@ -36,7 +36,7 @@ export class SiFilterBarComponent {
 export class SiFilterBarModule {
 }
 
-// @public (undocumented)
+// @public
 export class SiFilterPillComponent {
     readonly deleteFilters: _angular_core.OutputEmitterRef<Filter>;
     readonly disabled: _angular_core.InputSignalWithTransform<boolean, unknown>;

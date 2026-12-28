@@ -23,6 +23,9 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
 import { SiDashboardService } from './si-dashboard.service';
 
+/**
+ * @figmaMainComponentId 52178:112549
+ */
 @Component({
   selector: 'si-dashboard-card',
   imports: [SiCardHeaderComponent, SiTranslatePipe],

@@ -9,7 +9,7 @@ import { ControlValueAccessor } from '@angular/forms';
 import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
 import { Signal } from '@angular/core';
 
-// @public (undocumented)
+// @public
 export class SiSliderComponent implements ControlValueAccessor, SiFormItemControl {
     constructor();
     readonly decrementLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;

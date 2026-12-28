@@ -7,6 +7,9 @@ import { ExtendedStatusType } from '@siemens/element-ng/common';
 import { SiIconComponent, STATUS_ICON_CONFIG } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 9483:36611
+ */
 @Component({
   selector: 'si-summary-chip',
   imports: [SiIconComponent, SiTranslatePipe],

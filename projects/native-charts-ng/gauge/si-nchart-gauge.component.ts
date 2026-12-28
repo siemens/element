@@ -74,6 +74,9 @@ interface Marker {
   angle: number;
 }
 
+/**
+ * @figmaMainComponentId 180:99291
+ */
 @Component({
   selector: 'si-nchart-gauge',
   templateUrl: './si-nchart-gauge.component.html',

@@ -9,7 +9,7 @@ import * as i0 from '@angular/core';
 // @public (undocumented)
 export type ConnectionStrength = 'none' | 'low' | 'medium' | 'strong';
 
-// @public (undocumented)
+// @public
 export class SiConnectionStrengthComponent {
     readonly value: i0.InputSignal<ConnectionStrength>;
     readonly wlan: i0.InputSignalWithTransform<boolean, unknown>;

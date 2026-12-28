@@ -10,7 +10,7 @@ import { ControlValueAccessor } from '@angular/forms';
 import { GridCell } from '@angular/aria/grid';
 import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiColorPickerComponent implements ControlValueAccessor {
     readonly ariaLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     readonly autoClose: _angular_core.InputSignalWithTransform<boolean, unknown>;

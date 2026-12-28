@@ -8,6 +8,9 @@ import { SiStatusIconComponent } from '@siemens/element-ng/icon';
 import { Link, SiLinkDirective } from '@siemens/element-ng/link';
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 8:1847
+ */
 @Component({
   selector: 'si-inline-notification',
   imports: [SiLinkDirective, SiTranslatePipe, SiStatusIconComponent],

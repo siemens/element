@@ -24,6 +24,10 @@ import { SiTranslatePipe, t, TranslatableString } from '@siemens/element-transla
 
 import { Action, CollapseTo, PartState, SplitOrientation, SplitUnit } from './si-split.interfaces';
 
+/**
+ * @figmaMainComponentId 52096:39033 Horizontal
+ * @figmaMainComponentId 52096:40113 Vertical
+ */
 @Component({
   selector: 'si-split-part',
   imports: [NgTemplateOutlet, SiIconComponent, SiTranslatePipe],

@@ -24,7 +24,7 @@ export interface GaugeSeries {
     value: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiNChartGaugeComponent implements OnInit, OnChanges {
     readonly axisLabelFormatter: _angular_core.InputSignal<((val: number) => string) | undefined>;
     readonly axisNumberOfDecimals: _angular_core.InputSignal<number>;

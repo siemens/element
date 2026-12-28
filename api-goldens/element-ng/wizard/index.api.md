@@ -9,7 +9,7 @@ import { ElementRef } from '@angular/core';
 import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiWizardComponent {
     constructor();
     back(delta?: number): void;

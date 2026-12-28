@@ -10,6 +10,9 @@ import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { MenuItem, SiMenuFactoryComponent } from '@siemens/element-ng/menu';
 import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 151:10614
+ */
 @Component({
   selector: 'si-electron-titlebar',
   imports: [CdkMenuTrigger, SiMenuFactoryComponent, SiIconComponent, SiTranslatePipe],

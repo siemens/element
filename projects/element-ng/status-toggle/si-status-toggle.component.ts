@@ -24,6 +24,9 @@ import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 
 import { StatusToggleItem } from './status-toggle.model';
 
+/**
+ * @figmaMainComponentId 13720:39589
+ */
 @Component({
   selector: 'si-status-toggle',
   imports: [SiIconComponent, SiTranslatePipe],

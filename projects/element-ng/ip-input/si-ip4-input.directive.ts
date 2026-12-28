@@ -34,6 +34,8 @@ import { AddrInputEvent, SiIpInputDirective } from './si-ip-input.directive';
  *   imports: [SiFormItemComponent, SiIp4InputDirective, ...]
  * })
  * ```
+ *
+ * @figmaMainComponentId 20239:46715
  */
 @Directive({
   selector: 'input[siIpV4]',

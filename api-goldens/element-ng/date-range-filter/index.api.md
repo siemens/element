@@ -79,7 +79,7 @@ export class SiDateRangeCalculationService {
     resolveDateRangeFilter(filter: DateRangeFilter, options?: ResolveDateRangeOptions): ResolvedDateRange;
 }
 
-// @public (undocumented)
+// @public
 export class SiDateRangeFilterComponent implements OnChanges {
     readonly advancedLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;
     readonly afterLabel: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;

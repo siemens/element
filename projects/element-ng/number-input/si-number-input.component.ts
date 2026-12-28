@@ -33,6 +33,10 @@ import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-ng/translate';
 import { Subscription, timer } from 'rxjs';
 
+/**
+ * @figmaMainComponentId 51948:102988 Form
+ * @figmaMainComponentId 99:12605 Inline
+ */
 @Component({
   selector: 'si-number-input',
   imports: [SiIconComponent, SiTranslatePipe],

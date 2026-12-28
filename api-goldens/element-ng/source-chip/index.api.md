@@ -7,7 +7,7 @@
 import * as _angular_core from '@angular/core';
 import * as _siemens_element_translate_ng_translate from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiSourceChipComponent {
     constructor();
     readonly compact: _angular_core.InputSignalWithTransform<boolean, unknown>;

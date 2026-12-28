@@ -62,6 +62,11 @@ echarts.use([
   LegacyGridContainLabel
 ]);
 
+/**
+ * @figmaMainComponentId 169:27949 Bar
+ * @figmaMainComponentId 2139:36070 Multi-bar
+ * @figmaMainComponentId 169:69019 Line
+ */
 @Component({
   selector: 'si-chart-cartesian',
   imports: [SiCustomLegendComponent, SiChartLoadingSpinnerComponent],

@@ -24,6 +24,9 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
 import { SI_TOAST_AUTO_HIDE_DELAY, SiToast } from '../si-toast.model';
 
+/**
+ * @figmaMainComponentId 8:1773
+ */
 @Component({
   selector: 'si-toast-notification',
   imports: [SiLinkModule, SiIconComponent, SiStatusIconComponent, SiTranslatePipe],

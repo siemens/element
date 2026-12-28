@@ -87,6 +87,8 @@ export interface ChatInputAttachment extends Attachment {
  * @see {@link SiChatInputDisclaimerDirective} to slot in custom disclaimer content
  *
  * @experimental
+ *
+ * @figmaMainComponentId 20647:65374
  */
 @Component({
   selector: 'si-chat-input',

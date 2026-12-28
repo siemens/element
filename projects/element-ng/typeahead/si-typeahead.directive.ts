@@ -41,6 +41,9 @@ import {
 import { typeaheadSearch } from './si-typeahead.search';
 import { SiTypeaheadSorting } from './si-typeahead.sorting';
 
+/**
+ * @figmaMainComponentId 123:12504
+ */
 @Directive({
   selector: '[siTypeahead]',
   host: {

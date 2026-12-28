@@ -19,6 +19,8 @@ import { SiWidgetBaseDirective } from '../si-widget-base.directive';
 /**
  * The `<si-link-widget>` supports an easy composition of links and actions
  * with support for skeleton loading indicator.
+ *
+ * @figmaMainComponentId 43216:16123
  */
 @Component({
   selector: 'si-link-widget',

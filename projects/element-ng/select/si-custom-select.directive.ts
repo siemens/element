@@ -65,6 +65,8 @@ import type { SiSelectDropdownDirective } from './si-select-dropdown.directive';
  * ```
  *
  * @experimental
+ *
+ * @figmaMainComponentId 45189:10975
  */
 @Directive({
   selector: '[siCustomSelect]',

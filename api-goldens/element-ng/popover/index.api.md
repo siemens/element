@@ -21,7 +21,7 @@ export class SiPopoverBodyDirective {
     readonly popover: PopoverComponent;
 }
 
-// @public (undocumented)
+// @public
 export class SiPopoverDirective implements OnDestroy {
     readonly containerClass: _angular_core.InputSignal<string>;
     readonly context: _angular_core.InputSignal<unknown>;

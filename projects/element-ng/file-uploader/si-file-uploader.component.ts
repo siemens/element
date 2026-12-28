@@ -79,6 +79,9 @@ interface ExtUploadFile extends UploadFile {
   fadeOut?: boolean;
 }
 
+/**
+ * @figmaMainComponentId 77:4575
+ */
 @Component({
   selector: 'si-file-uploader',
   imports: [

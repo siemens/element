@@ -471,7 +471,7 @@ export class SiChartBaseComponent implements AfterViewInit, OnChanges, OnInit, O
     readonly zoomSliderShadow: i0.InputSignal<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartCartesianComponent extends SiChartBaseComponent implements OnChanges {
     addData(index: number, data: CartesianChartData): void;
     addDataMulti(series: SeriesUpdate<CartesianChartData>[]): void;
@@ -488,7 +488,7 @@ export class SiChartCartesianComponent extends SiChartBaseComponent implements O
     readonly zoomMode: i0.InputSignal<boolean | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartCircleComponent extends SiChartBaseComponent {
     changeMultiValues(updateValues: CircleValueUpdate[]): void;
     changeSingleValue(index: number, valueIndex: number, value: number): void;
@@ -499,7 +499,7 @@ export class SiChartCircleComponent extends SiChartBaseComponent {
 export class SiChartComponent extends SiChartBaseComponent {
 }
 
-// @public (undocumented)
+// @public
 export class SiChartGaugeComponent extends SiChartBaseComponent implements OnChanges {
     readonly axisNumberOfDecimals: i0.InputSignal<number>;
     readonly colors: i0.InputSignal<string[] | undefined>;
@@ -525,7 +525,7 @@ export class SiChartGaugeComponent extends SiChartBaseComponent implements OnCha
 export class SiChartLoadingSpinnerComponent {
 }
 
-// @public (undocumented)
+// @public
 export class SiChartProgressBarComponent extends SiChartBaseComponent {
     changeMultiValues(updateValues: ProgressBarValueUpdate[]): void;
     changeSingleValue(valueIndex: number, value: number): void;
@@ -533,7 +533,7 @@ export class SiChartProgressBarComponent extends SiChartBaseComponent {
     readonly series: i0.InputSignal<ProgressBarChartSeries[] | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiChartProgressComponent extends SiChartBaseComponent {
     changeMultiValues(updateValues: ProgressValueUpdate[]): void;
     changeSingleValue(index: number, percent: number): void;

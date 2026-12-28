@@ -11,6 +11,8 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
  * Collapsible container for grouping multiple activity messages.
  *
  * @experimental
+ *
+ * @figmaMainComponentId 55365:1051
  */
 @Component({
   selector: 'si-activity-trace',

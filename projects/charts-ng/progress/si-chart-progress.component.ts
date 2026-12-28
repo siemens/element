@@ -14,6 +14,9 @@ import { ProgressChartSeries, ProgressValueUpdate } from './si-chart-progress.in
 
 echarts.use([PieChart, LegendComponent]);
 
+/**
+ * @figmaMainComponentId 2139:37121
+ */
 @Component({
   selector: 'si-chart-progress',
   imports: [SiCustomLegendComponent, SiChartLoadingSpinnerComponent],

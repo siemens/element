@@ -33,6 +33,9 @@ import { SiValueWidgetBodyComponent } from './si-value-widget-body.component';
  *
  * This component is a wrapper using the `.si-value-widget` CSS classes and the
  * `<si-card>` component. For more configuration options, use the CSS classes directly.
+ *
+ * @figmaMainComponentId 52178:101414 Default
+ * @figmaMainComponentId 52173:98087 Image
  */
 @Component({
   selector: 'si-value-widget',

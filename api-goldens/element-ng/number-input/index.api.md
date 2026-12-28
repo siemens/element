@@ -16,7 +16,7 @@ import { ValidationErrors } from '@angular/forms';
 import { Validator } from '@angular/forms';
 import { ValidatorFn } from '@angular/forms';
 
-// @public (undocumented)
+// @public
 export class SiNumberInputComponent implements OnChanges, ControlValueAccessor, Validator, SiFormItemControl {
     readonly ariaLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     readonly disabledInput: _angular_core.InputSignalWithTransform<boolean, unknown>;

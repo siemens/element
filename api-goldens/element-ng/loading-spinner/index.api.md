@@ -12,7 +12,7 @@ import { OnInit } from '@angular/core';
 import * as rxjs from 'rxjs';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiLoadingButtonComponent {
     readonly ariaLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     readonly ariaLabelledBy: _angular_core.InputSignal<string | undefined>;
@@ -29,7 +29,7 @@ export class SiLoadingService {
     stopLoad(): void;
 }
 
-// @public (undocumented)
+// @public
 export class SiLoadingSpinnerComponent {
     readonly ariaLabel: _angular_core.InputSignal<TranslatableString>;
     readonly isBlockingSpinner: _angular_core.InputSignalWithTransform<boolean, unknown>;
@@ -37,7 +37,7 @@ export class SiLoadingSpinnerComponent {
     readonly loadingText: _angular_core.InputSignal<TranslatableString | undefined>;
 }
 
-// @public (undocumented)
+// @public
 export class SiLoadingSpinnerDirective implements OnInit, OnChanges, OnDestroy {
     readonly blocking: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly initialDelay: _angular_core.InputSignalWithTransform<boolean, unknown>;

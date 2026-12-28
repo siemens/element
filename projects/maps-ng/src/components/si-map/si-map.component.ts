@@ -71,6 +71,9 @@ interface ClusterHolder {
   feature?: Feature;
 }
 
+/**
+ * @figmaMainComponentId 278:26917
+ */
 @Component({
   selector: 'si-map',
 

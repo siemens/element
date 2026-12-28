@@ -77,6 +77,9 @@ type DashboardCardBoundInputs = {
   [K in DashboardCardInputKeys]: InputValueType<SiDashboardCardComponent[K]> | null;
 };
 
+/**
+ * @figmaMainComponentId 52178:112549
+ */
 @Component({
   selector: 'si-widget-host',
   imports: [

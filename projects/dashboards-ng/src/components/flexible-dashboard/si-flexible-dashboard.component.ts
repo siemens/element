@@ -56,6 +56,8 @@ type ViewState = 'dashboard' | 'catalog' | 'editor';
  * Project `si-inline-notification` elements directly into this component to display
  * dashboard-level notifications below the toolbar and above the widget grid in the
  * dashboard view. Other element types are not accepted.
+ *
+ * @figmaMainComponentId 52178:107026
  */
 @Component({
   selector: 'si-flexible-dashboard',

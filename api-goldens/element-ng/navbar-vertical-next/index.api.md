@@ -25,7 +25,7 @@ export class SiNavbarVerticalNextActionComponent {
 export class SiNavbarVerticalNextChipMenuComponent {
 }
 
-// @public (undocumented)
+// @public
 export class SiNavbarVerticalNextComponent implements OnChanges, OnInit, SiNavbarVerticalLayout {
     constructor();
     readonly alwaysFlyout: _angular_core.InputSignalWithTransform<boolean, unknown>;

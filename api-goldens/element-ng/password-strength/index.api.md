@@ -21,12 +21,12 @@ export interface PasswordPolicy {
     uppercase: boolean;
 }
 
-// @public (undocumented)
+// @public
 export class SiPasswordStrengthComponent implements AfterViewInit {
     readonly showVisibilityIcon: _angular_core.InputSignal<boolean>;
 }
 
-// @public (undocumented)
+// @public
 export class SiPasswordStrengthDirective implements Validator {
     readonly passwordStrengthChanged: _angular_core.OutputEmitterRef<number | void>;
     readonly siPasswordStrength: _angular_core.InputSignal<PasswordPolicy>;

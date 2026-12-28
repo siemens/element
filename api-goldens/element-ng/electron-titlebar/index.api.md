@@ -13,7 +13,7 @@ import { TranslatableString as TranslatableString_2 } from '@siemens/element-tra
 // @public (undocumented)
 export const runsInElectron: () => boolean;
 
-// @public (undocumented)
+// @public
 export class SiElectrontitlebarComponent {
     readonly appTitle: _angular_core.InputSignal<string>;
     readonly ariaLabelBack: _angular_core.InputSignal<_siemens_element_translate_ng_translate.TranslatableString>;

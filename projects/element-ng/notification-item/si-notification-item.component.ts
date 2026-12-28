@@ -140,6 +140,8 @@ export type NotificationItemPrimaryAction =
  * This component represents a single notification that can be used within notification
  * centers, popovers, or other containers. It supports various action types including
  * router links, standard links, action buttons, and menus.
+ *
+ * @figmaMainComponentId 49519:28422
  */
 @Component({
   selector: 'si-notification-item',

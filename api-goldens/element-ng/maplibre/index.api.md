@@ -75,7 +75,7 @@ export class SiClusterSourceComponent {
     readonly zoomOnClick: _angular_core.InputSignalWithTransform<boolean, unknown>;
 }
 
-// @public (undocumented)
+// @public
 export class SiStatusMarkerComponent {
     readonly status: _angular_core.InputSignal<MarkerStatus>;
 }

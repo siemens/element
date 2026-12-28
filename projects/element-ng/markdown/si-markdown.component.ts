@@ -34,6 +34,8 @@ import { computedAsync, throttledSignal } from './utils/signal-utils';
  * w/o repeating templates.
  *
  * @experimental
+ *
+ * @figmaMainComponentId 55159:53284
  */
 @Component({
   selector: 'si-markdown',

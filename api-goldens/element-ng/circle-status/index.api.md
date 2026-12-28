@@ -11,7 +11,7 @@ import { OnDestroy } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiCircleStatusComponent implements OnChanges, OnDestroy {
     readonly ariaLabel: _angular_core.InputSignal<TranslatableString | undefined>;
     readonly blink: _angular_core.InputSignalWithTransform<boolean, unknown>;

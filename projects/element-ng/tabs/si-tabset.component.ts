@@ -36,6 +36,8 @@ import { SI_TABSET } from './si-tabs-tokens';
 /**
  * A component to group multiple tabs together.
  * Can either be used with {@link SiTabLinkComponent} or {@link SiTabComponent} components.
+ *
+ * @figmaMainComponentId 52006:74617
  */
 @Component({
   selector: 'si-tabset',

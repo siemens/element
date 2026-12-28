@@ -12,7 +12,7 @@ export interface MicrochartProgressSeries {
     valuePercent: number;
 }
 
-// @public (undocumented)
+// @public
 export class SiMicrochartProgressComponent {
     readonly barHeight: _angular_core.InputSignal<number>;
     readonly barWidth: _angular_core.InputSignal<number>;

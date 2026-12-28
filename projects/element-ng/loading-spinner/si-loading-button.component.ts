@@ -7,6 +7,9 @@ import { SiTranslatePipe, TranslatableString } from '@siemens/element-translate-
 
 import { SiLoadingSpinnerComponent } from './si-loading-spinner.component';
 
+/**
+ * @figmaMainComponentId 8:1493
+ */
 @Component({
   selector: 'si-loading-button',
   imports: [SiLoadingSpinnerComponent, SiTranslatePipe],

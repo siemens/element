@@ -41,6 +41,8 @@ import { SiImageCropperStyleComponent } from './si-image-cropper-style.component
  * photo with the `sourcePhoto` Data URL input or the `sourcePhotoUrl` URL input.
  * If you already have a cropped image you can set it with the `croppedPhoto` input.
  * Cropping changes are emitted via the `croppedPhotoChange` output.
+ *
+ * @figmaMainComponentId 164:15097
  */
 @Component({
   selector: 'si-photo-upload',

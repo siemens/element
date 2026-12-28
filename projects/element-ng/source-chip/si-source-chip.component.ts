@@ -14,6 +14,9 @@ import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
 
 import { SourceReference } from './si-source-chip.model';
 
+/**
+ * @figmaMainComponentId 54433:71757
+ */
 @Component({
   selector: 'si-source-chip',
   imports: [

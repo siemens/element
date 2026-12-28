@@ -8,7 +8,7 @@ import * as i0 from '@angular/core';
 import { NavigationExtras } from '@angular/router';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
 
-// @public (undocumented)
+// @public
 export class SiFooterComponent {
     readonly copyright: i0.InputSignal<string>;
     readonly links: i0.InputSignal<Link[] | undefined>;

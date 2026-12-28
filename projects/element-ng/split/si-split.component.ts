@@ -42,6 +42,10 @@ interface SplitPartState {
   expanded: boolean;
 }
 
+/**
+ * @figmaMainComponentId 52096:39400 Horizontal
+ * @figmaMainComponentId 52096:40230 Vertical
+ */
 @Component({
   selector: 'si-split',
   templateUrl: './si-split.component.html',

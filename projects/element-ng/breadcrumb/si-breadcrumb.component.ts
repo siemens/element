@@ -44,6 +44,9 @@ const NUMBER_OF_SHOWN_ITEMS_AT_END = 2;
  */
 const ROOT_ICON_WIDTH = 24;
 
+/**
+ * @figmaMainComponentId 56:3563
+ */
 @Component({
   selector: 'si-breadcrumb',
   imports: [

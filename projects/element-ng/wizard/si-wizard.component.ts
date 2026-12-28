@@ -56,6 +56,10 @@ interface StepMetadata {
   icon: string;
 }
 
+/**
+ * @figmaMainComponentId 15486:47910 Horizontal
+ * @figmaMainComponentId 65:24023 Vertical
+ */
 @Component({
   selector: 'si-wizard',
   imports: [SiIconComponent, SiResizeObserverDirective, SiTranslatePipe, NgTemplateOutlet],

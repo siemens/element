@@ -6,6 +6,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Link, SiLinkDirective } from '@siemens/element-ng/link';
 import { SiTranslatePipe } from '@siemens/element-translate-ng/translate';
 
+/**
+ * @figmaMainComponentId 77:5681
+ */
 @Component({
   selector: 'si-footer',
   imports: [SiLinkDirective, SiTranslatePipe],

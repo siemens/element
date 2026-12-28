@@ -8,6 +8,9 @@ export type ConnectionStrength = 'none' | 'low' | 'medium' | 'strong';
 
 const CONNECTION_STRENGTH_MAP = { 'none': 0, 'low': 1, 'medium': 2, 'strong': 3 };
 
+/**
+ * @figmaMainComponentId 59:5762
+ */
 @Component({
   selector: 'si-connection-strength',
   templateUrl: './si-connection-strength.component.html',

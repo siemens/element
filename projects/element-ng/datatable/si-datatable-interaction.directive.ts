@@ -22,6 +22,9 @@ const unwrapSignalOrValue = <T>(valueOrSignal: T | Signal<T>): T => {
   return valueOrSignal;
 };
 
+/**
+ * @figmaMainComponentId 52164:68057
+ */
 @Directive({
   selector: 'ngx-datatable[siDatatableInteraction]',
   host: {
