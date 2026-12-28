@@ -192,6 +192,7 @@ export class SiTreeViewComponent implements OnInit, OnChanges, OnDestroy, AfterV
     readonly groupedList: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly horizontalScrolling: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly icons: _angular_core.InputSignal<TreeViewIconSet | undefined>;
+    readonly indentationLines: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly inheritChecked: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly isVirtualized: _angular_core.InputSignalWithTransform<boolean, unknown>;
     readonly items: _angular_core.InputSignal<TreeItem<any>[]>;

@@ -15,6 +15,12 @@
     (cdkContextMenuClosed)="onToggleContextMenuClose()"
     (click)="onItemClicked($event)"
   >
+    @if (showIndentationLine()) {
+      <span
+        class="si-tree-view-item-indentation-line"
+        [style.inset-inline-start]="indentationLineStart()"
+      ></span>
+    }
     <div class="si-tree-view-item" (mousedown)="onMouseDownTreeItem($event)">
       @if (showFolderStateStart && treeItem.state !== 'leaf') {
         <ng-container

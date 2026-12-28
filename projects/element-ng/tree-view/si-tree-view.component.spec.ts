@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { Component, signal, TrackByFunction, viewChild } from '@angular/core';
+import { Component, inputBinding, signal, TrackByFunction, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MenuItem as MenuItemLegacy } from '@siemens/element-ng/common';
@@ -1556,5 +1556,298 @@ describe('SiTreeViewComponent', () => {
       tree.style.height = '100px';
       expect(component.treeViewComponent().pageSize()).toBe(oldPageSize);
     });
+  });
+});
+
+describe('SiTreeViewComponent indentationLines', () => {
+  const createNestedItems = (): TreeItem[] => [
+    {
+      label: 'Zone C',
+      icon: 'element-building',
+      state: 'expanded',
+      children: [
+        {
+          label: 'East wing',
+          icon: 'element-floor',
+          state: 'expanded',
+          children: [
+            {
+              label: 'Room 201',
+              icon: 'element-room',
+              state: 'expanded',
+              children: [
+                { label: 'Temperature', icon: 'element-temperature', state: 'leaf' },
+                { label: 'Humidity', icon: 'element-humidity', state: 'leaf' }
+              ]
+            },
+            {
+              label: 'Room 202',
+              icon: 'element-room',
+              state: 'collapsed',
+              children: [{ label: 'CO2', state: 'leaf' }]
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  const getRowByLabel = (root: HTMLElement, label: string): HTMLElement => {
+    const row = Array.from(root.querySelectorAll<HTMLElement>('si-tree-view-item')).find(el =>
+      el.textContent?.includes(label)
+    );
+    if (!row) {
+      throw new Error(`Row "${label}" not found`);
+    }
+    return row;
+  };
+
+  const getRowsWithLine = (root: HTMLElement): string[] =>
+    Array.from(root.querySelectorAll<HTMLElement>('si-tree-view-item'))
+      .filter(row => row.querySelectorAll('.si-tree-view-item-indentation-line').length === 1)
+      .map(row => row.textContent?.trim() ?? '');
+
+  it('should not render indentation lines by default, without selection, or when enableSelection is false', async () => {
+    const items = signal(createNestedItems());
+    const indentationLines = signal(false);
+    const enableSelection = signal(true);
+    const selectedItem = signal<TreeItem | undefined>(
+      items()[0].children![0].children![0].children![0]
+    );
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', indentationLines),
+        inputBinding('enableSelection', enableSelection),
+        inputBinding('selectedItem', selectedItem)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    // Default indentationLines = false
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+
+    // Enabled, but enableSelection = false
+    indentationLines.set(true);
+    enableSelection.set(false);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+
+    // Enabled with selection, but nothing selected
+    enableSelection.set(true);
+    selectedItem.set(undefined);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+  });
+
+  it('should render one line only for the selected item active group and stay continuous across expanded siblings', async () => {
+    const items = signal(createNestedItems());
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    // Select leaf Temperature -> only Room 201's children get a line
+    await userEvent.click(getRowByLabel(root, 'Temperature').querySelector('.si-tree-view-li')!);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Select collapsed sibling Room 202 -> East wing's line runs continuously across expanded Room 201
+    await userEvent.click(getRowByLabel(root, 'Room 202').querySelector('.si-tree-view-li')!);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Room 201', 'Temperature', 'Humidity', 'Room 202']);
+  });
+
+  it('should highlight an expanded selected folder children and switch to its parent group when collapsed', async () => {
+    const items = signal(createNestedItems());
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    // Select expanded Room 201 -> shows line on its own children
+    await userEvent.click(getRowByLabel(root, 'Room 201').querySelector('.si-tree-view-li')!);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Collapse Room 201 while selected -> falls back to parent (East wing) group
+    const room201Toggle = getRowByLabel(root, 'Room 201').querySelector<HTMLElement>(
+      '.si-tree-view-item-toggle'
+    )!;
+    await userEvent.click(room201Toggle);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Room 201', 'Room 202']);
+
+    // Re-expand Room 201 while selected -> back to Room 201's children
+    await userEvent.click(room201Toggle);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Select expanded root Zone C -> shows line on its descendants; collapse it -> no line
+    await userEvent.click(getRowByLabel(root, 'Zone C').querySelector('.si-tree-view-li')!);
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual([
+      'East wing',
+      'Room 201',
+      'Temperature',
+      'Humidity',
+      'Room 202'
+    ]);
+    await userEvent.click(
+      getRowByLabel(root, 'Zone C').querySelector<HTMLElement>('.si-tree-view-item-toggle')!
+    );
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+  });
+
+  it('should track most recently selected item in multi-select and fall back on deselect', async () => {
+    const items = signal(createNestedItems());
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true),
+        inputBinding('singleSelectMode', () => false)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    const tempLi = getRowByLabel(root, 'Temperature').querySelector<HTMLElement>(
+      '.si-tree-view-li'
+    )!;
+    const room202Li = getRowByLabel(root, 'Room 202').querySelector<HTMLElement>(
+      '.si-tree-view-li'
+    )!;
+
+    // Select Temperature first
+    tempLi.click();
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Ctrl+click Room 202 -> moves line to Room 202's group (East wing)
+    room202Li.dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }));
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Room 201', 'Temperature', 'Humidity', 'Room 202']);
+
+    // Ctrl+click Room 202 again to deselect -> falls back to Temperature's group (Room 201)
+    room202Li.dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }));
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Ctrl+click Temperature to deselect last remaining item -> no lines
+    tempLi.dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }));
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+  });
+
+  it('should render indentation line for programmatic selectedItem (single and array)', async () => {
+    const items = signal(createNestedItems());
+    const eastWing = items()[0].children![0];
+    const temperature = eastWing.children![0].children![0];
+    const room202 = eastWing.children![1];
+    const selectedItem = signal<TreeItem | TreeItem[] | undefined>(temperature);
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true),
+        inputBinding('singleSelectMode', () => false),
+        inputBinding('selectedItem', selectedItem)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    // Single programmatic selection -> Room 201's children show the line
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Array programmatic selection -> last selectable item (Room 202) drives the active group (East wing)
+    selectedItem.set([temperature, room202]);
+    await fixture.whenStable();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await fixture.whenStable();
+    expect(getRowsWithLine(root)).toEqual(['Room 201', 'Temperature', 'Humidity', 'Room 202']);
+  });
+
+  it('should update indentation line when an item is reparented in place and refresh() is called', async () => {
+    const items = signal(createNestedItems());
+    const eastWing = items()[0].children![0];
+    const room201 = eastWing.children![0];
+    const temperature = room201.children![0];
+    const humidity = room201.children![1];
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true),
+        inputBinding('selectedItem', () => temperature)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    expect(getRowsWithLine(root)).toEqual(['Temperature', 'Humidity']);
+
+    // Reparent Humidity out of Room 201 to East wing in place and refresh()
+    room201.children!.splice(1, 1);
+    humidity.parent = eastWing;
+    humidity.level = (eastWing.level ?? 0) + 1;
+    eastWing.children!.push(humidity);
+    fixture.componentInstance.refresh();
+    await fixture.whenStable();
+
+    expect(getRowsWithLine(root)).toEqual(['Temperature']);
+  });
+
+  it('should not render indentation lines when flatTree, groupedList, or folderStateStart=false', async () => {
+    const items = signal(createNestedItems());
+    const flatTree = signal(false);
+    const groupedList = signal(false);
+    const folderStateStart = signal(false);
+    const selectedItem = signal<TreeItem>(items()[0].children![0].children![0].children![0]);
+    const fixture = TestBed.createComponent(SiTreeViewComponent, {
+      bindings: [
+        inputBinding('items', items),
+        inputBinding('indentationLines', () => true),
+        inputBinding('enableSelection', () => true),
+        inputBinding('selectedItem', selectedItem),
+        inputBinding('flatTree', flatTree),
+        inputBinding('groupedList', groupedList),
+        inputBinding('folderStateStart', folderStateStart)
+      ]
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.height = '400px';
+    await fixture.whenStable();
+
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+
+    folderStateStart.set(true);
+    groupedList.set(true);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
+
+    groupedList.set(false);
+    flatTree.set(true);
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.si-tree-view-item-indentation-line')).toHaveLength(0);
   });
 });
