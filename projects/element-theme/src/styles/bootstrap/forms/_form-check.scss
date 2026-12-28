@@ -48,16 +48,42 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
   float: inline-start;
 
   &:is(:hover, .hover) {
-    background: si-sys-variables.$si-sys-color-background-hover;
+    background-color: si-sys-variables.$si-sys-color-background-hover;
   }
 
   &:is(:active, .active) {
-    background: si-sys-variables.$si-sys-color-background-active;
+    background-color: si-sys-variables.$si-sys-color-background-active;
   }
 
-  &:is([disabled], .disabled) {
-    border-color: si-sys-variables.$si-sys-color-text-disabled;
+  &:is(:checked, .checked, :indeterminate:not([type='radio'])) {
+    background-color: si-sys-variables.$si-sys-color-background-accent;
+    border-color: transparent;
+
+    &:hover {
+      background-color: si-sys-variables.$si-sys-color-background-accent-hover;
+    }
+
+    &:active {
+      background-color: si-sys-variables.$si-sys-color-background-accent-active;
+    }
+
+    &::after {
+      background-color: si-sys-variables.$si-sys-color-text-on-accent;
+    }
+  }
+
+  &:is(:disabled, [disabled], .disabled) {
+    border-color: si-sys-variables.$si-sys-color-border-disabled;
     background-color: transparent;
+
+    &:is(:checked, .checked, :indeterminate:not([type='radio'])) {
+      border-color: transparent;
+      background-color: si-sys-variables.$si-sys-color-background-disabled;
+
+      &::after {
+        background-color: si-sys-variables.$si-sys-color-text-on-disabled;
+      }
+    }
   }
 }
 
@@ -78,40 +104,16 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
     opacity: 0;
   }
 
-  &:is(:checked, .checked, :indeterminate) {
-    background-color: si-sys-variables.$si-sys-color-background-accent;
-    border-color: transparent;
-
-    &:hover {
-      background-color: si-sys-variables.$si-sys-color-background-accent-hover;
-      border-color: transparent;
-    }
-
-    &:active {
-      background-color: si-sys-variables.$si-sys-color-background-accent-active;
-      border-color: transparent;
-    }
-
-    &::after {
-      background-color: si-sys-variables.$si-sys-color-text-on-accent;
-      opacity: 1;
-    }
-
-    &[disabled] {
-      border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-text-disabled;
-    }
+  &:is(:checked, .checked, :indeterminate)::after {
+    opacity: 1;
   }
 
-  &:indeterminate {
-    &::after {
-      mask-image: none;
-      inline-size: calc($form-check-size * 0.625);
-      block-size: calc($form-check-size * 0.125);
-      opacity: 1;
-      inset-inline-start: calc($form-check-size * 0.125);
-      inset-block-start: calc($form-check-size * 0.375);
-    }
+  &:indeterminate::after {
+    mask-image: none;
+    inline-size: calc($form-check-size * 0.625);
+    block-size: calc($form-check-size * 0.125);
+    inset-inline-start: calc($form-check-size * 0.125);
+    inset-block-start: calc($form-check-size * 0.375);
   }
 }
 
@@ -131,31 +133,6 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
     block-size: $form-radio-inner-size;
     border-radius: 50%;
   }
-
-  &:checked {
-    border-color: transparent;
-    background-color: si-sys-variables.$si-sys-color-background-accent;
-
-    &::after {
-      border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-text-on-accent;
-    }
-
-    &:hover {
-      border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-background-accent-hover;
-    }
-
-    &:active {
-      border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-border-accent-active;
-    }
-
-    &[disabled] {
-      border-color: transparent;
-      background-color: si-sys-variables.$si-sys-color-text-disabled;
-    }
-  }
 }
 
 %form-check-label {
@@ -172,7 +149,7 @@ $form-check-label-start: calc($form-check-size + map.get(spacers.$spacers-inline
     @extend %form-check-label;
   }
 
-  &[disabled] ~ .form-check-label {
+  &:is(:disabled, [disabled], .disabled) ~ .form-check-label {
     color: si-sys-variables.$si-sys-color-text-disabled;
   }
 
@@ -238,7 +215,7 @@ formly-field-multicheckbox {
       @extend %form-check-label;
     }
 
-    &[disabled] ~ label {
+    &:is(:disabled, [disabled], .disabled) ~ label {
       color: si-sys-variables.$si-sys-color-text-disabled;
     }
   }
@@ -253,7 +230,7 @@ formly-field-radio {
       @extend %form-check-label;
     }
 
-    &[disabled] ~ label {
+    &:is(:disabled, [disabled], .disabled) ~ label {
       color: si-sys-variables.$si-sys-color-text-disabled;
     }
   }

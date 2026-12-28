@@ -5,6 +5,8 @@
 - text: Or toggle this other custom radio
 - radio "Disabled custom radio" [disabled]
 - text: Disabled custom radio
+- radio "Disabled checked custom radio" [checked] [disabled]
+- text: Disabled checked custom radio
 - heading "Radio inline" [level=3]
 - radio "Toggle this custom radio"
 - text: Toggle this custom radio
