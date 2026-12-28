@@ -21,3 +21,7 @@
 si-select-option + si-select-option::before {
   content: ',\00a0 ';
 }
+
+.select-placeholder {
+  color: var(--si-input-placeholder-color, #{all-variables.$si-sys-color-text-secondary});
+}

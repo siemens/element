@@ -52,7 +52,7 @@ $color-size: 1.5rem;
 
   &:disabled {
     cursor: default;
-    border-color: variables.$si-sys-color-border-3;
+    border-color: variables.$si-sys-color-border-disabled;
   }
 }
 

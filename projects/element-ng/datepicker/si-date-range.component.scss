@@ -18,12 +18,11 @@ input {
 
   &::placeholder {
     opacity: 1;
-    color: all-variables.$si-sys-color-text-secondary;
+    color: var(--si-input-placeholder-color, #{all-variables.$si-sys-color-text-secondary});
   }
 
   &:disabled,
   &[readonly] {
-    background-color: all-variables.$si-sys-color-background-1;
     // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
     opacity: 1;
   }
@@ -33,14 +32,5 @@ input {
     &:not([readonly]):focus::placeholder {
       color: transparent;
     }
-  }
-}
-
-.disabled {
-  &,
-  &:hover,
-  &:focus {
-    --border-color: #{all-variables.$si-sys-color-border-3};
-    color: all-variables.$si-sys-color-text-disabled;
   }
 }

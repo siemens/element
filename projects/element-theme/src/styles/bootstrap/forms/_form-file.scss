@@ -22,13 +22,18 @@
     padding-inline: variables.$btn-padding-x;
   }
 
-  &:hover::file-selector-button {
+  &:not(:disabled):hover::file-selector-button {
     color: si-sys-variables.$si-sys-color-text-on-accent-secondary-hover;
     background: si-sys-variables.$si-sys-color-background-accent-secondary-hover;
   }
 
-  &:active::file-selector-button {
+  &:not(:disabled):active::file-selector-button {
     color: si-sys-variables.$si-sys-color-text-on-accent-secondary-active;
     background: si-sys-variables.$si-sys-color-background-accent-secondary-active;
+  }
+
+  &:disabled::file-selector-button {
+    color: si-sys-variables.$si-sys-color-text-disabled;
+    background: transparent;
   }
 }
