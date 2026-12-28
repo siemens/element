@@ -2,7 +2,6 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import AxeBuilder from '@axe-core/playwright';
 import {
   test as baseTest,
   type ElementHandle,
@@ -11,7 +10,9 @@ import {
   type TestInfo,
   Locator
 } from '@playwright/test';
-import axe from 'axe-core';
+import type { AxeResults, RunOptions } from 'axe-core';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
 import { expectNoA11yViolations } from '../reporters/playwright-axe-reporter';
 
@@ -45,6 +46,14 @@ export const expect = baseExpect.extend({
 
 const SI_EXAMPLE_NAME_ID = 'siExampleName';
 
+const AXE_SOURCE = readFileSync(
+  createRequire(import.meta.url).resolve('axe-core/axe.min.js'),
+  'utf8'
+);
+
+// Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
+const AXE_EXCLUDE = '.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo';
+
 export const VIEWPORTS = [
   { name: 'default', width: 0, height: 0 }, // Default, 0 will skip resizing and use the default value
   { name: 'tablet-portrait', width: 768, height: 1024 },
@@ -72,6 +81,7 @@ const hoverFix = async (page: Page): Promise<void> => page.mouse.move(-10, -10);
 class SiTestHelpers {
   private disableAnimationsTag: ElementHandle<Node> | undefined;
   private showHideTag: ElementHandle<Node> | undefined;
+  private activeTheme: string | undefined;
 
   constructor(
     private page: Page,
@@ -166,9 +176,8 @@ class SiTestHelpers {
           ? `#/viewer/viewer${urlParamsString}`
           : `#/${name}${urlParamsString}`;
         await this.page.goto(newHash);
+        this.activeTheme = theme;
         await hoverFix(this.page);
-
-        await this.page.evaluate(() => document.fonts.ready);
 
         if (livePreviewer) {
           await expect(
@@ -176,6 +185,10 @@ class SiTestHelpers {
           ).toBeVisible();
           await expect(this.page.locator('.live-preview-done')).toBeVisible();
         }
+
+        // Fonts are only requested once used, so this must happen after the example was rendered.
+        // Otherwise, the size below may be measured with the fallback font.
+        await this.page.evaluate(() => document.fonts.ready);
 
         if (autoScaleViewport) {
           const height = await this.page.evaluate(() => document.body.scrollHeight);
@@ -221,10 +234,8 @@ class SiTestHelpers {
             try {
               await this.waitForAllAnimationsToComplete();
               await this.showHideIgnores(this.page, false, options?.snapshotDelay);
-              for (let i = 0; i < themeLoop.length; i++) {
-                const theme = themeLoop[i];
-                if (i > 0) {
-                  await this.switchTheme(theme);
+              for (const theme of themeLoop) {
+                if (await this.switchTheme(theme)) {
                   await this.waitForAllAnimationsToComplete();
                 }
                 const screenshotName = isMultiTheme
@@ -242,14 +253,11 @@ class SiTestHelpers {
                   await capture();
                 }
               }
-              if (isMultiTheme) {
-                await this.switchTheme(themeLoop[0]);
-              }
             } finally {
               await this.showHideIgnores(this.page, true);
             }
 
-            if (!options?.skipAriaSnapshot && !this.testInfo.project.metadata.skipAriaSnapshot) {
+            if (!options?.skipAriaSnapshot) {
               await expect(this.page.locator('body')).toMatchAriaSnapshot({
                 name: testName + '.yaml'
               });
@@ -257,11 +265,9 @@ class SiTestHelpers {
           }
 
           if (this.testInfo.project.metadata.isA11y) {
-            for (let i = 0; i < themeLoop.length; i++) {
-              const theme = themeLoop[i];
-              if (i > 0) {
-                await this.switchTheme(theme);
-              }
+            // Start with the theme that is still active from the screenshots to avoid extra switches.
+            for (const theme of [...themeLoop].reverse()) {
+              await this.switchTheme(theme);
               const check = async (): Promise<void> => {
                 await this.runA11yCheck(testName, options?.axeRulesSet);
               };
@@ -271,10 +277,8 @@ class SiTestHelpers {
                 await check();
               }
             }
-            if (isMultiTheme) {
-              await this.switchTheme(themeLoop[0]);
-            }
           }
+          await this.switchTheme(themeLoop[0]);
         } finally {
           await this.enableDisableAnimations(this.page, true);
         }
@@ -294,7 +298,11 @@ class SiTestHelpers {
     return theme ? [theme] : [];
   }
 
-  private async switchTheme(theme: string): Promise<void> {
+  /** Switches the theme in place. Resolves to `false` if the theme is already active. */
+  private async switchTheme(theme: string): Promise<boolean> {
+    if (!theme || theme === this.activeTheme) {
+      return false;
+    }
     await this.page.evaluate(async nextTheme => {
       const dark = nextTheme === 'dark';
       document.documentElement.classList.toggle('app--dark', dark);
@@ -320,6 +328,8 @@ class SiTestHelpers {
         setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => resolve())), 0)
       );
     }, theme);
+    this.activeTheme = theme;
+    return true;
   }
 
   private async runA11yCheck(
@@ -349,22 +359,34 @@ class SiTestHelpers {
         .filter(item => typeof item === 'object' && item?.enabled === false)
         .map(item => (typeof item === 'object' ? item.id : item))
     ];
-    let axeResults: axe.AxeResults;
-    if (rules.length) {
-      axeResults = (await new AxeBuilder({ page: this.page })
-        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
-        .withRules(rules)
-        .disableRules(disabledRules)
-        .analyze()) as axe.AxeResults;
-    } else {
-      axeResults = (await new AxeBuilder({ page: this.page })
-        // Excluding .header-logo is a temporary workaround as axe does not accept alt text in content style
-        .exclude('.e2e-ignore-a11y, .cdk-focus-trap-anchor, .header-logo, .landing-page-logo')
-        .disableRules(disabledRules)
-        .analyze()) as axe.AxeResults;
+    const violations = await this.runAxe({
+      // Skips the expensive node serialization for passed and incomplete rules.
+      resultTypes: ['violations'],
+      rules: Object.fromEntries(disabledRules.map(id => [id, { enabled: false }])),
+      ...(rules.length ? { runOnly: { type: 'rule', values: rules } } : {})
+    });
+    await expectNoA11yViolations(this.testInfo, violations, testName);
+  }
+
+  /**
+   * Runs axe directly in the page instead of using `@axe-core/playwright`. The latter re-injects
+   * the axe source and opens an additional blank page for every single run, which takes
+   * considerably longer than the actual checks.
+   */
+  private async runAxe(options: RunOptions): Promise<AxeResults['violations']> {
+    // axe needs to be present in all frames to include their content.
+    for (const frame of this.page.frames()) {
+      if (!(await frame.evaluate(() => 'axe' in window))) {
+        await frame.evaluate(AXE_SOURCE);
+      }
     }
-    await expectNoA11yViolations(this.testInfo, axeResults.violations, testName);
+    return this.page.evaluate(
+      async ({ exclude, runOptions }) => {
+        const { axe } = window as unknown as { axe: typeof import('axe-core') };
+        return (await axe.run({ exclude }, runOptions)).violations;
+      },
+      { exclude: [AXE_EXCLUDE], runOptions: options }
+    );
   }
 
   public async waitForAllAnimationsToComplete(threshold = 0): Promise<void> {
