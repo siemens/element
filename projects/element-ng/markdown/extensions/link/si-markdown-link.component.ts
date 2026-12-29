@@ -37,8 +37,12 @@ export class SiMarkdownLinkComponent implements SiMarkdownExtensionComponent {
   });
   protected readonly isFileLink = computed(() => this.fileUrl() !== undefined);
   protected readonly filename = computed(() => {
-    const path = this.fileUrl()?.pathname ?? '';
-    return decodeURIComponent(path).split('/').at(-1) ?? '';
+    const filename = this.fileUrl()?.pathname.split('/').at(-1) ?? '';
+    try {
+      return decodeURIComponent(filename);
+    } catch {
+      return filename;
+    }
   });
   protected readonly hasLabel = computed(() => this.link().children.length > 0);
 }
