@@ -134,7 +134,7 @@
     cdkListbox
     [cdkListboxValue]="[]"
     [attr.aria-label]="presetLabel() | translate"
-    (cdkListboxValueChange)="selectPresetItem($event.value[0])"
+    (cdkListboxValueChange)="selectPresetItem($event.value[0]); $event.listbox.value = []"
   >
     @for (item of filteredPresetList(); track $index) {
       @if (item.label | translate | presetMatchFilter: presetFilter()) {
