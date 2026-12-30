@@ -517,8 +517,8 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.6(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass@1.108.2)(terser@5.46.2)(tsx@4.23.16))
     optionalDependencies:
       '@siemens-ux/design-tokens':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.1.0
+        version: 1.1.0
       '@simpl/brand':
         specifier: 4.3.0
         version: 4.3.0
@@ -3735,8 +3735,8 @@ packages:
     peerDependencies:
       typescript: '>=4.8 <7'
 
-  '@siemens-ux/design-tokens@1.0.0':
-    resolution: {integrity: sha1-kFceaMN1CmbxiPltwA7LrRtAPEY=, tarball: https://code.siemens.com/api/v4/projects/516167/packages/npm/@siemens-ux/design-tokens/-/@siemens-ux/design-tokens-1.0.0.tgz}
+  '@siemens-ux/design-tokens@1.1.0':
+    resolution: {integrity: sha1-rwX6kpdEp8wFdQvi8NLyK14LFLA=, tarball: https://code.siemens.com/api/v4/projects/516167/packages/npm/@siemens-ux/design-tokens/-/@siemens-ux/design-tokens-1.1.0.tgz}
 
   '@siemens/commitlint-config@5.2.1':
     resolution: {integrity: sha512-bjp/1p8J7nNehnDkjiRrluvNGLoSdvs20HayxxyVqnjZXq9D4pGPGlBA0DYXc2rHBnrsUFMWplrb9R5ReWO33g==, tarball: https://registry.npmjs.org/@siemens/commitlint-config/-/commitlint-config-5.2.1.tgz}
@@ -12172,7 +12172,7 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@siemens-ux/design-tokens@1.0.0':
+  '@siemens-ux/design-tokens@1.1.0':
     optional: true
 
   '@siemens/commitlint-config@5.2.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(@commitlint/config-conventional@21.3.0)':
