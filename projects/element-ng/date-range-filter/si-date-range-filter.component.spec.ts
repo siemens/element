@@ -246,6 +246,22 @@ describe('SiDateRangeFilterComponent', () => {
     expect(activeButton?.textContent).toContain('Before');
   });
 
+  it('allows selecting the same preset again after changing the range', async () => {
+    await fixture.whenStable();
+
+    presetItems()[1]?.click();
+    await fixture.whenStable();
+    expect(range().range).toEqual('before');
+
+    element.querySelectorAll<HTMLElement>('.range-type label')[1]?.click();
+    await fixture.whenStable();
+    expect(range().range).toEqual('after');
+
+    presetItems()[1]?.click();
+    await fixture.whenStable();
+    expect(range().range).toEqual('before');
+  });
+
   it('switches from advanced to simple mode with calendar', async () => {
     await fixture.whenStable();
     toggleMode();
