@@ -449,10 +449,9 @@ export class SiChatInputComponent implements AfterViewInit {
     const validFiles = uploadFiles.filter(uploadFile => uploadFile.status === 'added');
 
     validFiles.forEach(uploadFile => {
-      const size = parseInt(uploadFile.size, 10);
       const attachment: ChatInputAttachment = {
         name: uploadFile.fileName,
-        size: isNaN(size) ? uploadFile.file.size : size,
+        size: uploadFile.file.size,
         type: uploadFile.file.type,
         file: uploadFile.file
       };

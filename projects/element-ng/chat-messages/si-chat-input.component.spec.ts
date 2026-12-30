@@ -16,7 +16,7 @@ import { By } from '@angular/platform-browser';
 import { FileUploadError, UploadFile } from '@siemens/element-ng/file-uploader';
 import { MenuItemAction, SiMenuActionService } from '@siemens/element-ng/menu';
 import { TranslatableString } from '@siemens/element-translate-ng/translate';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import {
   ChatInputAttachment,
@@ -395,6 +395,17 @@ describe('SiChatInputComponent', () => {
     expect(attachments()).toHaveLength(1);
     expect(attachments()[0].name).toBe('test.txt');
     expect(attachments()[0].file).toBe(mockFile);
+  });
+
+  it('should provide the size of attached files in bytes', async () => {
+    allowAttachments.set(true);
+    await fixture.whenStable();
+
+    const file = new File([new Uint8Array(1_572_864)], 'report.pdf', { type: 'application/pdf' });
+    await userEvent.upload(fixture.nativeElement.querySelector('input[type="file"]'), file);
+
+    expect(attachments()).toHaveLength(1);
+    expect(attachments()[0]).toMatchObject({ name: 'report.pdf', size: 1_572_864 });
   });
 
   it('should filter out non-added files', () => {
