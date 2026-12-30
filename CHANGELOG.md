@@ -1,3 +1,13 @@
+# [51.13.0](https://github.com/siemens/element/compare/v51.12.0...v51.13.0) (2026-12-30)
+
+### Features
+
+* **voice-input:** reuse an existing microphone stream for the live waveform ([1ea3c8d](https://github.com/siemens/element/commit/1ea3c8de99f25e6d9f58e2037fed1fb944f4240d))
+
+### Bug Fixes
+
+* **voice-input:** keep the microphone waveform flat without measured audio ([6a9e151](https://github.com/siemens/element/commit/6a9e15151bd103de298dc6e63ea6c4b106b5d5dc)), closes [#3553](https://github.com/siemens/element/issues/3553)
+
 # [51.12.0](https://github.com/siemens/element/compare/v51.11.1...v51.12.0) (2026-12-23)
 
 ### Features
