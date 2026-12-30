@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter"
 - text: With filter
+- button "Deselect all"
 - listbox "Select with custom template":
   - group "Beer":
     - text: ""

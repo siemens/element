@@ -9,6 +9,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { SiSelectHarness } from '@siemens/element-ng/select/testing';
+import { userEvent } from 'vitest/browser';
 
 import { SelectOption, SelectItem, SiSelectComponent, SiSelectModule } from './index';
 import { SiSelectSelectionStrategy } from './selection/si-select-selection-strategy';
@@ -362,6 +363,33 @@ describe('SiSelectComponent', () => {
       expect(selectedOption).toBeTruthy();
       expect(selectedOption.nativeElement).not.toHaveStyle({ visibility: 'hidden' });
       expect(await selectHarness.getSelectedTexts()).toEqual(['Average']);
+    });
+
+    it('should activate the first enabled option when opened without a selection', async () => {
+      hostComponent.value.set(undefined);
+      hostComponent.options.set([
+        { type: 'option', value: 'good', label: 'Good', disabled: true },
+        { type: 'option', value: 'average', label: 'Average' },
+        { type: 'option', value: 'poor', label: 'Poor' }
+      ]);
+      await fixture.whenStable();
+
+      await selectHarness.open();
+      // Wait for pending focus timers.
+      await new Promise(resolve => setTimeout(resolve));
+      const list = (await selectHarness.getList())!;
+      expect(await list.getItemByText('Average').then(item => item.isActive())).toBe(true);
+
+      await userEvent.keyboard('{Enter}');
+      expect(hostComponent.value()).toBe('average');
+    });
+
+    it('should activate the selected option when opened', async () => {
+      await selectHarness.open();
+      const list = (await selectHarness.getList())!;
+
+      expect(await list.getItemByText('Average').then(item => item.isActive())).toBe(true);
+      await vi.waitFor(() => expect(document.activeElement).toHaveTextContent('Average'));
     });
 
     it('should allow undefined options', async () => {

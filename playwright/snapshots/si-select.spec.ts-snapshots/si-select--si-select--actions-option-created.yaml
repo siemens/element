@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter" [checked]
 - text: With filter
+- button "Deselect all"
 - combobox "Select with actions" [expanded]
 - listbox "Select with actions":
   - option "New option"

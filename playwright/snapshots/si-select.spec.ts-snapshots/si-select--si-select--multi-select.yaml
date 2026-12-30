@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter"
 - text: With filter
+- button "Deselect all"
 - listbox "Multi select":
   - option "Good" [selected]
   - option "Fair" [selected]

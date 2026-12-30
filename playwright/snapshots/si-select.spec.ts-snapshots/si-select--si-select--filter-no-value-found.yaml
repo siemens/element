@@ -17,6 +17,7 @@
 - text: Disabled
 - checkbox "With filter" [checked]
 - text: With filter
+- button "Deselect all"
 - combobox "FormControl" [expanded]: no-value-found
 - listbox "FormControl":
   - option "Nothing found" [disabled]
