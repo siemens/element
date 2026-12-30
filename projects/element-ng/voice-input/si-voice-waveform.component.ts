@@ -39,17 +39,16 @@ const QUIET_GAP = { minSamples: 2, maxSamples: 5, minLevel: 0, maxLevel: 1 / 14 
 export class SiVoiceWaveformComponent {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
-  private levelSampler?: () => number;
+  private levelSampler?: () => number | null;
   private nextId = VISIBLE_SAMPLES + 1;
   private speech = false;
   private remainingSamples = 0;
 
-  protected readonly bars = signal(
-    Array.from({ length: VISIBLE_SAMPLES + 1 }, (_, index) => ({
-      id: index,
-      level: 0
-    }))
-  );
+  private readonly baseline = Array.from({ length: VISIBLE_SAMPLES + 1 }, (_, id) => ({
+    id,
+    level: 0
+  }));
+  protected readonly bars = signal(this.baseline);
 
   constructor() {
     afterRenderEffect(onCleanup => {
@@ -57,15 +56,18 @@ export class SiVoiceWaveformComponent {
         return;
       }
       const timer = setInterval(() => {
-        const level = this.levelSampler?.() ?? this.simulateLevel();
+        const level = this.levelSampler ? this.levelSampler() : this.simulateLevel();
+        if (level === null) {
+          this.bars.set(this.baseline);
+          return;
+        }
         this.bars.update(bars => [...bars.slice(1), { id: this.nextId++, level }]);
       }, SAMPLE_INTERVAL_MS);
       onCleanup(() => clearInterval(timer));
     });
 
     afterRenderEffect(onCleanup => {
-      this.bars();
-      if (this.nextId === VISIBLE_SAMPLES + 1) {
+      if (this.bars() === this.baseline) {
         return;
       }
       // CSS parks the track one bar-step left; a single offset-0 keyframe animates smoothly
@@ -78,9 +80,13 @@ export class SiVoiceWaveformComponent {
     });
   }
 
-  /** @internal */
-  setLevelSource(sampler?: () => number): void {
+  /**
+   * A null sample clears the history; omitting the sampler enables simulation.
+   * @internal
+   */
+  setLevelSource(sampler?: () => number | null): void {
     this.levelSampler = sampler;
+    this.bars.set(this.baseline);
   }
 
   private simulateLevel(): number {

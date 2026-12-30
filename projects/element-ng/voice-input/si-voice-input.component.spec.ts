@@ -4,6 +4,7 @@
  */
 import { inputBinding, outputBinding, signal, twoWayBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { onTestFinished } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import { SiVoiceInputComponent } from './si-voice-input.component';
@@ -133,6 +134,35 @@ describe('SiVoiceInputComponent', () => {
     recognition.onend?.();
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('si-voice-waveform')).toBeNull();
+  });
+
+  it('waits for the recorder stream without requesting another microphone', async () => {
+    using getUserMedia = vi
+      .spyOn(navigator.mediaDevices, 'getUserMedia')
+      .mockRejectedValue(new Error());
+    using source = vi.spyOn(AudioContext.prototype, 'createMediaStreamSource');
+    const stream = signal<MediaStream | null>(null);
+    const fixture = TestBed.createComponent(SiVoiceInputComponent, {
+      bindings: [
+        inputBinding('waveform', () => 'microphone'),
+        inputBinding('microphoneStream', stream)
+      ]
+    });
+    await fixture.whenStable();
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    expect(source).not.toHaveBeenCalled();
+
+    const host = page.elementLocator(fixture.nativeElement);
+    await expect.element(host.getByRole('status')).toHaveTextContent('Listening…');
+    await expect.element(host.getByRole('button', { name: 'Stop dictation' })).toBeEnabled();
+
+    const context = new AudioContext();
+    onTestFinished(() => context.close());
+    stream.set(context.createMediaStreamDestination().stream);
+    await fixture.whenStable();
+    expect(source).toHaveBeenCalledExactlyOnceWith(stream());
+    expect(getUserMedia).not.toHaveBeenCalled();
   });
 
   it('requests microphone metering only in microphone mode', async () => {
