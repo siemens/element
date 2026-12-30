@@ -212,7 +212,7 @@ export class SiChatContainerComponent implements AfterContentInit, OnDestroy {
     constructor();
     readonly colorVariant: _angular_core.InputSignal<string>;
     focus(): void;
-    readonly noAutoScroll: _angular_core.InputSignalWithTransform<boolean, string | boolean>;
+    readonly noAutoScroll: _angular_core.InputSignalWithTransform<boolean, unknown>;
     scrollToBottom(): void;
     scrollToTop(): void;
 }
