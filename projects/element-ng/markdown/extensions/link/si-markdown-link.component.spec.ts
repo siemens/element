@@ -48,4 +48,20 @@ describe('SiMarkdownLinkComponent', () => {
     expect(links[1]).toHaveTextContent('another-file.ts');
     expect(links[1]).toHaveAttribute('href', 'file:///Users/dritz/another-file.ts#1');
   });
+
+  it('renders file links with a percent sign in the filename', async () => {
+    fixture.componentRef.setInput(
+      'markdown',
+      `[](file:///Users/dritz/100%.txt)
+
+[](file:///Users/dritz/my%20file.txt)`
+    );
+    await fixture.whenStable();
+    await expect.poll(() => element.querySelectorAll('si-markdown-link .filename')).toHaveLength(2);
+
+    const links = element.querySelectorAll<HTMLElement>('si-markdown-link .filename');
+
+    expect(links[0]).toHaveTextContent('100%.txt');
+    expect(links[1]).toHaveTextContent('my file.txt');
+  });
 });
