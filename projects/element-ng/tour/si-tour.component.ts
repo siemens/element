@@ -98,6 +98,9 @@ export class SiTourComponent implements OnDestroy {
 
   @HostListener('window:keydown', ['$event'])
   protected keyListener(event: KeyboardEvent): void {
+    if (this.tourToken.blocked() && event.key !== 'Escape') {
+      return;
+    }
     switch (event.key) {
       case 'Escape':
         this.action('cancel');

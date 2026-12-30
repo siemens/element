@@ -63,6 +63,32 @@ describe('SiTourService', () => {
     component.tourService.complete();
   });
 
+  it('should ignore arrow keys while a step is loading', async () => {
+    const pressArrowRight = (): boolean =>
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    component.tourService.addSteps([
+      { title: 'Step 1' },
+      { title: 'Step 2', beforeShowPromise: async () => new Promise(r => setTimeout(r, 100)) },
+      { title: 'Step 3' }
+    ]);
+    component.tourService.start();
+    await fixture.whenStable();
+
+    const title = (): Element | null => document.querySelector('#__si-tour-step-title');
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 1'));
+
+    pressArrowRight();
+    await new Promise(r => setTimeout(r));
+    pressArrowRight();
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 2'));
+    await fixture.whenStable();
+
+    document.querySelector<HTMLButtonElement>('si-tour button.btn-primary')?.click();
+    await vi.waitFor(() => expect(title()).toHaveTextContent('Step 3'));
+
+    component.tourService.complete();
+  });
+
   it.each([
     { imgObjectFit: undefined, imgClass: undefined },
     { imgObjectFit: 'cover', imgClass: 'background-0' }
