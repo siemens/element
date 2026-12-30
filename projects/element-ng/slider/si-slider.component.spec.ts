@@ -248,6 +248,18 @@ describe('SiSliderComponent', () => {
       expect(component.value()).toBe(10);
     });
 
+    it('should update with the space key on the step buttons', async () => {
+      await fixture.whenStable();
+
+      element.querySelector<HTMLElement>('.increment-button')!.focus();
+      await userEvent.keyboard('[Space]');
+      expect(component.value()).toBe(11);
+
+      element.querySelector<HTMLElement>('.decrement-button')!.focus();
+      await userEvent.keyboard('[Space]');
+      expect(component.value()).toBe(10);
+    });
+
     it('should handle undefined value on init', async () => {
       component.value.set(undefined);
       await fixture.whenStable();
