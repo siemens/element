@@ -299,8 +299,8 @@ importers:
         specifier: 4.0.39
         version: 4.0.39(ol@10.11.0)
       ol-mapbox-style:
-        specifier: 13.11.0
-        version: 13.11.0(ol@10.11.0)
+        specifier: 13.12.1
+        version: 13.12.1(ol@10.11.0)
       remark-directive:
         specifier: ^4.0.0
         version: 4.0.0(supports-color@8.1.1)
@@ -2495,10 +2495,6 @@ packages:
 
   '@maplibre/geojson-vt@7.0.1':
     resolution: {integrity: sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==, tarball: https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-7.0.1.tgz}
-
-  '@maplibre/maplibre-gl-style-spec@26.11.0':
-    resolution: {integrity: sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==, tarball: https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz}
-    hasBin: true
 
   '@maplibre/maplibre-gl-style-spec@27.2.0':
     resolution: {integrity: sha512-TSBYnB2VuT2NLZ9OUYwBPt8y4msL4eO2ZKfa/+Fs9xGUOUBVfwmUH+lBAHUwAV1Xtx6GBk99C6RtP9owuhyPrg==, tarball: https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-27.2.0.tgz}
@@ -7129,8 +7125,8 @@ packages:
     peerDependencies:
       ol: '>= 5.3.0'
 
-  ol-mapbox-style@13.11.0:
-    resolution: {integrity: sha512-qOF31jtYzttDfymSQJp1deX0qP76D9SysKub3IC4WWdL+kUsWgiEKnXv/FlgC9pJYjom5agY4ul2e6pnfBq1ow==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.11.0.tgz}
+  ol-mapbox-style@13.12.1:
+    resolution: {integrity: sha512-GvHvXaQd2tPiRzx2qlrhJEMeHyzu6Qr0yPSg1Wz359Lr81L/cRqK79mw3IEDe2y7G2pFxiyWQrP/SBv1yDWAbQ==, tarball: https://registry.npmjs.org/ol-mapbox-style/-/ol-mapbox-style-13.12.1.tgz}
     peerDependencies:
       ol: '*'
 
@@ -11027,15 +11023,6 @@ snapshots:
   '@maplibre/geojson-vt@7.0.1':
     dependencies:
       kdbush: 4.1.0
-
-  '@maplibre/maplibre-gl-style-spec@26.11.0':
-    dependencies:
-      '@mapbox/jsonlint-lines-primitives': 2.0.3
-      '@mapbox/unitbezier': 1.0.0
-      json-stringify-pretty-compact: 4.0.0
-      minimist: 1.2.8
-      quickselect: 3.0.0
-      tinyqueue: 3.0.0
 
   '@maplibre/maplibre-gl-style-spec@27.2.0':
     dependencies:
@@ -16105,9 +16092,9 @@ snapshots:
     dependencies:
       ol: 10.11.0
 
-  ol-mapbox-style@13.11.0(ol@10.11.0):
+  ol-mapbox-style@13.12.1(ol@10.11.0):
     dependencies:
-      '@maplibre/maplibre-gl-style-spec': 26.11.0
+      '@maplibre/maplibre-gl-style-spec': 27.2.0
       mapbox-to-css-font: 3.3.0
       ol: 10.11.0
 
