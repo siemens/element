@@ -86,6 +86,57 @@ When adding a third-party skill, add its path under `.agents/skills/` to
 `.prettierignore`. Third-party skill sources must not be reformatted by this
 repository's Prettier configuration.
 
+## Element skill evaluation
+
+`tools/skill-eval` checks whether OpenCode loads the checked-out Element skill and
+completes tasks in the official Element starter using the published documentation.
+See the [Element skill evaluation guide](https://element.siemens.io/contributing/skill-evaluation/)
+for how trials run, how to interpret the results, and how to add a case.
+
+Run the **Element Skill Evaluation** workflow from GitHub Actions. It needs the
+`SKILL_EVAL_API_KEY` and `SIEMENS_NPM_TOKEN` secrets and uploads the reports as an
+artifact. Open `promptfoo.html` to review the results.
+
+To run locally (requires access to the Siemens npm registry):
+
+```shell
+pnpm install --filter @siemens/element-skill-eval --frozen-lockfile
+pnpm --filter @siemens/element-skill-eval exec playwright install chromium
+
+export SKILL_EVAL_API_KEY='<api-key>' SKILL_EVAL_PROVIDER=openai SKILL_EVAL_MODEL='<model-id>'
+pnpm skills:eval --repeat 3
+
+# Promptfoo options are passed through, for example to run a single case
+pnpm skills:eval --filter-pattern form-validation
+
+# Promptfoo show report
+pnpm --filter @siemens/element-skill-eval exec promptfoo view
+
+# Tooling checks without model calls
+pnpm skills:eval:lint
+CI=true pnpm skills:eval:test
+pnpm --filter @siemens/element-skill-eval test:integration
+```
+
+| Variable              | Purpose                                                                   |
+| --------------------- | ------------------------------------------------------------------------- |
+| `SKILL_EVAL_API_KEY`  | API key for the OpenCode provider                                         |
+| `SKILL_EVAL_PROVIDER` | OpenCode provider ID, such as `anthropic` or `openai`                     |
+| `SKILL_EVAL_MODEL`    | Model ID within that provider                                             |
+| `SKILL_EVAL_BASE_URL` | Optional API base URL, for example of a compatible gateway                |
+| `SKILL_EVAL_FIXTURE`  | Optional absolute path to a starter from `pnpm skills:eval:prepare`       |
+| `SKILL_EVAL_OUTPUT`   | Optional report directory; default `tools/skill-eval/results/<timestamp>` |
+
+Each report contains `promptfoo.html` and one folder per trial with the transcript, changed
+files, verifier logs, and screenshots.
+
+In `result.json`, `metadata.checks` records each check as `passed`, `failed`, `skipped`, or
+`error`. Failed assertions appear in the report. Provider and verifier errors fail the run.
+
+The agent can only read files, edit `src/`, load the Element skill, and fetch
+`element.siemens.io`. It has no shell. This is not a sandbox for the generated code the
+verifier runs, so use a limited API key on a disposable machine.
+
 ## API Goldens
 
 We guard our APIs against unintentional changes using API goldens based on [API Extractor](https://api-extractor.com/).

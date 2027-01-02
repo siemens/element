@@ -223,6 +223,7 @@ nav:
     - Code of conduct:                    'CODE_OF_CONDUCT.md'
     - Developer guide:                    'DEVELOPER.md'
     - Documentation build:                'contributing/documentation.md'
+    - Element skill evaluation:           'contributing/skill-evaluation.md'
     - Translation abstraction:            'contributing/translation.md'
 
 theme:
