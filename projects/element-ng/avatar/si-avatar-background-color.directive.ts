@@ -74,7 +74,8 @@ export class SiAvatarBackgroundColorDirective implements OnChanges {
       this.backgroundStyle.set(undefined);
     } else {
       const actualColor = color ?? DATA_COLOR_NEUTRAL;
-      const colorIndex = ((actualColor - 1) % DATA_COLORS_MAX) + 1;
+      const colorIndex =
+        ((((actualColor - 1) % DATA_COLORS_MAX) + DATA_COLORS_MAX) % DATA_COLORS_MAX) + 1;
       this.backgroundStyle.set(`var(--si-sys-color-data-categorical-${colorIndex})`);
     }
   }
