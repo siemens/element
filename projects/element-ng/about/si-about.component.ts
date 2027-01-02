@@ -138,6 +138,12 @@ export class SiAboutComponent implements OnInit {
   protected readonly loadingLicenseText = t(
     () => $localize`:@@SI_ABOUT.LOADING_LICENSE_TEXT:Loading license text…`
   );
+  protected readonly noLicensesText = t(
+    () => $localize`:@@SI_ABOUT.NO_LICENSES:No licenses available.`
+  );
+  protected readonly noLicenseText = t(
+    () => $localize`:@@SI_ABOUT.NO_LICENSE_TEXT:No license text available.`
+  );
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -161,6 +167,8 @@ export class SiAboutComponent implements OnInit {
       this.loadCategoryFiles(category);
     } else if (category.state === 'loading') {
       this.statusAnnouncement.set(this.loadingLicensesText);
+    } else if (category.state === 'loaded' && !category.files?.length) {
+      this.statusAnnouncement.set(this.noLicensesText);
     }
   }
 
@@ -174,6 +182,8 @@ export class SiAboutComponent implements OnInit {
       this.loadFileContent(file);
     } else if (file.state === 'loading') {
       this.statusAnnouncement.set(this.loadingLicenseText);
+    } else if (file.state === 'loaded' && !file.content?.trim()) {
+      this.statusAnnouncement.set(this.noLicenseText);
     }
   }
 
@@ -191,7 +201,7 @@ export class SiAboutComponent implements OnInit {
         const items = (data ?? []).map(item => this.toCategoryState(item));
         this.licenseApi.set(items);
         this.licenseIndexState.set('loaded');
-        this.statusAnnouncement.set(undefined);
+        this.statusAnnouncement.set(items.length === 0 ? this.noLicensesText : undefined);
         if (items.length === 1 && items[0].state === 'idle') {
           this.loadCategoryFiles(items[0]);
         }
@@ -220,7 +230,9 @@ export class SiAboutComponent implements OnInit {
           this.itemSubscriptions.delete(category);
           this.licenseApi.update(items => [...items]);
           if (category.isOpen) {
-            this.statusAnnouncement.set(undefined);
+            this.statusAnnouncement.set(
+              category.files.length === 0 ? this.noLicensesText : undefined
+            );
           }
         }
       });
@@ -249,7 +261,7 @@ export class SiAboutComponent implements OnInit {
         this.itemSubscriptions.delete(file);
         this.licenseApi.update(items => [...items]);
         if (file.isOpen) {
-          this.statusAnnouncement.set(undefined);
+          this.statusAnnouncement.set(file.content.trim() ? undefined : this.noLicenseText);
         }
       }
     });
