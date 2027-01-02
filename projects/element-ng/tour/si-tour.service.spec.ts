@@ -63,6 +63,30 @@ describe('SiTourService', () => {
     component.tourService.complete();
   });
 
+  it('should keep the highlight on the anchor when the page scrolls', async () => {
+    const anchor = document.querySelector<HTMLElement>('.h-10')!;
+    const spacer = document.createElement('div');
+    spacer.style.height = '3000px';
+    document.body.appendChild(spacer);
+    component.tourService.addSteps([{ title: 'Anchored', attachTo: { element: anchor } }]);
+    component.tourService.start();
+    const highlighter = (): HTMLElement | null =>
+      document.querySelector<HTMLElement>('.highlighter');
+    await vi.waitFor(() => expect(highlighter()).not.toBeNull());
+    // let the initial resize notifications settle, so only the scroll can update the highlight
+    await new Promise(resolve => setTimeout(resolve, 200));
+    const startTop = anchor.getBoundingClientRect().top;
+
+    window.scrollTo({ top: 100, behavior: 'instant' });
+    expect(anchor.getBoundingClientRect().top).toBe(startTop - 100);
+
+    await vi.waitFor(() => expect(highlighter()!.style.top).toBe(`${startTop - 100}px`));
+
+    component.tourService.complete();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    spacer.remove();
+  });
+
   it.each([
     { imgObjectFit: undefined, imgClass: undefined },
     { imgObjectFit: 'cover', imgClass: 'background-0' }

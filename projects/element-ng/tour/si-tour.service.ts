@@ -12,7 +12,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT, ElementRef, inject, Injectable, Injector, signal } from '@angular/core';
 import { isRTL } from '@siemens/element-ng/common';
 import { ResizeObserverService } from '@siemens/element-ng/resize-observer';
-import { map, merge, Subject, Subscription, tap, throttleTime } from 'rxjs';
+import { fromEvent, map, merge, Subject, Subscription, tap, throttleTime } from 'rxjs';
 
 import { SiTourHighlightComponent } from './si-tour-highlight.component';
 import { SI_TOUR_TOKEN, TourAction, TourToken } from './si-tour-token.model';
@@ -282,7 +282,9 @@ export class SiTourService {
       this.resizeSub = merge(
         // this catches edge cases e.g. with side-panel
         this.resizeObserver.observe(this.document.body, 20, false),
-        this.resizeObserver.observe(anchorElement.nativeElement, 20, false)
+        this.resizeObserver.observe(anchorElement.nativeElement, 20, false),
+        // the highlight is position: fixed, so it needs to follow any scrolling
+        fromEvent(this.document, 'scroll', { capture: true, passive: true })
       )
         .pipe(
           throttleTime(20, undefined, { trailing: true }),
