@@ -4,16 +4,35 @@
  */
 import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { elementDocument } from '@siemens/element-icons';
 import { SiCollapsiblePanelComponent } from '@siemens/element-ng/accordion';
 import { CopyrightDetails, SiCopyrightNoticeComponent } from '@siemens/element-ng/copyright-notice';
 import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 import { Link, SiLinkDirective } from '@siemens/element-ng/link';
-import { SiTranslatePipe, t } from '@siemens/element-translate-ng/translate';
+import { SiTranslatePipe, t, TranslatableString } from '@siemens/element-translate-ng/translate';
+import { Subscription } from 'rxjs';
 
 import { ApiInfo, LicenseInfo } from './si-about-data.model';
+
+type ApiLoadState = 'idle' | 'loading' | 'loaded';
+
+interface LicenseFileState {
+  name: string;
+  href: string;
+  content?: string;
+  isOpen: boolean;
+  state: ApiLoadState;
+}
+
+interface LicenseCategoryState {
+  name: string;
+  href: string;
+  files?: LicenseFileState[];
+  isOpen: boolean;
+  state: ApiLoadState;
+}
 
 @Component({
   selector: 'si-about',
@@ -29,8 +48,12 @@ import { ApiInfo, LicenseInfo } from './si-about-data.model';
   styleUrl: './si-about.component.scss'
 })
 export class SiAboutComponent implements OnInit {
-  private http = inject(HttpClient);
-  private sanitizer = inject(DomSanitizer);
+  private readonly http = inject(HttpClient);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private indexSubscription?: Subscription;
+  private readonly itemSubscriptions = new Map<object, Subscription>();
 
   /**
    * Alt text for the application logo. Supports `{{appName}}` placeholder for interpolation.
@@ -104,43 +127,155 @@ export class SiAboutComponent implements OnInit {
       : undefined;
   });
 
-  protected readonly licenseApi = signal<ApiInfo[]>([]);
+  protected readonly licenseApi = signal<LicenseCategoryState[]>([]);
+  protected readonly licenseIndexState = signal<ApiLoadState>('idle');
+  protected readonly statusAnnouncement = signal<TranslatableString | undefined>(undefined);
   protected readonly icons = addIcons({ elementDocument });
 
+  protected readonly loadingLicensesText = t(
+    () => $localize`:@@SI_ABOUT.LOADING_LICENSES:Loading licenses…`
+  );
+  protected readonly loadingLicenseText = t(
+    () => $localize`:@@SI_ABOUT.LOADING_LICENSE_TEXT:Loading license text…`
+  );
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.indexSubscription?.unsubscribe();
+      this.itemSubscriptions.forEach(subscription => subscription.unsubscribe());
+      this.itemSubscriptions.clear();
+    });
+  }
+
   ngOnInit(): void {
-    const licenseInfo = this.licenseInfo();
-    if (licenseInfo.api) {
-      this.http.get<ApiInfo[]>(licenseInfo.api, { responseType: 'json' }).subscribe(data => {
-        this.licenseApi.set(data);
-        if (this.licenseApi().length === 1) {
-          data[0].isOpen = false;
-          this.licenseApi.set([...data]);
-          this.toggleLoadLicenseApi(this.licenseApi()[0]);
+    this.loadLicenseIndex();
+  }
+
+  protected toggleLoadLicenseApi(category: LicenseCategoryState, opened: boolean): void {
+    category.isOpen = opened;
+    if (!opened) {
+      return;
+    }
+
+    if (category.state === 'idle') {
+      this.loadCategoryFiles(category);
+    } else if (category.state === 'loading') {
+      this.statusAnnouncement.set(this.loadingLicensesText);
+    }
+  }
+
+  protected toggleLoadLicenseContent(file: LicenseFileState, opened: boolean): void {
+    file.isOpen = opened;
+    if (!opened) {
+      return;
+    }
+
+    if (file.state === 'idle') {
+      this.loadFileContent(file);
+    } else if (file.state === 'loading') {
+      this.statusAnnouncement.set(this.loadingLicenseText);
+    }
+  }
+
+  private loadLicenseIndex(): void {
+    const apiUrl = this.licenseInfo().api;
+    if (!apiUrl || this.licenseIndexState() === 'loading') {
+      return;
+    }
+
+    this.indexSubscription?.unsubscribe();
+    this.licenseIndexState.set('loading');
+    this.statusAnnouncement.set(this.loadingLicensesText);
+    this.indexSubscription = this.http.get<ApiInfo[]>(apiUrl, { responseType: 'json' }).subscribe({
+      next: data => {
+        const items = (data ?? []).map(item => this.toCategoryState(item));
+        this.licenseApi.set(items);
+        this.licenseIndexState.set('loaded');
+        this.statusAnnouncement.set(undefined);
+        if (items.length === 1 && items[0].state === 'idle') {
+          this.loadCategoryFiles(items[0]);
+        }
+      }
+    });
+  }
+
+  private loadCategoryFiles(category: LicenseCategoryState): void {
+    if (category.state === 'loading') {
+      return;
+    }
+
+    this.itemSubscriptions.get(category)?.unsubscribe();
+    category.state = 'loading';
+    if (category.isOpen) {
+      this.statusAnnouncement.set(this.loadingLicensesText);
+    }
+    this.licenseApi.update(items => [...items]);
+
+    const subscription = this.http
+      .get<ApiInfo[]>(category.href, { responseType: 'json' })
+      .subscribe({
+        next: files => {
+          category.files = (files ?? []).map(file => this.toFileState(file));
+          category.state = 'loaded';
+          this.itemSubscriptions.delete(category);
+          this.licenseApi.update(items => [...items]);
+          if (category.isOpen) {
+            this.statusAnnouncement.set(undefined);
+          }
         }
       });
+
+    if (!subscription.closed) {
+      this.itemSubscriptions.set(category, subscription);
     }
   }
 
-  protected toggleLoadLicenseApi(apiInfo: ApiInfo): void {
-    const licenseApi = this.licenseApi();
-    if (!apiInfo.isOpen && !apiInfo.files) {
-      this.http.get<ApiInfo[]>(apiInfo.href, { responseType: 'json' }).subscribe(files => {
-        apiInfo.files = files;
-        this.licenseApi.set([...licenseApi]);
-      });
+  private loadFileContent(file: LicenseFileState): void {
+    if (file.state === 'loading') {
+      return;
     }
-    apiInfo.isOpen = !apiInfo.isOpen;
-    this.licenseApi.set([...licenseApi]);
+
+    this.itemSubscriptions.get(file)?.unsubscribe();
+    file.state = 'loading';
+    if (file.isOpen) {
+      this.statusAnnouncement.set(this.loadingLicenseText);
+    }
+    this.licenseApi.update(items => [...items]);
+
+    const subscription = this.http.get(file.href, { responseType: 'text' }).subscribe({
+      next: content => {
+        file.content = content ?? '';
+        file.state = 'loaded';
+        this.itemSubscriptions.delete(file);
+        this.licenseApi.update(items => [...items]);
+        if (file.isOpen) {
+          this.statusAnnouncement.set(undefined);
+        }
+      }
+    });
+
+    if (!subscription.closed) {
+      this.itemSubscriptions.set(file, subscription);
+    }
   }
 
-  protected toggleLoadLicenseContent(apiInfo: ApiInfo): void {
-    const licenseApi = this.licenseApi();
-    apiInfo.isOpen = !apiInfo.isOpen;
-    if (!apiInfo.content) {
-      this.http.get(apiInfo.href, { responseType: 'text' }).subscribe((content: string) => {
-        apiInfo.content = content;
-        this.licenseApi.set([...licenseApi]);
-      });
-    }
+  private toCategoryState(item: ApiInfo): LicenseCategoryState {
+    return {
+      name: item.name,
+      href: item.href,
+      files: item.files?.map(file => this.toFileState(file)),
+      isOpen: false,
+      state: item.files !== undefined ? 'loaded' : 'idle'
+    };
+  }
+
+  private toFileState(item: ApiInfo): LicenseFileState {
+    return {
+      name: item.name,
+      href: item.href,
+      content: item.content,
+      isOpen: false,
+      state: item.content || !item.href ? 'loaded' : 'idle'
+    };
   }
 }
