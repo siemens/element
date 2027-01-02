@@ -28,6 +28,7 @@
       [items]="treeItems"
       [expandOnClick]="expandOnClick"
       [expandCollapseAll]="showExpandCollapseAll"
+      [stickyAncestors]="stickyAncestors"
       (treeItemFolderClicked)="logEvent('treeItemFolderClicked', $event.treeItem.label)"
       (treeItemFolderStateChanged)="logEvent('treeItemFolderStateChanged', $event.treeItem.label)"
       (treeItemClicked)="logEvent('treeItemClicked', $event.label)"
@@ -83,6 +84,9 @@
     </si-form-item>
     <si-form-item label="Show expand/collapse all buttons">
       <input type="checkbox" class="form-check-input" [(ngModel)]="showExpandCollapseAll" />
+    </si-form-item>
+    <si-form-item label="Sticky ancestors">
+      <input type="checkbox" class="form-check-input" [(ngModel)]="stickyAncestors" />
     </si-form-item>
     <si-form-item label="Folder state start">
       <input type="checkbox" class="form-check-input" [(ngModel)]="folderStateStart" />

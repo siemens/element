@@ -179,4 +179,37 @@ test.describe('si-tree-view', () => {
       page.locator('si-tree-view').last().getByText('HVAC unit', { exact: true })
     ).toBeVisible();
   });
+
+  test('si-tree-view/si-tree-view-sticky-ancestors', async ({ page, si }) => {
+    await page.setViewportSize({ width: 500, height: 300 });
+    await si.visitExample('si-tree-view/si-tree-view-sticky-ancestors');
+
+    const tree = page.getByRole('tree', { name: 'Campus locations' });
+    const header = page.getByRole('navigation', { name: 'Ancestors of visible items' });
+    const ellipsis = header.getByRole('button', { name: 'Hidden ancestor levels' });
+
+    await tree.evaluate(el => {
+      el.scrollTop = 272;
+    });
+    await expect(header.getByRole('button', { name: 'Campus North' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Building A' })).toBeVisible();
+    await expect(ellipsis).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Air handling unit 1' })).toBeVisible();
+    await si.runVisualAndA11yTests('breadcrumb');
+
+    await ellipsis.click();
+    await page.mouse.move(-10, -10);
+    await expect(page.getByRole('menu', { name: 'Hidden ancestor levels' })).toBeVisible();
+    await si.runVisualAndA11yTests('overflow-menu');
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'Hidden ancestor levels' })).toBeHidden();
+
+    await tree.evaluate(el => {
+      el.scrollTop = 16;
+    });
+    await expect(header.getByRole('button', { name: 'Campus North' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Building A' })).toBeHidden();
+    await si.runVisualAndA11yTests('root-only');
+  });
 });

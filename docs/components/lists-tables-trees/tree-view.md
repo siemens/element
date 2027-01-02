@@ -166,6 +166,10 @@ Expand and collapsing of all nodes can be enabled via the `expandCollapseAll` pr
 
 <si-docs-component example="si-tree-view/si-tree-view-expand-collapse" height="300"></si-docs-component>
 
+### Sticky Ancestors
+
+<si-docs-component example="si-tree-view/si-tree-view-sticky-ancestors" height="300"></si-docs-component>
+
 ### Dynamic Context Menu
 
 The context menu can be dynamically constructed using the `MenuItemsProvider`.

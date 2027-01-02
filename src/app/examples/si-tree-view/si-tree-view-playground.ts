@@ -235,6 +235,7 @@ export class SampleComponent {
   classTreeXs = false;
   expandOnClick = false;
   showExpandCollapseAll = false;
+  stickyAncestors = false;
   readonly menuItems: MenuItemAction[] = [
     {
       type: 'action',
