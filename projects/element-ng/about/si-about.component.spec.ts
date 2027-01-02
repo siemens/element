@@ -323,6 +323,55 @@ describe('SiAboutComponent', () => {
       await expect.element(root.getByRole('button', { name: 'Module 1' })).toBeVisible();
     });
 
+    it('should preserve Retry button focus across keyboard retries, second failure, and success', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock
+        .expectOne('/licenses.json')
+        .flush('Error', { status: 500, statusText: 'Server Error' });
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).toHaveTextContent('Could not load licenses.');
+
+      const retryButton = element.querySelector<HTMLButtonElement>('.license-api-error button')!;
+      retryButton.focus();
+      await userEvent.keyboard('{Enter}');
+      await fixture.whenStable();
+
+      // Same button stays mounted, visibly focused, and aria-disabled while retrying
+      expect(document.activeElement).toBe(retryButton);
+      expect(retryButton).toHaveAttribute('aria-disabled', 'true');
+      expect(element.querySelector('.license-api-section')).toHaveAttribute('aria-busy', 'true');
+      await expect.element(root.getByRole('status')).toHaveTextContent('Loading licenses…');
+
+      const retryReq1 = httpMock.expectOne('/licenses.json');
+      // Repeated keyboard activation while pending does not fire duplicate request
+      await userEvent.keyboard(' ');
+      await fixture.whenStable();
+      httpMock.expectNone('/licenses.json');
+
+      // Second failure keeps the exact same Retry button focused and re-renders the alert
+      retryReq1.flush('Error', { status: 500, statusText: 'Server Error' });
+      await fixture.whenStable();
+
+      expect(document.activeElement).toBe(retryButton);
+      expect(retryButton).not.toHaveAttribute('aria-disabled');
+      await expect.element(root.getByRole('alert')).toHaveTextContent('Could not load licenses.');
+
+      // Space retries again; on success focus moves to a visible fallback (first category button)
+      await userEvent.keyboard(' ');
+      await fixture.whenStable();
+
+      httpMock.expectOne('/licenses.json').flush([
+        { name: 'Module 1', href: '/module1.json' },
+        { name: 'Module 2', href: '/module2.json' }
+      ]);
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).not.toBeInTheDocument();
+      await expect.element(root.getByRole('button', { name: 'Module 1' })).toHaveFocus();
+    });
+
     it('should announce empty state when license index returns no items', async () => {
       const root = page.elementLocator(element);
       const section = page.elementLocator(element.querySelector('.license-api-section')!);
@@ -416,6 +465,61 @@ describe('SiAboutComponent', () => {
       await expect.element(root.getByRole('button', { name: 'Component 1' })).toBeVisible();
     });
 
+    it('should show error state with retry when component list fails', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([
+        { name: 'Module 1', href: '/module1.json' },
+        { name: 'Module 2', href: '/module2.json' }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module 1' }));
+      await fixture.whenStable();
+
+      httpMock
+        .expectOne('/module1.json')
+        .flush('Error', { status: 500, statusText: 'Server Error' });
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).toHaveTextContent('Could not load licenses.');
+
+      await userEvent.click(root.getByRole('button', { name: 'Retry' }));
+      await fixture.whenStable();
+
+      httpMock.expectOne('/module1.json').flush([{ name: 'Component 1', href: '/component1.txt' }]);
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).not.toBeInTheDocument();
+      await expect.element(root.getByRole('button', { name: 'Component 1' })).toBeVisible();
+    });
+
+    it('should show error state and allow retry when single-module prefetch fails', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([{ name: 'Module 1', href: '/module1.json' }]);
+      httpMock
+        .expectOne('/module1.json')
+        .flush('Error', { status: 500, statusText: 'Server Error' });
+      await fixture.whenStable();
+
+      // Alert is not rendered while panel is collapsed
+      await expect.element(root.getByRole('alert')).not.toBeInTheDocument();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module 1' }));
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).toHaveTextContent('Could not load licenses.');
+
+      await userEvent.click(root.getByRole('button', { name: 'Retry' }));
+      await fixture.whenStable();
+
+      httpMock.expectOne('/module1.json').flush([{ name: 'Component 1', href: '/component1.txt' }]);
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('button', { name: 'Component 1' })).toBeVisible();
+    });
+
     it('should show empty state when component list returns no items', async () => {
       const root = page.elementLocator(element);
       const section = page.elementLocator(element.querySelector('.license-api-section')!);
@@ -469,6 +573,43 @@ describe('SiAboutComponent', () => {
         element.querySelector<HTMLElement>('.license-api-file .license-api-panel-content')
       ).not.toHaveAttribute('aria-busy');
       await expect.element(root.getByRole('status')).toHaveTextContent('');
+      await expect.element(root.getByText('MIT License')).toBeVisible();
+    });
+
+    it('should show error state with retry when license text fails', async () => {
+      const root = page.elementLocator(element);
+
+      httpMock.expectOne('/licenses.json').flush([
+        {
+          name: 'Module',
+          href: '/module.json',
+          files: [{ name: 'Component 1', href: '/component1.txt' }]
+        }
+      ]);
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Module' }));
+      await fixture.whenStable();
+
+      await userEvent.click(root.getByRole('button', { name: 'Component 1' }));
+      await fixture.whenStable();
+
+      httpMock
+        .expectOne('/component1.txt')
+        .flush('Error', { status: 404, statusText: 'Not Found' });
+      await fixture.whenStable();
+
+      await expect
+        .element(root.getByRole('alert'))
+        .toHaveTextContent('Could not load license text.');
+
+      await userEvent.click(root.getByRole('button', { name: 'Retry' }));
+      await fixture.whenStable();
+
+      httpMock.expectOne('/component1.txt').flush('MIT License');
+      await fixture.whenStable();
+
+      await expect.element(root.getByRole('alert')).not.toBeInTheDocument();
       await expect.element(root.getByText('MIT License')).toBeVisible();
     });
 
