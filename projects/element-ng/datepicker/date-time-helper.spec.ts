@@ -77,6 +77,33 @@ describe('date time helper', () => {
     expect(parseDate('7/5/98', 'dd/MM/yyyy', 'en')).toEqual(new Date('1998-05-07T00:00'));
   });
 
+  it('should not parse out of range date and time values', () => {
+    expect(parseDate('15.00.2024', 'dd.MM.yyyy', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('00.01.2024', 'dd.MM.yyyy', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('30.02.2024', 'dd.MM.yyyy', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 24:00', 'dd.MM.yyyy HH:mm', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 10:60', 'dd.MM.yyyy HH:mm', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 10:30:60', 'dd.MM.yyyy HH:mm:ss', 'en')?.getTime()).toBeNaN();
+    expect(
+      parseDate('15.01.2024 10:30:59.1000', 'dd.MM.yyyy HH:mm:ss.SSS', 'en')?.getTime()
+    ).toBeNaN();
+    expect(parseDate('29.02.2024 23:59:59', 'dd.MM.yyyy HH:mm:ss', 'en')).toEqual(
+      new Date('2024-02-29T23:59:59')
+    );
+  });
+
+  it('should validate 12-hour time before converting the meridian', () => {
+    expect(parseDate('15.01.2024 00:30 AM', 'dd.MM.yyyy hh:mm a', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 13:30 AM', 'dd.MM.yyyy hh:mm a', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 24:30 PM', 'dd.MM.yyyy hh:mm a', 'en')?.getTime()).toBeNaN();
+    expect(parseDate('15.01.2024 12:30 AM', 'dd.MM.yyyy hh:mm a', 'en')).toEqual(
+      new Date(2024, 0, 15, 0, 30)
+    );
+    expect(parseDate('15.01.2024 01:30 PM', 'dd.MM.yyyy hh:mm a', 'en')).toEqual(
+      new Date(2024, 0, 15, 13, 30)
+    );
+  });
+
   describe('addDays', () => {
     const year = 2020;
     it('leap year - should switch from 01th march to 29th feb', () => {
