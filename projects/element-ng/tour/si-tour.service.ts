@@ -123,13 +123,25 @@ export class SiTourService {
 
     await this.handleBeforeNextPromise();
 
+    const previousIndex = this.currentStepIndex;
+    const previousStep = this.currentStep;
     this.currentStepIndex = index;
     const step = this.steps[this.currentStepIndex];
     this.currentStep = Object.assign({}, this.options?.defaultStepOptions ?? {}, step);
 
     if (this.currentStep.beforeShowPromise) {
       this.tourToken.blocked.set(true);
-      await this.currentStep.beforeShowPromise();
+      try {
+        await this.currentStep.beforeShowPromise();
+      } catch (error) {
+        // stay on the step that is still shown
+        this.tourToken.blocked.set(false);
+        if (this.active) {
+          this.currentStepIndex = previousIndex;
+          this.currentStep = previousStep;
+        }
+        throw error;
+      }
     }
 
     if (!this.active) {
@@ -177,8 +189,11 @@ export class SiTourService {
     }
     if (this.currentStep?.beforeNextPromise) {
       this.tourToken.blocked.set(true);
-      await this.currentStep.beforeNextPromise();
-      this.tourToken.blocked.set(false);
+      try {
+        await this.currentStep.beforeNextPromise();
+      } finally {
+        this.tourToken.blocked.set(false);
+      }
     }
   }
 
@@ -322,15 +337,19 @@ export class SiTourService {
   }
 
   private async hide(): Promise<void> {
-    await this.handleBeforeNextPromise();
-    this.currentStepIndex = -1;
-    this.currentStep = undefined;
-    this.active = false;
-    this.resizeSub?.unsubscribe();
-    this.positionChangeSub?.unsubscribe();
-    this.overlayRef?.dispose();
-    this.overlayRef = undefined;
-    this.overlayRefHighlight?.dispose();
-    this.overlayRefHighlight = undefined;
+    try {
+      await this.handleBeforeNextPromise();
+    } finally {
+      // always close the tour, otherwise its backdrop would block the page
+      this.currentStepIndex = -1;
+      this.currentStep = undefined;
+      this.active = false;
+      this.resizeSub?.unsubscribe();
+      this.positionChangeSub?.unsubscribe();
+      this.overlayRef?.dispose();
+      this.overlayRef = undefined;
+      this.overlayRefHighlight?.dispose();
+      this.overlayRefHighlight = undefined;
+    }
   }
 }
