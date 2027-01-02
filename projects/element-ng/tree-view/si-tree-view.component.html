@@ -43,6 +43,9 @@
     }
   </div>
 }
+@if (showStickyAncestors()) {
+  <si-tree-view-sticky-header />
+}
 <div
   #treeViewInner
   cdkScrollable
@@ -53,7 +56,9 @@
   [attr.aria-labelledby]="ariaLabelledBy()"
   [class.si-tree-horizontal-scroll]="horizontalScrolling()"
   [class.si-tree-view-flat]="flatTree()"
+  [class.si-tree-view-sticky-ancestors]="showStickyAncestors()"
   [class.si-tree-expand-collapse]="!flatTree() && expandCollapseAll()"
+  (keydown)="handleKeydown($event)"
 >
   @if (isVirtualized()) {
     <div [style.height]="heightBefore"></div>

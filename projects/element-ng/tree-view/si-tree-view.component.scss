@@ -38,6 +38,15 @@
     min-inline-size: 100%;
     inline-size: max-content;
   }
+
+  // Rows that get focused or scrolled into view have to end up below the sticky ancestors header.
+  // The space of its highest variant (root and breadcrumb row) is reserved, as the header can
+  // grow once such a row is the first visible one.
+  &.si-tree-view-sticky-ancestors {
+    scroll-padding-block-start: calc(
+      #{variables.$si-sys-sizing-size-80} + #{variables.$si-sys-sizing-size-70}
+    );
+  }
 }
 
 .si-tree-view-root-ul {
