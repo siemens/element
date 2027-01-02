@@ -31,7 +31,7 @@ system and component library APIs.
   [https://api.siemens.com/llm](https://api.siemens.com/llm).
   (Currently, Siemens access is required to request a token, but we are working on a configurable alternative for all users.)
 - IDE/agent/LLM setup of your choice, e.g. VS Code, GitHub Copilot, Claude Sonnet 4.5, OpenCode
-- Use `@siemens/element-mcp` for Element projects.
+- Use `@siemens/element-mcp` with the [tag matching your Element version](#version-selection).
 
 ### Project installation
 
@@ -78,12 +78,12 @@ After successful installation you need to initialize the MCP server and provide 
      1. Choose which tools to configure (VS Code, OpenCode, Claude Code, Zed, etc.).
      2. Enable logging of MCP queries and responses (optional)
    - **Agent instructions**:
-     1. Setup can add predefined instruction files to your project that guide agents how to develop with Element
-     2. Use symlinks/aliases to help keep instruction files updated (optional)
+     1. Choose whether to install the MCP agent skill.
+     2. Copy the skill or create a symlink to keep it up to date with the installed package.
         > This may not work for every package manager or platform (e.g. Windows)
    - Commit the local configuration to share it (make sure it isn't ignored by `.gitignore`).
 
-4. **Restart your AI tools** (VS Code, OpenCode, Claude Code, Zed, etc.)
+4. **Restart your AI tools if needed** (VS Code, Claude Code, Zed, etc.)
    - Ensure the server is running and trust the MCP server, e.g., click the "Server" icon in the
      GitHub Copilot Chat panel in VS Code.
    - **For GitHub Copilot in VS Code**: Make sure you are in Agent Mode, not Chat Mode. Use models,
@@ -112,29 +112,25 @@ During `init` or `setup`, select which configuration(s) to create:
 
 ## AI agent instructions (optional)
 
-After MCP configuration, set up Element instruction files so AI agents work more effectively with
-your codebase. Do this in each repository where you want instructions.
+The MCP package includes its own instructions. These are separate from the
+[standalone agent skill](agent-skill.md), which you should disable when using the MCP server.
+
+Run `setup` or `init` in your project and choose where to install the
+`siemens-element-agent-instructions` skill:
+
+- GitHub Copilot in VS Code: `.github/skills/siemens-element-agent-instructions/SKILL.md`
+- OpenCode, Codex, and Copilot CLI: `.agents/skills/siemens-element-agent-instructions/SKILL.md`
+
+You have two options:
+
+- **Symbolic link to receive updates**: If the package is installed in your project, setup can
+  create a symlink to keep the skill up to date.
+- **Copy the content**: Let setup copy the skill or manually copy
+  `skills/siemens-element-agent-instructions/SKILL.md`
+  from the package to the matching location above.
 
 See [AI agent instructions](ai-instructions.md) for Element-specific implementation rules, layout
 patterns, and common pitfalls.
-
-For this, you have two options:
-
-- **Symbolic link to receive updates**  
-  Keeps files synced with the installed package. Requires the package to remain installed and may
-  not work on all systems or package managers. The tool can create symlinks automatically;
-  otherwise, create links yourself pointing to the installed package's `AGENTS.md` and Element
-  instructions.
-
-- **Copy the content**
-  Copy the contents of the package’s `AGENTS.md` into one of the following files in
-  your repo:
-  - `.github/instructions/Element.instructions.md`
-  - `AGENTS.md`
-  - `.github/copilot-instructions.md`
-
-If you prefer manual copy, open the package’s `AGENTS.md`, then paste it into your chosen file and
-commit it. Repeat per repository whenever you want to update the instructions.
 
 ## Version selection
 
@@ -153,12 +149,14 @@ installation, you get the latest version of the MCP package that matches your `@
 version and simplifies handling in your `package.json`.
 
 ```json
-"dependencies": {
-    "@siemens/element-ng": "48.2.0",
+{
+  "dependencies": {
+    "@siemens/element-ng": "48.2.0"
   },
   "devDependencies": {
-    "@siemens/element-mcp": "48.2.0-v.1.4.8",
+    "@siemens/element-mcp": "48.2.0-v.1.4.8"
   }
+}
 ```
 
 New MCP package versions on the same `element-ng` version are incremented like `48.2.0-v.1.4.9`,
@@ -166,7 +164,8 @@ New MCP package versions on the same `element-ng` version are incremented like `
 
 ## Upgrading
 
-Simply install the package again with the updated version.
+Reinstall the matching npm tag to update the MCP server. If you upgrade the design system,
+use the tag for the new version.
 
 For example, if you want to upgrade from Element 48.2.0 to 48.3.0:
 
@@ -322,13 +321,14 @@ For repository-level configuration, create `opencode.json` in your project root:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "element-mcp": {
-      "type": "local",
-      "command": ["npx", "-y", "@siemens/element-mcp"],
-      "enabled": true
+    "servers": {
+      "element-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "@siemens/element-mcp"],
+        "codemode": false
+      }
     }
-  },
-  "instructions": ["Element.instructions.md"]
+  }
 }
 ```
 
@@ -338,10 +338,12 @@ For global configuration, edit `~/.config/opencode/opencode.json`:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "element-mcp": {
-      "type": "local",
-      "command": ["npx", "-y", "@siemens/element-mcp"],
-      "enabled": true
+    "servers": {
+      "element-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "@siemens/element-mcp"],
+        "codemode": false
+      }
     }
   }
 }
