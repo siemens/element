@@ -45,14 +45,16 @@
 }
 
 :is(.dropdown-menu, .dropdown-item) {
-  .icon + .item-title {
+  .icon + .item-title,
+  .icon + .item-title + .item-description {
     padding-inline-start: map.get(spacers.$spacers-inline, 4);
   }
 }
 
 // Only leading icons reserve a column; nested dropdowns handle their own alignment.
 @scope (.dropdown-menu:has(.dropdown-item-icon)) to (.dropdown-menu) {
-  .item-title:first-child {
+  .item-title:first-child,
+  .item-title:first-child + .item-description {
     padding-inline-start: calc(variables.$si-icon-font-size + map.get(spacers.$spacers-inline, 4));
   }
 }

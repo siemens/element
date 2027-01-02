@@ -30,6 +30,7 @@ export interface MenuItemAction extends MenuItemBase {
 export interface MenuItemBase {
     badge?: string | number;
     badgeColor?: string;
+    description?: TranslatableString;
     disabled?: boolean;
     icon?: string;
     iconBadge?: boolean | number | string;
@@ -118,15 +119,15 @@ export class SiMenuFactoryComponent {
 export class SiMenuHeaderDirective {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemCheckboxComponent extends SiMenuItemBase {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemComponent extends SiMenuItemBase {
 }
 
-// @public (undocumented)
+// @public
 export class SiMenuItemRadioComponent extends SiMenuItemBase {
 }
 

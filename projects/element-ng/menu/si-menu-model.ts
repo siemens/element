@@ -10,6 +10,8 @@ export interface MenuItemBase {
   id?: string;
   /** Label that is shown to the user. */
   label: TranslatableString;
+  /** Optional secondary description displayed below the label. Not shown in horizontal menu bars. */
+  description?: TranslatableString;
   /** Optional icon that will be rendered before the label. */
   icon?: string;
   /**

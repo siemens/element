@@ -2,7 +2,7 @@
  * Copyright (c) Siemens 2016 - 2026
  * SPDX-License-Identifier: MIT
  */
-import { test } from '../../support/test-helpers';
+import { expect, test } from '../../support/test-helpers';
 
 test.describe('si-menu', () => {
   const examples = ['si-menu/si-menu', 'si-menu/si-menu-factory-legacy', 'si-menu/si-menu-factory'];
@@ -15,6 +15,16 @@ test.describe('si-menu', () => {
       await page.getByRole('menuitem', { name: 'Paste as', exact: true }).press('ArrowRight');
       await si.runVisualAndA11yTests('dropdown');
     });
+  });
+
+  test('si-menu/si-menu-descriptions', async ({ page, si }) => {
+    await page.setViewportSize({ width: 920, height: 620 });
+    await si.visitExample('si-menu/si-menu-descriptions', false);
+    const factoryExport = page.getByRole('menuitem', { name: /Export as/ }).last();
+    await factoryExport.focus();
+    await factoryExport.press('ArrowRight');
+    await expect(page.getByRole('menuitem', { name: /CSV/ })).toBeVisible();
+    await si.runVisualAndA11yTests('submenu');
   });
 
   const example = 'si-menu/si-menu-bar';

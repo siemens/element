@@ -7,6 +7,57 @@
   align-items: center;
   flex: 1;
   min-inline-size: variables.$si-icon-font-size;
+
+  > .item-description:not(:has(> :not(:empty))) {
+    display: none;
+  }
+
+  &:has(> .item-description > :not(:empty)) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(variables.$si-icon-font-size, auto) auto;
+    align-items: center;
+
+    > .dropdown-item-icon {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    > .badge-text {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    > .item-title {
+      grid-column: 3;
+      grid-row: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    > .item-description {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    > .item-end {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+    }
+  }
+}
+
+.item-description {
+  color: si-sys-variables.$si-sys-color-text-secondary;
+  white-space: normal;
+  overflow-wrap: break-word;
+  padding-block-end: map.get(variables.$spacers-block, 1);
+
+  @include variables.si-typography('body-sm');
+}
+
+:host(:is(.disabled, :disabled)) .item-description {
+  color: inherit;
 }
 
 .item-title,

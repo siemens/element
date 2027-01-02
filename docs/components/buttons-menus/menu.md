@@ -63,6 +63,12 @@ Due to this:
 
 <si-docs-component example="si-menu/si-menu-factory" height="600"></si-docs-component>
 
+### Item descriptions
+
+Menu items support an optional secondary description via the `[siMenuItemDescription]` projection slot (or `description` on `MenuItem` in `si-menu-factory`). Descriptions are not rendered inside horizontal menu bars (`si-menu-bar` / `si-content-action-bar`).
+
+<si-docs-component example="si-menu/si-menu-descriptions" height="540"></si-docs-component>
+
 ### `si-menu-bar`
 
 The `si-menu-bar` is a horizontal menu that is based on the `CdkMenuBar`.

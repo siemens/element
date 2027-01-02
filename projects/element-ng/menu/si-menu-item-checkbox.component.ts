@@ -9,6 +9,12 @@ import { addIcons, SiIconComponent } from '@siemens/element-ng/icon';
 
 import { SiMenuItemBase } from './si-menu-item-base.directive';
 
+/**
+ * Checkable menu item for `si-menu` and `si-menu-bar`.
+ *
+ * Supports an optional secondary description via the `[siMenuItemDescription]`
+ * content projection slot (not rendered inside horizontal menu bars).
+ */
 @Component({
   selector: 'si-menu-item-checkbox, button[si-menu-item-checkbox]',
   imports: [SiIconComponent],
